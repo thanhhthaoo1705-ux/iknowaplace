@@ -128,6 +128,7 @@ Wine bars and cocktail bars use the cuisine "Bar". Pubs use their food's cuisine
 | West | Notting Hill, Chelsea, Kensington, Hammersmith, Shepherd's Bush, Richmond |
 
 - Borderline neighbourhoods (e.g. Clerkenwell) are assigned a zone when the first place there is added, and that choice is recorded here.
+- **Borderline places can have a second zone** (sheet column "Zone 2", stored as `alsoInZone`). The card shows the main zone ("Clerkenwell · Central"), but the place counts and appears under **both** zones on the Where screen and in results. Current pairs: Clerkenwell (Central + North), Pimlico and Belgravia (Central + West), South Bank and Waterloo (South + Central), Putney (South + West).
 - Chains: one entry per London branch, named "Brand Neighbourhood".
 
 ### Cuisines (filter, locked)
@@ -152,7 +153,7 @@ Seafood is not a group; seafood places go under their cuisine.
   - choose places that have their own website
   - all targets count only places that pass the entry rule
 - **Test places that fail the rule (about 5):** close-but-no examples, such as romantic but brightly lit, or candlelit but neither romantic nor intimate (e.g. a chain steakhouse). They are marked "Passes the rule? = no", are **never shown on the site**, and exist only so the answer key can check that the AI rejects places correctly, not just that it accepts them.
-- **Insider picks are entered** in `data/insider-picks.xlsx`, which has dropdowns for every locked value and a Coverage sheet that tracks the targets. A script converts it into the site's data, so adding a place never means editing code. "Yes" rows go into `places.json`; "no" rows go only into the answer-key test file.
+- **Insider picks are entered** in `data/insider-picks.xlsx`, which has dropdowns for every locked value and a Coverage sheet that tracks the targets. A script (`npm run convert-picks`) converts it into the site's data, so adding a place never means editing code. "Yes" rows go into `src/data/places.json`; every row, "yes" and "no", goes into `pipeline/answer-key.json`. The script checks every value against the locked vocabulary and writes nothing if a row has an error. The button label is derived from the links (booking link → "Book a table on their site", otherwise "Visit website").
 - **Launch target: 80–120 places in total**, spread so that every occasion and zone returns good results. Quality beats quantity.
 - Store stable facts and our own tags only. Opening hours, open-now status, photos and ratings come live from Google and are never stored.
 - Never state exact prices, menus, dishes or dietary claims unless verified.
@@ -163,7 +164,7 @@ Fields:
 - source (`insider` / `ai`)
 - placeType (restaurant / wine-bar / cocktail-bar / pub)
 - cuisineGroup (optional), cuisineLabel (optional)
-- zone, neighbourhood
+- zone, alsoInZone (optional; borderline places only), neighbourhood
 - shortDescription ("why it's on the list")
 - occasions[]
 - priceBand (£ / ££ / £££ / ££££)

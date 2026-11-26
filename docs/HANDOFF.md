@@ -81,4 +81,6 @@ Done: `git init` (branch `main`), `.gitignore` (dated backups ignored; `clean-dr
 
 Also done: `gh` installed and logged in; git author set to the GitHub noreply email (keeps the personal email out of public history); sheets renamed; first commits pushed to the public repo.
 
-**Next: v1 step 3**, building the website journey (start with the sheet converter → `places.json`, then the listing logic and its tests).
+**v1 step 3 in progress.** Done: the sheet converter (`npm run convert-picks` → `src/data/places.json` with 113 places + `pipeline/answer-key.json` with 116 rows), with tests. Zone 2 is stored as `alsoInZone` and counts under both zones.
+
+**Next:** the listing logic (occasion → area → faceted filters → sort) with tests, then the real screens.
