@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* Design tokens: candle-glow, dark editorial. Refined in the design step. */
+@theme {
+  --color-night: #1a1410;
+  --color-ember: #f4b860;
+  --color-parchment: #efe6d8;
+}
+
+body {
+  background-color: var(--color-night);
+  color: var(--color-parchment);
+}
