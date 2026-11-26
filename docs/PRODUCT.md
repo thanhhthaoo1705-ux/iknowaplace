@@ -1,0 +1,279 @@
+# iknowaplace — product brief
+
+## Project goal
+iknowaplace is a **portfolio project**. It demonstrates the ability to design a product and to build and automate it with AI and Claude Code.
+
+- **Aim:** a polished, fully working website, not user growth. Every core feature must work end to end on a live URL, on mobile and desktop.
+- **The website stands on its own as a consumer product.** It does not explain how it was built: there is no "How it works" page, no pipeline stats and no AI internals on the site.
+- **The automation is the showcase.** Places are found, checked and tagged by an AI pipeline, not typed in by hand (apart from the Insider picks that test it).
+- **The build story belongs in the repo and the owner's portfolio site:**
+  - the README and architecture notes
+  - the product docs
+  - the pipeline run reports
+  - the answer-key accuracy write-up
+  - the commit history
+- **Budget:** keep costs minimal (about £0–25 for the whole project). Every paid service must have a hard cap.
+
+## Product vision
+"I know a place." A London guide to **candlelit, romantic and intimate** restaurants and bars.
+
+**Audience:** people planning an evening that should feel special: a date, a catch-up, a celebration or a quiet night to themselves.
+
+**USP:** a sharply curated niche. Every place on the site has passed the same entry rule, so browsing is a pleasure rather than a search.
+
+**Entry rule (who gets on the site):** a place must have **low, warm light (candles or lamps)** *and* feel **romantic or intimate**. All three are not required: a candlelit wine bar that suits a friend catch-up as well as a date qualifies.
+- **Candlelit is the must-have.** A romantic place without low, warm light does not qualify.
+- **Noise, size and formality don't matter.** A loud, buzzy place qualifies if it is candlelit and romantic or intimate.
+- The rule applies to every place on the site, Insider picks and AI-recommended alike.
+
+**What counts as a place:** restaurants, wine bars, cocktail bars and pubs in London. Cafés, brunch spots, pop-ups and supper clubs (no fixed address or hours) are out of scope.
+
+## User journey
+1. **Entry:** a cinematic, scroll-activated animation (candle-glow, dark editorial feel). A visible "Find a place" button skips straight to step 2.
+2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me.
+3. **Where?** Neighbourhoods grouped by zone, each with a count (e.g. "Soho · 8"), plus **Anywhere in London**. Neighbourhoods with fewer than 3 places are hidden.
+4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type).
+5. **Detail page:** more photos, live hours, why it's on the list, ♡ save and "Book a table on their site ↗".
+6. **Saved:** ♡'d places, kept in localStorage.
+
+Occasion and area can be changed from the results page without starting again.
+
+## Screens
+- **Entry:** scroll-driven visual, always-visible call to action.
+- **Occasion:** five large options; tapping one moves on.
+- **Where:** zone headings (Central · North · East · South · West), neighbourhood chips with counts, and Anywhere in London.
+- **Results:**
+  - a summary line ("Date night · Soho") with Change links
+  - the filter bar, offering only options available in the current results, each with a count
+  - cards: photo, name, neighbourhood · type · price band, a short "why it's on the list" line, Insider pick or AI-recommended label, and ♡
+  - an empty state that names the limiting filter and offers one-tap loosening (e.g. "Any price", "Anywhere in London")
+- **Place detail:**
+  - photos with photographer credit
+  - name, Insider pick / AI-recommended label, neighbourhood, type, cuisine and price band
+  - the occasions it suits, plus a short "why it's on the list" description (which can mention a garden, rooftop or counter seats when it matters)
+  - live open-now status, hours and Google rating
+  - ♡ save and the booking/website button
+  - "Hours & photos via Google" attribution
+- **Saved:** list of ♡'d places, remove with undo, and an empty state linking back to the start.
+- **Footer / About line:** "Insider picks are chosen by hand. AI-recommended places are found and tagged with AI help and spot-checked." Plus OpenStreetMap and Google attribution.
+
+## Photos and live details (Google)
+- Photos, opening hours, open-now status and rating are **loaded live from Google** using each place's stored Google Place ID. They are never copied into our own files.
+- **Our own design:** Google's data is shown inside the iknowaplace layout, not Google's ready-made component. Required attribution is part of the design: "via Google" near the data, and photographer credits where provided.
+- Uses a Google **browser key**, restricted to the site's domain and to the specific Google APIs used. No backend is needed.
+- **Cost control:**
+  - the list loads **one photo per card**, lazily (only when the card scrolls into view); extra photos load on the detail page only
+  - set a hard daily request limit in Google Cloud
+  - when the limit is reached, cards show a **candle-glow fallback image** instead, and nothing breaks
+- **Insider picks** should use the owner's own photos where possible, with Google photos as backup.
+
+## Booking links
+- Outbound links only, to the place's own site or the booking platform it uses. No booking or availability inside the app.
+- Button labels: "Book a table on their site ↗" for places that take bookings, or "Visit website ↗" otherwise. Places with no link get no button.
+- Only state "Walk-ins only" if it has been verified.
+- Never use wording that implies availability (e.g. "Book now", "Available tonight").
+
+## Vocabulary (locked)
+Adding a value later is easy, but renaming one means re-tagging every place, so keep these stable.
+
+### Occasions (filter)
+| Occasion | Tag it when… | Usually not when… |
+|---|---|---|
+| date-night | Somewhere you'd take a date, first or fiftieth. Most places that pass the entry rule | Standing-room only, or rowdy |
+| special-occasion | A place you'd pick for an anniversary or birthday: a memorable, special atmosphere, and it takes bookings. **Any price** (e.g. Andrew Edmunds, ££) | Walk-in only, or nothing that makes the evening feel marked |
+| friends-night-out | Two or more friends: a catch-up for two (e.g. Primeur) or a group night out (e.g. Jolene, Newington Green). Sharing plates not required. In practice, any place that suits a date night suits friends too | Rarely excluded |
+| family | Dinner with parents or visiting family: not too loud, tables for 3+, takes bookings | Very loud, late-night or bar-only |
+| just-me | Walk-ins or 1-person bookings are **confirmed**, ideally with bar or counter seats | Unconfirmed: leave it blank rather than guess |
+
+- A place lists every occasion it suits (at least one).
+- Date night and friends' night out cover almost every place; that is expected, as they are the core use cases. Special occasion, family and just me are more selective.
+- Work and client dinners were considered and left out: they don't fit the romantic, intimate identity.
+- First date was dropped: a place that suits a date night suits a first date too.
+
+
+### Place type (filter)
+| Type | Covers | Examples |
+|---|---|---|
+| restaurant | Somewhere you go mainly to eat | Candlelit bistro, trattoria, small-plates spot, hotel dining room |
+| wine-bar | Wine-led, usually with snacks or small plates | Wine bar, wine shop with tables |
+| cocktail-bar | Cocktail-led | Speakeasy, hotel bar, basement cocktail bar |
+| pub | A pub, whether drinks-led or with a dining room | Candlelit pub with a fireplace, gastropub snug |
+
+Wine bars and cocktail bars use the cuisine "Bar". Pubs use their food's cuisine (e.g. British & Irish, "Pub dining").
+
+### Price bands (filter, locked)
+- The scale matches Google's 4 price levels, so Google's price level can fill in or double-check bands.
+- The guide is a rough cost per person for a typical evening: a meal at a restaurant, or a couple of drinks and a snack at a bar or pub. It is an internal guide for consistent tagging.
+
+| Band | Rough cost per person |
+|---|---|
+| £ | under £20 |
+| ££ | £20–40 |
+| £££ | £40–80 |
+| ££££ | £80+ |
+
+- **Display:** symbols only. The £ ranges are not shown to users.
+- **Filter:** works as a ceiling, "Up to: £ · ££ · £££ · ££££" or Any.
+
+### Areas (locked)
+- Each place stores a **zone** and a **neighbourhood** (shown on cards, e.g. "Soho · Central").
+- **Where screen:** neighbourhoods grouped by zone, with counts **for the chosen occasion**. Neighbourhoods with fewer than 3 matching places are hidden but still reachable through their zone and Anywhere in London. Zones with no matching places are hidden too, so occasion + area never leads to an empty list.
+
+| Zone | Example neighbourhoods |
+|---|---|
+| Central | Soho, Covent Garden, Fitzrovia, Marylebone, Mayfair, the City, Bloomsbury |
+| North | Camden, Islington, King's Cross, Hampstead, Stoke Newington, Highbury |
+| East | Shoreditch, Hackney, Dalston, Bethnal Green, Spitalfields, Stratford |
+| South | Brixton, Peckham, Clapham, Bermondsey, Borough, Battersea |
+| West | Notting Hill, Chelsea, Kensington, Hammersmith, Shepherd's Bush, Richmond |
+
+- Borderline neighbourhoods (e.g. Clerkenwell) are assigned a zone when the first place there is added, and that choice is recorded here.
+- Chains: one entry per London branch, named "Brand Neighbourhood".
+
+### Cuisines (filter, locked)
+- Each place stores one **cuisine group** (filter) and a **specific cuisine label** (shown, e.g. "Vietnamese"). Every place has a cuisine; wine and cocktail bars use "Bar".
+- Filter: optional, multi-select, default Any.
+
+British & Irish · French · Italian & pizza · Spanish & Portuguese · Greek & Middle Eastern · Indian & South Asian · Chinese · Japanese · Korean · Southeast Asian · African & Caribbean · Latin American · American & burgers · Modern & global · Small plates & snacks · Bar
+
+Seafood is not a group; seafood places go under their cuisine.
+
+## Place data
+- **Real London places**, from two sources:
+  - **Insider picks:** about 20, hand-chosen and hand-tagged by the owner. These are also the answer key for testing the AI.
+  - **AI-recommended:** found, checked against the entry rule and tagged by the pipeline.
+- **Insider picks coverage targets (locked):**
+  - 20 places
+  - every occasion on at least 4 places
+  - every zone on at least 3 places
+  - at least 3 wine bars and 3 cocktail bars
+  - at least 3 price bands present
+  - include some tricky cases (e.g. loud but candlelit and romantic; intimate but not romantic)
+  - choose places that have their own website
+  - all targets count only places that pass the entry rule
+- **Test places that fail the rule (about 5):** close-but-no examples, such as romantic but brightly lit, or candlelit but neither romantic nor intimate (e.g. a chain steakhouse). They are marked "Passes the rule? = no", are **never shown on the site**, and exist only so the answer key can check that the AI rejects places correctly, not just that it accepts them.
+- **Insider picks are entered** in `data/insider-picks.xlsx`, which has dropdowns for every locked value and a Coverage sheet that tracks the targets. A script converts it into the site's data, so adding a place never means editing code. "Yes" rows go into `places.json`; "no" rows go only into the answer-key test file.
+- **Launch target: 80–120 places in total**, spread so that every occasion and zone returns good results. Quality beats quantity.
+- Store stable facts and our own tags only. Opening hours, open-now status, photos and ratings come live from Google and are never stored.
+- Never state exact prices, menus, dishes or dietary claims unless verified.
+- Descriptions are written in our own voice, not copied from other sites.
+
+Fields:
+- id, name
+- source (`insider` / `ai`)
+- placeType (restaurant / wine-bar / cocktail-bar / pub)
+- cuisineGroup (optional), cuisineLabel (optional)
+- zone, neighbourhood
+- shortDescription ("why it's on the list")
+- occasions[]
+- priceBand (£ / ££ / £££ / ££££)
+- bookingUrl (optional), bookingLabel (optional), websiteUrl (optional)
+- googlePlaceId (for live photos, hours and rating)
+- ownPhotoUrl and ownPhotoCredit (optional; Insider picks)
+- aiConfidence and aiEvidence (AI-recommended only; kept in the data for review, not shown on the site)
+- osmId (if found via OpenStreetMap)
+- addedOn, lastChecked
+
+## Listing rules
+1. Filter by occasion, then by area (neighbourhood, zone or anywhere).
+2. Apply the optional filters: price (ceiling), cuisine and type (each multi-select).
+   - **Filters only offer options that exist in the current results** (faceted filtering). E.g. if Soho has only ££, £££ and ££££ places, the price filter shows only those three; a zone with all four bands shows all four.
+   - Each filter's options are worked out from the results after occasion, area and the *other* filters, ignoring its own selection, so a user can always switch between the options it shows.
+   - Each option shows a count (e.g. "££ · 4").
+   - A filter with only one available option is hidden.
+   - Because options with no places are never shown, filters alone can't produce an empty list.
+3. Sort Insider picks first, then AI-recommended places by confidence, then by name. The order is deterministic.
+4. If nothing matches, say which filter is limiting and offer one-tap loosening.
+5. The site's logic is deterministic and transparent. AI is used only in the offline pipeline, and is disclosed through the AI-recommended label and footer line.
+
+## Data pipeline (offline)
+A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` for the site and a run report for the repo. It is not part of the website.
+
+1. **Discover** London restaurants, bars and pubs from OpenStreetMap (open data, credited). Google Places search is used only if coverage is too thin.
+2. **Match to Google:** look up each place's Google Place ID with Google's ID-only search, which is free and has no cap. Storing Place IDs is allowed.
+3. **Gather evidence** from each venue's own website (about and menu pages). The script fetches politely: it respects robots.txt, is rate-limited and reads a few pages per venue. It never scrapes aggregators such as Google Maps, Time Out or TripAdvisor.
+4. **Qualify:** an AI model decides whether the place meets the entry rule (low light + romantic or intimate), with a confidence score and the evidence it used. Places that fail are rejected and logged.
+5. **Tag** qualifying places into the locked vocabulary only (occasions, type, cuisine, price, neighbourhood), each with a confidence score and a one-line reason. It writes a short "why it's on the list" description that never states dishes, prices or hours.
+6. **Review:** high-confidence places are included automatically. Low-confidence places go to the owner for review, and a random sample is spot-checked.
+7. **Publish** the reviewed `places.json` with the site.
+8. **Report:** write a run report to `pipeline/reports/` covering places found, qualified, auto-included, reviewed and rejected, agreement with the answer key, model used and run cost. The report is for the repo and portfolio only, never shown on the site.
+
+**Existing places (Insider picks) take an "enrich only" path:**
+- Run steps 2–3 only: look up the Google Place ID and find the booking link on the venue's own website.
+- **Closed places disappear automatically:** if Google marks a place as permanently closed, it is left out of `places.json`, so it no longer appears on the site. This applies to every place, Insider pick or AI-recommended. The run report lists what was removed, and the owner can then delete the row from the sheet. If a visitor had saved a place that has since closed, the Saved page quietly drops it.
+- A booking link found for a place that has none is **added automatically**, and the button label becomes "Book a table on their site". Links the owner already entered are never replaced.
+- The owner's tags (occasions, cuisine, price, type, notes) are **never changed**. The AI's own answers for these places are used only for the answer-key accuracy test.
+- Places discovered in step 1 that are already in the list (same Google Place ID) are not added again.
+
+**Choosing the AI model:**
+- The answer key is the Insider picks sheet: the "yes" rows test qualifying and tagging, and the "no" rows test rejecting.
+- Run the answer-key test with a free local open-source model (e.g. via Ollama) and Claude Haiku.
+- Use the cheapest model that is accurate enough. Move to a more capable model only if neither passes.
+- The answer-key results are written up in `docs/` as the accuracy report.
+
+**Scheduled runs (v1.1):** a monthly GitHub Actions job runs the pipeline and opens a pull request ("12 new places found, 3 need review") with the run report. The owner approves it and the site updates. The AI spend per run has a hard cap.
+
+## Design direction
+- Candle-glow, dark editorial photography with a warm, friendly insider voice.
+- **Cinematic scroll** is used on the entry only. The other screens are normal pages that stay cohesive through shared typography, colour, layout rhythm and soft transitions.
+- Respect `prefers-reduced-motion` (the device setting that turns off animation).
+- Build the working flow first; add the motion layer afterwards.
+- Do not let the design obscure practical information.
+- Design reference for the scroll feel: https://contralabs.com/creative-intelligence-report-2026
+- Layout reference for the list: Airbnb-style cards and filter bar.
+
+## Success criteria
+- Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
+- The list changes correctly when the occasion, area or filters change, and the empty state offers loosening.
+- Filters only ever offer options that exist in the current results, with correct counts.
+- Saved places persist after a browser refresh on the same device and browser.
+- Cards and detail pages show live Google photos and hours, and fall back gracefully when the daily limit is reached.
+- The pipeline produces 80–120 places and a run report, and the AI's agreement with the answer key is documented.
+- Listing logic, the sheet converter and pipeline helpers have automated tests.
+- No unverified facts, prices, menus or availability are shown.
+
+## Plan
+
+### v1: core (must-have)
+1. Set up git and a public GitHub repo, and the project skeleton.
+2. Hand-tag about 20 Insider picks (the answer key).
+3. Build the website journey using those places, with tests.
+4. Build the pipeline, run the answer-key test and expand to 80–120 places.
+5. Add live Google photos and hours, with the daily limit and fallback.
+6. Add the entry scroll animation.
+7. Deploy to a live URL.
+8. Write the README (screenshots, architecture, how Claude Code was used, key decisions) and the accuracy report.
+
+**Record from day one, in localStorage:** saved places, the last occasion and area, and the date of the last visit.
+
+### v1.1: stretch (if time allows)
+- Scheduled monthly pipeline run that opens a pull request for approval.
+- "Welcome back" home for returning visitors: your saved places and your last search.
+- Motion polish.
+
+### Future ideas (documented, not planned)
+- Map view of the results.
+- "Near me" and an open-now filter.
+- "New this month" collection.
+- Verified dietary filters.
+- Accounts for cross-device saving; booking platform partnerships.
+
+**Dropped:** the vibe picker (pictures or words), the image grid and keyword dictionary, 👍/👎 swapping, the Light tag (every place is candlelit), the Aesthetic, Mood and Seating tags (every place is already candlelit and romantic or intimate; photos and the "why it's on the list" line show the feel), cafés and brunch spots, live events and non-dining activities.
+
+## Finance (checked Nov 2026; recheck before paying for anything)
+| Item | Expected cost | Notes |
+|---|---|---|
+| Hosting (Vercel or Netlify free plan) | £0 | A personal, non-commercial portfolio fits the free plans |
+| GitHub repo and Actions | £0 | Free for public repos |
+| OpenStreetMap data | £0 | Credit required |
+| Google Place ID lookups | £0 | ID-only search is free with no cap |
+| Google photos and hours | £0 expected | About 1,000 free photo requests a month, then about $7 per 1,000. One lazy photo per card, a hard daily limit and a fallback image. A card must be on file. |
+| AI for pipeline runs | £0–10 per run | A free local model if it passes the answer-key test; otherwise Claude Haiku (pennies per run) or a more capable model (a few pounds per run). Claude credits are prepaid, so a small top-up caps spend. |
+| Custom domain (optional) | £10–15/year | |
+
+**Realistic total: £0–25 for the whole project.**
+
+**Safeguards:**
+- a hard cap or limit on every paid service
+- prepaid credits only
+- API keys restricted (browser key) or kept in a git-ignored `.env` / GitHub secret (pipeline keys)
