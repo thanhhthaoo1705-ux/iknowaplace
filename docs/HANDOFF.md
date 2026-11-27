@@ -83,4 +83,6 @@ Also done: `gh` installed and logged in; git author set to the GitHub noreply em
 
 **v1 step 3 in progress.** Done: the sheet converter (`npm run convert-picks` → `src/data/places.json` with 113 places + `pipeline/answer-key.json` with 116 rows), with tests. Zone 2 is stored as `alsoInZone` and counts under both zones.
 
-**Next:** the listing logic (occasion → area → faceted filters → sort) with tests, then the real screens.
+Also done: the listing logic in `src/listing/` (occasion → area → faceted filters → sort, empty-state loosening, Where screen counts), with tests that also check every count against the real places.
+
+**Next:** the real screens (Occasion → Where → Results → Detail → Saved). The Where screen needs a tappable "All of <zone>" option per zone: with today's data, several zone and occasion combinations have no neighbourhood with 3+ places.
