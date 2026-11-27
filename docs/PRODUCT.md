@@ -44,7 +44,7 @@ Occasion and area can be changed from the results page without starting again.
 - **Where:** two steps. First Anywhere in London and the zones with counts (Central · North · East · South · West); picking a zone reveals "All of <zone>" plus its neighbourhood chips with counts. A zone with no neighbourhood chips goes straight to its results.
 - **Results:**
   - a summary line ("Date night · Soho") with Change links
-  - the filter bar, offering only options available in the current results, each with a count
+  - a **Filters** button (showing how many are on, e.g. "Filters · 2") that opens the filter options; the options offer only what's available in the current results, each with a count. The list shows straight away, with filters closed
   - cards: photo, name, neighbourhood · type · price band, a short "why it's on the list" line, Insider pick or AI-recommended label, and ♡
   - an empty state that names the limiting filter and offers one-tap loosening (e.g. "Any price", "Anywhere in London")
 - **Place detail:**
