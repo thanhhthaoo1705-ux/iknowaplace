@@ -10,7 +10,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.andrewedmunds.com/",
@@ -44,7 +45,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.closmaggiore.com/",
@@ -81,7 +83,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://sessionsartsclub.com/",
@@ -148,7 +151,8 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.primeurn5.co.uk/",
@@ -324,7 +328,8 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.bistrofreddie.com/",
@@ -427,7 +432,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.clothrestaurants.com/",
@@ -763,7 +769,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.nina.london/",
@@ -797,7 +804,8 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://littleduckpicklery.com/",
@@ -813,7 +821,8 @@
     "cuisineGroup": "Italian & pizza",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://ciroslondon.co.uk/",
@@ -1084,7 +1093,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.instagram.com/cycene.bms/",
@@ -1119,7 +1129,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://stemandstem.com/",
@@ -1170,7 +1181,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://litamarylebone.com/",
@@ -1238,7 +1250,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.perilladining.co.uk/",
@@ -1355,7 +1368,8 @@
     "cuisineGroup": "Chinese",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://myneighboursthedumplings.com/",
@@ -1371,7 +1385,8 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://albers.london/",
@@ -1404,7 +1419,8 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.naughtypiglets.co.uk/",
@@ -1420,7 +1436,8 @@
     "cuisineGroup": "Spanish & Portuguese",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://gremiodebrixton.com/",
@@ -1537,7 +1554,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://chezluibistrot.com/",
@@ -1763,6 +1781,7 @@
     "occasions": [
       "date-night",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "£",
@@ -1852,6 +1871,7 @@
     "occasions": [
       "date-night",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "£££",
