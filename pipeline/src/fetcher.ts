@@ -9,7 +9,7 @@ const SAME_SITE_PAUSE_MS = 3_000
 /** We honour a site's Crawl-delay up to this many seconds (longer and we skip the site). */
 const MAX_CRAWL_DELAY_S = 20
 const TIMEOUT_MS = 15_000
-const MAX_BYTES = 2_000_000
+const MAX_BYTES = 8_000_000
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
