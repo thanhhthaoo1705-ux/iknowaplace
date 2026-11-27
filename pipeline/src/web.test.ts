@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest'
+import { extractText, findBookingLink, isOwnWebsite, pickPages, robotsRules } from './web.ts'
+
+const HOME = 'https://www.candleroom.co.uk/'
+
+const page = (body: string, head = '') => `<html><head>${head}</head><body>${body}</body></html>`
+
+describe('isOwnWebsite', () => {
+  it("accepts a venue's own site and rejects guides, booking and social links", () => {
+    expect(isOwnWebsite('https://www.andrewedmunds.com/')).toBe(true)
+    expect(isOwnWebsite('https://www.instagram.com/hanar')).toBe(false)
+    expect(isOwnWebsite('https://guide.michelin.com/gb/en/x')).toBe(false)
+    expect(isOwnWebsite('https://www.opentable.co.uk/r/x')).toBe(false)
+    expect(isOwnWebsite('https://www.quandoo.co.uk/place/x')).toBe(false)
+    expect(isOwnWebsite('not a url')).toBe(false)
+  })
+
+  it("doesn't confuse a venue whose name merely contains a blocked word", () => {
+    expect(isOwnWebsite('https://www.xanadu-bar.com/')).toBe(true)
+  })
+})
+
+describe('pickPages', () => {
+  const html = page(`
+    <a href="/">Home</a>
+    <a href="#top">Top</a>
+    <a href="/menus">Our menus</a>
+    <a href="/our-story">About us</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/menu.pdf">Menu (PDF)</a>
+    <a href="mailto:hi@candleroom.co.uk">Email</a>
+    <a href="https://www.instagram.com/candleroom">Instagram</a>
+    <a href="https://candleroom.co.uk/the-space">The space</a>
+  `)
+
+  it('picks an "about" page first, then a menu page, on the same site only', () => {
+    expect(pickPages(html, HOME)).toEqual(['https://www.candleroom.co.uk/our-story', 'https://www.candleroom.co.uk/menus'])
+  })
+
+  it('respects the limit and skips PDFs, emails and other sites', () => {
+    const picks = pickPages(html, HOME, 5)
+    expect(picks).toHaveLength(3)
+    expect(picks.join(' ')).not.toMatch(/pdf|mailto|instagram/)
+  })
+})
+
+describe('findBookingLink', () => {
+  it('prefers a booking platform link', () => {
+    const html = page('<a href="/reservations">Reserve</a><a href="https://www.sevenrooms.com/reservations/candle">Book</a>')
+    expect(findBookingLink(html, HOME)).toEqual({ url: 'https://www.sevenrooms.com/reservations/candle', kind: 'platform' })
+  })
+
+  it("falls back to the site's own booking page, marked for the owner to confirm", () => {
+    expect(findBookingLink(page('<a href="/book-a-table">Book a table</a>'), HOME)).toEqual({
+      url: 'https://www.candleroom.co.uk/book-a-table',
+      kind: 'own-page',
+    })
+  })
+
+  it('ignores pages about walk-ins (no dishonest "Book a table" buttons)', () => {
+    const html = page('<a href="/first-come-first-served/">Bookings</a><a href="/walk-ins">Book? Walk-ins only</a>')
+    expect(findBookingLink(html, HOME)).toBeUndefined()
+  })
+
+  it('finds nothing when there is no booking link', () => {
+    expect(findBookingLink(page('<a href="/menus">Menus</a>'), HOME)).toBeUndefined()
+  })
+})
+
+describe('extractText', () => {
+  it('keeps the title, descriptions and visible text, without scripts or styles', () => {
+    const html = page(
+      '<h1>Candle Room</h1><script>track()</script><style>p{}</style><p>An  intimate,\n\n candlelit   room.</p>',
+      '<title>Candle Room · Soho</title><meta name="description" content="Wine bar in Soho">',
+    )
+    const { title, text } = extractText(html)
+    expect(title).toBe('Candle Room · Soho')
+    expect(text).toContain('Wine bar in Soho')
+    expect(text).toContain('An intimate, candlelit room.')
+    expect(text).not.toContain('track()')
+  })
+
+  it('caps very long pages', () => {
+    const { text } = extractText(page(`<p>${'candle '.repeat(5000)}</p>`), 100)
+    expect(text.length).toBeLessThanOrEqual(101)
+    expect(text.endsWith('…')).toBe(true)
+  })
+})
+
+describe('robotsRules', () => {
+  const url = 'https://www.candleroom.co.uk/robots.txt'
+
+  it('follows the rules for everyone and for us by name', () => {
+    const rules = robotsRules(url, 200, 'User-agent: *\nDisallow: /private\n\nUser-agent: iknowaplace-pipeline\nDisallow: /menus\nCrawl-delay: 5')
+    expect(rules.allows('https://www.candleroom.co.uk/our-story')).toBe(true)
+    expect(rules.allows('https://www.candleroom.co.uk/menus')).toBe(false)
+    expect(rules.crawlDelaySeconds).toBe(5)
+  })
+
+  it('reads everything when there is no robots.txt, and nothing when it cannot be checked', () => {
+    expect(robotsRules(url, 404, '').allows(HOME)).toBe(true)
+    expect(robotsRules(url, 503, '').allows(HOME)).toBe(false)
+    expect(robotsRules(url, 'error', '').allows(HOME)).toBe(false)
+  })
+
+  it('respects a site that blocks all robots', () => {
+    expect(robotsRules(url, 200, 'User-agent: *\nDisallow: /').allows(HOME)).toBe(false)
+  })
+})

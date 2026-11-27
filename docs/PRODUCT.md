@@ -205,7 +205,7 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 **Existing places (Insider picks) take an "enrich only" path:**
 - Run steps 2–3 only: look up the Google Place ID and find the booking link on the venue's own website.
 - **Closed places disappear automatically:** if Google marks a place as permanently closed, it is left out of `places.json`, so it no longer appears on the site. This applies to every place, Insider pick or AI-recommended. The run report lists what was removed, and the owner can then delete the row from the sheet. If a visitor had saved a place that has since closed, the Saved page quietly drops it.
-- A booking link found for a place that has none is **added automatically**, and the button label becomes "Book a table on their site". Links the owner already entered are never replaced.
+- A booking link found for a place that has none is **added automatically only if it points to a booking platform** (OpenTable, SevenRooms, Resy, DesignMyNight and similar), and the button label becomes "Book a table on their site". A "book"/"reserve" page on the venue's own site goes to the owner's review first (it may be for groups or events), and pages about walk-ins are ignored. Links the owner already entered are never replaced.
 - The owner's tags (occasions, cuisine, price, type, notes) are **never changed**. The AI's own answers for these places are used only for the answer-key accuracy test.
 - Places discovered in step 1 that are already in the list (same Google Place ID) are not added again.
 
