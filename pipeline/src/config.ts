@@ -1,0 +1,25 @@
+// Settings for the offline pipeline. Change these here, not inside the code.
+import { resolve } from 'node:path'
+
+export const ROOT = resolve(import.meta.dirname, '../..')
+export const CACHE_DIR = resolve(ROOT, 'pipeline/cache')
+export const PLACES_FILE = resolve(ROOT, 'src/data/places.json')
+export const ANSWER_KEY_FILE = resolve(ROOT, 'pipeline/answer-key.json')
+
+/** Sent with every request so site owners can see what's visiting. No personal details. */
+export const USER_AGENT = 'iknowaplace-pipeline/0.1 (London restaurant guide; polite, rate-limited)'
+
+/** Public Overpass (OpenStreetMap) servers, tried in order. They're free and often busy. */
+export const OVERPASS_URLS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
+
+/** Pause between Overpass requests, to be a good citizen. */
+export const OVERPASS_PAUSE_MS = 3_000
+
+/** How many candidates go forward to the website-reading stage. */
+export const SHORTLIST_SIZE = 150
+
+/** At most this many shortlisted candidates per neighbourhood, so the list spreads out. */
+export const MAX_PER_NEIGHBOURHOOD = 8
+
+/** A venue further than this from any named neighbourhood gets its borough's name instead. */
+export const MAX_NEIGHBOURHOOD_DISTANCE_KM = 1.5

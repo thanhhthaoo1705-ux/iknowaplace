@@ -1,0 +1,98 @@
+// Stage 1 — Discover: find candidate venues in OpenStreetMap and shortlist the ones that
+// would best fill the site's gaps.
+//
+//   npm run pipeline:discover            (reuses downloads saved in pipeline/cache/osm)
+//   npm run pipeline:discover -- --fresh (downloads everything again)
+//
+// Writes pipeline/cache/candidates.json for the next stage.
+
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import type { Place } from '../../src/data/types.ts'
+import { slug } from '../../src/listing/url.ts'
+import {
+  ANSWER_KEY_FILE,
+  CACHE_DIR,
+  MAX_NEIGHBOURHOOD_DISTANCE_KM,
+  MAX_PER_NEIGHBOURHOOD,
+  OVERPASS_PAUSE_MS,
+  PLACES_FILE,
+  SHORTLIST_SIZE,
+} from './config.ts'
+import { nearestNeighbourhood, toCandidate, type NamedPoint, type OsmElement } from './osm.ts'
+import { neighbourhoodsQuery, runOverpass, venuesQuery } from './overpass.ts'
+import { countSite, removeDuplicates, removeKnown, shortlist, type Candidate, type KnownPlace } from './shortlist.ts'
+import { BOROUGHS, knownZones, shortBoroughName, zoneFor } from './zones.ts'
+
+const fresh = process.argv.includes('--fresh')
+const OSM_DIR = resolve(CACHE_DIR, 'osm')
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+/** Runs a query once and saves the answer, so re-runs don't hit the servers again. */
+async function cached(name: string, query: string): Promise<OsmElement[]> {
+  const file = resolve(OSM_DIR, `${name}.json`)
+  if (!fresh && existsSync(file)) return JSON.parse(await readFile(file, 'utf8'))
+  const elements = await runOverpass(query)
+  await writeFile(file, JSON.stringify(elements))
+  await sleep(OVERPASS_PAUSE_MS)
+  return elements
+}
+
+async function main() {
+  await mkdir(OSM_DIR, { recursive: true })
+  const places: Place[] = JSON.parse(await readFile(PLACES_FILE, 'utf8'))
+  const answerKey: KnownPlace[] = JSON.parse(await readFile(ANSWER_KEY_FILE, 'utf8'))
+
+  console.log('Neighbourhood names…')
+  const neighbourhoods: NamedPoint[] = (await cached('neighbourhoods', neighbourhoodsQuery()))
+    .filter((e) => e.tags?.name && e.lat !== undefined && e.lon !== undefined)
+    .map((e) => ({ name: e.tags!.name, lat: e.lat!, lon: e.lon! }))
+  console.log(`  ${neighbourhoods.length} named neighbourhoods`)
+
+  const zonesOnSite = knownZones(places)
+  const candidates: Candidate[] = []
+  const failed: string[] = []
+
+  for (const [i, borough] of BOROUGHS.entries()) {
+    process.stdout.write(`[${i + 1}/${BOROUGHS.length}] ${shortBoroughName(borough)}… `)
+    try {
+      const elements = await cached(`borough-${slug(borough)}`, venuesQuery(borough))
+      let kept = 0
+      for (const element of elements) {
+        const raw = toCandidate(element, borough)
+        if (!raw) continue
+        const neighbourhood =
+          nearestNeighbourhood(raw, neighbourhoods, MAX_NEIGHBOURHOOD_DISTANCE_KM) ?? shortBoroughName(borough)
+        candidates.push({ ...raw, neighbourhood, ...zoneFor(neighbourhood, borough, zonesOnSite) })
+        kept++
+      }
+      console.log(`${kept} venues`)
+    } catch (error) {
+      failed.push(borough)
+      console.log(`failed (${error instanceof Error ? error.message : error})`)
+    }
+  }
+
+  const unique = removeDuplicates(candidates)
+  const notKnown = removeKnown(unique, [...places, ...answerKey])
+  const picked = shortlist(notKnown, countSite(places), SHORTLIST_SIZE, MAX_PER_NEIGHBOURHOOD)
+
+  await writeFile(resolve(CACHE_DIR, 'candidates.json'), JSON.stringify(picked, null, 2) + '\n')
+
+  const tally = (values: string[]) =>
+    [...values.reduce((m, v) => m.set(v, (m.get(v) ?? 0) + 1), new Map<string, number>())]
+      .map(([k, n]) => `${k} ${n}`)
+      .join(', ')
+  console.log(`
+Found ${candidates.length} venues → ${unique.length} after removing duplicates → ${notKnown.length} not already known.
+Shortlisted ${picked.length} → pipeline/cache/candidates.json
+  by zone: ${tally(picked.map((c) => c.zone))}
+  by type: ${tally(picked.map((c) => c.amenity))}`)
+  if (failed.length) {
+    console.log(`\n⚠ ${failed.length} borough(s) failed: ${failed.map(shortBoroughName).join(', ')}. Run again to retry them.`)
+    process.exitCode = 1
+  }
+}
+
+await main()
