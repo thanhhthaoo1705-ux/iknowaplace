@@ -13,7 +13,8 @@
     "convert-picks": "node scripts/convert-picks/run.ts",
     "pipeline:discover": "node pipeline/src/discover.ts",
     "pipeline:gather": "node pipeline/src/gather.ts",
-    "pipeline:qualify": "node pipeline/src/qualify.ts"
+    "pipeline:qualify": "node pipeline/src/qualify.ts",
+    "pipeline:accuracy": "node pipeline/src/report.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
