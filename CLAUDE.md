@@ -17,7 +17,7 @@
   - entry scroll animation → occasion → neighbourhood → Airbnb-style results list with filters → place detail → outbound booking link
   - ♡ saved places in localStorage
   - live Google photos and hours in our own design
-  - an offline AI pipeline that finds, qualifies and tags 80–120 places
+  - an offline AI pipeline that finds, qualifies and tags places to fill gaps (about 120–150 in total)
   - tests, deployment and a README
 - **v1.1 (stretch):** monthly scheduled pipeline run (GitHub Actions) that opens a pull request for approval, "Welcome back" home and motion polish. Don't start these before v1 works.
 - **Not planned:** see Future ideas in `docs/PRODUCT.md`. Don't build them.

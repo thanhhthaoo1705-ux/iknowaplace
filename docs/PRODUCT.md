@@ -154,7 +154,8 @@ Seafood is not a group; seafood places go under their cuisine.
   - all targets count only places that pass the entry rule
 - **Test places that fail the rule (about 5):** close-but-no examples, such as romantic but brightly lit, or candlelit but neither romantic nor intimate (e.g. a chain steakhouse). They are marked "Passes the rule? = no", are **never shown on the site**, and exist only so the answer key can check that the AI rejects places correctly, not just that it accepts them.
 - **Insider picks are entered** in `data/insider-picks.xlsx`, which has dropdowns for every locked value and a Coverage sheet that tracks the targets. A script (`npm run convert-picks`) converts it into the site's data, so adding a place never means editing code. "Yes" rows go into `src/data/places.json`; every row, "yes" and "no", goes into `pipeline/answer-key.json`. The script checks every value against the locked vocabulary and writes nothing if a row has an error. The button label is derived from the links (booking link → "Book a table on their site", otherwise "Visit website").
-- **Launch target: 80–120 places in total**, spread so that every occasion and zone returns good results. Quality beats quantity.
+- **Launch target: about 120–150 places in total** (raised on 27 Nov 2026: the Insider picks alone reached 107). The pipeline adds roughly **20–40 places, aimed at the gaps**: family and just-me places, North and East London, and wine bars, cocktail bars and pubs. Quality beats quantity.
+- The pipeline skips chains (OSM brand tags), places without a website (no evidence to read), cafés and fast food.
 - Store stable facts and our own tags only. Opening hours, open-now status, photos and ratings come live from Google and are never stored.
 - Never state exact prices, menus, dishes or dietary claims unless verified.
 - Descriptions are written in our own voice, not copied from other sites.
@@ -235,7 +236,7 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 - Filters only ever offer options that exist in the current results, with correct counts.
 - Saved places persist after a browser refresh on the same device and browser.
 - Cards and detail pages show live Google photos and hours, and fall back gracefully when the daily limit is reached.
-- The pipeline produces 80–120 places and a run report, and the AI's agreement with the answer key is documented.
+- The pipeline adds 20–40 gap-filling places (about 120–150 in total) and a run report, and the AI's agreement with the answer key is documented.
 - Listing logic, the sheet converter and pipeline helpers have automated tests.
 - No unverified facts, prices, menus or availability are shown.
 
@@ -245,7 +246,7 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 1. Set up git and a public GitHub repo, and the project skeleton.
 2. Hand-tag about 20 Insider picks (the answer key).
 3. Build the website journey using those places, with tests.
-4. Build the pipeline, run the answer-key test and expand to 80–120 places.
+4. Build the pipeline, run the answer-key test and add 20–40 gap-filling places (about 120–150 in total).
 5. Add live Google photos and hours, with the daily limit and fallback.
 6. Add the entry scroll animation.
 7. Deploy to a live URL.
