@@ -40,7 +40,7 @@ Use **only** the values listed. Never invent a new one.
 
 **Cuisine group** ({{CUISINE_GROUPS}}): wine bars and cocktail bars use "Bar". Pubs use their food's cuisine. Seafood places go under their cuisine. Also give a short **cuisine label** in plain words, e.g. "Vietnamese", "Modern European", "Wine bar plates".
 
-**Price band** ({{PRICE_BANDS}}): rough cost per person for a typical evening (a meal at a restaurant, or a couple of drinks and a snack at a bar or pub): £ under £20 · ££ £20–40 · £££ £40–80 · ££££ £80+. If the website gives no clue, choose your best estimate and lower your confidence.
+**Price band** ({{PRICE_BANDS}}): rough cost per person for a typical evening (a meal at a restaurant, or a couple of drinks and a snack at a bar or pub): £ up to £20 · ££ £20–40 · £££ £40–100 · ££££ £100+. If the website gives no clue, choose your best estimate and lower your confidence.
 
 **Occasions** ({{OCCASIONS}}): list every one that fits, at least one.
 - date-night: somewhere you'd take a date, first or fiftieth. Most places that pass. Not standing-room-only or rowdy places.
