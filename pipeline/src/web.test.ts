@@ -37,6 +37,11 @@ describe('pickPages', () => {
     expect(pickPages(html, HOME)).toEqual(['https://www.candleroom.co.uk/our-story', 'https://www.candleroom.co.uk/menus'])
   })
 
+  it('treats links that differ only in capitals as the same page', () => {
+    const html = page('<a href="/Menu">Menu</a><a href="/MENU">MENU</a><a href="/wine">Wine list</a>')
+    expect(pickPages(html, HOME)).toEqual(['https://www.candleroom.co.uk/Menu', 'https://www.candleroom.co.uk/wine'])
+  })
+
   it('respects the limit and skips PDFs, emails and other sites', () => {
     const picks = pickPages(html, HOME, 5)
     expect(picks).toHaveLength(3)
