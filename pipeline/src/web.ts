@@ -66,7 +66,9 @@ export function pickPages(html: string, pageUrl: string, max = 2): string[] {
     else if (MENU_WORDS.test(label) && !menu.includes(clean)) menu.push(clean)
   })
   const picks = [about[0], menu[0], ...about.slice(1), ...menu.slice(1)].filter((u): u is string => !!u)
-  return [...new Set(picks)].slice(0, max)
+  // "/Menu" and "/MENU" are usually the same page: keep one.
+  const seen = new Set<string>()
+  return picks.filter((u) => !seen.has(u.toLowerCase()) && seen.add(u.toLowerCase())).slice(0, max)
 }
 
 export type BookingLink = {
