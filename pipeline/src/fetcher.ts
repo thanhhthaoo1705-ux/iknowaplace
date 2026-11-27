@@ -13,6 +13,12 @@ const MAX_BYTES = 8_000_000
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
+const MAX_IMAGE_BYTES = 3_000_000
+const MIN_IMAGE_BYTES = 15_000
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
+export type ImageResult = { ok: true; bytes: Buffer; mimeType: string } | { ok: false; reason: string }
+
 export type FetchResult =
   | { ok: true; url: string; html: string }
   | { ok: false; reason: string }
@@ -77,6 +83,35 @@ export class PoliteFetcher {
         return { ok: false, reason: 'redirected to a page robots.txt disallows' }
       }
       return { ok: true, url: finalUrl.toString(), html }
+    } catch (error) {
+      return { ok: false, reason: error instanceof Error ? error.message : String(error) }
+    }
+  }
+
+  /** Downloads one photo (JPEG, PNG or WebP), with the same robots.txt checks and pauses. */
+  async getImage(address: string): Promise<ImageResult> {
+    let url: URL
+    try {
+      url = new URL(address)
+    } catch {
+      return { ok: false, reason: 'not a valid address' }
+    }
+    const rules = await this.rulesFor(url)
+    if (!rules.allows(url.toString())) return { ok: false, reason: 'robots.txt disallows' }
+    if ((rules.crawlDelaySeconds ?? 0) > MAX_CRAWL_DELAY_S) return { ok: false, reason: 'crawl delay too long' }
+    await this.wait(url.hostname, rules.crawlDelaySeconds)
+    try {
+      const response = await fetch(url, {
+        headers: { 'User-Agent': USER_AGENT, Accept: 'image/jpeg,image/png,image/webp' },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      })
+      if (!response.ok) return { ok: false, reason: `HTTP ${response.status}` }
+      const mimeType = (response.headers.get('content-type') ?? '').split(';')[0].trim()
+      if (!IMAGE_TYPES.includes(mimeType)) return { ok: false, reason: `not a photo (${mimeType || 'unknown'})` }
+      const bytes = Buffer.from(await response.arrayBuffer())
+      if (bytes.length > MAX_IMAGE_BYTES) return { ok: false, reason: 'photo too large' }
+      if (bytes.length < MIN_IMAGE_BYTES) return { ok: false, reason: 'too small to be a photo of the room' }
+      return { ok: true, bytes, mimeType }
     } catch (error) {
       return { ok: false, reason: error instanceof Error ? error.message : String(error) }
     }

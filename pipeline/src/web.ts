@@ -144,3 +144,52 @@ export function robotsRules(robotsUrl: string, status: number | 'error', body: s
     crawlDelaySeconds: robots.getCrawlDelay(ROBOT_NAME),
   }
 }
+
+// ---------- Photos ----------
+
+const NOT_A_PHOTO = /logo|icon|favicon|sprite|badge|award|payment|visa|mastercard|tripadvisor|map[-_.]|placeholder|blank|spacer|pixel|avatar|signature/i
+
+/** The largest image in a srcset ("a.jpg 400w, b.jpg 1200w" → "b.jpg"). */
+function largestFromSrcset(srcset: string): string | undefined {
+  let best: { url: string; size: number } | undefined
+  for (const part of srcset.split(',')) {
+    const [url, descriptor = '1x'] = part.trim().split(/\s+/)
+    const size = parseFloat(descriptor) * (descriptor.endsWith('x') ? 1000 : 1)
+    if (url && (!best || size > best.size)) best = { url, size }
+  }
+  return best?.url
+}
+
+/**
+ * Photos on a page worth showing the AI, best first: the page's share image, then the
+ * content images, skipping logos, icons, tiny images, SVGs and GIFs.
+ */
+export function pickImages(html: string, pageUrl: string): string[] {
+  const $ = cheerio.load(html)
+  const found: string[] = []
+  const add = (raw: string | undefined) => {
+    if (!raw || raw.startsWith('data:')) return
+    try {
+      const url = new URL(raw.trim(), pageUrl)
+      if (!/^https?:$/.test(url.protocol)) return
+      if (/\.(svg|gif|ico)(\?|$)/i.test(url.pathname) || NOT_A_PHOTO.test(url.pathname)) return
+      const clean = url.toString()
+      if (!found.includes(clean)) found.push(clean)
+    } catch {
+      // not a usable address
+    }
+  }
+  add($('meta[property="og:image"]').attr('content'))
+  add($('meta[name="twitter:image"]').attr('content'))
+  $('img').each((_, el) => {
+    const img = $(el)
+    const alt = img.attr('alt') ?? ''
+    if (NOT_A_PHOTO.test(alt)) return
+    const width = Number(img.attr('width'))
+    const height = Number(img.attr('height'))
+    if ((width && width < 300) || (height && height < 200)) return
+    const srcset = img.attr('srcset') ?? img.attr('data-srcset')
+    add((srcset && largestFromSrcset(srcset)) || img.attr('data-src') || img.attr('data-lazy-src') || img.attr('src'))
+  })
+  return found
+}

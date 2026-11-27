@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractText, findBookingLink, isOwnWebsite, pickPages, robotsRules } from './web.ts'
+import { extractText, findBookingLink, isOwnWebsite, pickImages, pickPages, robotsRules } from './web.ts'
 
 const HOME = 'https://www.candleroom.co.uk/'
 
@@ -110,5 +110,29 @@ describe('robotsRules', () => {
 
   it('respects a site that blocks all robots', () => {
     expect(robotsRules(url, 200, 'User-agent: *\nDisallow: /').allows(HOME)).toBe(false)
+  })
+})
+
+describe('pickImages', () => {
+  it('takes the share image first, then the largest version of content photos', () => {
+    const html = page(
+      `<img src="/img/logo.png" alt="Candle Room logo">
+       <img src="/icons/star.svg">
+       <img src="/small.jpg" width="80" height="80">
+       <img srcset="/room-400.jpg 400w, /room-1600.jpg 1600w" src="/room-400.jpg" alt="The dining room">
+       <img data-src="/bar.jpg" src="data:image/gif;base64,AAAA">
+       <img src="https://cdn.example.com/candles.webp">`,
+      '<meta property="og:image" content="https://www.candleroom.co.uk/share.jpg">',
+    )
+    expect(pickImages(html, HOME)).toEqual([
+      'https://www.candleroom.co.uk/share.jpg',
+      'https://www.candleroom.co.uk/room-1600.jpg',
+      'https://www.candleroom.co.uk/bar.jpg',
+      'https://cdn.example.com/candles.webp',
+    ])
+  })
+
+  it('finds nothing on a page without photos', () => {
+    expect(pickImages(page('<p>No pictures here</p>'), HOME)).toEqual([])
   })
 })

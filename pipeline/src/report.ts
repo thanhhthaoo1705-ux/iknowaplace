@@ -2,7 +2,8 @@
 //
 //   npm run pipeline:accuracy
 //
-// Run after `pipeline:gather -- --answer-key` and `pipeline:qualify -- --answer-key`.
+// Reads the answer-key runs "key-photos" (text + photos) and "key-text" (text only) made with
+// `pipeline:qualify -- --answer-key --run <name>`, and compares them when both exist.
 
 import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -15,7 +16,26 @@ import { assessmentFile, type SavedAssessment } from './qualify.ts'
 
 const pct = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : '—')
 
-export function renderReport(a: Accuracy, model: string, date: string): string {
+export type Comparison = { label: string; accuracy: Accuracy }
+
+/** A small table comparing runs, e.g. text only vs text + photos. */
+function comparisonTable(runs: Comparison[]): string {
+  const row = (name: string, value: (a: Accuracy) => string) => `| ${name} | ${runs.map((r) => value(r.accuracy)).join(' | ')} |`
+  const yes = (a: Accuracy) => a.verdicts.yes.pass + a.verdicts.yes.unsure + a.verdicts.yes.fail
+  const no = (a: Accuracy) => a.verdicts.no.pass + a.verdicts.no.unsure + a.verdicts.no.fail
+  return [
+    `| | ${runs.map((r) => r.label).join(' | ')} |`,
+    `|---|${runs.map(() => '---').join('|')}|`,
+    row("Owner's places marked pass", (a) => pct(a.verdicts.yes.pass, yes(a))),
+    row("Owner's places left unsure (sent to review)", (a) => pct(a.verdicts.yes.unsure, yes(a))),
+    row('"Doesn\'t pass" places wrongly marked pass', (a) => `${a.verdicts.no.pass} of ${no(a)}`),
+    row('Place type right', (a) => pct(a.tags.placeType, a.tags.compared)),
+    row('All occasions exactly right', (a) => pct(a.tags.occasionSetsExact, a.tags.compared)),
+    row('Suggested cut-off', (a) => (a.cutOff.threshold > 1 ? 'none' : a.cutOff.threshold.toFixed(2))),
+  ].join('\n')
+}
+
+export function renderReport(a: Accuracy, model: string, date: string, compare: Comparison[] = []): string {
   const v = a.verdicts
   const yes = v.yes.pass + v.yes.unsure + v.yes.fail
   const no = v.no.pass + v.no.unsure + v.no.fail
@@ -59,7 +79,15 @@ Compared on the ${t.compared} places the owner passed and the AI didn't reject.
 |---|---|---|---|---|
 ${occRows.join('\n')}
 
-## Confidence cut-off
+${compare.length > 1 ? `## Text only vs text + photos
+
+The same model ran twice: once reading only the website text, once also seeing up to five photos from the venue's own website.
+
+${comparisonTable(compare)}
+
+The rest of this report uses the run with photos.
+
+` : ''}## Confidence cut-off
 
 At a confidence of **${a.cutOff.threshold > 1 ? 'none (nothing is safe to include automatically)' : a.cutOff.threshold.toFixed(2)}** or above, a "pass" goes on the site without review: no "doesn't pass" place would have slipped through, and ${pct(a.cutOff.autoShareOfYes * 100, 100)} of the owner's places would have been included automatically. Everything below it, and every "unsure", goes to the review spreadsheet, along with a random spot-check sample.
 
@@ -71,25 +99,41 @@ ${disagreementRows.join('\n') || '| — | — | — | — |'}
 `
 }
 
-async function main() {
-  const key: KeyEntry[] = JSON.parse(await readFile(ANSWER_KEY_FILE, 'utf8'))
+async function loadRun(key: KeyEntry[], run: string) {
   const assessments = new Map<string, Assessment>()
   let model = GEMINI_MODEL
   for (const entry of key) {
-    const file = assessmentFile(`key-${entry.id}`)
+    const file = assessmentFile(run, `key-${entry.id}`)
     if (!existsSync(file)) continue
     const saved: SavedAssessment = JSON.parse(await readFile(file, 'utf8'))
     assessments.set(entry.id, saved.assessment)
     model = saved.model
   }
-  const accuracy = measure(key, assessments)
+  return { accuracy: measure(key, assessments), model, found: assessments.size }
+}
+
+async function main() {
+  const key: KeyEntry[] = JSON.parse(await readFile(ANSWER_KEY_FILE, 'utf8'))
+  const photos = await loadRun(key, 'key-photos')
+  const text = await loadRun(key, 'key-text')
+  const main = photos.found ? photos : text
+  if (!main.found) throw new Error('No answer-key runs yet: run `npm run pipeline:qualify -- --answer-key --run key-photos` first.')
+  const compare: Comparison[] =
+    photos.found && text.found
+      ? [{ label: 'Text only', accuracy: text.accuracy }, { label: 'Text + photos', accuracy: photos.accuracy }]
+      : []
+
   const out = resolve(ROOT, 'docs/accuracy-report.md')
-  await writeFile(out, renderReport(accuracy, model, new Date().toISOString().slice(0, 10)))
-  const v = accuracy.verdicts
-  console.log(`Tested ${accuracy.tested} places → docs/accuracy-report.md`)
-  console.log(`  owner yes: pass ${v.yes.pass} · unsure ${v.yes.unsure} · fail ${v.yes.fail}`)
-  console.log(`  owner no:  pass ${v.no.pass} · unsure ${v.no.unsure} · fail ${v.no.fail}`)
-  console.log(`  suggested cut-off: ${accuracy.cutOff.threshold}`)
+  await writeFile(out, renderReport(main.accuracy, main.model, new Date().toISOString().slice(0, 10), compare))
+  for (const [label, r] of [['text + photos', photos], ['text only', text]] as const) {
+    if (!r.found) continue
+    const v = r.accuracy.verdicts
+    console.log(`${label}: tested ${r.accuracy.tested}`)
+    console.log(`  owner yes: pass ${v.yes.pass} · unsure ${v.yes.unsure} · fail ${v.yes.fail}`)
+    console.log(`  owner no:  pass ${v.no.pass} · unsure ${v.no.unsure} · fail ${v.no.fail}`)
+    console.log(`  suggested cut-off: ${r.accuracy.cutOff.threshold}`)
+  }
+  console.log('→ docs/accuracy-report.md')
 }
 
 if (import.meta.main) await main()

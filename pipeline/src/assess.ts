@@ -23,6 +23,8 @@ export type Assessment = {
   confidence: number
   /** Quotes that really appear in the website text (made-up quotes are dropped). */
   evidence: string[]
+  /** What the AI saw in the venue's own photos, e.g. "photo 2: candles on every table". */
+  photoEvidence: string[]
   placeType?: Tag<PlaceType>
   cuisineGroup?: Tag<CuisineGroup>
   cuisineLabel?: string
@@ -54,6 +56,7 @@ export function buildMessage(
   place: { name: string; neighbourhood?: string; osmType?: string; osmCuisine?: string },
   pages: PageText[],
   maxChars: number,
+  photoCount = 0,
 ): string {
   const facts = [
     `Name: ${place.name}`,
@@ -69,7 +72,10 @@ export function buildMessage(
     budget -= text.length
     sections.push(`--- Page: ${page.url} (${page.title}) ---\n${text}`)
   }
-  return `${facts.join('\n')}\n\nText from the venue's own website:\n\n${sections.join('\n\n')}`
+  const photos = photoCount
+    ? `\n\n${photoCount} photo(s) from the venue's own website are attached, numbered in order (photo 1, photo 2…).`
+    : '\n\nNo photos are available for this venue.'
+  return `${facts.join('\n')}${photos}\n\nText from the venue's own website:\n\n${sections.join('\n\n')}`
 }
 
 // ---------- Answer format ----------
@@ -91,6 +97,7 @@ export const ANSWER_SCHEMA = {
     verdict: { type: 'string', enum: ['pass', 'fail', 'unsure'] },
     confidence: { type: 'number' },
     evidence: { type: 'array', items: { type: 'string' } },
+    photoEvidence: { type: 'array', items: { type: 'string' } },
     placeType: tagSchema(PLACE_TYPES),
     cuisineGroup: tagSchema(CUISINE_GROUPS),
     cuisineLabel: { type: 'string' },
@@ -147,7 +154,7 @@ function readTag<T extends string>(raw: unknown, allowed: readonly T[], name: st
  * must really appear in the website text, and the description must avoid banned claims.
  * Problems lower the confidence and are listed as warnings for the reviewer.
  */
-export function checkAnswer(raw: unknown, websiteText: string): Assessment {
+export function checkAnswer(raw: unknown, websiteText: string, photoCount = 0): Assessment {
   const warnings: string[] = []
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
 
@@ -162,12 +169,17 @@ export function checkAnswer(raw: unknown, websiteText: string): Assessment {
   if (evidence.length < quotes.length) {
     warnings.push(`${quotes.length - evidence.length} quote(s) weren't found in the website text and were dropped.`)
   }
-  if (verdict === 'pass' && evidence.length === 0) {
-    warnings.push('A "pass" with no real quotes from the website, so treated as unsure.')
-    return { verdict: 'unsure', confidence: Math.min(confidence, 0.4), evidence, warnings }
+  const photoEvidence = (Array.isArray(r.photoEvidence) ? r.photoEvidence.map(str).filter(Boolean) : []).slice(0, 4)
+  if (photoEvidence.length && photoCount === 0) {
+    warnings.push('Described photos, but none were sent; photo notes dropped.')
+    photoEvidence.length = 0
+  }
+  if (verdict === 'pass' && evidence.length === 0 && photoEvidence.length === 0) {
+    warnings.push('A "pass" with no real quotes or photo notes, so treated as unsure.')
+    return { verdict: 'unsure', confidence: Math.min(confidence, 0.4), evidence, photoEvidence, warnings }
   }
 
-  const assessment: Assessment = { verdict, confidence, evidence, warnings }
+  const assessment: Assessment = { verdict, confidence, evidence, photoEvidence, warnings }
   if (verdict !== 'fail') {
     assessment.placeType = readTag(r.placeType, PLACE_TYPES, 'Place type', warnings)
     assessment.cuisineGroup = readTag(r.cuisineGroup, CUISINE_GROUPS, 'Cuisine group', warnings)

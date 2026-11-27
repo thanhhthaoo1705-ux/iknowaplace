@@ -217,6 +217,7 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 - The answer key is the Insider picks sheet: the "yes" rows test qualifying and tagging, and the "no" rows test rejecting.
 - **Decided (27 Nov 2026):** run the answer-key test with the **Google Gemini API free tier** and **Claude Haiku 5.5**. Both work in GitHub Actions for the v1.1 scheduled runs. (A local Ollama model was considered and dropped: it can't run well on GitHub's servers. GitHub Models was dropped because its free tier appears to be shutting down.)
 - **Prefer Gemini free whenever it passes**, so the pipeline costs £0. Claude Haiku is the backup, used only if Gemini fails the test or its free tier changes.
+- **Model: `gemini-3.5-flash-lite`** (27 Nov 2026). The free tier allows 500 requests a day for Flash-Lite but only 20 for the Flash models, too few for the answer key plus the shortlist. The answer-key test measures whether Flash-Lite is accurate enough.
 - **Decided (27 Nov 2026): Gemini only for now (£0).** No Anthropic account or top-up yet; the Haiku side of the test is deferred until it's needed. If Haiku is added later: smallest prepaid top-up, auto-reload off.
 - The model is a single setting in the pipeline, so switching is a one-line change.
 - Gemini's free tier may use submitted text to improve Google's products; the pipeline only sends public venue-website text, and the README says so.

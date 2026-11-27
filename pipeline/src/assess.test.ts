@@ -42,6 +42,12 @@ describe('buildMessage', () => {
     expect(message).not.toMatch(/occasion|price band/i)
   })
 
+  it('says how many photos are attached', () => {
+    const page = [{ url: 'https://x.example', title: 'X', text: 'hello' }]
+    expect(buildMessage({ name: 'X' }, page, 1000, 3)).toContain('3 photo(s) from the venue')
+    expect(buildMessage({ name: 'X' }, page, 1000)).toContain('No photos are available')
+  })
+
   it('stops adding website text at the limit', () => {
     const pages = [1, 2, 3].map((n) => ({ url: `https://x.example/${n}`, title: `P${n}`, text: 'a'.repeat(100) }))
     const message = buildMessage({ name: 'X' }, pages, 150)
@@ -83,6 +89,16 @@ describe('checkAnswer', () => {
     const a = checkAnswer({ ...goodAnswer, evidence: ['Made-up quote'] }, SITE)
     expect(a.verdict).toBe('unsure')
     expect(a.confidence).toBeLessThanOrEqual(0.4)
+  })
+
+  it('accepts a "pass" backed by photos alone, when photos were sent', () => {
+    const answer = { ...goodAnswer, evidence: [], photoEvidence: ['photo 1: candles on every table'] }
+    const withPhotos = checkAnswer(answer, SITE, 3)
+    expect(withPhotos.verdict).toBe('pass')
+    expect(withPhotos.photoEvidence).toEqual(['photo 1: candles on every table'])
+    const withoutPhotos = checkAnswer(answer, SITE, 0)
+    expect(withoutPhotos.verdict).toBe('unsure')
+    expect(withoutPhotos.photoEvidence).toEqual([])
   })
 
   it('drops values outside the locked vocabulary', () => {
