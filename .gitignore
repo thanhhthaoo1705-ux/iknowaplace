@@ -35,3 +35,6 @@ __pycache__/
 # Dated sheet backups (git history is the backup now).
 # clean-dropdowns-reference.xlsx is kept: it's needed to restore dropdowns.
 data/backups/2026-*.xlsx
+
+# Pipeline working files (OSM downloads, website text): regenerated, never committed
+pipeline/cache/

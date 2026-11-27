@@ -1,0 +1,170 @@
+import { describe, expect, it } from 'vitest'
+import { distanceKm, nearestNeighbourhood, normaliseWebsite, toCandidate, websiteKey, type OsmElement } from './osm.ts'
+import { venuesQuery } from './overpass.ts'
+import { countSite, gapScore, removeDuplicates, removeKnown, shortlist, type Candidate } from './shortlist.ts'
+import { knownZones, shortBoroughName, zoneFor } from './zones.ts'
+
+const HACKNEY = 'London Borough of Hackney'
+
+function element(tags: Record<string, string>, extra: Partial<OsmElement> = {}): OsmElement {
+  return { type: 'node', id: 1, lat: 51.54, lon: -0.06, tags: { amenity: 'restaurant', name: 'Candle Room', website: 'candleroom.co.uk', ...tags }, ...extra }
+}
+
+describe('toCandidate', () => {
+  it('keeps a named restaurant, bar or pub with a website', () => {
+    expect(toCandidate(element({}), HACKNEY)).toMatchObject({
+      osmId: 'node/1',
+      name: 'Candle Room',
+      amenity: 'restaurant',
+      website: 'https://candleroom.co.uk/',
+      borough: HACKNEY,
+    })
+  })
+
+  it('uses the centre of buildings and areas', () => {
+    const way = element({}, { type: 'way', id: 9, lat: undefined, lon: undefined, center: { lat: 51.5, lon: -0.1 } })
+    expect(toCandidate(way, HACKNEY)).toMatchObject({ osmId: 'way/9', lat: 51.5, lon: -0.1 })
+  })
+
+  it('skips chains, cafés, closed venues and places without a name or website', () => {
+    expect(toCandidate(element({ brand: 'Pizza Express' }), HACKNEY)).toBeUndefined()
+    expect(toCandidate(element({ 'brand:wikidata': 'Q123' }), HACKNEY)).toBeUndefined()
+    expect(toCandidate(element({ amenity: 'cafe' }), HACKNEY)).toBeUndefined()
+    expect(toCandidate(element({ disused: 'yes' }), HACKNEY)).toBeUndefined()
+    expect(toCandidate(element({ name: '' }), HACKNEY)).toBeUndefined()
+    expect(toCandidate(element({ website: '' }), HACKNEY)).toBeUndefined()
+  })
+
+  it('falls back to contact:website', () => {
+    const tags = { website: '', 'contact:website': 'https://bar.example.com' }
+    expect(toCandidate(element(tags), HACKNEY)?.website).toBe('https://bar.example.com/')
+  })
+})
+
+describe('normaliseWebsite and websiteKey', () => {
+  it('adds https, keeps the first of several addresses, and rejects junk', () => {
+    expect(normaliseWebsite('www.example.com')).toBe('https://www.example.com/')
+    expect(normaliseWebsite('https://a.com; https://b.com')).toBe('https://a.com/')
+    expect(normaliseWebsite('not a url')).toBeUndefined()
+    expect(normaliseWebsite(undefined)).toBeUndefined()
+  })
+
+  it('treats www, case and trailing slashes as the same site', () => {
+    expect(websiteKey('https://www.Example.com/about/')).toBe(websiteKey('http://example.com/about'))
+    expect(websiteKey('https://example.com/')).toBe('example.com')
+  })
+})
+
+describe('neighbourhoods', () => {
+  const soho = { name: 'Soho', lat: 51.5136, lon: -0.1365 }
+  const coventGarden = { name: 'Covent Garden', lat: 51.5117, lon: -0.124 }
+
+  it('measures distance in kilometres', () => {
+    expect(distanceKm(soho, coventGarden)).toBeGreaterThan(0.8)
+    expect(distanceKm(soho, coventGarden)).toBeLessThan(1)
+  })
+
+  it('picks the closest named neighbourhood within the limit', () => {
+    const nearSoho = { lat: 51.5138, lon: -0.135 }
+    expect(nearestNeighbourhood(nearSoho, [coventGarden, soho], 1.5)).toBe('Soho')
+    expect(nearestNeighbourhood({ lat: 51.7, lon: -0.1 }, [soho], 1.5)).toBeUndefined()
+  })
+})
+
+describe('zones', () => {
+  const known = knownZones([
+    { neighbourhood: 'Clerkenwell', zone: 'Central', alsoInZone: 'North' },
+    { neighbourhood: 'Soho', zone: 'Central' },
+  ])
+
+  it("reuses the owner's zone for neighbourhoods already on the site", () => {
+    expect(zoneFor('Clerkenwell', 'London Borough of Islington', known)).toEqual({ zone: 'Central', alsoInZone: 'North' })
+  })
+
+  it("otherwise uses the borough's default zone", () => {
+    expect(zoneFor('Dalston', HACKNEY, known)).toEqual({ zone: 'East' })
+  })
+
+  it('shortens borough names', () => {
+    expect(shortBoroughName(HACKNEY)).toBe('Hackney')
+    expect(shortBoroughName('Royal Borough of Greenwich')).toBe('Greenwich')
+    expect(shortBoroughName('City of Westminster')).toBe('Westminster')
+    expect(shortBoroughName('City of London')).toBe('London')
+  })
+})
+
+function candidate(overrides: Partial<Candidate> & Pick<Candidate, 'osmId'>): Candidate {
+  return {
+    name: overrides.osmId,
+    amenity: 'restaurant',
+    website: `https://${overrides.osmId.replace('/', '-')}.example.com/`,
+    lat: 51.5,
+    lon: -0.1,
+    borough: HACKNEY,
+    neighbourhood: 'Dalston',
+    zone: 'East',
+    ...overrides,
+  }
+}
+
+describe('removeKnown and removeDuplicates', () => {
+  it('drops places already on the site by OSM id, website or name', () => {
+    const list = [
+      candidate({ osmId: 'node/1' }),
+      candidate({ osmId: 'node/2', website: 'https://www.primeur.co.uk/' }),
+      candidate({ osmId: 'node/3', name: 'The Holly Bush' }),
+      candidate({ osmId: 'node/4' }),
+    ]
+    const known = [
+      { name: 'Elsewhere', osmId: 'node/1' },
+      { name: 'Primeur', websiteUrl: 'https://primeur.co.uk' },
+      { name: 'Holly Bush' },
+    ]
+    expect(removeKnown(list, known).map((c) => c.osmId)).toEqual(['node/4'])
+  })
+
+  it('drops the same venue listed twice', () => {
+    const list = [
+      candidate({ osmId: 'node/1', website: 'https://a.com/' }),
+      candidate({ osmId: 'way/1', website: 'https://www.a.com' }),
+      candidate({ osmId: 'node/2', name: 'Bar X' }),
+      candidate({ osmId: 'way/2', name: 'Bar X' }),
+    ]
+    expect(removeDuplicates(list).map((c) => c.osmId)).toEqual(['node/1', 'node/2'])
+  })
+})
+
+describe('gap scoring and shortlist', () => {
+  const counts = countSite([
+    ...Array.from({ length: 10 }, () => ({ zone: 'Central' as const, neighbourhood: 'Soho' })),
+    { zone: 'East' as const, neighbourhood: 'Hackney' },
+  ])
+
+  it('scores thin zones, bars and pubs, and near-chip neighbourhoods higher', () => {
+    expect(gapScore(candidate({ osmId: 'n/1', zone: 'Central', neighbourhood: 'Soho' }), counts)).toBe(0)
+    expect(gapScore(candidate({ osmId: 'n/2', zone: 'East' }), counts)).toBe(0.9)
+    expect(gapScore(candidate({ osmId: 'n/3', zone: 'East', amenity: 'pub' }), counts)).toBe(1.4)
+    expect(gapScore(candidate({ osmId: 'n/4', zone: 'East', neighbourhood: 'Hackney' }), counts)).toBe(1.2)
+  })
+
+  it('takes the best first, limits each neighbourhood, and is deterministic', () => {
+    const list = [
+      candidate({ osmId: 'n/1', zone: 'Central', neighbourhood: 'Soho' }),
+      candidate({ osmId: 'n/2', amenity: 'pub', name: 'B' }),
+      candidate({ osmId: 'n/3', amenity: 'pub', name: 'A' }),
+      candidate({ osmId: 'n/4', amenity: 'pub', name: 'C' }),
+    ]
+    expect(shortlist(list, counts, 10, 2).map((c) => c.name)).toEqual(['A', 'B', 'n/1'])
+    expect(shortlist(list, counts, 1, 2).map((c) => c.name)).toEqual(['A'])
+  })
+})
+
+describe('venuesQuery', () => {
+  it('asks for restaurants, bars and pubs with a website, skipping chains, in one borough', () => {
+    const q = venuesQuery(HACKNEY)
+    expect(q).toContain('area["name"="London Borough of Hackney"]')
+    expect(q).toContain('restaurant|bar|pub')
+    expect(q).toContain('[!"brand"]')
+    expect(q).toContain('["contact:website"]')
+  })
+})
