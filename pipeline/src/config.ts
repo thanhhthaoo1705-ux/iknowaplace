@@ -23,3 +23,14 @@ export const MAX_PER_NEIGHBOURHOOD = 8
 
 /** A venue further than this from any named neighbourhood gets its borough's name instead. */
 export const MAX_NEIGHBOURHOOD_DISTANCE_KM = 1.5
+
+/** The Gemini model (free tier). One setting, so switching model is a one-line change. */
+export const GEMINI_MODEL = 'gemini-3.5-flash'
+
+/** Pause between AI requests, to stay well inside the free tier's per-minute limit. */
+export const AI_PAUSE_MS = 7_000
+
+/** Most website text sent to the AI for one place (characters). */
+export const MAX_EVIDENCE_CHARS = 15_000
+
+export const PROMPT_FILE = resolve(ROOT, 'pipeline/prompts/qualify-and-tag.md')

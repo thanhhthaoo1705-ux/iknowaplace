@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "convert-picks": "node scripts/convert-picks/run.ts",
     "pipeline:discover": "node pipeline/src/discover.ts",
-    "pipeline:gather": "node pipeline/src/gather.ts"
+    "pipeline:gather": "node pipeline/src/gather.ts",
+    "pipeline:qualify": "node pipeline/src/qualify.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -20,6 +21,7 @@
     "react-router": "^8.5.3"
   },
   "devDependencies": {
+    "@google/genai": "^3.6.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
