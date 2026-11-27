@@ -134,6 +134,13 @@ describe('filterOptions', () => {
     expect(filterOptions(PLACES, cheap).cuisine.map((o) => o.value)).toEqual(['French', 'Japanese'])
   })
 
+  it('counts "Any price" from the other filters, even when the selected ceiling matches nothing', () => {
+    const tooCheap = { ...soho, filters: { ...NO_FILTERS, maxPrice: '£' as const } }
+    const options = filterOptions(PLACES, tooCheap)
+    expect(options.anyPriceCount).toBe(4)
+    expect(options.price[0]).toEqual({ value: '£', count: 0, selected: true })
+  })
+
   it('keeps a selected option visible even when nothing matches it', () => {
     const stale = { ...soho, filters: { ...NO_FILTERS, cuisines: ['Korean' as const] } }
     expect(filterOptions(PLACES, stale).cuisine).toContainEqual({ value: 'Korean', count: 0, selected: true })

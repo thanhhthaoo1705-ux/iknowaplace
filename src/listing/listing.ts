@@ -104,6 +104,8 @@ export type FilterOption<T> = {
 }
 
 export type FilterOptions = {
+  /** How many places "Any price" shows (the other filters still apply). */
+  anyPriceCount: number
   price: FilterOption<PriceBand>[]
   cuisine: FilterOption<CuisineGroup>[]
   type: FilterOption<PlaceType>[]
@@ -131,6 +133,7 @@ export function filterOptions(places: Place[], query: Query): FilterOptions {
   }))
 
   return {
+    anyPriceCount: forPrice.length,
     price,
     cuisine: countEach(CUISINE_GROUPS, forCuisine, (p) => p.cuisineGroup, cuisines),
     type: countEach(PLACE_TYPES, forType, (p) => p.placeType, types),

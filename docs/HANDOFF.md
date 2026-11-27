@@ -85,4 +85,6 @@ Also done: `gh` installed and logged in; git author set to the GitHub noreply em
 
 Also done: the listing logic in `src/listing/` (occasion → area → faceted filters → sort, empty-state loosening, Where screen counts), with tests that also check every count against the real places.
 
-**Next:** the real screens (Occasion → Where → Results → Detail → Saved). The Where screen needs a tappable "All of <zone>" option per zone: with today's data, several zone and occasion combinations have no neighbourhood with 3+ places.
+Also done: the full journey with plain styling. Occasion → Where (with "All of <zone>") → Results (filter bar, cards, ♡, empty state with loosening) → Detail (why it's on the list, good for, outbound links) → Saved (remove with undo). The search lives in the web address; saved places, last search and last visit date are in localStorage. Cards and detail use a CSS candle-glow image until photos arrive.
+
+**Next:** v1 step 4, the pipeline (or the design pass first, if preferred). Live Google photos and hours come in step 5.
