@@ -39,6 +39,14 @@ export const CUISINE_GROUPS = [
 ] as const
 export type CuisineGroup = (typeof CUISINE_GROUPS)[number]
 
+/** Words shown on screen for each place type. */
+export const PLACE_TYPE_LABELS: Record<PlaceType, string> = {
+  restaurant: 'Restaurant',
+  'wine-bar': 'Wine bar',
+  'cocktail-bar': 'Cocktail bar',
+  pub: 'Pub',
+}
+
 /** Words shown on screen for each occasion. */
 export const OCCASION_LABELS: Record<Occasion, string> = {
   'date-night': 'Date night',
