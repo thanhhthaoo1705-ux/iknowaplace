@@ -209,6 +209,8 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 - The owner's tags (occasions, cuisine, price, type, notes) are **never changed**. The AI's own answers for these places are used only for the answer-key accuracy test.
 - Places discovered in step 1 that are already in the list (same Google Place ID) are not added again.
 
+**Pipeline packages (approved 27 Nov 2026):** `@google/genai` (Gemini), `robots-parser` (robots.txt rules) and `cheerio` (page text), used by the pipeline only. OpenStreetMap data comes from the public Overpass API, queried politely and credited. Google Place IDs are added in step 5, when the Google Cloud account is set up; until then duplicates are matched by OSM ID, name and website.
+
 **Choosing the AI model:**
 - The answer key is the Insider picks sheet: the "yes" rows test qualifying and tagging, and the "no" rows test rejecting.
 - **Decided (27 Nov 2026):** run the answer-key test with the **Google Gemini API free tier** and **Claude Haiku 5.5**. Both work in GitHub Actions for the v1.1 scheduled runs. (A local Ollama model was considered and dropped: it can't run well on GitHub's servers. GitHub Models was dropped because its free tier appears to be shutting down.)
