@@ -24,7 +24,7 @@ export default function App() {
         Skip to content
       </a>
       <header className="flex items-center justify-between py-4">
-        <Link to="/" className={`text-lg font-semibold text-ember ${textLink} no-underline`}>
+        <Link to="/" className="rounded text-lg font-semibold text-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember">
           iknowaplace
         </Link>
         <Link to="/saved" className={textLink}>

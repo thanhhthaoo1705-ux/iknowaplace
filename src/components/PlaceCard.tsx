@@ -7,7 +7,12 @@ import SourceLabel from './SourceLabel'
 
 // One place in the results or Saved list. The whole card opens the detail page;
 // the ♡ sits on top as its own button.
-export default function PlaceCard({ place }: { place: Place }) {
+type PlaceCardProps = {
+  place: Place
+  onSaveToggle?: (wasSaved: boolean) => void
+}
+
+export default function PlaceCard({ place, onSaveToggle }: PlaceCardProps) {
   const location = useLocation()
   return (
     <article className="relative flex flex-col overflow-hidden rounded-2xl border border-parchment/15 focus-within:border-ember hover:border-ember/60">
@@ -27,7 +32,12 @@ export default function PlaceCard({ place }: { place: Place }) {
         <p className="text-sm opacity-75">{placeMeta(place)}</p>
         {place.shortDescription && <p className="line-clamp-3 text-sm opacity-90">{place.shortDescription}</p>}
       </div>
-      <SaveButton id={place.id} name={place.name} className="absolute top-3 right-3 z-10" />
+      <SaveButton
+        id={place.id}
+        name={place.name}
+        onToggle={onSaveToggle}
+        className="absolute top-3 right-3 z-10"
+      />
     </article>
   )
 }

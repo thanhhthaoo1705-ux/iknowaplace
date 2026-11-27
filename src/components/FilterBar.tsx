@@ -18,7 +18,6 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
   // "Up to" the most expensive band shown is the same as "Any price", so it's left out.
   const topBand = options.price.at(-1)
   const priceOptions = options.price.filter((o) => o !== topBand || o.selected)
-  const anyPriceCount = topBand?.count ?? 0
 
   const showPrice = isFilterShown(options.price)
   const showCuisine = isFilterShown(options.cuisine)
@@ -32,7 +31,7 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
       {showPrice && (
         <Group legend="Price">
           <Option selected={!filters.maxPrice} onClick={() => onChange({ ...filters, maxPrice: undefined })}>
-            Any · {anyPriceCount}
+            Any · {options.anyPriceCount}
           </Option>
           {priceOptions.map((o) => (
             <Option
