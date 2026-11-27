@@ -192,8 +192,10 @@ Fields:
 A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` for the site and a run report for the repo. It is not part of the website.
 
 1. **Discover** London restaurants, bars and pubs from OpenStreetMap (open data, credited). Google Places search is used only if coverage is too thin.
+   - **Shortlist (decided 27 Nov 2026):** about 300 candidates, roughly half restaurants and a quarter each bars and pubs, at most about 35% from any one zone and 8 from any one neighbourhood, favouring thin zones and neighbourhoods one or two places short of their own chip.
 2. **Match to Google:** look up each place's Google Place ID with Google's ID-only search, which is free and has no cap. Storing Place IDs is allowed.
 3. **Gather evidence** from each venue's own website (about and menu pages). The script fetches politely: it respects robots.txt, is rate-limited and reads a few pages per venue. It never scrapes aggregators such as Google Maps, Time Out or TripAdvisor.
+   - **Photos (decided 27 Nov 2026):** up to 5 photos from the venue's own website (its share image and the largest pictures, skipping logos and icons) are shown to the AI with the text, because lighting and mood often show only in photos. They are used for the check only, never saved in the repo or shown on the site. Google review photos and Instagram are not used: Google's terms don't allow feeding its content to another AI, and social sites aren't scraped.
 4. **Qualify:** an AI model decides whether the place meets the entry rule (low light + romantic or intimate), with a confidence score and the evidence it used. Places that fail are rejected and logged.
 5. **Tag** qualifying places into the locked vocabulary only (occasions, type, cuisine, price, neighbourhood), each with a confidence score and a one-line reason. It writes a short "why it's on the list" description that never states dishes, prices or hours.
 6. **Review:** high-confidence places are included automatically. Low-confidence places go to the owner for review, and a random sample is spot-checked.
