@@ -82,7 +82,7 @@ Adding a value later is easy, but renaming one means re-tagging every place, so 
 | date-night | Somewhere you'd take a date, first or fiftieth. Most places that pass the entry rule | Standing-room only, or rowdy |
 | special-occasion | A place you'd pick for an anniversary or birthday: a memorable, special atmosphere, and it takes bookings. **Any price** (e.g. Andrew Edmunds, ££) | Walk-in only, or nothing that makes the evening feel marked |
 | friends-night-out | Two or more friends: a catch-up for two (e.g. Primeur) or a group night out (e.g. Jolene, Newington Green). Sharing plates not required. In practice, any place that suits a date night suits friends too | Rarely excluded |
-| family | Dinner with parents or visiting family: not too loud, tables for 3+, takes bookings | Very loud, late-night or bar-only |
+| family | Dinner with family, from two people (e.g. a parent and a grown-up son or daughter) to a bigger group: somewhere you can talk, takes bookings | Very loud, late-night or bar-only |
 | just-me | Walk-ins or 1-person bookings are **confirmed**, ideally with bar or counter seats | Unconfirmed: leave it blank rather than guess |
 
 - A place lists every occasion it suits (at least one).
