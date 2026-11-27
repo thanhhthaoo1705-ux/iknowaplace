@@ -207,7 +207,7 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.lyaness.com/",
-    "note": "Plush blue interiors, a striking green bar and views across the Thames. Ideal for a slightly more glamorous evening over inventive cocktails."
+    "note": "Not candlelit. Plush blue interiors, a striking green bar and views across the Thames. Ideal for a slightly more glamorous evening over inventive cocktails."
   },
   {
     "id": "sorella",
@@ -852,7 +852,7 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.maramia.com/",
-    "note": "Colourful Palestinian furnishings, homemade mezze and recipes passed down through the family. The kind of warm, unpretentious place where sharing food feels especially natural."
+    "note": "Not the vibe. Colourful Palestinian furnishings, homemade mezze and recipes passed down through the family. The kind of warm, unpretentious place where sharing food feels especially natural."
   },
   {
     "id": "the-holy-tavern",
@@ -1276,7 +1276,7 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.quandoo.co.uk/place/01-adana-restaurant-106352",
-    "note": "Traditional Turkish cooking centred around an open charcoal grill. Somewhere to order generously, share everything and enjoy a dinner without too much ceremony."
+    "note": "Not the vibe. Traditional Turkish cooking centred around an open charcoal grill. Somewhere to order generously, share everything and enjoy a dinner without too much ceremony."
   },
   {
     "id": "one-club-row",
@@ -1490,7 +1490,7 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/bermondsey/restaurant/santo-remedio",
-    "note": "Colourful Mexican interiors, smoky grilled dishes and fresh margaritas. One for a fun, lively date where sharing a few plates inevitably turns into ordering half the menu."
+    "note": "Not candlelit. Colourful Mexican interiors, smoky grilled dishes and fresh margaritas. One for a fun, lively date where sharing a few plates inevitably turns into ordering half the menu."
   },
   {
     "id": "arabica-borough-market",
@@ -1524,7 +1524,7 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.auberge-restaurant.co.uk/",
-    "note": "A French-style brasserie housed in Waterloo East's former ticket office. A handy little retreat for dinner and wine before catching the train home."
+    "note": "Not candlelit. A French-style brasserie housed in Waterloo East's former ticket office. A handy little retreat for dinner and wine before catching the train home."
   },
   {
     "id": "chez-lui",
@@ -1874,23 +1874,6 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.zephyr.london/",
     "note": "A little escape to Greece in the middle of Notting Hill. Contemporary Greek sharing plates and a setting that gets moodier as the evening unfolds."
-  },
-  {
-    "id": "fellini",
-    "name": "Fellini",
-    "passesRule": false,
-    "neighbourhood": "Chelsea",
-    "zone": "West",
-    "placeType": "restaurant",
-    "cuisineGroup": "Italian & pizza",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "family"
-    ],
-    "priceBand": "£££",
-    "websiteUrl": "https://www.opentable.co.uk/r/the-fellini-london",
-    "note": "Black-and-white photographs, a terrazzo bar and classic Italian cooking in a refined but relaxed Chelsea setting."
   },
   {
     "id": "mazi",
