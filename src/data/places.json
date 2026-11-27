@@ -12,7 +12,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.andrewedmunds.com/",
@@ -50,7 +51,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.closmaggiore.com/",
@@ -91,7 +93,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://sessionsartsclub.com/",
@@ -166,7 +169,8 @@
     "shortDescription": "A former garage turned neighbourhood restaurant with communal tables, candles and natural wine. Romantic in a relaxed, distinctly East London sort of way.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.primeurn5.co.uk/",
@@ -301,7 +305,8 @@
     "shortDescription": "Cream walls, white tablecloths and candle wax dripping down old wine bottles. Pair that with a bottle from the all-French wine list and you've got the makings of a lovely evening.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.bistrofreddie.com/",
@@ -418,7 +423,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.clothrestaurants.com/",
@@ -799,7 +805,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.nina.london/",
@@ -837,7 +844,8 @@
     "shortDescription": "A cosy dining room centred around an open kitchen, where homemade pickles and ferments are part of the experience. Grab a seat at the counter and watch dinner come together.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://littleduckpicklery.com/",
@@ -856,7 +864,8 @@
     "shortDescription": "A neighbourhood Italian wine bar in Islington with a menu that changes with the seasons. Somewhere for a spontaneous evening of good food, wine and conversation.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://ciroslondon.co.uk/",
@@ -1141,7 +1150,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.instagram.com/cycene.bms/",
@@ -1181,7 +1191,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://stemandstem.com/",
@@ -1241,7 +1252,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://litamarylebone.com/",
@@ -1318,7 +1330,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.perilladining.co.uk/",
@@ -1431,7 +1444,8 @@
     "shortDescription": "Colourful hanging lanterns, weathered walls and baskets of handmade dumplings. Head to the plant-filled Hanging Garden for a slightly more intimate setting.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://myneighboursthedumplings.com/",
@@ -1449,7 +1463,8 @@
     "shortDescription": "A friendly little bistro in De Beauvoir with a menu that follows the seasons. Particularly lovely for a dinner date with someone who appreciates vegetables as much as everything else on the menu.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://albers.london/",
@@ -1486,7 +1501,8 @@
     "shortDescription": "An intimate Brixton neighbourhood restaurant with rotating guest chefs and natural wines. The changing menus mean no two visits have to be quite the same.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.naughtypiglets.co.uk/",
@@ -1504,7 +1520,8 @@
     "shortDescription": "Spanish tapas inside an actual church crypt, with bare brick arches and flickering candles. A wonderfully unexpected setting for a date in the middle of Brixton.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "££",
     "websiteUrl": "https://gremiodebrixton.com/",
@@ -1597,7 +1614,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "family"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://chezluibistrot.com/",
@@ -1852,6 +1870,7 @@
     "occasions": [
       "date-night",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "£",
@@ -1952,6 +1971,7 @@
     "occasions": [
       "date-night",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "£££",

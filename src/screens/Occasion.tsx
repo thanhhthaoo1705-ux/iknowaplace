@@ -7,7 +7,7 @@ const HINTS: Record<OccasionValue, string> = {
   'date-night': 'First date or fiftieth',
   'special-occasion': 'Anniversaries, birthdays, the big ones',
   'friends-night-out': 'A catch-up for two or a table of friends',
-  family: 'Dinner with parents or visiting family',
+  family: 'Dinner with a parent, or the whole family',
   'just-me': 'A table, or a bar seat, for one',
 }
 
