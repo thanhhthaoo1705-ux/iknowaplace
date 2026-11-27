@@ -139,23 +139,35 @@ describe('gap scoring and shortlist', () => {
     ...Array.from({ length: 10 }, () => ({ zone: 'Central' as const, neighbourhood: 'Soho' })),
     { zone: 'East' as const, neighbourhood: 'Hackney' },
   ])
+  const rules = { size: 4, typeShares: { restaurant: 0.5, bar: 0.25, pub: 0.25 }, maxZoneShare: 1, maxPerNeighbourhood: 8 }
 
-  it('scores thin zones, bars and pubs, and near-chip neighbourhoods higher', () => {
+  it('scores thin zones and near-chip neighbourhoods higher', () => {
     expect(gapScore(candidate({ osmId: 'n/1', zone: 'Central', neighbourhood: 'Soho' }), counts)).toBe(0)
     expect(gapScore(candidate({ osmId: 'n/2', zone: 'East' }), counts)).toBe(0.9)
-    expect(gapScore(candidate({ osmId: 'n/3', zone: 'East', amenity: 'pub' }), counts)).toBe(1.4)
+    expect(gapScore(candidate({ osmId: 'n/3', zone: 'East', amenity: 'pub' }), counts)).toBe(0.9)
     expect(gapScore(candidate({ osmId: 'n/4', zone: 'East', neighbourhood: 'Hackney' }), counts)).toBe(1.2)
   })
 
-  it('takes the best first, limits each neighbourhood, and is deterministic', () => {
-    const list = [
-      candidate({ osmId: 'n/1', zone: 'Central', neighbourhood: 'Soho' }),
-      candidate({ osmId: 'n/2', amenity: 'pub', name: 'B' }),
-      candidate({ osmId: 'n/3', amenity: 'pub', name: 'A' }),
-      candidate({ osmId: 'n/4', amenity: 'pub', name: 'C' }),
-    ]
-    expect(shortlist(list, counts, 10, 2).map((c) => c.name)).toEqual(['A', 'B', 'n/1'])
-    expect(shortlist(list, counts, 1, 2).map((c) => c.name)).toEqual(['A'])
+  it('keeps the mix of types, even when one type scores better', () => {
+    const pubs = ['A', 'B', 'C', 'D'].map((name, i) => candidate({ osmId: `p/${i}`, amenity: 'pub', name }))
+    const restaurants = ['E', 'F'].map((name, i) => candidate({ osmId: `r/${i}`, name, zone: 'Central', neighbourhood: 'Soho' }))
+    const bar = candidate({ osmId: 'b/1', amenity: 'bar', name: 'G', zone: 'Central', neighbourhood: 'Soho' })
+    const picked = shortlist([...pubs, ...restaurants, bar], counts, rules)
+    expect(picked.map((c) => c.amenity).sort()).toEqual(['bar', 'pub', 'restaurant', 'restaurant'])
+  })
+
+  it('fills spare places from other types when one type runs out', () => {
+    const pubs = ['A', 'B', 'C', 'D'].map((name, i) => candidate({ osmId: `p/${i}`, amenity: 'pub', name }))
+    expect(shortlist(pubs, counts, rules)).toHaveLength(4)
+  })
+
+  it('stops one zone or neighbourhood taking over, and is deterministic', () => {
+    const east = ['A', 'B', 'C'].map((name, i) => candidate({ osmId: `e/${i}`, name }))
+    const central = candidate({ osmId: 'c/1', name: 'Z', zone: 'Central', neighbourhood: 'Soho' })
+    const capped = shortlist([...east, central], counts, { ...rules, maxZoneShare: 0.5 })
+    expect(capped.map((c) => c.name)).toEqual(['A', 'B', 'Z'])
+    const perHood = shortlist(east, counts, { ...rules, maxPerNeighbourhood: 2 })
+    expect(perHood.map((c) => c.name)).toEqual(['A', 'B'])
   })
 })
 

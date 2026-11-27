@@ -15,11 +15,13 @@ export const OVERPASS_URLS = ['https://overpass-api.de/api/interpreter', 'https:
 /** Pause between Overpass requests, to be a good citizen. */
 export const OVERPASS_PAUSE_MS = 3_000
 
-/** How many candidates go forward to the website-reading stage. */
-export const SHORTLIST_SIZE = 150
-
-/** At most this many shortlisted candidates per neighbourhood, so the list spreads out. */
-export const MAX_PER_NEIGHBOURHOOD = 8
+/** How the shortlist for the website-reading stage is chosen (see PRODUCT.md, pipeline step 1). */
+export const SHORTLIST_RULES = {
+  size: 300,
+  typeShares: { restaurant: 0.5, bar: 0.25, pub: 0.25 },
+  maxZoneShare: 0.35,
+  maxPerNeighbourhood: 8,
+}
 
 /** A venue further than this from any named neighbourhood gets its borough's name instead. */
 export const MAX_NEIGHBOURHOOD_DISTANCE_KM = 1.5

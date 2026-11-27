@@ -15,10 +15,9 @@ import {
   ANSWER_KEY_FILE,
   CACHE_DIR,
   MAX_NEIGHBOURHOOD_DISTANCE_KM,
-  MAX_PER_NEIGHBOURHOOD,
   OVERPASS_PAUSE_MS,
   PLACES_FILE,
-  SHORTLIST_SIZE,
+  SHORTLIST_RULES,
 } from './config.ts'
 import { nearestNeighbourhood, toCandidate, type NamedPoint, type OsmElement } from './osm.ts'
 import { neighbourhoodsQuery, runOverpass, venuesQuery } from './overpass.ts'
@@ -76,7 +75,7 @@ async function main() {
 
   const unique = removeDuplicates(candidates)
   const notKnown = removeKnown(unique, [...places, ...answerKey])
-  const picked = shortlist(notKnown, countSite(places), SHORTLIST_SIZE, MAX_PER_NEIGHBOURHOOD)
+  const picked = shortlist(notKnown, countSite(places), SHORTLIST_RULES)
 
   await writeFile(resolve(CACHE_DIR, 'candidates.json'), JSON.stringify(picked, null, 2) + '\n')
 
