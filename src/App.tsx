@@ -1,25 +1,38 @@
+import { useEffect } from 'react'
 import { Link, Route, Routes } from 'react-router'
+import ScrollToTop from './components/ScrollToTop'
+import { textLink } from './components/styles'
 import Detail from './screens/Detail'
 import Entry from './screens/Entry'
+import NotFound from './screens/NotFound'
 import Occasion from './screens/Occasion'
 import Results from './screens/Results'
 import Saved from './screens/Saved'
 import Where from './screens/Where'
+import { rememberVisit } from './state/history'
+import { useSavedIds } from './state/saved'
 
 // One route (web address) per screen in the journey.
 export default function App() {
+  const savedCount = useSavedIds().length
+  useEffect(() => rememberVisit(), [])
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4">
+      <ScrollToTop />
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:p-2">
+        Skip to content
+      </a>
       <header className="flex items-center justify-between py-4">
-        <Link to="/" className="text-lg font-semibold text-ember">
+        <Link to="/" className={`text-lg font-semibold text-ember ${textLink} no-underline`}>
           iknowaplace
         </Link>
-        <Link to="/saved" className="underline-offset-4 hover:underline">
-          ♡ Saved
+        <Link to="/saved" className={textLink}>
+          ♡ Saved{savedCount > 0 && <span> ({savedCount})</span>}
         </Link>
       </header>
 
-      <main className="flex-1 py-8">
+      <main id="main" className="flex-1 py-8">
         <Routes>
           <Route path="/" element={<Entry />} />
           <Route path="/occasion" element={<Occasion />} />
@@ -27,12 +40,15 @@ export default function App() {
           <Route path="/results" element={<Results />} />
           <Route path="/place/:id" element={<Detail />} />
           <Route path="/saved" element={<Saved />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 
-      <footer className="py-6 text-sm opacity-70">
-        Insider picks are chosen by hand. AI-recommended places are found and tagged with AI help
-        and spot-checked.
+      <footer className="space-y-1 py-6 text-sm opacity-70">
+        <p>
+          Insider picks are chosen by hand. AI-recommended places are found and tagged with AI help and
+          spot-checked.
+        </p>
       </footer>
     </div>
   )
