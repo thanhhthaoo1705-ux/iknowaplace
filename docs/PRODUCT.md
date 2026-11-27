@@ -41,7 +41,7 @@ Occasion and area can be changed from the results page without starting again.
 ## Screens
 - **Entry:** scroll-driven visual, always-visible call to action.
 - **Occasion:** five large options; tapping one moves on.
-- **Where:** zone headings (Central · North · East · South · West), neighbourhood chips with counts, and Anywhere in London.
+- **Where:** two steps. First Anywhere in London and the zones with counts (Central · North · East · South · West); picking a zone reveals "All of <zone>" plus its neighbourhood chips with counts. A zone with no neighbourhood chips goes straight to its results.
 - **Results:**
   - a summary line ("Date night · Soho") with Change links
   - the filter bar, offering only options available in the current results, each with a count
