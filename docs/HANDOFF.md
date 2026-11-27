@@ -22,7 +22,7 @@ Last updated: 26 Nov 2026. Read this first when picking the project up again, th
 | Filters | Price (ceiling) · cuisine · type. **Faceted:** filters only offer options that exist in the current results, with counts. A filter with a single option is hidden. Neighbourhood counts depend on the chosen occasion. |
 | Place types | restaurant · wine-bar · cocktail-bar · pub |
 | Cuisines | 15 groups plus "Bar" (used by wine and cocktail bars). Pubs use their food's cuisine. |
-| Price bands | £ <£20 · ££ £20–40 · £££ £40–80 · ££££ £80+ per person (a meal, or a couple of drinks and a snack at a bar). Symbols only on screen. |
+| Price bands | £ up to £20 · ££ £20–40 · £££ £40–100 · ££££ £100+ per person, matching Google's price ranges (a meal, or a couple of drinks and a snack at a bar). Symbols only on screen. |
 | Dropped tags | Vibe picker, image grid, keyword dictionary, 👍/👎, Light, Aesthetic, **Mood** and **Seating**. |
 | Button labels | "Book a table on their site" only when a booking link exists; otherwise "Visit website". Never "Book now". |
 | Live data | Google photos, hours and rating loaded live by Place ID, in our own design, with attribution, a daily cap and a candle-glow fallback image. Only Place IDs are stored. |
@@ -37,7 +37,7 @@ Last updated: 26 Nov 2026. Read this first when picking the project up again, th
 2. **Finish the Insider picks sheet** (in parallel with the build; see the owner to-dos below).
 3. **Build the website journey** using the Insider picks, with tests for listing and filter logic and the sheet converter.
 4. **Build the pipeline**, run the answer-key test, and grow the list with AI-found places.
-5. **Live Google photos and hours** (Google Cloud account, restricted browser key, daily cap, fallback image).
+5. **Live Google photos and hours** (Google Cloud account, restricted browser key, daily cap, fallback image), plus price-band suggestions from Google's price ranges.
 6. **Entry scroll animation** (respect `prefers-reduced-motion`).
 7. **Deploy** to a public URL.
 8. **README and accuracy write-up.**

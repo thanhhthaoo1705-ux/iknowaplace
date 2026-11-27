@@ -102,15 +102,15 @@ Adding a value later is easy, but renaming one means re-tagging every place, so 
 Wine bars and cocktail bars use the cuisine "Bar". Pubs use their food's cuisine (e.g. British & Irish, "Pub dining").
 
 ### Price bands (filter, locked)
-- The scale matches Google's 4 price levels, so Google's price level can fill in or double-check bands.
+- **The bands match Google's price ranges exactly** (decided 27 Nov 2026), so a place's band is whatever range Google shows for it. In step 5 the pipeline compares each place with Google's range and suggests changes for the owner to approve.
 - The guide is a rough cost per person for a typical evening: a meal at a restaurant, or a couple of drinks and a snack at a bar or pub. It is an internal guide for consistent tagging.
 
-| Band | Rough cost per person |
-|---|---|
-| £ | under £20 |
-| ££ | £20–40 |
-| £££ | £40–80 |
-| ££££ | £80+ |
+| Band | Rough cost per person | Google shows |
+|---|---|---|
+| £ | up to £20 | £1–10 or £10–20 |
+| ££ | £20–40 | £20–30 or £30–40 |
+| £££ | £40–100 | £40–100 |
+| ££££ | £100+ | £100+ |
 
 - **Display:** symbols only. The £ ranges are not shown to users.
 - **Filter:** works as a ceiling, "Up to: £ · ££ · £££ · ££££" or Any.
@@ -249,7 +249,7 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 2. Hand-tag about 20 Insider picks (the answer key).
 3. Build the website journey using those places, with tests.
 4. Build the pipeline, run the answer-key test and add 20–40 gap-filling places (about 120–150 in total).
-5. Add live Google photos and hours, with the daily limit and fallback.
+5. Add live Google photos and hours, with the daily limit and fallback. Use Google's price ranges to suggest price-band corrections (owner approves in the sheet).
 6. Add the entry scroll animation.
 7. Deploy to a live URL.
 8. Write the README (screenshots, architecture, how Claude Code was used, key decisions) and the accuracy report.
