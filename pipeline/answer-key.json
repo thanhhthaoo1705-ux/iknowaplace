@@ -13,7 +13,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.andrewedmunds.com/"
+    "websiteUrl": "https://www.andrewedmunds.com/",
+    "note": "An old Soho townhouse with handwritten menus, flickering candles and an extensive wine list. The sort of understated romance that never goes out of style."
   },
   {
     "id": "gordons-wine-bar",
@@ -29,7 +30,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.gordonswinebar.com/"
+    "websiteUrl": "https://www.gordonswinebar.com/",
+    "note": "Head straight for the underground cellar. Low vaulted ceilings, old wine barrels and tables illuminated by candles make it feel like you've slipped into another century."
   },
   {
     "id": "clos-maggiore",
@@ -45,7 +47,8 @@
       "friends-night-out"
     ],
     "priceBand": "££££",
-    "websiteUrl": "https://www.closmaggiore.com/"
+    "websiteUrl": "https://www.closmaggiore.com/",
+    "note": "A glass-roofed conservatory that transforms after dark, with candlelight and a crackling fireplace in winter. One for when you want to go all out on the romance."
   },
   {
     "id": "la-poule-au-pot",
@@ -63,7 +66,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://pouleaupot.co.uk/"
+    "websiteUrl": "https://pouleaupot.co.uk/",
+    "note": "A little pocket of rustic French charm in Belgravia. The kind of place to settle into for a long, unhurried dinner with someone you love."
   },
   {
     "id": "sessions-arts-club",
@@ -80,7 +84,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://sessionsartsclub.com/"
+    "websiteUrl": "https://sessionsartsclub.com/",
+    "note": "A former courthouse with beautifully weathered walls, art and glowing candelabras. There's something almost cinematic about this room after dark."
   },
   {
     "id": "sager-wilde-hackney-road",
@@ -95,7 +100,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.sagerandwilde.com/"
+    "websiteUrl": "https://www.sagerandwilde.com/",
+    "note": "Candlelight, interesting wines and cheese toasties. A lovely spot for the kind of date where you don't feel the need to dress up or make elaborate plans."
   },
   {
     "id": "nightjar",
@@ -112,7 +118,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.barnightjar.com/"
+    "websiteUrl": "https://www.barnightjar.com/",
+    "note": "An underground drinking den with elaborate cocktails and live jazz. Come here when you're craving a little old-school glamour."
   },
   {
     "id": "experimental-cocktail-club",
@@ -128,7 +135,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.experimentalgroup.com/explore-experimental-cocktail-club"
+    "websiteUrl": "https://www.experimentalgroup.com/explore-experimental-cocktail-club",
+    "note": "Hidden behind an unassuming door in Chinatown, this softly lit cocktail bar feels worlds away from the streets outside. A great spot to disappear into for the evening."
   },
   {
     "id": "primeur",
@@ -143,7 +151,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.primeurn5.co.uk/"
+    "websiteUrl": "https://www.primeurn5.co.uk/",
+    "note": "A former garage turned neighbourhood restaurant with communal tables, candles and natural wine. Romantic in a relaxed, distinctly East London sort of way."
   },
   {
     "id": "trullo",
@@ -160,7 +169,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.trullorestaurant.com/"
+    "websiteUrl": "https://www.trullorestaurant.com/",
+    "note": "A low-lit Italian spot in Highbury. Think Negronis, beef shin ragù and the kind of comforting dinner that doesn't need a special occasion."
   },
   {
     "id": "noble-rot-bloomsbury",
@@ -177,7 +187,8 @@
       "just-me"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://noblerot.co.uk/"
+    "websiteUrl": "https://noblerot.co.uk/",
+    "note": "Dark wooden walls, little tables and a fireplace, with wine very much at the heart of it all. Somewhere to take a person who appreciates a good bottle as much as good company."
   },
   {
     "id": "lyaness",
@@ -195,7 +206,8 @@
       "just-me"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.lyaness.com/"
+    "websiteUrl": "https://www.lyaness.com/",
+    "note": "Plush blue interiors, a striking green bar and views across the Thames. Ideal for a slightly more glamorous evening over inventive cocktails."
   },
   {
     "id": "sorella",
@@ -211,7 +223,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.sorellarestaurant.co.uk/"
+    "websiteUrl": "https://www.sorellarestaurant.co.uk/",
+    "note": "An understated neighbourhood Italian with exposed brick, rustic wood and cooking inspired by the Amalfi Coast. Lovely for a date without too much fuss."
   },
   {
     "id": "the-holly-bush",
@@ -228,7 +241,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.hollybushhampstead.co.uk/"
+    "websiteUrl": "https://www.hollybushhampstead.co.uk/",
+    "note": "Tucked away up a hill in Hampstead, this historic pub feels more countryside than London. Find yourself a spot by the fireplace, preferably after a long winter walk."
   },
   {
     "id": "brunswick-house",
@@ -245,7 +259,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://brunswickhouse.london/"
+    "websiteUrl": "https://brunswickhouse.london/",
+    "note": "Dinner inside a Georgian mansion filled with antiques, mismatched furniture and an extravagant collection of chandeliers. The whole space feels wonderfully eccentric and romantic."
   },
   {
     "id": "casse-croute",
@@ -256,7 +271,8 @@
     "placeType": "restaurant",
     "cuisineGroup": "French",
     "occasions": [],
-    "websiteUrl": "https://cassecroute.co.uk/"
+    "websiteUrl": "https://cassecroute.co.uk/",
+    "note": "A charming little French bistro with gingham tablecloths and a daily handwritten menu. Intimate in size and character, but missing the low-lit atmosphere this guide is looking for."
   },
   {
     "id": "discount-suit-company",
@@ -271,7 +287,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://discountsuitcompany.co.uk/"
+    "websiteUrl": "https://discountsuitcompany.co.uk/",
+    "note": "A former tailor's storeroom turned candlelit basement bar. There's something particularly cool about sipping cocktails here to a soundtrack of Northern Soul and vintage rock and roll."
   },
   {
     "id": "brat",
@@ -282,7 +299,8 @@
     "placeType": "restaurant",
     "cuisineGroup": "Spanish & Portuguese",
     "occasions": [],
-    "websiteUrl": "https://bratrestaurant.co.uk/"
+    "websiteUrl": "https://bratrestaurant.co.uk/",
+    "note": "Wood-fired cooking, generous sharing dishes and a room built around the open kitchen. More of a convivial dining experience than a candlelit romantic escape."
   },
   {
     "id": "flat-iron-covent-garden",
@@ -293,7 +311,8 @@
     "placeType": "restaurant",
     "cuisineGroup": "British & Irish",
     "occasions": [],
-    "websiteUrl": "https://flatironsteak.co.uk/restaurant/covent-garden/"
+    "websiteUrl": "https://flatironsteak.co.uk/restaurant/covent-garden/",
+    "note": "An easygoing steak spot with exposed brick and beautiful oak tables. Great for a casual dinner, but not somewhere that stands out for its romantic atmosphere."
   },
   {
     "id": "bistro-freddie",
@@ -308,7 +327,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.bistrofreddie.com/"
+    "websiteUrl": "https://www.bistrofreddie.com/",
+    "note": "Cream walls, white tablecloths and candle wax dripping down old wine bottles. Pair that with a bottle from the all-French wine list and you've got the makings of a lovely evening."
   },
   {
     "id": "51-cave-a-manger",
@@ -325,7 +345,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.opentable.co.uk/r/51-wine-bar-london"
+    "websiteUrl": "https://www.opentable.co.uk/r/51-wine-bar-london",
+    "note": "A rustic little wine spot on Exmouth Market. Somewhere to settle in over a good bottle when you're more interested in catching up than making a big night of it."
   },
   {
     "id": "wc-clapham",
@@ -340,7 +361,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.wcbars.co.uk/"
+    "websiteUrl": "https://www.wcbars.co.uk/",
+    "note": "Who knew an old Victorian public toilet could be this romantic? Think original tiles, candlelit booths, wine and charcuterie, all tucked beneath the streets of Clapham."
   },
   {
     "id": "blanchette-soho",
@@ -356,7 +378,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://blanchettesoho.co.uk/"
+    "websiteUrl": "https://blanchettesoho.co.uk/",
+    "note": "Vintage furniture, whimsical murals and French sharing plates. A little bit of Paris tucked into the madness of Soho."
   },
   {
     "id": "le-beaujolais",
@@ -372,7 +395,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.lebeaujolais.london/"
+    "websiteUrl": "https://www.lebeaujolais.london/",
+    "note": "A gloriously old-fashioned French wine bar that's been around since 1972. Come for the French reds and the charm of somewhere that hasn't tried to reinvent itself for a younger crowd."
   },
   {
     "id": "paulette",
@@ -389,7 +413,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.opentable.co.uk/r/paulette-london"
+    "websiteUrl": "https://www.opentable.co.uk/r/paulette-london",
+    "note": "Mustard-yellow walls, floral wallpaper on the ceiling and wonderfully mismatched lampshades. A French neighbourhood bistro with a personality of its own."
   },
   {
     "id": "cloth-smithfield",
@@ -405,7 +430,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.clothrestaurants.com/"
+    "websiteUrl": "https://www.clothrestaurants.com/",
+    "note": "Hidden down a historic City side street, with low ceilings, antique wall lights and dark wooden banquettes. Particularly lovely if wine is as important to your evening as the food."
   },
   {
     "id": "toulouse-lautrec",
@@ -422,7 +448,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://toulouselautrec.co.uk/"
+    "websiteUrl": "https://toulouselautrec.co.uk/",
+    "note": "French food, wine and live jazz under one roof. A dinner date with a little more character than your usual restaurant reservation."
   },
   {
     "id": "hanar",
@@ -438,7 +465,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.squaremeal.co.uk/restaurants/hanar_21962"
+    "websiteUrl": "https://www.squaremeal.co.uk/restaurants/hanar_21962",
+    "note": "A candlelit Kurdish restaurant tucked beneath the railway arches in Peckham. Bring your own wine, order some kebabs and enjoy the feeling of being in on a little local secret."
   },
   {
     "id": "camille",
@@ -454,7 +482,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.camillerestaurant.co.uk/"
+    "websiteUrl": "https://www.camillerestaurant.co.uk/",
+    "note": "Rustic French cooking in a small, understated dining room on the edge of Borough Market. An intimate little escape from the chaos of the market outside."
   },
   {
     "id": "soraya",
@@ -470,7 +499,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.soraya.london/"
+    "websiteUrl": "https://www.soraya.london/",
+    "note": "Burgundy curtains, glass chandeliers and candles everywhere. Persian-inspired sharing plates in a particularly seductive setting, perfect for an excuse to dress up."
   },
   {
     "id": "farm-shop-mayfair",
@@ -486,7 +516,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://farmshop.co.uk/"
+    "websiteUrl": "https://farmshop.co.uk/",
+    "note": "Head downstairs from the farm shop and you'll find a tucked-away wine bar. A quieter, more understated way to spend an evening in Mayfair."
   },
   {
     "id": "bar-levan",
@@ -501,7 +532,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://barlevan.co.uk/"
+    "websiteUrl": "https://barlevan.co.uk/",
+    "note": "A little slice of Paris in Peckham, with natural wines, small plates and a wonderfully relaxed atmosphere. Equally suited to a spontaneous date or a glass of wine by yourself."
   },
   {
     "id": "jazu",
@@ -516,7 +548,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://jazu.bar/"
+    "websiteUrl": "https://jazu.bar/",
+    "note": "Cocktails, vinyl records and a disco ball. One for when you want your evening to feel a little less predictable, especially if good music is your love language."
   },
   {
     "id": "lulus",
@@ -532,7 +565,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://lulus.london/"
+    "websiteUrl": "https://lulus.london/",
+    "note": "A neighbourhood food shop by day and an intimate wine bar by night. With a menu that changes weekly, there's always a little excuse to go back."
   },
   {
     "id": "ellies",
@@ -547,7 +581,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://elliesbar.com/"
+    "websiteUrl": "https://elliesbar.com/",
+    "note": "Soft lighting, martinis and a nostalgic alternative playlist. More like hanging out in the kitchen at a friend's house party than going to a fancy cocktail bar."
   },
   {
     "id": "impala",
@@ -562,7 +597,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://impalasoho.com/"
+    "websiteUrl": "https://impalasoho.com/",
+    "note": "Industrial interiors meet the bold flavours of North African cooking. A date spot for people who prefer something a little edgier than the traditional romantic restaurant."
   },
   {
     "id": "shankeys",
@@ -577,7 +613,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.instagram.com/shankeys.hackney/"
+    "websiteUrl": "https://www.instagram.com/shankeys.hackney/",
+    "note": "An Indian-Irish restaurant in a former betting shop in Hackney. Moody interiors and a lively atmosphere, particularly suited to a date where you'd rather have fun than be formal."
   },
   {
     "id": "the-hart",
@@ -594,7 +631,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.thehartw1.com/"
+    "websiteUrl": "https://www.thehartw1.com/",
+    "note": "Four floors of cosy pub interiors, narrow staircases, wooden panelling and fireplaces. Somewhere to retreat to when London is cold and all you want is good food and good company."
   },
   {
     "id": "the-black-duke",
@@ -609,7 +647,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://brunswickhouse.london/"
+    "websiteUrl": "https://brunswickhouse.london/",
+    "note": "Tucked inside Brunswick House, with vintage leather furniture, cocktails and a dedicated sound system. A darker, moodier alternative to dinner in the grand rooms upstairs."
   },
   {
     "id": "upstairs-at-hausu",
@@ -624,7 +663,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.hausulondon.co.uk/"
+    "websiteUrl": "https://www.hausulondon.co.uk/",
+    "note": "A hidden listening bar with interiors inspired by David Lynch's Red Room. Come for cocktails and vinyl, stay for a little dancing if the evening takes you there."
   },
   {
     "id": "la-palombe",
@@ -641,7 +681,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.lapalombe.co.uk/"
+    "websiteUrl": "https://www.lapalombe.co.uk/",
+    "note": "A little French neighbourhood restaurant built around a wood-burning grill. One for an understated dinner date when you fancy something seasonal and a little out of the ordinary."
   },
   {
     "id": "bottarga",
@@ -658,7 +699,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://bottarga.london/"
+    "websiteUrl": "https://bottarga.london/",
+    "note": "Flickering candles, Greek-inspired sharing plates and the buzz of an open kitchen. Romantic without being quiet, and a particularly good excuse to dress up."
   },
   {
     "id": "the-port-house",
@@ -673,7 +715,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.theporthouse.co.uk/"
+    "websiteUrl": "https://www.theporthouse.co.uk/",
+    "note": "A dark, candlelit hideaway on the Strand. Order a few tapas, share a bottle of Spanish wine and forget you're in the middle of the West End."
   },
   {
     "id": "dalloway-terrace",
@@ -690,7 +733,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://dallowayterrace.com/"
+    "websiteUrl": "https://dallowayterrace.com/",
+    "note": "A little escape into an English garden, with seasonal floral installations and twinkling lights in winter. Particularly lovely for a romantic evening during the colder months."
   },
   {
     "id": "bambi",
@@ -705,7 +749,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://bambi.bar/"
+    "websiteUrl": "https://bambi.bar/",
+    "note": "Natural wine, Mediterranean-inspired plates and a wall of records. For the kind of date that starts with dinner and ends on the dance floor."
   },
   {
     "id": "nina",
@@ -721,7 +766,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.nina.london/"
+    "websiteUrl": "https://www.nina.london/",
+    "note": "Italian glamour with a playful, maximalist twist, tucked into a Marylebone basement. One for when you want dinner to feel like an occasion in itself."
   },
   {
     "id": "kitty-fishers",
@@ -738,7 +784,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.kittyfishers.com/"
+    "websiteUrl": "https://www.kittyfishers.com/",
+    "note": "A tiny Mayfair hideaway with wine-red banquettes, dark wood and flickering candles. Head downstairs for a dinner that feels a little more intimate and indulgent."
   },
   {
     "id": "little-duck-the-picklery",
@@ -753,7 +800,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://littleduckpicklery.com/"
+    "websiteUrl": "https://littleduckpicklery.com/",
+    "note": "A cosy dining room centred around an open kitchen, where homemade pickles and ferments are part of the experience. Grab a seat at the counter and watch dinner come together."
   },
   {
     "id": "ciros",
@@ -768,7 +816,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://ciroslondon.co.uk/"
+    "websiteUrl": "https://ciroslondon.co.uk/",
+    "note": "A neighbourhood Italian wine bar in Islington with a menu that changes with the seasons. Somewhere for a spontaneous evening of good food, wine and conversation."
   },
   {
     "id": "french-society",
@@ -785,7 +834,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.frenchsociety.co.uk/"
+    "websiteUrl": "https://www.frenchsociety.co.uk/",
+    "note": "Crisp table linens, playful interiors and an open kitchen. A little Parisian-inspired escape for when you fancy French bistro romance without leaving London."
   },
   {
     "id": "maramia-cafe",
@@ -801,7 +851,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.maramia.com/"
+    "websiteUrl": "https://www.maramia.com/",
+    "note": "Colourful Palestinian furnishings, homemade mezze and recipes passed down through the family. The kind of warm, unpretentious place where sharing food feels especially natural."
   },
   {
     "id": "the-holy-tavern",
@@ -818,7 +869,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://theholytavern.co.uk/"
+    "websiteUrl": "https://theholytavern.co.uk/",
+    "note": "Old stone walls, candles and proper ale. Somewhere to spend an evening pretending you've gone back a few centuries."
   },
   {
     "id": "the-crown-tavern",
@@ -835,7 +887,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.squaremeal.co.uk/restaurants/the-crown-tavern_11496"
+    "websiteUrl": "https://www.squaremeal.co.uk/restaurants/the-crown-tavern_11496",
+    "note": "An old Clerkenwell pub with decorative mirrors, etched glass and traditional wooden panelling. A lovely alternative to a formal dinner date when all you really want is a cosy corner and a drink."
   },
   {
     "id": "the-mayflower",
@@ -852,7 +905,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.mayflowerpub.co.uk/"
+    "websiteUrl": "https://www.mayflowerpub.co.uk/",
+    "note": "A historic riverside pub tucked away along the cobbled streets of Rotherhithe. Candlelit dinner with a view of the Thames is a pretty hard combination to beat."
   },
   {
     "id": "muse-at-rsa-house",
@@ -867,7 +921,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://thersa.org/muse-bar"
+    "websiteUrl": "https://thersa.org/muse-bar",
+    "note": "A discreet entrance just off the Strand leads to an elegant little cocktail bar inside the Royal Society of Arts. An especially lovely spot for drinks before or after the theatre."
   },
   {
     "id": "humble-grape-bow-lane",
@@ -882,7 +937,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.humblegrape.co.uk/"
+    "websiteUrl": "https://www.humblegrape.co.uk/",
+    "note": "Wine beneath the ancient stone arches of an eleventh-century church crypt. With candles and bottles from independent winemakers, it's a wonderfully unexpected escape from the City above."
   },
   {
     "id": "diogenes-the-dog",
@@ -898,7 +954,8 @@
       "just-me"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.diogenesthedog.co.uk/"
+    "websiteUrl": "https://www.diogenesthedog.co.uk/",
+    "note": "A cosy, plant-filled wine bar tucked away in Elephant and Castle. Let the staff introduce you to a bottle from somewhere you'd never thought to drink wine from before."
   },
   {
     "id": "the-winemakers-club",
@@ -913,7 +970,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.thewinemakersclub.co.uk/"
+    "websiteUrl": "https://www.thewinemakersclub.co.uk/",
+    "note": "Hidden beneath the Victorian arches of Holborn Viaduct, this wine bar comes into its own after dark. Bare brick, candlelight and unusual wines make it feel like a secret worth sharing."
   },
   {
     "id": "the-dreamery",
@@ -928,7 +986,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://dreamery.london/"
+    "websiteUrl": "https://dreamery.london/",
+    "note": "Ice cream and natural wine beneath a hand-painted ceiling reflected in mirrored walls. A wonderfully whimsical alternative to the conventional drinks date."
   },
   {
     "id": "ducksoup",
@@ -943,7 +1002,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.ducksoupsoho.co.uk/"
+    "websiteUrl": "https://www.ducksoupsoho.co.uk/",
+    "note": "Blue curtains, little candlelit tables, handwritten menus and natural wines scribbled on chalkboards. Everything you could want from an understated Soho date spot."
   },
   {
     "id": "carlotta",
@@ -959,7 +1019,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.bigmammagroup.com/italian-restaurants/carlotta"
+    "websiteUrl": "https://www.bigmammagroup.com/italian-restaurants/carlotta",
+    "note": "Step behind the velvet curtain into a world of Italian-American glamour and extravagant interiors. A fun choice when subtle romance isn't quite what you're after."
   },
   {
     "id": "passione-vino",
@@ -974,7 +1035,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://passionevino.co.uk/"
+    "websiteUrl": "https://passionevino.co.uk/",
+    "note": "An eccentric little Italian wine bar where choosing a bottle is part of the adventure. Tell the staff what you like and let them surprise you."
   },
   {
     "id": "the-dover",
@@ -991,7 +1053,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://thedoverrestaurant.com/"
+    "websiteUrl": "https://thedoverrestaurant.com/",
+    "note": "A little bit of New York Italian glamour in Mayfair. Somewhere for martinis, pasta and an evening that feels effortlessly sophisticated."
   },
   {
     "id": "sune",
@@ -1007,7 +1070,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://sune.restaurant/"
+    "websiteUrl": "https://sune.restaurant/",
+    "note": "A canalside neighbourhood restaurant that glows with candlelight in the evening. Seasonal plates, good wine and a little buzz in the air without any unnecessary formality."
   },
   {
     "id": "cycene",
@@ -1023,7 +1087,8 @@
       "friends-night-out"
     ],
     "priceBand": "££££",
-    "websiteUrl": "https://www.instagram.com/cycene.bms/"
+    "websiteUrl": "https://www.instagram.com/cycene.bms/",
+    "note": "Hidden inside Shoreditch's Blue Mountain School, this tiny tasting-menu restaurant feels more like stepping into someone's beautifully designed private home. One to save for a special occasion."
   },
   {
     "id": "belvedere",
@@ -1040,7 +1105,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.belvedererestaurant.co.uk/"
+    "websiteUrl": "https://www.belvedererestaurant.co.uk/",
+    "note": "Italian dining inside a historic ballroom surrounded by the gardens of Holland Park. The setting alone makes dinner here feel like an escape from London."
   },
   {
     "id": "stem-and-stem",
@@ -1056,7 +1122,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://stemandstem.com/"
+    "websiteUrl": "https://stemandstem.com/",
+    "note": "A restaurant, wine bar and florist all tucked into a cobbled City street. You can even arrange for a bouquet to accompany your dinner date."
   },
   {
     "id": "bantof",
@@ -1071,7 +1138,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://bantof.com/"
+    "websiteUrl": "https://bantof.com/",
+    "note": "A little Soho hideaway for Mediterranean cooking and creative cocktails. Somewhere to retreat to when you want dinner to feel a little more special."
   },
   {
     "id": "doppo",
@@ -1088,7 +1156,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.opentable.co.uk/r/doppo-london"
+    "websiteUrl": "https://www.opentable.co.uk/r/doppo-london",
+    "note": "A cosy independent Italian in the heart of Soho with Tuscan-inspired cooking and an exceptional wine selection. A particularly good choice for a date with a fellow wine lover."
   },
   {
     "id": "lita",
@@ -1104,7 +1173,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://litamarylebone.com/"
+    "websiteUrl": "https://litamarylebone.com/",
+    "note": "Terracotta floors, exposed wooden beams and burnt-orange banquettes, with Mediterranean cooking centred around an open fire. Rustic warmth meets Marylebone sophistication."
   },
   {
     "id": "loscar",
@@ -1121,7 +1191,8 @@
       "family"
     ],
     "priceBand": "££££",
-    "websiteUrl": "https://www.loscarlondon.com/"
+    "websiteUrl": "https://www.loscarlondon.com/",
+    "note": "Mirrored ceilings, an illuminated onyx bar and unapologetically theatrical interiors. One for when you want an evening of old-fashioned decadence."
   },
   {
     "id": "vivat-bacchus-farringdon",
@@ -1136,7 +1207,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.vivatbacchus.co.uk/"
+    "websiteUrl": "https://www.vivatbacchus.co.uk/",
+    "note": "South African wines, steaks and an entire walk-in cheese room. If your idea of romance involves building the perfect cheeseboard together, this one's for you."
   },
   {
     "id": "booking-office-1869",
@@ -1152,7 +1224,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://stpancras.com/eat-drink/booking-office-1869"
+    "websiteUrl": "https://stpancras.com/eat-drink/booking-office-1869",
+    "note": "Towering palm trees, brass chandeliers and grand Victorian architecture inside the former St Pancras ticket office. Worth visiting for a cocktail even if you're not staying for dinner."
   },
   {
     "id": "perilla",
@@ -1168,7 +1241,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.perilladining.co.uk/"
+    "websiteUrl": "https://www.perilladining.co.uk/",
+    "note": "A softly glowing corner restaurant in Newington Green with stripped-back interiors and inventive cooking. The kind of place that makes you wish it was your local."
   },
   {
     "id": "jolene-newington-green",
@@ -1184,7 +1258,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/london/restaurant/jolene"
+    "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/london/restaurant/jolene",
+    "note": "A bakery by day that comes into its own after dark, with candlelit tables, understated interiors and a beautiful long bar. Effortlessly romantic without trying too hard."
   },
   {
     "id": "01-adana",
@@ -1200,7 +1275,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.quandoo.co.uk/place/01-adana-restaurant-106352"
+    "websiteUrl": "https://www.quandoo.co.uk/place/01-adana-restaurant-106352",
+    "note": "Traditional Turkish cooking centred around an open charcoal grill. Somewhere to order generously, share everything and enjoy a dinner without too much ceremony."
   },
   {
     "id": "one-club-row",
@@ -1215,7 +1291,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://oneclubrow.com/"
+    "websiteUrl": "https://oneclubrow.com/",
+    "note": "Tucked above a Shoreditch pub, this New York-inspired dining room brings a little downtown glamour to East London. Made for martinis and late dinners."
   },
   {
     "id": "tavern",
@@ -1230,7 +1307,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.opentable.co.uk/r/tavern-restaurant-london"
+    "websiteUrl": "https://www.opentable.co.uk/r/tavern-restaurant-london",
+    "note": "Gothic-inspired interiors, sheepskin-covered seats and flickering candles. A particularly lovely hideaway for anyone drawn to a darker, more dramatic kind of romance."
   },
   {
     "id": "galvin-la-chapelle",
@@ -1247,7 +1325,8 @@
       "family"
     ],
     "priceBand": "££££",
-    "websiteUrl": "https://galvinrestaurants.com/"
+    "websiteUrl": "https://galvinrestaurants.com/",
+    "note": "Soaring vaulted ceilings and extraordinary architecture inside a former chapel. One to bookmark for when an ordinary dinner reservation just won't do."
   },
   {
     "id": "campania-and-jones",
@@ -1263,7 +1342,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.campaniaandjones.com/"
+    "websiteUrl": "https://www.campaniaandjones.com/",
+    "note": "Dark wooden furniture, candlelight and homemade pasta tucked away near Columbia Road. A little taste of southern Italy with all the charm of an East London neighbourhood restaurant."
   },
   {
     "id": "my-neighbours-the-dumplings-clapton",
@@ -1278,7 +1358,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://myneighboursthedumplings.com/"
+    "websiteUrl": "https://myneighboursthedumplings.com/",
+    "note": "Colourful hanging lanterns, weathered walls and baskets of handmade dumplings. Head to the plant-filled Hanging Garden for a slightly more intimate setting."
   },
   {
     "id": "albers",
@@ -1293,7 +1374,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://albers.london/"
+    "websiteUrl": "https://albers.london/",
+    "note": "A friendly little bistro in De Beauvoir with a menu that follows the seasons. Particularly lovely for a dinner date with someone who appreciates vegetables as much as everything else on the menu."
   },
   {
     "id": "rogues",
@@ -1309,7 +1391,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://rogueslondon.uk/"
+    "websiteUrl": "https://rogueslondon.uk/",
+    "note": "Creative British small plates and natural wines on Hackney Road. One for when you fancy something a little unconventional rather than the classic dinner date."
   },
   {
     "id": "naughty-piglets",
@@ -1324,7 +1407,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.naughtypiglets.co.uk/"
+    "websiteUrl": "https://www.naughtypiglets.co.uk/",
+    "note": "An intimate Brixton neighbourhood restaurant with rotating guest chefs and natural wines. The changing menus mean no two visits have to be quite the same."
   },
   {
     "id": "gremio-de-brixton",
@@ -1339,7 +1423,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://gremiodebrixton.com/"
+    "websiteUrl": "https://gremiodebrixton.com/",
+    "note": "Spanish tapas inside an actual church crypt, with bare brick arches and flickering candles. A wonderfully unexpected setting for a date in the middle of Brixton."
   },
   {
     "id": "little-cellars",
@@ -1354,7 +1439,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.littlecellars.co.uk/"
+    "websiteUrl": "https://www.littlecellars.co.uk/",
+    "note": "A cosy Camberwell wine bar with Parisian-inspired small plates and plenty of interesting wines available by the glass. Ideal for a spontaneous midweek catch-up."
   },
   {
     "id": "peckham-bazaar",
@@ -1370,7 +1456,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.peckhambazaar.com/"
+    "websiteUrl": "https://www.peckhambazaar.com/",
+    "note": "A tucked-away neighbourhood restaurant celebrating the flavours of the Balkans and Eastern Mediterranean. One for the adventurous couple who always end up sharing their food anyway."
   },
   {
     "id": "levan",
@@ -1385,7 +1472,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.levanlondon.co.uk/"
+    "websiteUrl": "https://www.levanlondon.co.uk/",
+    "note": "Deep burgundy interiors, soft lighting, French-inspired cooking and a particularly good soundtrack. A lovely combination of Parisian bistro romance and Peckham cool."
   },
   {
     "id": "santo-remedio-borough",
@@ -1401,7 +1489,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/bermondsey/restaurant/santo-remedio"
+    "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/bermondsey/restaurant/santo-remedio",
+    "note": "Colourful Mexican interiors, smoky grilled dishes and fresh margaritas. One for a fun, lively date where sharing a few plates inevitably turns into ordering half the menu."
   },
   {
     "id": "arabica-borough-market",
@@ -1417,7 +1506,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.arabicalondon.com/"
+    "websiteUrl": "https://www.arabicalondon.com/",
+    "note": "Low lighting and exposed brick beneath a Victorian railway arch. Order a spread of Eastern Mediterranean mezze and settle in for the evening."
   },
   {
     "id": "auberge-waterloo",
@@ -1433,7 +1523,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.auberge-restaurant.co.uk/"
+    "websiteUrl": "https://www.auberge-restaurant.co.uk/",
+    "note": "A French-style brasserie housed in Waterloo East's former ticket office. A handy little retreat for dinner and wine before catching the train home."
   },
   {
     "id": "chez-lui",
@@ -1449,7 +1540,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://chezluibistrot.com/"
+    "websiteUrl": "https://chezluibistrot.com/",
+    "note": "Deep red curtains, Art Deco details and the sounds of 1920s jazz. The sort of French bistro that makes you want to put on something nice just for dinner."
   },
   {
     "id": "margaux",
@@ -1466,7 +1558,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://barmargaux.co.uk/"
+    "websiteUrl": "https://barmargaux.co.uk/",
+    "note": "Exposed brick, copper accents and warm lighting give this French restaurant a slightly industrial edge. A lovely alternative to the more traditional Kensington dining rooms."
   },
   {
     "id": "chenestons",
@@ -1483,7 +1576,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://milestonehotel.com/"
+    "websiteUrl": "https://milestonehotel.com/",
+    "note": "Rich mahogany furniture, wood-panelled walls and Victorian windows. One for those who appreciate the quiet elegance of an old-fashioned London hotel."
   },
   {
     "id": "the-abingdon",
@@ -1499,7 +1593,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.theabingdon.co.uk/"
+    "websiteUrl": "https://www.theabingdon.co.uk/",
+    "note": "Deep red booths, candlelit tables and Art Deco touches. Exactly the sort of neighbourhood restaurant you'd want to retreat to on a cold London evening."
   },
   {
     "id": "lush-and-hush",
@@ -1515,7 +1610,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://lushandhush.com/"
+    "websiteUrl": "https://lushandhush.com/",
+    "note": "Japanese Wagyu, seafood and indulgent sharing plates in a polished Notting Hill setting. One for when dinner itself is the celebration."
   },
   {
     "id": "josephine-bistro-chelsea",
@@ -1532,7 +1628,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://josephinebistro.com/"
+    "websiteUrl": "https://josephinebistro.com/",
+    "note": "White tablecloths, colourful French posters and hearty Lyonnais cooking. A little corner of France that feels refreshingly removed from London's restaurant trends."
   },
   {
     "id": "no-fifty-cheyne",
@@ -1549,7 +1646,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://fiftycheyne.com/"
+    "websiteUrl": "https://fiftycheyne.com/",
+    "note": "Contemporary British cooking in an elegant dining room on Chelsea's Cheyne Walk. Somewhere to linger over dinner and cocktails, particularly when the fireplace is going."
   },
   {
     "id": "the-ivy-chelsea-garden",
@@ -1566,7 +1664,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://ivycollection.com/restaurants-near-me/the-ivy-london/the-ivy-chelsea-garden/"
+    "websiteUrl": "https://ivycollection.com/restaurants-near-me/the-ivy-london/the-ivy-chelsea-garden/",
+    "note": "An orangery and a beautiful garden filled with roses and wisteria. One for the romantics who would rather be surrounded by flowers than dark velvet."
   },
   {
     "id": "maggie-joness",
@@ -1583,7 +1682,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://maggie-jones.co.uk/"
+    "websiteUrl": "https://maggie-jones.co.uk/",
+    "note": "Candles in old wine bottles, wicker baskets hanging from the ceiling and proper British comfort food. Like escaping to a delightfully cluttered country cottage without leaving Kensington."
   },
   {
     "id": "annies-chiswick",
@@ -1599,7 +1699,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.anniesrestaurant.co.uk/"
+    "websiteUrl": "https://www.anniesrestaurant.co.uk/",
+    "note": "Ornate mirrors, little cherubs, fairy lights and flickering candles. A wonderfully eccentric neighbourhood restaurant, especially lovely after a stroll along the Thames."
   },
   {
     "id": "tower-house",
@@ -1616,7 +1717,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://thisistowerhouse.com/"
+    "websiteUrl": "https://thisistowerhouse.com/",
+    "note": "Candlelit tables and Mediterranean cooking by Richmond Bridge. A lovely excuse to venture further out of central London for dinner."
   },
   {
     "id": "tillys",
@@ -1631,7 +1733,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.instagram.com/tillysw12/"
+    "websiteUrl": "https://www.instagram.com/tillysw12/",
+    "note": "Vintage furniture, softly glowing lamps and walls decorated with work by local artists. A little family-run wine bar tucked down a Shepherd's Bush side street."
   },
   {
     "id": "chets",
@@ -1646,7 +1749,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://thehoxton.com/london/shepherds-bush/chets-restaurant/"
+    "websiteUrl": "https://thehoxton.com/london/shepherds-bush/chets-restaurant/",
+    "note": "Retro American diner interiors, leather booths and punchy Thai flavours. A playful alternative to the traditional dinner date, especially if you're both into bold, spicy food."
   },
   {
     "id": "the-churchill-arms",
@@ -1662,7 +1766,8 @@
       "just-me"
     ],
     "priceBand": "£",
-    "websiteUrl": "https://www.churchillarmskensington.co.uk/"
+    "websiteUrl": "https://www.churchillarmskensington.co.uk/",
+    "note": "A flower-covered Kensington pub with an unexpectedly charming Thai restaurant at the back. Come for the quirky interiors, stay for a curry and a pint."
   },
   {
     "id": "evans-and-peel-detective-agency",
@@ -1677,7 +1782,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.evansandpeel.com/"
+    "websiteUrl": "https://www.evansandpeel.com/",
+    "note": "You'll need to get past a detective and a secret bookcase before reaching this dimly lit, Prohibition-inspired cocktail bar. A date with a little mystery built into it."
   },
   {
     "id": "ffionas",
@@ -1694,7 +1800,8 @@
       "family"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.ffionas.com/"
+    "websiteUrl": "https://www.ffionas.com/",
+    "note": "An independent Kensington institution serving proper British comfort food. Somewhere that feels personal and full of character, rather than another polished London restaurant."
   },
   {
     "id": "the-thomas-cubitt",
@@ -1712,7 +1819,8 @@
       "just-me"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.cubitthouse.co.uk/the-thomas-cubitt-belgravia/"
+    "websiteUrl": "https://www.cubitthouse.co.uk/the-thomas-cubitt-belgravia/",
+    "note": "Wood-panelled interiors, fireplaces and an elegant oak bar inside a handsome Belgravia townhouse. Best enjoyed downstairs by the fire with a glass of something nice."
   },
   {
     "id": "la-famiglia",
@@ -1729,7 +1837,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://lafamiglia.co.uk/"
+    "websiteUrl": "https://lafamiglia.co.uk/",
+    "note": "An old-school, family-run Italian tucked away off the King's Road. One for those who prefer timeless Italian hospitality to whatever restaurant happens to be trending."
   },
   {
     "id": "ruths",
@@ -1746,7 +1855,8 @@
       "just-me"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.instagram.com/ruths.london/"
+    "websiteUrl": "https://www.instagram.com/ruths.london/",
+    "note": "A candlelit neighbourhood bistro in Putney that keeps half its space for walk-ins. Perfect for those evenings when a spontaneous glass of wine turns into dinner."
   },
   {
     "id": "zephyr",
@@ -1762,7 +1872,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.zephyr.london/"
+    "websiteUrl": "https://www.zephyr.london/",
+    "note": "A little escape to Greece in the middle of Notting Hill. Contemporary Greek sharing plates and a setting that gets moodier as the evening unfolds."
   },
   {
     "id": "fellini",
@@ -1778,7 +1889,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.opentable.co.uk/r/the-fellini-london"
+    "websiteUrl": "https://www.opentable.co.uk/r/the-fellini-london",
+    "note": "Black-and-white photographs, a terrazzo bar and classic Italian cooking in a refined but relaxed Chelsea setting."
   },
   {
     "id": "mazi",
@@ -1794,7 +1906,8 @@
       "family"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://www.mazi.co.uk/"
+    "websiteUrl": "https://www.mazi.co.uk/",
+    "note": "Modern Greek cooking with sharing at its heart. The intimate, vine-covered back garden is particularly lovely for a summer evening with someone special."
   },
   {
     "id": "old-marys",
@@ -1809,7 +1922,8 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.themitrehydepark.com/"
+    "websiteUrl": "https://www.themitrehydepark.com/",
+    "note": "A tucked-away wine cellar beneath a pub near Hyde Park. Exposed brick, low lighting and little corners to lose yourself in conversation."
   },
   {
     "id": "strakers",
@@ -1824,7 +1938,8 @@
       "friends-night-out"
     ],
     "priceBand": "£££",
-    "websiteUrl": "https://strakers.london/"
+    "websiteUrl": "https://strakers.london/",
+    "note": "An intimate Notting Hill neighbourhood restaurant with good music, wood-fired cooking and much-loved flatbreads. Grab a seat at the kitchen counter for a date with a little more interaction."
   },
   {
     "id": "so-bar",
@@ -1839,6 +1954,7 @@
       "friends-night-out"
     ],
     "priceBand": "££",
-    "websiteUrl": "https://www.sobar-richmond.co.uk/"
+    "websiteUrl": "https://www.sobar-richmond.co.uk/",
+    "note": "Hidden down one of Richmond's historic lanes, this little candlelit cocktail bar is made for evenings spent lingering over drinks and conversation."
   }
 ]
