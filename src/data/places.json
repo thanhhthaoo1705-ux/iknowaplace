@@ -213,27 +213,6 @@
     "bookingLabel": "Visit website"
   },
   {
-    "id": "lyaness",
-    "name": "Lyaness",
-    "source": "insider",
-    "placeType": "cocktail-bar",
-    "cuisineGroup": "Bar",
-    "cuisineLabel": "Bar",
-    "zone": "South",
-    "alsoInZone": "Central",
-    "neighbourhood": "South Bank",
-    "shortDescription": "Plush blue interiors, a striking green bar and views across the Thames. Ideal for a slightly more glamorous evening over inventive cocktails.",
-    "occasions": [
-      "date-night",
-      "special-occasion",
-      "friends-night-out",
-      "just-me"
-    ],
-    "priceBand": "£££",
-    "websiteUrl": "https://www.lyaness.com/",
-    "bookingLabel": "Visit website"
-  },
-  {
     "id": "sorella",
     "name": "Sorella",
     "source": "insider",
@@ -905,25 +884,6 @@
     "bookingLabel": "Visit website"
   },
   {
-    "id": "maramia-cafe",
-    "name": "Maramia Cafe",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Greek & Middle Eastern",
-    "cuisineLabel": "Palestinian",
-    "zone": "West",
-    "neighbourhood": "Notting Hill",
-    "shortDescription": "Colourful Palestinian furnishings, homemade mezze and recipes passed down through the family. The kind of warm, unpretentious place where sharing food feels especially natural.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "family"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://www.maramia.com/",
-    "bookingLabel": "Visit website"
-  },
-  {
     "id": "the-holy-tavern",
     "name": "The Holy Tavern",
     "source": "insider",
@@ -1384,26 +1344,6 @@
     "bookingLabel": "Visit website"
   },
   {
-    "id": "01-adana",
-    "name": "01 Adana",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Greek & Middle Eastern",
-    "cuisineLabel": "Turkish",
-    "zone": "North",
-    "neighbourhood": "Newington Green",
-    "shortDescription": "Traditional Turkish cooking centred around an open charcoal grill. Somewhere to order generously, share everything and enjoy a dinner without too much ceremony.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "family"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://www.quandoo.co.uk/place/01-adana-restaurant-106352",
-    "bookingUrl": "https://www.quandoo.co.uk/place/01-adana-restaurant-106352",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
     "id": "one-club-row",
     "name": "One Club Row",
     "source": "insider",
@@ -1626,25 +1566,6 @@
     "bookingLabel": "Visit website"
   },
   {
-    "id": "santo-remedio-borough",
-    "name": "Santo Remedio Borough",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Latin American",
-    "cuisineLabel": "Mexican",
-    "zone": "South",
-    "neighbourhood": "Borough",
-    "shortDescription": "Colourful Mexican interiors, smoky grilled dishes and fresh margaritas. One for a fun, lively date where sharing a few plates inevitably turns into ordering half the menu.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "family"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/bermondsey/restaurant/santo-remedio",
-    "bookingLabel": "Visit website"
-  },
-  {
     "id": "arabica-borough-market",
     "name": "Arabica Borough Market",
     "source": "insider",
@@ -1662,26 +1583,6 @@
     "priceBand": "££",
     "websiteUrl": "https://www.arabicalondon.com/",
     "bookingLabel": "Visit website"
-  },
-  {
-    "id": "auberge-waterloo",
-    "name": "Auberge Waterloo",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "French",
-    "cuisineLabel": "French",
-    "zone": "South",
-    "alsoInZone": "Central",
-    "neighbourhood": "Waterloo",
-    "shortDescription": "A French-style brasserie housed in Waterloo East's former ticket office. A handy little retreat for dinner and wine before catching the train home.",
-    "occasions": [
-      "date-night",
-      "friends-night-out"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://www.auberge-restaurant.co.uk/",
-    "bookingUrl": "https://www.opentable.co.uk/auberge-bar-and-restaurant",
-    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "chez-lui",
@@ -2075,26 +1976,6 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.zephyr.london/",
     "bookingUrl": "https://www.opentable.co.uk/r/zephyr-london",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
-    "id": "fellini",
-    "name": "Fellini",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Italian & pizza",
-    "cuisineLabel": "Italian",
-    "zone": "West",
-    "neighbourhood": "Chelsea",
-    "shortDescription": "Black-and-white photographs, a terrazzo bar and classic Italian cooking in a refined but relaxed Chelsea setting.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "family"
-    ],
-    "priceBand": "£££",
-    "websiteUrl": "https://www.opentable.co.uk/r/the-fellini-london",
-    "bookingUrl": "https://www.opentable.co.uk/r/the-fellini-london",
     "bookingLabel": "Book a table on their site"
   },
   {
