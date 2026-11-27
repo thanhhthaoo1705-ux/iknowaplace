@@ -4,6 +4,8 @@
 //   npm run pipeline:qualify                  (shortlisted candidates)
 //   npm run pipeline:qualify -- --answer-key  (the owner's answer-key places, for stage 4)
 //   npm run pipeline:qualify -- --limit 3     (just the first few)
+//   npm run pipeline:qualify -- --run key-text (save answers under a named run, to compare runs)
+//   npm run pipeline:qualify -- --no-photos   (text only: don't show the AI the venue's photos)
 //
 // Needs GEMINI_API_KEY in .env. Answers are saved in pipeline/cache/assessments/, and places
 // already assessed are skipped, so a run can be stopped and restarted.
@@ -21,18 +23,27 @@ export type SavedAssessment = {
   name: string
   model: string
   assessedOn: string
+  photos: number
   assessment: Assessment
   tokens?: number
 }
 
-export const ASSESSMENT_DIR = resolve(CACHE_DIR, 'assessments')
-export const assessmentFile = (key: string) => resolve(ASSESSMENT_DIR, `${key.replace(/[^a-z0-9-]/gi, '_')}.json`)
+/** Each run keeps its answers in its own folder, e.g. pipeline/cache/assessments/key-text/. */
+export const assessmentDir = (run: string) => resolve(CACHE_DIR, 'assessments', run)
+export const assessmentFile = (run: string, key: string) =>
+  resolve(assessmentDir(run), `${key.replace(/[^a-z0-9-]/gi, '_')}.json`)
+
+/** Thrown when the free tier's daily allowance for the model is used up: no point retrying. */
+export class DailyLimitError extends Error {}
 
 type Target = { key: string; name: string; neighbourhood?: string; osmType?: string; osmCuisine?: string }
 
 const args = process.argv.slice(2)
 const limitArg = args.indexOf('--limit')
 const limit = limitArg >= 0 ? Number(args[limitArg + 1]) : Infinity
+const runArg = args.indexOf('--run')
+const run = runArg >= 0 ? args[runArg + 1] : args.includes('--answer-key') ? 'key' : 'candidates'
+const usePhotos = !args.includes('--no-photos')
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function targets(): Promise<Target[]> {
@@ -53,7 +64,7 @@ async function targets(): Promise<Target[]> {
 }
 
 /** Calls Gemini, waiting and retrying when the free tier is busy or rate-limited. */
-async function ask(ai: GoogleGenAI, instructions: string, message: string) {
+async function ask(ai: GoogleGenAI, instructions: string, message: string, photos: { mimeType: string; data: string }[]) {
   const waits = [0, 30_000, 60_000, 120_000]
   let last = ''
   for (const wait of waits) {
@@ -64,7 +75,7 @@ async function ask(ai: GoogleGenAI, instructions: string, message: string) {
     try {
       const response = await ai.models.generateContent({
         model: GEMINI_MODEL,
-        contents: message,
+        contents: [{ role: 'user', parts: [{ text: message }, ...photos.map((p) => ({ inlineData: p }))] }],
         config: {
           systemInstruction: instructions,
           responseMimeType: 'application/json',
@@ -74,6 +85,9 @@ async function ask(ai: GoogleGenAI, instructions: string, message: string) {
       return { json: JSON.parse(response.text ?? '{}') as unknown, tokens: response.usageMetadata?.totalTokenCount }
     } catch (error) {
       const status = (error as { status?: number }).status
+      if (status === 429 && /PerDay/i.test(String((error as Error).message))) {
+        throw new DailyLimitError(`The free tier's daily limit for ${GEMINI_MODEL} is used up. It resets at midnight Pacific time; run again then.`)
+      }
       last = status ? `HTTP ${status}` : error instanceof SyntaxError ? 'unreadable answer' : String(error)
       if (status && ![429, 500, 503].includes(status)) break // e.g. a bad key: retrying won't help
     }
@@ -86,14 +100,15 @@ async function main() {
   if (existsSync(envFile)) process.loadEnvFile(envFile)
   if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is missing from .env')
 
-  await mkdir(ASSESSMENT_DIR, { recursive: true })
+  await mkdir(assessmentDir(run), { recursive: true })
+  console.log(`Model ${GEMINI_MODEL} · saving answers in run "${run}"`)
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
   const instructions = buildInstructions(await readFile(PROMPT_FILE, 'utf8'))
   const list = (await targets()).slice(0, limit)
   const tally = { pass: 0, fail: 0, unsure: 0, noEvidence: 0, alreadyDone: 0, failed: 0 }
 
   for (const [i, target] of list.entries()) {
-    if (existsSync(assessmentFile(target.key))) {
+    if (existsSync(assessmentFile(run, target.key))) {
       tally.alreadyDone++
       continue
     }
@@ -110,21 +125,35 @@ async function main() {
 
     process.stdout.write(`[${i + 1}/${list.length}] ${target.name}… `)
     try {
-      const { json, tokens } = await ask(ai, instructions, buildMessage(target, evidence.pages, MAX_EVIDENCE_CHARS))
-      const assessment = checkAnswer(json, evidence.pages.map((p) => `${p.title}\n${p.text}`).join('\n'))
+      const photos = usePhotos
+        ? await Promise.all(
+            (evidence.photos ?? [])
+              .filter((p) => existsSync(p.file))
+              .map(async (p) => ({ mimeType: p.mimeType, data: (await readFile(p.file)).toString('base64') })),
+          )
+        : []
+      const message = buildMessage(target, evidence.pages, MAX_EVIDENCE_CHARS, photos.length)
+      const { json, tokens } = await ask(ai, instructions, message, photos)
+      const websiteText = evidence.pages.map((p) => `${p.title}\n${p.text}`).join('\n')
+      const assessment = checkAnswer(json, websiteText, photos.length)
       const saved: SavedAssessment = {
         key: target.key,
         name: target.name,
         model: GEMINI_MODEL,
         assessedOn: new Date().toISOString().slice(0, 10),
+        photos: photos.length,
         assessment,
         tokens,
       }
-      await writeFile(assessmentFile(target.key), JSON.stringify(saved, null, 2))
+      await writeFile(assessmentFile(run, target.key), JSON.stringify(saved, null, 2))
       tally[assessment.verdict]++
       const flags = assessment.warnings.length ? ` · ${assessment.warnings.length} warning(s)` : ''
       console.log(`${assessment.verdict} (${assessment.confidence.toFixed(2)})${flags}`)
     } catch (error) {
+      if (error instanceof DailyLimitError) {
+        console.log(`\n\n⚠ ${error.message}`)
+        break
+      }
       tally.failed++
       console.log(error instanceof Error ? error.message : String(error))
     }

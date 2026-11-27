@@ -24,9 +24,13 @@ Choose a verdict:
 - **"fail"**: the evidence clearly shows it doesn't fit: bright or canteen-like, a sports bar, a café, fast food, a chain feel, or a family restaurant with nothing intimate about it.
 - **"unsure"**: the evidence doesn't say enough either way. Websites often don't mention lighting; that's "unsure", not "pass". A person will look at it.
 
+**Photos.** Up to five photos from the venue's own website may be attached. Lighting and mood often show only in photos, so look at them carefully: candles on tables, lamps, a dim warm glow, a dark moody room, a fireplace, banquettes and close tables. Photos can count as evidence on their own, even if the text never says "candlelit". Be fair about what they show: a bright daytime shot, food close-ups or an empty room in daylight don't prove the evening is bright, and don't prove it's candlelit either. If the photos clearly show a candlelit or softly lit room, that supports "pass"; if they only show food or the outside, rely on the text.
+
 Give a **confidence** from 0 to 1 for your verdict (1 = the evidence states it plainly; 0.5 = a guess).
 
 **Evidence** must be short quotes copied exactly from the website text (up to 4), the words that led to your verdict. Never invent a quote.
+
+**Photo evidence** (up to 4): short notes on what you see, naming the photo, e.g. "photo 2: candles on every table, dark red banquettes". Only describe what is actually visible.
 
 ## 2. Tags (only if the verdict is "pass" or "unsure")
 
