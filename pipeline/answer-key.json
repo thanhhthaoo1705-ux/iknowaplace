@@ -193,7 +193,7 @@
   {
     "id": "lyaness",
     "name": "Lyaness",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "South Bank",
     "zone": "South",
     "alsoInZone": "Central",
@@ -840,7 +840,7 @@
   {
     "id": "maramia-cafe",
     "name": "Maramia Cafe",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Notting Hill",
     "zone": "West",
     "placeType": "restaurant",
@@ -1264,7 +1264,7 @@
   {
     "id": "01-adana",
     "name": "01 Adana",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Newington Green",
     "zone": "North",
     "placeType": "restaurant",
@@ -1478,7 +1478,7 @@
   {
     "id": "santo-remedio-borough",
     "name": "Santo Remedio Borough",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Borough",
     "zone": "South",
     "placeType": "restaurant",
@@ -1512,7 +1512,7 @@
   {
     "id": "auberge-waterloo",
     "name": "Auberge Waterloo",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Waterloo",
     "zone": "South",
     "alsoInZone": "Central",
@@ -1878,7 +1878,7 @@
   {
     "id": "fellini",
     "name": "Fellini",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Chelsea",
     "zone": "West",
     "placeType": "restaurant",
