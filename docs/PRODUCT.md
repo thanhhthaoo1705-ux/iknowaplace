@@ -196,6 +196,8 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 4. **Qualify:** an AI model decides whether the place meets the entry rule (low light + romantic or intimate), with a confidence score and the evidence it used. Places that fail are rejected and logged.
 5. **Tag** qualifying places into the locked vocabulary only (occasions, type, cuisine, price, neighbourhood), each with a confidence score and a one-line reason. It writes a short "why it's on the list" description that never states dishes, prices or hours.
 6. **Review:** high-confidence places are included automatically. Low-confidence places go to the owner for review, and a random sample is spot-checked.
+   - **Decided (27 Nov 2026): a review spreadsheet**, `pipeline/review.xlsx`, laid out like the Insider picks sheet. Each row has the name, website link, AI verdict, confidence, evidence and suggested tags, plus a "Your decision" dropdown (keep / reject / keep but fix tags). Tag cells use dropdowns limited to the locked vocabulary. Spot-check rows are marked. A script merges the decisions into `places.json`.
+   - The confidence cut-off for automatic inclusion is set after the answer-key test, based on where the model is right or wrong.
 7. **Publish** the reviewed `places.json` with the site.
 8. **Report:** write a run report to `pipeline/reports/` covering places found, qualified, auto-included, reviewed and rejected, agreement with the answer key, model used and run cost. The report is for the repo and portfolio only, never shown on the site.
 
