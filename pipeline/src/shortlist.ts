@@ -62,41 +62,59 @@ export function countSite(places: { zone: Zone; alsoInZone?: Zone; neighbourhood
   return { zones, neighbourhoods }
 }
 
-const TYPE_BONUS: Record<OsmAmenity, number> = { restaurant: 0, bar: 0.5, pub: 0.5 }
-
 /**
  * How useful a candidate would be, from 0 upwards:
  * - thin zones score higher (the busiest zone scores 0)
- * - bars and pubs get a bonus (the site is mostly restaurants)
  * - neighbourhoods with 1–2 places get a bonus (one more could give them their own chip)
+ * The mix of restaurants, bars and pubs is handled by the shortlist's quotas, not the score.
  */
 export function gapScore(c: Candidate, counts: SiteCounts): number {
   const busiest = Math.max(...Object.values(counts.zones), 1)
   const zoneGap = 1 - Math.min(counts.zones[c.zone], counts.zones[c.alsoInZone ?? c.zone]) / busiest
   const inNeighbourhood = counts.neighbourhoods.get(c.neighbourhood) ?? 0
   const chipBonus = inNeighbourhood >= 1 && inNeighbourhood <= 2 ? 0.3 : 0
-  return Math.round((zoneGap + TYPE_BONUS[c.amenity] + chipBonus) * 100) / 100
+  return Math.round((zoneGap + chipBonus) * 100) / 100
 }
 
-/** The best-scoring candidates, at most maxPerNeighbourhood from any one neighbourhood. */
-export function shortlist(
-  candidates: Candidate[],
-  counts: SiteCounts,
-  size: number,
-  maxPerNeighbourhood: number,
-): ScoredCandidate[] {
+export type ShortlistRules = {
+  size: number
+  /** Share of the shortlist for each kind of place, e.g. half restaurants. */
+  typeShares: Record<OsmAmenity, number>
+  /** Most of the shortlist any one zone may take (0–1). */
+  maxZoneShare: number
+  maxPerNeighbourhood: number
+}
+
+/**
+ * The best-scoring candidates, filling each type's share first, then any spare places,
+ * without letting one zone or neighbourhood take over.
+ */
+export function shortlist(candidates: Candidate[], counts: SiteCounts, rules: ShortlistRules): ScoredCandidate[] {
   const scored = candidates
     .map((c) => ({ ...c, gapScore: gapScore(c, counts) }))
     .sort((a, b) => b.gapScore - a.gapScore || a.name.localeCompare(b.name, 'en-GB') || a.osmId.localeCompare(b.osmId))
 
+  const maxPerZone = Math.max(1, Math.floor(rules.size * rules.maxZoneShare))
+  const typeTarget = (t: OsmAmenity) => Math.round(rules.size * rules.typeShares[t])
+  const perZone = new Map<string, number>()
   const perNeighbourhood = new Map<string, number>()
+  const perType = new Map<string, number>()
   const picked: ScoredCandidate[] = []
-  for (const c of scored) {
-    if (picked.length >= size) break
-    const n = perNeighbourhood.get(c.neighbourhood) ?? 0
-    if (n >= maxPerNeighbourhood) continue
-    perNeighbourhood.set(c.neighbourhood, n + 1)
+  const chosen = new Set<string>()
+
+  const tryPick = (c: ScoredCandidate, respectTypeShare: boolean) => {
+    if (picked.length >= rules.size || chosen.has(c.osmId)) return
+    if (respectTypeShare && (perType.get(c.amenity) ?? 0) >= typeTarget(c.amenity)) return
+    if ((perZone.get(c.zone) ?? 0) >= maxPerZone) return
+    if ((perNeighbourhood.get(c.neighbourhood) ?? 0) >= rules.maxPerNeighbourhood) return
     picked.push(c)
+    chosen.add(c.osmId)
+    perZone.set(c.zone, (perZone.get(c.zone) ?? 0) + 1)
+    perNeighbourhood.set(c.neighbourhood, (perNeighbourhood.get(c.neighbourhood) ?? 0) + 1)
+    perType.set(c.amenity, (perType.get(c.amenity) ?? 0) + 1)
   }
+
+  for (const c of scored) tryPick(c, true) // each type's share first
+  for (const c of scored) tryPick(c, false) // then fill any gaps
   return picked
 }
