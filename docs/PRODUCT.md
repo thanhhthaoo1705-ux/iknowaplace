@@ -208,8 +208,11 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 
 **Choosing the AI model:**
 - The answer key is the Insider picks sheet: the "yes" rows test qualifying and tagging, and the "no" rows test rejecting.
-- Run the answer-key test with a free local open-source model (e.g. via Ollama) and Claude Haiku.
-- Use the cheapest model that is accurate enough. Move to a more capable model only if neither passes.
+- **Decided (27 Nov 2026):** run the answer-key test with the **Google Gemini API free tier** and **Claude Haiku 5.5**. Both work in GitHub Actions for the v1.1 scheduled runs. (A local Ollama model was considered and dropped: it can't run well on GitHub's servers. GitHub Models was dropped because its free tier appears to be shutting down.)
+- **Prefer Gemini free whenever it passes**, so the pipeline costs £0. Claude Haiku is the tested backup, used only if Gemini fails the test or its free tier changes.
+- The model is a single setting in the pipeline, so switching is a one-line change.
+- Gemini's free tier may use submitted text to improve Google's products; the pipeline only sends public venue-website text, and the README says so.
+- Move to a more capable model only if neither passes.
 - The answer-key results are written up in `docs/` as the accuracy report.
 
 **Scheduled runs (v1.1):** a monthly GitHub Actions job runs the pipeline and opens a pull request ("12 new places found, 3 need review") with the run report. The owner approves it and the site updates. The AI spend per run has a hard cap.
@@ -269,7 +272,7 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 | OpenStreetMap data | £0 | Credit required |
 | Google Place ID lookups | £0 | ID-only search is free with no cap |
 | Google photos and hours | £0 expected | About 1,000 free photo requests a month, then about $7 per 1,000. One lazy photo per card, a hard daily limit and a fallback image. A card must be on file. |
-| AI for pipeline runs | £0–10 per run | A free local model if it passes the answer-key test; otherwise Claude Haiku (pennies per run) or a more capable model (a few pounds per run). Claude credits are prepaid, so a small top-up caps spend. |
+| AI for pipeline runs | £0–1 per run | Gemini API free tier (£0) if it passes the answer-key test; otherwise Claude Haiku 5.5 (about 50p–£1 per run of ~500 places, half with batch mode). Claude credits are prepaid, so a small top-up caps spend. |
 | Custom domain (optional) | £10–15/year | |
 
 **Realistic total: £0–25 for the whole project.**

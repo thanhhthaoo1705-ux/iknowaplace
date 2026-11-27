@@ -26,7 +26,7 @@ Last updated: 26 Nov 2026. Read this first when picking the project up again, th
 | Dropped tags | Vibe picker, image grid, keyword dictionary, 👍/👎, Light, Aesthetic, **Mood** and **Seating**. |
 | Button labels | "Book a table on their site" only when a booking link exists; otherwise "Visit website". Never "Book now". |
 | Live data | Google photos, hours and rating loaded live by Place ID, in our own design, with attribution, a daily cap and a candle-glow fallback image. Only Place IDs are stored. |
-| Pipeline | OpenStreetMap discovery → Google Place ID → polite website reading → AI **qualify** (entry rule plus evidence) → AI **tag** → review low-confidence places → `places.json` + run report. Cheapest model that passes the answer-key test (local Ollama model vs Claude Haiku). |
+| Pipeline | OpenStreetMap discovery → Google Place ID → polite website reading → AI **qualify** (entry rule plus evidence) → AI **tag** → review low-confidence places → `places.json` + run report. Answer-key test: Gemini free tier vs Claude Haiku 5.5; prefer Gemini free if it passes. |
 | Existing places | **Enrich only:** Place ID plus missing booking links, **added automatically**. The owner's tags are never changed. |
 | Closures | Places Google marks permanently closed **disappear from the site automatically**; the run report lists them. |
 | Scheduled runs (v1.1) | A monthly GitHub Actions run opens a pull request for the owner to approve. |
