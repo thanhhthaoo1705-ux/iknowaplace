@@ -1,0 +1,122 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer } from './assess.ts'
+import { PROMPT_FILE } from './config.ts'
+
+const SITE = 'Candle Room. An intimate, candlelit wine bar in Soho. Small plates and natural wine. Walk-ins welcome at the bar.'
+
+const goodAnswer = {
+  verdict: 'pass',
+  confidence: 0.9,
+  evidence: ['An intimate, candlelit wine bar'],
+  placeType: { value: 'wine-bar', confidence: 0.9, reason: 'Says wine bar.' },
+  cuisineGroup: { value: 'Bar', confidence: 0.9, reason: 'Bars use Bar.' },
+  cuisineLabel: 'Wine bar plates',
+  priceBand: { value: '££', confidence: 0.6, reason: 'Small plates.' },
+  occasions: { values: ['date-night', 'just-me', 'friends-night-out'], confidence: 0.8, reason: 'Walk-ins at the bar.' },
+  shortDescription: 'A tiny candlelit room for a glass of something natural with someone you like.',
+}
+
+describe('buildInstructions', () => {
+  const instructions = buildInstructions(readFileSync(PROMPT_FILE, 'utf8'))
+
+  it('fills in the locked vocabulary and drops the editing notes', () => {
+    expect(instructions).toContain('"wine-bar"')
+    expect(instructions).toContain('"Small plates & snacks"')
+    expect(instructions).toContain('"just-me"')
+    expect(instructions).not.toContain('{{')
+    expect(instructions).not.toContain('Edit freely')
+  })
+})
+
+describe('buildMessage', () => {
+  it("includes the place's facts and website text, but never the owner's tags", () => {
+    const message = buildMessage(
+      { name: 'Candle Room', neighbourhood: 'Soho', osmType: 'bar', osmCuisine: 'wine' },
+      [{ url: 'https://candle.example', title: 'Candle Room', text: SITE }],
+      15_000,
+    )
+    expect(message).toContain('Name: Candle Room')
+    expect(message).toContain('Area: Soho, London')
+    expect(message).toContain('candlelit wine bar')
+    expect(message).not.toMatch(/occasion|price band/i)
+  })
+
+  it('stops adding website text at the limit', () => {
+    const pages = [1, 2, 3].map((n) => ({ url: `https://x.example/${n}`, title: `P${n}`, text: 'a'.repeat(100) }))
+    const message = buildMessage({ name: 'X' }, pages, 150)
+    expect(message).toContain('/1')
+    expect(message).toContain('/2')
+    expect(message).not.toContain('/3')
+  })
+})
+
+describe('ANSWER_SCHEMA', () => {
+  it('only allows locked values', () => {
+    const props = ANSWER_SCHEMA.properties
+    expect(props.placeType.properties.value.enum).toEqual(['restaurant', 'wine-bar', 'cocktail-bar', 'pub'])
+    expect(props.occasions.properties.values.items.enum).toHaveLength(5)
+  })
+})
+
+describe('checkAnswer', () => {
+  it('accepts a good answer, keeping occasions in the locked order', () => {
+    const a = checkAnswer(goodAnswer, SITE)
+    expect(a.warnings).toEqual([])
+    expect(a).toMatchObject({ verdict: 'pass', confidence: 0.9, placeType: { value: 'wine-bar' }, priceBand: { value: '££' } })
+    expect(a.occasions?.values).toEqual(['date-night', 'friends-night-out', 'just-me'])
+  })
+
+  it('drops quotes that are not really on the website', () => {
+    const a = checkAnswer({ ...goodAnswer, evidence: ['An intimate, candlelit wine bar', 'Romantic rooftop views'] }, SITE)
+    expect(a.evidence).toEqual(['An intimate, candlelit wine bar'])
+    expect(a.warnings[0]).toContain("weren't found")
+    expect(a.confidence).toBeLessThanOrEqual(0.6)
+  })
+
+  it('matches quotes despite curly quotes, case and spacing', () => {
+    const site = 'We’re   a  CANDLELIT room.'
+    expect(checkAnswer({ ...goodAnswer, evidence: ["we're a candlelit room"] }, site).evidence).toHaveLength(1)
+  })
+
+  it('turns a "pass" with no real evidence into "unsure"', () => {
+    const a = checkAnswer({ ...goodAnswer, evidence: ['Made-up quote'] }, SITE)
+    expect(a.verdict).toBe('unsure')
+    expect(a.confidence).toBeLessThanOrEqual(0.4)
+  })
+
+  it('drops values outside the locked vocabulary', () => {
+    const a = checkAnswer({ ...goodAnswer, placeType: { value: 'Wine Bar', confidence: 1, reason: '' }, occasions: { values: ['date-night', 'brunch'], confidence: 1, reason: '' } }, SITE)
+    expect(a.placeType).toBeUndefined()
+    expect(a.occasions?.values).toEqual(['date-night'])
+    expect(a.warnings.join(' ')).toMatch(/Place type "Wine Bar"/)
+    expect(a.warnings.join(' ')).toMatch(/brunch/)
+  })
+
+  it('corrects bars to the cuisine "Bar"', () => {
+    const a = checkAnswer({ ...goodAnswer, cuisineGroup: { value: 'Italian & pizza', confidence: 0.8, reason: '' } }, SITE)
+    expect(a.cuisineGroup?.value).toBe('Bar')
+  })
+
+  it('flags descriptions with prices, hours, dietary claims, availability or hype', () => {
+    const flagged = (shortDescription: string) => checkAnswer({ ...goodAnswer, shortDescription }, SITE).warnings
+    expect(flagged('Dinner for about £40 a head.')[0]).toContain('price')
+    expect(flagged('Open until 11pm most nights.')[0]).toContain('opening hours')
+    expect(flagged('Lots of vegan dishes.')[0]).toContain('dietary')
+    expect(flagged('Book now for Friday.')[0]).toContain('availability')
+    expect(flagged('A hidden gem in Soho.')[0]).toContain('hype')
+  })
+
+  it('handles nonsense safely', () => {
+    const a = checkAnswer('not an object', SITE)
+    expect(a.verdict).toBe('unsure')
+    expect(a.confidence).toBe(0)
+    expect(checkAnswer({ verdict: 'maybe', confidence: 7, evidence: [] }, SITE).confidence).toBeLessThanOrEqual(0.6)
+  })
+
+  it('keeps no tags for a "fail", only the reason', () => {
+    const a = checkAnswer({ ...goodAnswer, verdict: 'fail', evidence: [], shortDescription: 'Bright and canteen-like.' }, SITE)
+    expect(a.placeType).toBeUndefined()
+    expect(a.shortDescription).toBe('Bright and canteen-like.')
+  })
+})
