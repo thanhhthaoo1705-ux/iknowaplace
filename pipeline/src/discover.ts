@@ -12,6 +12,7 @@ import { resolve } from 'node:path'
 import type { Place } from '../../src/data/types.ts'
 import { slug } from '../../src/listing/url.ts'
 import {
+  AI_PLACES_FILE,
   ANSWER_KEY_FILE,
   CACHE_DIR,
   MAX_NEIGHBOURHOOD_DISTANCE_KM,
@@ -40,7 +41,11 @@ async function cached(name: string, query: string): Promise<OsmElement[]> {
 
 async function main() {
   await mkdir(OSM_DIR, { recursive: true })
-  const places: Place[] = JSON.parse(await readFile(PLACES_FILE, 'utf8'))
+  // Every place already on the site, Insider picks and AI-recommended, so neither is found again.
+  const places: Place[] = [
+    ...JSON.parse(await readFile(PLACES_FILE, 'utf8')),
+    ...(existsSync(AI_PLACES_FILE) ? JSON.parse(await readFile(AI_PLACES_FILE, 'utf8')) : []),
+  ]
   const answerKey: KnownPlace[] = JSON.parse(await readFile(ANSWER_KEY_FILE, 'utf8'))
 
   console.log('Neighbourhood names…')

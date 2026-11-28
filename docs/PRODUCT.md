@@ -189,7 +189,7 @@ Fields:
 5. The site's logic is deterministic and transparent. AI is used only in the offline pipeline, and is disclosed through the AI-recommended label and footer line.
 
 ## Data pipeline (offline)
-A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` for the site and a run report for the repo. It is not part of the website.
+A script run locally in v1, and on a schedule in v1.1. It outputs `ai-places.json` for the site and a run report for the repo. It is not part of the website.
 
 1. **Discover** London restaurants, bars and pubs from OpenStreetMap (open data, credited). Google Places search is used only if coverage is too thin.
    - **Shortlist (decided 27 Nov 2026):** about 300 candidates, roughly half restaurants and a quarter each bars and pubs, at most about 35% from any one zone and 8 from any one neighbourhood, favouring thin zones and neighbourhoods one or two places short of their own chip.
@@ -199,11 +199,11 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `places.json` 
 4. **Qualify:** an AI model decides whether the place meets the entry rule (low light + romantic or intimate), with a confidence score and the evidence it used. Places that fail are rejected and logged.
 5. **Tag** qualifying places into the locked vocabulary only (occasions, type, cuisine, price, neighbourhood), each with a confidence score and a one-line reason. It writes a short "why it's on the list" description that never states dishes, prices or hours.
 6. **Review:** high-confidence places are included automatically. Low-confidence places go to the owner for review, and a random sample is spot-checked.
-   - **Decided (27 Nov 2026): a review spreadsheet**, `pipeline/review.xlsx`, laid out like the Insider picks sheet. Each row has the name, website link, AI verdict, confidence, evidence and suggested tags, plus a "Your decision" dropdown (keep / reject / keep but fix tags). Tag cells use dropdowns limited to the locked vocabulary. Spot-check rows are marked. A script merges the decisions into `places.json`.
+   - **Decided (27 Nov 2026): a review spreadsheet**, `pipeline/review.xlsx`, laid out like the Insider picks sheet. Each row has the name, website link, AI verdict, confidence, evidence and suggested tags, plus a "Your decision" dropdown (keep / reject / keep but fix tags). Tag cells use dropdowns limited to the locked vocabulary. Spot-check rows are marked. A script merges the decisions into `src/data/ai-places.json` (`npm run pipeline:merge`; `-- --dry-run` only checks the sheet). AI places live in their own file so that re-running the Insider picks converter never wipes them; the site loads both files. Built 28 Nov 2026: `npm run pipeline:review` makes the sheet (every pass, every unsure at 0.6+, and 5 random spot checks from the left-out places) and the run report in `pipeline/reports/`. The merge reuses the Insider picks converter, so both sheets get exactly the same checks. The venue's own booking pages go in a separate "Suggested booking page" column for the owner to confirm; only "Booking link" is used on the site.
    - The confidence cut-off for automatic inclusion is set after the answer-key test, based on where the model is right or wrong.
    - **Decided (28 Nov 2026): no automatic inclusion for the first run.** The answer-key test let no "doesn't pass" place through, but place type was right only 89% of the time, below the 90% bar. So every AI "pass" goes to the review spreadsheet, along with "unsure" places at confidence 0.6 or above. Lower-confidence "unsure" places and every "fail" are left out and listed in the run report. The cut-off is reconsidered after the first review.
    - Tightened after the test: "special occasion" must be a clear step up from a date night (the AI had over-tagged it), and "just me" is kept only when the website text itself mentions walk-ins, solo diners or bar/counter seats. A code check enforces the "just me" rule.
-7. **Publish** the reviewed `places.json` with the site.
+7. **Publish** the reviewed `ai-places.json` with the site.
 8. **Report:** write a run report to `pipeline/reports/` covering places found, qualified, auto-included, reviewed and rejected, agreement with the answer key, model used and run cost. The report is for the repo and portfolio only, never shown on the site.
 
 **Existing places (Insider picks) take an "enrich only" path:**

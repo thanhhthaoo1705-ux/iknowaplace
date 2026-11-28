@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 export const ROOT = resolve(import.meta.dirname, '../..')
 export const CACHE_DIR = resolve(ROOT, 'pipeline/cache')
 export const PLACES_FILE = resolve(ROOT, 'src/data/places.json')
+export const AI_PLACES_FILE = resolve(ROOT, 'src/data/ai-places.json')
 export const ANSWER_KEY_FILE = resolve(ROOT, 'pipeline/answer-key.json')
 
 /** Sent with every request so site owners can see what's visiting. No personal details. */
