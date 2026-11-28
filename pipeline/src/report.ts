@@ -81,7 +81,7 @@ ${occRows.join('\n')}
 
 ${compare.length > 1 ? `## Text only vs text + photos
 
-The same model ran twice: once reading only the website text, once also seeing up to five photos from the venue's own website.
+The same model ran twice: once reading only the website text, once also seeing up to five photos from the venue's own website. The text-only run used the first version of the instructions; the photos run uses the version tightened after it (stricter "special occasion" and "just me").
 
 ${comparisonTable(compare)}
 
