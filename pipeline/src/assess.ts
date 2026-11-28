@@ -138,6 +138,9 @@ const BANNED = [
   { pattern: /\b(nestled|hidden gem|culinary journey|unforgettable|must[- ]visit)\b/i, why: 'uses a hype word' },
 ]
 
+/** Words on a website that confirm it suits someone on their own. */
+const SOLO_SIGNAL = /\bwalk[- ]?ins?\b|\bsolo\b|\bcounter\b|\bbar (seats?|seating|stools?)\b|\bseats? at the bar\b|\btable for one\b|\bdining alone\b|\bon your own\b/i
+
 function readTag<T extends string>(raw: unknown, allowed: readonly T[], name: string, warnings: string[]): Tag<T> | undefined {
   if (!raw || typeof raw !== 'object') return undefined
   const r = raw as Record<string, unknown>
@@ -156,6 +159,8 @@ function readTag<T extends string>(raw: unknown, allowed: readonly T[], name: st
  */
 export function checkAnswer(raw: unknown, websiteText: string, photoCount = 0): Assessment {
   const warnings: string[] = []
+  /** Tidy-ups worth telling the reviewer about that don't cast doubt on the verdict. */
+  const notes: string[] = []
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
 
   const verdictText = str(r.verdict)
@@ -192,6 +197,11 @@ export function checkAnswer(raw: unknown, websiteText: string, photoCount = 0): 
     const valid = OCCASIONS.filter((o) => values.includes(o))
     const invalid = values.filter((v) => !(OCCASIONS as readonly string[]).includes(v))
     if (invalid.length) warnings.push(`Occasion(s) ${invalid.join(', ')} aren't in the locked vocabulary, so were dropped.`)
+    // "Just me" must be confirmed (PRODUCT.md): the website itself has to mention it.
+    if (valid.includes('just-me') && !SOLO_SIGNAL.test(websiteText)) {
+      valid.splice(valid.indexOf('just-me'), 1)
+      notes.push('Dropped "just me": the website never mentions walk-ins, solo diners or bar/counter seats.')
+    }
     if (valid.length) assessment.occasions = { values: valid, confidence: clamp(occ.confidence), reason: str(occ.reason) }
     else if (verdict === 'pass') warnings.push('No valid occasions given.')
 
@@ -212,5 +222,6 @@ export function checkAnswer(raw: unknown, websiteText: string, photoCount = 0): 
 
   if (warnings.length) confidence = Math.min(confidence, 0.6)
   assessment.confidence = confidence
+  warnings.push(...notes)
   return assessment
 }
