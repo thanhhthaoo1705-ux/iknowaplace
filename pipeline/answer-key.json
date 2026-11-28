@@ -727,7 +727,7 @@
   {
     "id": "dalloway-terrace",
     "name": "Dalloway Terrace",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Bloomsbury",
     "zone": "Central",
     "placeType": "restaurant",
@@ -1670,7 +1670,7 @@
   {
     "id": "the-ivy-chelsea-garden",
     "name": "The Ivy Chelsea Garden",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Chelsea",
     "zone": "West",
     "placeType": "restaurant",
@@ -1773,7 +1773,7 @@
   {
     "id": "the-churchill-arms",
     "name": "The Churchill Arms",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Kensington",
     "zone": "West",
     "placeType": "pub",

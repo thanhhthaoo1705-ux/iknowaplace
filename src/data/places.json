@@ -754,27 +754,6 @@
     "bookingLabel": "Visit website"
   },
   {
-    "id": "dalloway-terrace",
-    "name": "Dalloway Terrace",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Modern & global",
-    "cuisineLabel": "Modern European",
-    "zone": "Central",
-    "neighbourhood": "Bloomsbury",
-    "shortDescription": "A little escape into an English garden, with seasonal floral installations and twinkling lights in winter. Particularly lovely for a romantic evening during the colder months.",
-    "occasions": [
-      "date-night",
-      "special-occasion",
-      "friends-night-out",
-      "family"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://dallowayterrace.com/",
-    "bookingUrl": "https://www.opentable.co.uk/r/dalloway-terrace-london",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
     "id": "bambi",
     "name": "Bambi",
     "source": "insider",
@@ -1742,26 +1721,6 @@
     "bookingLabel": "Visit website"
   },
   {
-    "id": "the-ivy-chelsea-garden",
-    "name": "The Ivy Chelsea Garden",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "British & Irish",
-    "cuisineLabel": "British brasserie",
-    "zone": "West",
-    "neighbourhood": "Chelsea",
-    "shortDescription": "An orangery and a beautiful garden filled with roses and wisteria. One for the romantics who would rather be surrounded by flowers than dark velvet.",
-    "occasions": [
-      "date-night",
-      "special-occasion",
-      "friends-night-out",
-      "family"
-    ],
-    "priceBand": "£££",
-    "websiteUrl": "https://ivycollection.com/restaurants-near-me/the-ivy-london/the-ivy-chelsea-garden/",
-    "bookingLabel": "Visit website"
-  },
-  {
     "id": "maggie-joness",
     "name": "Maggie Jones's",
     "source": "insider",
@@ -1855,26 +1814,6 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://thehoxton.com/london/shepherds-bush/chets-restaurant/",
-    "bookingLabel": "Visit website"
-  },
-  {
-    "id": "the-churchill-arms",
-    "name": "The Churchill Arms",
-    "source": "insider",
-    "placeType": "pub",
-    "cuisineGroup": "Southeast Asian",
-    "cuisineLabel": "Thai (pub)",
-    "zone": "West",
-    "neighbourhood": "Kensington",
-    "shortDescription": "A flower-covered Kensington pub with an unexpectedly charming Thai restaurant at the back. Come for the quirky interiors, stay for a curry and a pint.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "family",
-      "just-me"
-    ],
-    "priceBand": "£",
-    "websiteUrl": "https://www.churchillarmskensington.co.uk/",
     "bookingLabel": "Visit website"
   },
   {
