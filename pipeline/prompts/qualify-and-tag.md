@@ -48,10 +48,10 @@ Use **only** the values listed. Never invent a new one.
 
 **Occasions** ({{OCCASIONS}}): list every one that fits, at least one.
 - date-night: somewhere you'd take a date, first or fiftieth. Most places that pass. Not standing-room-only or rowdy places.
-- special-occasion: you'd pick it for an anniversary or birthday: a memorable, special atmosphere, **and** it takes bookings. Any price.
+- special-occasion: a clear step up from a usual date night: somewhere you'd choose for an anniversary or a milestone birthday, **and** it takes bookings. Any price, but the evening must feel marked: a room people talk about (historic, grand, theatrical or exceptionally romantic), or the website itself speaks of celebrations, anniversaries or special evenings. Being intimate, cosy or good for dates is **not** enough on its own. Most wine bars, cocktail bars, pubs and casual neighbourhood spots don't get this tag. When in doubt, leave it out.
 - friends-night-out: two or more friends, a catch-up or a group night. Almost any place that suits a date night.
 - family: dinner with family, from two people (a parent and a grown-up son or daughter) to a bigger group: somewhere you can talk, and it takes bookings. Not very loud, late-night or bar-only places.
-- just-me: **only** if the website says it welcomes walk-ins or solo diners, or has bar or counter seating for one. If it doesn't say, leave it out.
+- just-me: **only** if the website text says it welcomes walk-ins or solo diners, or has bar or counter seating. A cosy atmosphere or "a quiet moment" isn't enough. If the text doesn't say, leave it out.
 
 ## 3. "Why it's on the list"
 

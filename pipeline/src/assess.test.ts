@@ -109,6 +109,15 @@ describe('checkAnswer', () => {
     expect(a.warnings.join(' ')).toMatch(/brunch/)
   })
 
+  it('keeps "just me" only when the website confirms it, without lowering confidence', () => {
+    const quiet = 'An intimate, candlelit wine bar in Soho. Small plates and natural wine.'
+    const a = checkAnswer(goodAnswer, quiet)
+    expect(a.occasions?.values).toEqual(['date-night', 'friends-night-out'])
+    expect(a.warnings[0]).toContain('Dropped "just me"')
+    expect(a.confidence).toBe(0.9)
+    expect(checkAnswer(goodAnswer, `${quiet} Grab a seat at the counter.`).occasions?.values).toContain('just-me')
+  })
+
   it('corrects bars to the cuisine "Bar"', () => {
     const a = checkAnswer({ ...goodAnswer, cuisineGroup: { value: 'Italian & pizza', confidence: 0.8, reason: '' } }, SITE)
     expect(a.cuisineGroup?.value).toBe('Bar')
