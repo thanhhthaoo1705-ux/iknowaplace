@@ -31,7 +31,16 @@ For this first run nothing went on the site automatically: the answer-key test (
 
 ## 3. The owner's review
 
-*Waiting for the owner to review `pipeline/review.xlsx` and run `npm run pipeline:merge`.*
+| Decision | Places |
+|---|---|
+| Kept as the AI tagged them | 24 |
+| Kept after fixing tags | 4 |
+| Rejected | 45 |
+| Not decided yet | 0 |
+
+**Added to the site: 28 AI-recommended places.**
+
+Spot checks: 5 of 5 decided. None of the places the AI left out were worth keeping.
 
 ## 4. Left out
 
