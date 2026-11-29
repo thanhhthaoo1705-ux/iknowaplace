@@ -56,7 +56,7 @@ Occasion and area can be changed from the results page without starting again.
   - "Hours & photos via Google" attribution
 - **Saved:** list of ♡'d places, remove with undo, and an empty state linking back to the start.
 - **Labels (locked 29 Nov 2026):** three cases, shown on cards and the detail page:
-  - **"Insider's pick"**: the owner's favourites (suggested 10–20, so the label stays special). Marked with the "Insider's pick?" yes/no column in `data/insider-picks.xlsx`, and in `pipeline/review.xlsx` for AI-found places; blank means no. On an AI-found place it **replaces** "AI-recommended": the owner has personally vouched for it.
+  - **"Insider's pick"**: the owner's favourites (37 at launch, chosen 29 Nov 2026; about 1 in 4 places). Marked with the "Insider's pick?" yes/no column in `data/insider-picks.xlsx`, and in `pipeline/review.xlsx` for AI-found places; blank means no. On an AI-found place it **replaces** "AI-recommended": the owner has personally vouched for it.
   - **"AI-recommended"**: other places found and tagged by the pipeline.
   - **no label**: every other hand-chosen place.
   - In the repo, "Insider picks" still names the sheet, the `insider` source and the answer key; only the on-site label is reserved for favourites.
