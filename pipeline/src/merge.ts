@@ -131,7 +131,11 @@ async function main() {
     console.log(`\n✓ Sheet is fine: ${places.length} places would be added (dry run, nothing written).`)
     return
   }
-  await writeFile(AI_PLACES_FILE, JSON.stringify(places, null, 2) + '\n')
+  // Re-merging (e.g. after marking a favourite) keeps each place's original "added on" date.
+  const previous: Place[] = existsSync(AI_PLACES_FILE) ? JSON.parse(await readFile(AI_PLACES_FILE, 'utf8')) : []
+  const addedOn = new Map(previous.map((p) => [p.id, p.addedOn]))
+  const merged = places.map((p) => ({ ...p, addedOn: addedOn.get(p.id) ?? p.addedOn }))
+  await writeFile(AI_PLACES_FILE, JSON.stringify(merged, null, 2) + '\n')
   if (existsSync(RUN_STATS_FILE)) {
     const stats: RunStats = JSON.parse(await readFile(RUN_STATS_FILE, 'utf8'))
     await writeFile(reportFile(stats.date), renderRunReport({ ...stats, outcome }))

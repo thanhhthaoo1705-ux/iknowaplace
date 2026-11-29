@@ -9,6 +9,7 @@ import {
   isFilterShown,
   listPlaces,
   looseningOptions,
+  mixFavourites,
   type Query,
 } from './listing.ts'
 
@@ -90,6 +91,39 @@ describe('listPlaces: sorting', () => {
       place({ id: 'insider-b', name: 'Bravo' }),
     ]
     expect(listPlaces(list, query()).map((p) => p.id)).toEqual(['insider-b', 'insider-z', 'ai-high', 'ai-low'])
+  })
+})
+
+describe('mixFavourites (pattern A: ★ ★ · · ★ · · ★)', () => {
+  const fav = (id: string) => place({ id, favourite: true })
+  const other = (id: string) => place({ id })
+  const ids = (list: Place[]) => list.map((p) => p.id)
+
+  it('puts two favourites first, then one in every three', () => {
+    const list = [fav('F1'), fav('F2'), fav('F3'), fav('F4'), other('o1'), other('o2'), other('o3'), other('o4'), other('o5')]
+    expect(ids(mixFavourites(list))).toEqual(['F1', 'F2', 'o1', 'o2', 'F3', 'o3', 'o4', 'F4', 'o5'])
+  })
+
+  it('adds the remaining favourites at the end when other places run out', () => {
+    expect(ids(mixFavourites([fav('F1'), fav('F2'), fav('F3'), fav('F4'), other('o1')]))).toEqual(['F1', 'F2', 'o1', 'F3', 'F4'])
+  })
+
+  it('leaves the order unchanged when there are no favourites, or only favourites', () => {
+    expect(ids(mixFavourites([other('o1'), other('o2')]))).toEqual(['o1', 'o2'])
+    expect(ids(mixFavourites([fav('F1'), fav('F2'), fav('F3')]))).toEqual(['F1', 'F2', 'F3'])
+  })
+
+  it('keeps each group in the usual order and mixes after filtering', () => {
+    const list = [
+      place({ id: 'ai-fav', name: 'Alpha', source: 'ai', aiConfidence: 0.9, favourite: true }),
+      place({ id: 'fav-z', name: 'Zulu', favourite: true }),
+      place({ id: 'fav-b', name: 'Bravo', favourite: true }),
+      place({ id: 'fav-pricey', name: 'Charlie', favourite: true, priceBand: '££££' }),
+      place({ id: 'ai', name: 'Delta', source: 'ai', aiConfidence: 0.8 }),
+      place({ id: 'plain', name: 'Echo' }),
+    ]
+    const result = listPlaces(list, query({ filters: { ...NO_FILTERS, maxPrice: '££' } }))
+    expect(result.map((p) => p.id)).toEqual(['fav-b', 'fav-z', 'plain', 'ai', 'ai-fav'])
   })
 })
 

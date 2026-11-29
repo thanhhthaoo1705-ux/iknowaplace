@@ -131,6 +131,16 @@ describe('mergeReview', () => {
     expect(outcome).toMatchObject({ kept: 1, keptWithFixes: 1, rejected: 1, undecided: 1 })
   })
 
+  it("marks a kept place as a favourite when \"Insider's pick?\" is yes", () => {
+    const sheet = toSheet([row('Loved Room', 'keep', { favourite: 'yes' }), row('Plain Room', 'keep')])
+    const { places, errors } = mergeReview(sheet, new Set(), '2026-11-28')
+    expect(errors).toEqual([])
+    expect(places.map((p) => [p.name, p.source, p.favourite])).toEqual([
+      ['Loved Room', 'ai', true],
+      ['Plain Room', 'ai', undefined],
+    ])
+  })
+
   it('writes nothing when a kept row breaks a rule, naming the Excel row', () => {
     const sheet = toSheet([row('Good', 'keep'), row('Bad Type', 'keep', { placeType: 'wine bar' })])
     const { places, errors } = mergeReview(sheet, new Set(), '2026-11-28')

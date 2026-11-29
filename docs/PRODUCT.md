@@ -56,8 +56,8 @@ Occasion and area can be changed from the results page without starting again.
   - "Hours & photos via Google" attribution
 - **Saved:** list of ♡'d places, remove with undo, and an empty state linking back to the start.
 - **Labels (locked 29 Nov 2026):** three cases, shown on cards and the detail page:
-  - **"Insider's pick"**: the owner's favourites (suggested 10–20, so the label stays special). Marked with the "Insider's pick?" yes/no column in `data/insider-picks.xlsx`; blank means no. Only hand-chosen places can be one.
-  - **"AI-recommended"**: places found and tagged by the pipeline.
+  - **"Insider's pick"**: the owner's favourites (suggested 10–20, so the label stays special). Marked with the "Insider's pick?" yes/no column in `data/insider-picks.xlsx`, and in `pipeline/review.xlsx` for AI-found places; blank means no. On an AI-found place it **replaces** "AI-recommended": the owner has personally vouched for it.
+  - **"AI-recommended"**: other places found and tagged by the pipeline.
   - **no label**: every other hand-chosen place.
   - In the repo, "Insider picks" still names the sheet, the `insider` source and the answer key; only the on-site label is reserved for favourites.
 - **Footer / About line:** "Every place is chosen by hand, apart from those marked AI-recommended, which are found and tagged with AI help and spot-checked. Insider's picks are my favourites." Plus OpenStreetMap and Google attribution.
@@ -178,7 +178,7 @@ Seafood is not a group; seafood places go under their cuisine.
 Fields:
 - id, name
 - source (`insider` / `ai`)
-- favourite (optional; `insider` places only; shows the "Insider's pick" label)
+- favourite (optional; shows the "Insider's pick" label, which wins over "AI-recommended")
 - placeType (restaurant / wine-bar / cocktail-bar / pub)
 - cuisineGroup (optional), cuisineLabel (optional)
 - zone, alsoInZone (optional; borderline places only), neighbourhood
@@ -200,7 +200,7 @@ Fields:
    - Each option shows a count (e.g. "££ · 4").
    - A filter with only one available option is hidden.
    - Because options with no places are never shown, filters alone can't produce an empty list.
-3. Sort Insider picks first, then AI-recommended places by confidence, then by name. The order is deterministic. (To be replaced by the favourites mixing pattern, not yet decided.)
+3. Sort hand-chosen places first, then AI-recommended places by confidence, then by name. Then **mix in the favourites, pattern A (locked 29 Nov 2026)**: two favourites first, then two other places and one favourite, repeated (★ ★ · · ★ · · ★ …). Favourites keep the same sort order among themselves; when either group runs out, the rest of the other follows. Filters apply first, so the pattern runs within the matches. The order is deterministic.
 4. If nothing matches, say which filter is limiting and offer one-tap loosening.
 5. The site's logic is deterministic and transparent. AI is used only in the offline pipeline, and is disclosed through the AI-recommended label and footer line.
 

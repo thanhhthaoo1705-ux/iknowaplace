@@ -78,7 +78,7 @@ export function placesForOccasionAndArea(places: Place[], query: Query): Place[]
   return places.filter((p) => matchesOccasion(p, query.occasion) && isInArea(p, query.area))
 }
 
-/** Insider picks first, then AI-recommended by confidence (highest first), then by name. */
+/** Hand-chosen places first, then AI-recommended by confidence (highest first), then by name. */
 export function comparePlaces(a: Place, b: Place): number {
   if (a.source !== b.source) return a.source === 'insider' ? -1 : 1
   const confidence = (b.aiConfidence ?? 0) - (a.aiConfidence ?? 0)
@@ -86,12 +86,32 @@ export function comparePlaces(a: Place, b: Place): number {
   return a.name.localeCompare(b.name, 'en-GB', { sensitivity: 'base' }) || a.id.localeCompare(b.id)
 }
 
-/** The results list: occasion, area and all filters applied, sorted. */
+/**
+ * Spreads the owner's favourites (Insider's picks) through the list, pattern A:
+ * two favourites first, then two other places and one favourite, repeated
+ * (★ ★ · · ★ · · ★ …). When either group runs out, the rest of the other follows.
+ * Both groups keep their order from comparePlaces.
+ */
+export function mixFavourites(sorted: Place[]): Place[] {
+  const favourites = sorted.filter((p) => p.favourite)
+  const others = sorted.filter((p) => !p.favourite)
+  const mixed = favourites.slice(0, 2)
+  let f = mixed.length
+  let o = 0
+  while (f < favourites.length || o < others.length) {
+    for (let k = 0; k < 2 && o < others.length; k++) mixed.push(others[o++])
+    if (f < favourites.length) mixed.push(favourites[f++])
+  }
+  return mixed
+}
+
+/** The results list: occasion, area and all filters applied, then sorted and mixed. */
 export function listPlaces(places: Place[], query: Query): Place[] {
   const { maxPrice, cuisines, types } = query.filters
-  return placesForOccasionAndArea(places, query)
+  const matches = placesForOccasionAndArea(places, query)
     .filter((p) => matchesPrice(p, maxPrice) && matchesCuisine(p, cuisines) && matchesType(p, types))
     .sort(comparePlaces)
+  return mixFavourites(matches)
 }
 
 // ---------- Filter options (faceted) ----------

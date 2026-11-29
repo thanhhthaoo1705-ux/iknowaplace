@@ -7,9 +7,8 @@ Last updated: 29 Nov 2026. Read this first when picking the project up again, th
 ## Next up (in this order)
 
 ### 1. Favourites ("Insider's pick")
-- **Done 29 Nov:** labels are now "Insider's pick" (owner's favourites), "AI-recommended", or none. The sheet has an "Insider's pick?" yes/no column (U), read by the converter into `favourite`. See Labels in `docs/PRODUCT.md`.
-- **Owner:** go through the sheet and mark favourites (suggested 10–20), then `npm run convert-picks`.
-- **Next decision: mixing pattern** in the results, deterministic and tested (`src/listing/listing.ts`). Options: **A** ★ ★ · · ★ · · ★ · · (two first, then one in every three) or **B** ★ ★ · · ★ ★ · · (alternating pairs). Filters apply first; the pattern runs within the matches. Also decide where AI places go in the order.
+- **Done 29 Nov:** labels are "Insider's pick" (owner's favourites, wins over AI), "AI-recommended", or none. Both sheets have an "Insider's pick?" yes/no column (last column). Results mix favourites with pattern A (★ ★ · · ★ · · ★). See Labels and Listing rules in `docs/PRODUCT.md`.
+- **Owner:** mark favourites (suggested 10–20) in `data/insider-picks.xlsx` and/or `pipeline/review.xlsx`, then `npm run convert-picks` and `npm run pipeline:merge`. Then check the look on cards in the browser.
 
 ### 2. Design: the owner's own look and feel
 The layout and journey stay; the **look** changes: typography, colours, textures, spacing, illustration and motion. The owner wants a **hand-drawn feel**, including the opening animation.
