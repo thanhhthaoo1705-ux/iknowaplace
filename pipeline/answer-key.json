@@ -1959,5 +1959,24 @@
     "priceBand": "££",
     "websiteUrl": "https://www.sobar-richmond.co.uk/",
     "note": "Hidden down one of Richmond's historic lanes, this little candlelit cocktail bar is made for evenings spent lingering over drinks and conversation."
+  },
+  {
+    "id": "jiaonest",
+    "name": "Jiaonest",
+    "passesRule": true,
+    "neighbourhood": "Haggerston",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Chinese",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://jiaonest.life",
+    "note": "A tiny, homely room in Haggerston where the chef-owner cooks the fiery Chongqing food she grew up with."
   }
 ]
