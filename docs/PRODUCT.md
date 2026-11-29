@@ -75,7 +75,7 @@ Occasion and area can be changed from the results page without starting again.
   - the list loads **one photo per card**, lazily (only when the card scrolls into view); extra photos load on the detail page only
   - set a hard daily request limit in Google Cloud
   - when the limit is reached, cards show a **candle-glow fallback image** instead, and nothing breaks
-- **Insider picks** should use the owner's own photos where possible, with Google photos as backup.
+- **No own photos (decided 29 Nov 2026):** the site uses live Google photos only. When a photo isn't available (none on Google, the visitor's allowance, the daily limit or the cap), the card becomes a **designed quote card**: the place's name and its "why it's on the list" line over the candle glow. Generic drawings were considered and rejected: they can't show a specific place's atmosphere, and an imagined picture would mislead.
 
 ## Booking links
 - Outbound links only, to the place's own site or the booking platform it uses. No booking or availability inside the app.
