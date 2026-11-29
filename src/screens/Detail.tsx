@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
-import GooglePhoto from '../components/GooglePhoto'
+import GooglePhotoView from '../components/GooglePhoto'
 import LiveDetails from '../components/LiveDetails'
 import SaveButton from '../components/SaveButton'
 import SourceLabel from '../components/SourceLabel'
@@ -8,7 +8,7 @@ import { chip, primaryButton, secondaryButton, textLink } from '../components/st
 import { places } from '../data/places'
 import type { Place } from '../data/types'
 import { OCCASION_LABELS, PLACE_TYPE_LABELS } from '../data/vocabulary'
-import { placeDetails, type PlaceDetails } from '../google/places'
+import { placeDetails, type GooglePhoto, type PlaceDetails } from '../google/places'
 import { lastSearchParams } from '../state/history'
 import NotFound from './NotFound'
 
@@ -60,7 +60,7 @@ export default function Detail() {
         ← Back
       </Link>
 
-      <GooglePhoto photo={photos[0]} width={1200} alt={`Inside ${place.name}`} eager className="aspect-[16/9] w-full rounded-2xl" />
+      <GooglePhotoView photo={photos[0]} alt={`Inside ${place.name}`} className="aspect-[16/9] w-full rounded-2xl" />
 
       <header className="space-y-2">
         <SourceLabel source={place.source} />
@@ -94,21 +94,37 @@ export default function Detail() {
 
       <LiveDetails details={details} websiteUrl={place.websiteUrl} />
 
-      {photos.length > 1 && (
-        <section className="space-y-2">
-          <h2 className="text-xl font-medium">More photos</h2>
-          <ul className="grid grid-cols-2 gap-2">
-            {photos.slice(1).map((photo, i) => (
-              <li key={photo.name}>
-                <GooglePhoto photo={photo} width={600} alt={`${place.name}, photo ${i + 2}`} className="aspect-square w-full rounded-xl" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {photos.length > 1 && <MorePhotos key={place.id} photos={photos.slice(1)} placeName={place.name} />}
 
       <Links place={place} />
     </article>
+  )
+}
+
+/**
+ * Photos 2–5 load only when asked for, like a gallery: most visitors never need them,
+ * which keeps the shared daily photo allowance for everyone (docs/PRODUCT.md).
+ */
+function MorePhotos({ photos, placeName }: { photos: GooglePhoto[]; placeName: string }) {
+  const [open, setOpen] = useState(false)
+  if (!open) {
+    return (
+      <button type="button" onClick={() => setOpen(true)} className={secondaryButton}>
+        See all photos ({photos.length + 1})
+      </button>
+    )
+  }
+  return (
+    <section className="space-y-2">
+      <h2 className="text-xl font-medium">More photos</h2>
+      <ul className="grid grid-cols-2 gap-2">
+        {photos.map((photo, i) => (
+          <li key={photo.name}>
+            <GooglePhotoView photo={photo} alt={`${placeName}, photo ${i + 2}`} className="aspect-square w-full rounded-xl" />
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

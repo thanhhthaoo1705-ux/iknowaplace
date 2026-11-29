@@ -38,7 +38,7 @@ export default function PlaceCard({ place, onSaveToggle }: PlaceCardProps) {
       ref={ref}
       className="relative flex flex-col overflow-hidden rounded-2xl border border-parchment/15 focus-within:border-ember hover:border-ember/60"
     >
-      <GooglePhoto photo={photo} width={640} alt="" className="aspect-[4/3] w-full" />
+      <GooglePhoto photo={photo} alt="" className="aspect-[4/3] w-full" />
       <div className="flex flex-1 flex-col gap-2 p-4">
         <SourceLabel source={place.source} />
         <h2 className="text-lg font-medium">
