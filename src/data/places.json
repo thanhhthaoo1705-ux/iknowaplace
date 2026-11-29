@@ -417,7 +417,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.opentable.co.uk/r/paulette-london",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "cloth-smithfield",
@@ -438,7 +439,8 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.clothrestaurants.com/",
     "bookingUrl": "https://www.opentable.co.uk/r/cloth-restaurant-london",
-    "bookingLabel": "Book a table on their site"
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   },
   {
     "id": "toulouse-lautrec",
@@ -497,7 +499,8 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.camillerestaurant.co.uk/",
     "bookingUrl": "https://www.opentable.co.uk/r/camille-borough-market-london",
-    "bookingLabel": "Book a table on their site"
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   },
   {
     "id": "soraya",
@@ -516,7 +519,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.soraya.london/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "farm-shop-mayfair",
@@ -591,7 +595,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://lulus.london/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "ellies",
@@ -609,7 +614,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://elliesbar.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "impala",
@@ -627,7 +633,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://impalasoho.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "shankeys",
@@ -665,7 +672,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.thehartw1.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "upstairs-at-hausu",
@@ -704,7 +712,8 @@
     "priceBand": "££",
     "websiteUrl": "https://www.lapalombe.co.uk/",
     "bookingUrl": "https://www.opentable.co.uk/r/la-palombe-london",
-    "bookingLabel": "Book a table on their site"
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   },
   {
     "id": "bottarga",
@@ -724,7 +733,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bottarga.london/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "the-port-house",
@@ -760,7 +770,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://bambi.bar/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "nina",
@@ -780,7 +791,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.nina.london/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "kitty-fishers",
@@ -860,7 +872,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.frenchsociety.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "the-holy-tavern",
@@ -1011,7 +1024,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://dreamery.london/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "ducksoup",
@@ -1125,7 +1139,8 @@
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.instagram.com/cycene.bms/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "belvedere",
@@ -1324,7 +1339,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/london/restaurant/jolene",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "one-club-row",
@@ -1342,7 +1358,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://oneclubrow.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "tavern",
@@ -1400,7 +1417,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.campaniaandjones.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "my-neighbours-the-dumplings-clapton",
@@ -1611,7 +1629,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://milestonehotel.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "the-abingdon",
@@ -1710,7 +1729,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://maggie-jones.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "annies-chiswick",
@@ -1804,7 +1824,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.evansandpeel.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "ffionas",
@@ -1846,7 +1867,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.cubitthouse.co.uk/the-thomas-cubitt-belgravia/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "la-famiglia",
@@ -1887,7 +1909,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.instagram.com/ruths.london/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "zephyr",
@@ -1907,7 +1930,8 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.zephyr.london/",
     "bookingUrl": "https://www.opentable.co.uk/r/zephyr-london",
-    "bookingLabel": "Book a table on their site"
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   },
   {
     "id": "mazi",
