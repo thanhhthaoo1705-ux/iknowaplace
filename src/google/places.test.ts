@@ -1,11 +1,25 @@
 import { describe, expect, it } from 'vitest'
-import { londonDayIndex, photoUrl, ratingText, readPlace, splitDay } from './places'
+import { londonDayIndex, photoUrl, ratingText, readAllowance, readPlace, splitDay } from './places'
 
 describe('photoUrl', () => {
-  it('asks Google for the photo at the given width', () => {
+  it("asks Google for the photo's reusable image address, at one shared width", () => {
     expect(photoUrl({ name: 'places/abc/photos/xyz' }, 800, 'KEY')).toBe(
-      'https://places.googleapis.com/v1/places/abc/photos/xyz/media?maxWidthPx=800&key=KEY',
+      'https://places.googleapis.com/v1/places/abc/photos/xyz/media?maxWidthPx=800&skipHttpRedirect=true&key=KEY',
     )
+    expect(photoUrl({ name: 'p' }, undefined, 'K')).toContain('maxWidthPx=1000')
+  })
+})
+
+describe('readAllowance', () => {
+  it("keeps today's count and starts afresh on a new day", () => {
+    expect(readAllowance('{"day":"2026-11-29","used":12}', '2026-11-29')).toEqual({ day: '2026-11-29', used: 12 })
+    expect(readAllowance('{"day":"2026-11-28","used":40}', '2026-11-29')).toEqual({ day: '2026-11-29', used: 0 })
+  })
+
+  it('treats missing or broken data as a fresh day', () => {
+    expect(readAllowance(null, '2026-11-29').used).toBe(0)
+    expect(readAllowance('nonsense', '2026-11-29').used).toBe(0)
+    expect(readAllowance('{"day":"2026-11-29","used":-3}', '2026-11-29').used).toBe(0)
   })
 })
 

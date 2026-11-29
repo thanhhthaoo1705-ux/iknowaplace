@@ -9,8 +9,19 @@
 // - detail page: Place Details with hours + rating → 1,000 free a month
 // - each photo shown: 1,000 free a month
 
+import { KEYS, readItem, writeItem } from '../state/storage'
+
 const API = 'https://places.googleapis.com/v1'
 const KEY: string | undefined = import.meta.env.VITE_GOOGLE_BROWSER_KEY
+
+/**
+ * Each visitor's daily share of Google photos, so one very keen browser can't use up the
+ * site's daily allowance for everyone else (docs/PRODUCT.md). Almost nobody reaches it.
+ */
+export const VISITOR_PHOTOS_PER_DAY = 40
+
+/** One width for every photo, so a card's photo can be reused as the detail page's big photo. */
+export const PHOTO_WIDTH = 1000
 
 export type GooglePhoto = {
   /** Google's reference for the photo, e.g. "places/ChIJ…/photos/Aap…". Never stored. */
@@ -33,9 +44,26 @@ export type PlaceDetails = {
 
 // ---------- Pure helpers (tested) ----------
 
-/** The image address for a photo, at a width suited to where it's shown. */
-export function photoUrl(photo: Pick<GooglePhoto, 'name'>, maxWidthPx: number, key = KEY): string {
-  return `${API}/${photo.name}/media?maxWidthPx=${maxWidthPx}&key=${key ?? ''}`
+/**
+ * Where to ask for a photo's image address. skipHttpRedirect makes Google answer with a
+ * reusable address on its image servers instead of the image itself, so each photo is paid
+ * for once per visit and then reused (cards, detail page, going back).
+ */
+export function photoUrl(photo: Pick<GooglePhoto, 'name'>, maxWidthPx = PHOTO_WIDTH, key = KEY): string {
+  return `${API}/${photo.name}/media?maxWidthPx=${maxWidthPx}&skipHttpRedirect=true&key=${key ?? ''}`
+}
+
+type Allowance = { day: string; used: number }
+
+/** Today's photo count for this browser, starting again each day. */
+export function readAllowance(raw: string | null, today: string): Allowance {
+  try {
+    const a = JSON.parse(raw ?? '') as Partial<Allowance>
+    if (a.day === today && typeof a.used === 'number' && a.used >= 0) return { day: today, used: a.used }
+  } catch {
+    // missing or unreadable: a fresh day
+  }
+  return { day: today, used: 0 }
 }
 
 type RawPhoto = { name?: string; widthPx?: number; heightPx?: number; authorAttributions?: { displayName?: string; uri?: string }[] }
@@ -98,6 +126,7 @@ export const googleEnabled = Boolean(KEY)
 /** Set when Google refuses (limit reached, billing off): stop asking for the rest of the visit. */
 let refused = false
 const cardCache = new Map<string, Promise<GooglePhoto[]>>()
+const imageCache = new Map<string, Promise<string | undefined>>()
 const detailCache = new Map<string, Promise<PlaceDetails | undefined>>()
 
 async function getPlace(placeId: string, fields: string): Promise<PlaceDetails | undefined> {
@@ -112,6 +141,34 @@ async function getPlace(placeId: string, fields: string): Promise<PlaceDetails |
   } catch {
     return undefined // offline or blocked: the candle glow takes over
   }
+}
+
+/** True if this browser may use another photo today; counts it if so. */
+function takeFromAllowance(): boolean {
+  const today = new Date().toISOString().slice(0, 10)
+  const allowance = readAllowance(readItem(KEYS.photoAllowance), today)
+  if (allowance.used >= VISITOR_PHOTOS_PER_DAY) return false
+  writeItem(KEYS.photoAllowance, JSON.stringify({ day: today, used: allowance.used + 1 }))
+  return true
+}
+
+async function fetchImageAddress(photo: GooglePhoto): Promise<string | undefined> {
+  if (!KEY || refused || !takeFromAllowance()) return undefined
+  try {
+    const response = await fetch(photoUrl(photo))
+    if (response.status === 429 || response.status === 403) refused = true
+    if (!response.ok) return undefined
+    const { photoUri } = (await response.json()) as { photoUri?: string }
+    return typeof photoUri === 'string' && photoUri.startsWith('https://') ? photoUri : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** The image address for a photo: paid for once per visit, then reused. undefined → candle glow. */
+export function photoImage(photo: GooglePhoto): Promise<string | undefined> {
+  if (!imageCache.has(photo.name)) imageCache.set(photo.name, fetchImageAddress(photo))
+  return imageCache.get(photo.name)!
 }
 
 /** The photo list for a card (free). Reuses the detail page's answer if it's already loaded. */
