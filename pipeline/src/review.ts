@@ -52,6 +52,7 @@ export const REVIEW_COLUMNS = [
   { key: 'booking', header: 'Booking link', width: 30 },
   { key: 'bookingToCheck', header: 'Suggested booking page (check it, then copy to Booking link)', width: 30 },
   { key: 'note', header: "Your note (why it's on the list) *", width: 50, wide: true },
+  { key: 'favourite', header: "Insider's pick? (your favourite)", list: 'YesNo', width: 14 },
   { key: 'verdict', header: 'AI verdict', width: 10 },
   { key: 'confidence', header: 'AI confidence', width: 10 },
   { key: 'quotes', header: 'Quotes from their website', width: 50, wide: true },
@@ -134,6 +135,7 @@ export function toReviewRow(item: Item, spotCheck = false): ReviewRow {
     bookingToCheck: booking?.kind === 'own-page' ? booking.url : '',
     // A "fail" description says why it doesn't fit, so it isn't offered as the site's line.
     note: a.verdict === 'fail' ? '' : (a.shortDescription ?? ''),
+    favourite: '',
     verdict: a.verdict,
     confidence: a.confidence.toFixed(2),
     quotes: a.evidence.map((q) => `“${q}”`).join('\n'),
@@ -202,7 +204,7 @@ async function main() {
 
   const { review, spot, leftOut } = selectForReview(items)
   const rows = [...review.map((i) => toReviewRow(i)), ...spot.map((i) => toReviewRow(i, true))]
-  const lists = { Decision: DECISIONS, Zone: ZONES, PlaceType: PLACE_TYPES, CuisineGroup: CUISINE_GROUPS, Occasion: OCCASIONS, Price: PRICE_BANDS }
+  const lists = { Decision: DECISIONS, Zone: ZONES, PlaceType: PLACE_TYPES, CuisineGroup: CUISINE_GROUPS, Occasion: OCCASIONS, Price: PRICE_BANDS, YesNo: ['yes', 'no'] }
   await writeFile(REVIEW_ROWS_FILE, JSON.stringify({ columns: REVIEW_COLUMNS, lists, rows }, null, 2))
 
   const python = spawnSync('python3', [resolve(ROOT, 'pipeline/scripts/make-review.py'), REVIEW_ROWS_FILE, REVIEW_FILE], {

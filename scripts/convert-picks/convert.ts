@@ -77,8 +77,7 @@ const COLUMNS = {
 } as const
 type ColumnKey = keyof typeof COLUMNS
 
-// Columns a sheet may leave out. The AI review sheet has no "Insider's pick?" column,
-// so AI places can never be marked as favourites.
+// Columns a sheet may leave out. Older AI review sheets have no "Insider's pick?" column.
 const OPTIONAL_COLUMNS: ColumnKey[] = ['favourite']
 
 const OCCASION_COLUMNS: ColumnKey[] = ['occasion1', 'occasion2', 'occasion3', 'occasion4', 'occasion5']
