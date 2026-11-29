@@ -1,11 +1,14 @@
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
-import CandleGlow from '../components/CandleGlow'
+import GooglePhoto from '../components/GooglePhoto'
+import LiveDetails from '../components/LiveDetails'
 import SaveButton from '../components/SaveButton'
 import SourceLabel from '../components/SourceLabel'
 import { chip, primaryButton, secondaryButton, textLink } from '../components/styles'
 import { places } from '../data/places'
 import type { Place } from '../data/types'
 import { OCCASION_LABELS, PLACE_TYPE_LABELS } from '../data/vocabulary'
+import { placeDetails, type PlaceDetails } from '../google/places'
 import { lastSearchParams } from '../state/history'
 import NotFound from './NotFound'
 
@@ -22,11 +25,31 @@ function typeLine(place: Place): string {
   return [PLACE_TYPE_LABELS[place.placeType], cuisine, place.priceBand].filter(Boolean).join(' · ')
 }
 
+/** How many Google photos the detail page shows (docs/PRODUCT.md: 5; the first loads straight away). */
+const DETAIL_PHOTOS = 5
+
+/** Live photos, hours and rating: undefined while loading, null if Google can't answer. */
+function useDetails(placeId: string | undefined): PlaceDetails | null | undefined {
+  const [state, setState] = useState<{ id?: string; details: PlaceDetails | null }>()
+  useEffect(() => {
+    if (!placeId) return
+    let current = true
+    placeDetails(placeId).then((d) => current && setState({ id: placeId, details: d ?? null }))
+    return () => {
+      current = false
+    }
+  }, [placeId])
+  if (!placeId) return null
+  return state?.id === placeId ? state.details : undefined
+}
+
 export default function Detail() {
   const { id } = useParams()
   const location = useLocation()
   const place = places.find((p) => p.id === id)
+  const details = useDetails(place?.googlePlaceId)
   if (!place) return <NotFound />
+  const photos = details?.photos.slice(0, DETAIL_PHOTOS) ?? []
 
   const state = location.state as { from?: unknown } | null
   const zones = [place.zone, place.alsoInZone].filter(Boolean).join(' / ')
@@ -37,7 +60,7 @@ export default function Detail() {
         ← Back
       </Link>
 
-      <CandleGlow className="aspect-[16/9] w-full rounded-2xl" />
+      <GooglePhoto photo={photos[0]} width={1200} alt={`Inside ${place.name}`} eager className="aspect-[16/9] w-full rounded-2xl" />
 
       <header className="space-y-2">
         <SourceLabel source={place.source} />
@@ -68,6 +91,21 @@ export default function Detail() {
           ))}
         </ul>
       </section>
+
+      <LiveDetails details={details} websiteUrl={place.websiteUrl} />
+
+      {photos.length > 1 && (
+        <section className="space-y-2">
+          <h2 className="text-xl font-medium">More photos</h2>
+          <ul className="grid grid-cols-2 gap-2">
+            {photos.slice(1).map((photo, i) => (
+              <li key={photo.name}>
+                <GooglePhoto photo={photo} width={600} alt={`${place.name}, photo ${i + 2}`} className="aspect-square w-full rounded-xl" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <Links place={place} />
     </article>
