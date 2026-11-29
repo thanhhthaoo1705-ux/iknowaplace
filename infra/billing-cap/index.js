@@ -27,11 +27,8 @@ functions.cloudEvent('stopBilling', async (event) => {
     return
   }
 
-  const [info] = await billing.getProjectBillingInfo({ name: PROJECT_NAME })
-  if (!info.billingEnabled) {
-    console.log('Billing is already off.')
-    return
-  }
+  // No "is it already off?" check first: reading billing info needs extra permissions, and
+  // unlinking an already-unlinked project is harmless. This keeps the function's role minimal.
   await billing.updateProjectBillingInfo({ name: PROJECT_NAME, projectBillingInfo: { billingAccountName: '' } })
   console.log(`Cost ${costAmount} reached the cap of ${budgetAmount} ${currencyCode}: billing switched off for ${PROJECT_NAME}.`)
 })
