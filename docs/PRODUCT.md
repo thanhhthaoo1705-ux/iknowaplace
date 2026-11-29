@@ -66,6 +66,8 @@ Occasion and area can be changed from the results page without starting again.
   - Low per-minute limits on each Places request type.
   - Budget email alerts at £1 and £3.
   - A **hard cap at £5**: a budget notification triggers a small Cloud Run function that switches billing off for the project (Google's documented "cap costs by disabling billing" pattern). Every Google request then fails, and the site falls back to the candle-glow image.
+  - **Daily limits (decided 29 Nov 2026):** Google does offer per-day limits for each Places request type (found in the project's quota settings, though the docs only mention per-minute ones). Until the site is finished and deployed: 100 photos and 200 place requests a day (300 searches for the pipeline). After deploy: lower, about 30–60 photos a day; the exact number is decided at deploy with the cost shown. Places features we don't use (autocomplete, nearby search, reviews, media) are set to 0 a day.
+  - **Photos per place (decided 29 Nov 2026):** 1 per card on the results list; **5 on the detail page**, the first straight away and the other 4 only when scrolled to. Choosing an occasion, area or filters never calls Google.
   - Free monthly allowances (checked 29 Nov 2026 on Google's pricing page): Place ID lookups (Text Search, IDs only) and photo lists (Place Details, IDs only) are unlimited. Photos are 1,000 a month, then $7 per 1,000. Hours and rating (Place Details Enterprise) are 1,000 a month, then $20 per 1,000. Business status (Place Details Pro) is 5,000 a month.
 - **Cost control:**
   - the list loads **one photo per card**, lazily (only when the card scrolls into view); extra photos load on the detail page only
