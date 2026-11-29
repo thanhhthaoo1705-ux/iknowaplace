@@ -1,14 +1,14 @@
 # iknowaplace — handoff
 
-Last updated: 29 Nov 2026. Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
+Last updated: 29 Nov 2026 (evening). Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
 
 **Deadline: v1 finished by about Sunday 13 December 2026.** Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
 ## Next up (in this order)
 
-### 1. Favourites ("Insider's pick")
-- **Done 29 Nov:** labels are "Insider's pick" (owner's favourites, wins over AI), "AI-recommended", or none. Both sheets have an "Insider's pick?" yes/no column (last column). Results mix favourites with pattern A (★ ★ · · ★ · · ★). See Labels and Listing rules in `docs/PRODUCT.md`.
-- **Owner:** mark favourites (suggested 10–20) in `data/insider-picks.xlsx` and/or `pipeline/review.xlsx`, then `npm run convert-picks` and `npm run pipeline:merge`. Then check the look on cards in the browser.
+### 1. Favourites ("Insider's pick") — done 29 Nov
+- Labels: "Insider's pick" (owner's favourites, wins over AI), "AI-recommended", or none. **37 favourites** (33 hand-chosen, 4 AI-found), marked in the last column of both sheets. Results mix them with pattern A (★ ★ · · ★ · · ★). Jiaonest was added as a new Insider pick. See Labels and Listing rules in `docs/PRODUCT.md`.
+- To change favourites: edit the sheets, then `npm run convert-picks` and `npm run pipeline:merge` (and `python3 scripts/fix-dropdowns.py` after any scripted edit).
 
 ### 2. Design: the owner's own look and feel
 The layout and journey stay; the **look** changes: typography, colours, textures, spacing, illustration and motion. The owner wants a **hand-drawn feel**, including the opening animation.
@@ -26,7 +26,7 @@ The layout and journey stay; the **look** changes: typography, colours, textures
 
 ## Where things stand (v1 steps 1–6 done)
 - **Site:** the full journey works: entry → occasion → where → results (faceted filters) → detail → outbound links, plus ♡ Saved (localStorage). React 19 + TypeScript + Vite + Tailwind v4 + react-router.
-- **Places: 130** = 102 Insider picks (`src/data/places.json`, from the sheet via `npm run convert-picks`) + 28 AI-recommended (`src/data/ai-places.json`, via `npm run pipeline:merge`).
+- **Places: 131** = 103 Insider picks (`src/data/places.json`, from the sheet via `npm run convert-picks`) + 28 AI-recommended (`src/data/ai-places.json`, via `npm run pipeline:merge`).
 - **Live Google data:** each place's Place ID is in `src/data/google-place-ids.json` (`npm run pipeline:place-ids`). Cards show 1 photo; the detail page shows 4 photos per place in total (the card's photo reused + 3 more on scroll), today's hours with open now, the week, the rating, photographer credits and Google Maps attribution. The "why it's on the list" line is a **"blind date with a book" quote card** after the photos. With no photo, a **book cover** (the name on brown paper) appears instead.
 - **Entry:** scroll-driven "lighting the candle" scene; a still version for reduced motion.
 - **Pipeline** (`pipeline/`): OpenStreetMap discovery → polite website reading (robots.txt, rate limits) → Gemini (free tier, `gemini-3.5-flash-lite`) qualifies and tags, using the venues' own photos → review spreadsheet → merge. Answer-key accuracy report: `docs/accuracy-report.md`. Run report: `pipeline/reports/2026-11-28-candidates.md`. Owner reviewed 68 + 5 spot checks: kept 28.
