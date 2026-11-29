@@ -659,24 +659,6 @@
     "bookingLabel": "Visit website"
   },
   {
-    "id": "the-black-duke",
-    "name": "The Black Duke",
-    "source": "insider",
-    "placeType": "cocktail-bar",
-    "cuisineGroup": "Bar",
-    "cuisineLabel": "Bar",
-    "zone": "South",
-    "neighbourhood": "Vauxhall",
-    "shortDescription": "Tucked inside Brunswick House, with vintage leather furniture, cocktails and a dedicated sound system. A darker, moodier alternative to dinner in the grand rooms upstairs.",
-    "occasions": [
-      "date-night",
-      "friends-night-out"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://brunswickhouse.london/",
-    "bookingLabel": "Visit website"
-  },
-  {
     "id": "upstairs-at-hausu",
     "name": "Upstairs at Hausu",
     "source": "insider",
@@ -1485,25 +1467,6 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.naughtypiglets.co.uk/",
-    "bookingLabel": "Visit website"
-  },
-  {
-    "id": "gremio-de-brixton",
-    "name": "Gremio de Brixton",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Spanish & Portuguese",
-    "cuisineLabel": "Spanish tapas",
-    "zone": "South",
-    "neighbourhood": "Brixton",
-    "shortDescription": "Spanish tapas inside an actual church crypt, with bare brick arches and flickering candles. A wonderfully unexpected setting for a date in the middle of Brixton.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "family"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://gremiodebrixton.com/",
     "bookingLabel": "Visit website"
   },
   {
