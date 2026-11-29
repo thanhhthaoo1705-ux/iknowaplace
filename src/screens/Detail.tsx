@@ -29,10 +29,10 @@ function typeLine(place: Place): string {
 }
 
 /**
- * How many Google photos the detail page shows (docs/PRODUCT.md): the large one, which is the
- * card's photo reused, plus 2 more that load when scrolled to. The quote card is the fourth.
+ * How many Google photos a place shows in total (docs/PRODUCT.md): the large one, which is the
+ * card's photo reused, plus 3 more that load when scrolled to. The quote card comes on top.
  */
-const DETAIL_PHOTOS = 3
+const DETAIL_PHOTOS = 4
 
 /** Live photos, hours and rating: undefined while loading, null if Google can't answer. */
 function useDetails(placeId: string | undefined): PlaceDetails | null | undefined {
@@ -87,8 +87,6 @@ export default function Detail() {
         <p className="opacity-80">{typeLine(place)}</p>
       </header>
 
-      {place.shortDescription && <QuoteCard text={place.shortDescription} />}
-
       <section className="space-y-2">
         <h2 className="text-xl font-medium">Good for</h2>
         <ul className="flex flex-wrap gap-2">
@@ -104,13 +102,16 @@ export default function Detail() {
 
       {photos.length > 1 && <MorePhotos key={place.id} photos={photos.slice(1)} placeName={place.name} />}
 
+      {/* The blind-date note comes after the photos, just before the way to book. */}
+      {place.shortDescription && <QuoteCard text={place.shortDescription} />}
+
       <Links place={place} />
     </article>
   )
 }
 
 /**
- * Photos 2 and 3, loaded only when the visitor scrolls to them, so a quick look at a place
+ * Photos 2–4, loaded only when the visitor scrolls to them, so a quick look at a place
  * uses just the (already loaded) large photo.
  */
 function MorePhotos({ photos, placeName }: { photos: GooglePhoto[]; placeName: string }) {
@@ -120,15 +121,20 @@ function MorePhotos({ photos, placeName }: { photos: GooglePhoto[]; placeName: s
     <section className="space-y-2">
       <h2 className="text-xl font-medium">More photos</h2>
       <ul ref={ref} className="grid grid-cols-2 gap-2">
-        {photos.map((photo, i) => (
-          <li key={photo.name}>
-            {visible ? (
-              <GooglePhotoView photo={photo} alt={`${placeName}, photo ${i + 2}`} className="aspect-square w-full rounded-xl" />
-            ) : (
-              <CandleGlow className="aspect-square w-full rounded-xl" />
-            )}
-          </li>
-        ))}
+        {photos.map((photo, i) => {
+          // With an odd number, the last photo runs the full width so the grid has no gap.
+          const wide = photos.length % 2 === 1 && i === photos.length - 1
+          const shape = wide ? 'aspect-[16/9]' : 'aspect-square'
+          return (
+            <li key={photo.name} className={wide ? 'col-span-2' : ''}>
+              {visible ? (
+                <GooglePhotoView photo={photo} alt={`${placeName}, photo ${i + 2}`} className={`${shape} w-full rounded-xl`} />
+              ) : (
+                <CandleGlow className={`${shape} w-full rounded-xl`} />
+              )}
+            </li>
+          )
+        })}
       </ul>
     </section>
   )
