@@ -32,7 +32,7 @@
 - Google photos, hours and rating are fetched live in the browser with a Google browser key restricted to the site's domain and the APIs used. Set a daily limit, and show a candle-glow fallback image when it's reached. Load one photo per card, lazily.
 - **The offline pipeline** is a separate script. It discovers places via OpenStreetMap, looks up Google Place IDs, reads venue websites politely (respecting robots.txt, rate-limited), uses AI to check the entry rule and tag places into the locked vocabulary with confidence scores and evidence, and writes `places.json` plus a run report to `pipeline/reports/`.
 - Keep place data, listing logic, pipeline and UI components separate. Use explicit types.
-- On-site filtering and sorting are deterministic. AI use is disclosed through the "AI-recommended" label and the footer line; only the owner's hand-tagged places are "Insider picks".
+- On-site filtering and sorting are deterministic. AI use is disclosed through the "AI-recommended" label and the footer line; the "Insider's pick" label marks only the owner's hand-chosen favourites.
 
 ## Working rules
 - Before implementing a feature, briefly explain the plan, affected files and acceptance criteria. Implement one small feature at a time.

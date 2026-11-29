@@ -6,15 +6,10 @@ Last updated: 29 Nov 2026. Read this first when picking the project up again, th
 
 ## Next up (in this order)
 
-### 1. "Founder favourites" — start here
-The owner wants to mark their top places with a special label and mix them through the results.
-- **First task: find a name for the label.** Ideas raised so far: "Founder's favourite", "Founder's pick", "My favourite". The owner wants to explore new names before deciding. It must read clearly next to the existing labels **"Insider pick"** (every place the owner chose by hand) and **"AI-recommended"**, and suit the voice (a thoughtful, friendly London insider).
-- **Then build it** (proposed, not yet confirmed):
-  - a new **"Founder favourite?"** yes/no dropdown column in `data/insider-picks.xlsx`, read by the converter (`scripts/convert-picks/convert.ts`) into a new `Place` field
-  - a distinct card and detail label
-  - **mixing pattern** in the results, deterministic and tested (`src/listing/listing.ts`). The owner's example: "2 favourites → 2 normal places → 1 favourite, etc." Options offered, **not yet chosen**: **A** ★ ★ · · ★ · · ★ · · (two first, then one in every three) or **B** ★ ★ · · ★ ★ · · (alternating pairs). Filters apply first; the pattern runs within the matches.
-  - suggested number of favourites: 10–20, so the label stays special (not yet confirmed)
-  - update `docs/PRODUCT.md` (labels, listing rules) once decided
+### 1. Favourites ("Insider's pick")
+- **Done 29 Nov:** labels are now "Insider's pick" (owner's favourites), "AI-recommended", or none. The sheet has an "Insider's pick?" yes/no column (U), read by the converter into `favourite`. See Labels in `docs/PRODUCT.md`.
+- **Owner:** go through the sheet and mark favourites (suggested 10–20), then `npm run convert-picks`.
+- **Next decision: mixing pattern** in the results, deterministic and tested (`src/listing/listing.ts`). Options: **A** ★ ★ · · ★ · · ★ · · (two first, then one in every three) or **B** ★ ★ · · ★ ★ · · (alternating pairs). Filters apply first; the pattern runs within the matches. Also decide where AI places go in the order.
 
 ### 2. Design: the owner's own look and feel
 The layout and journey stay; the **look** changes: typography, colours, textures, spacing, illustration and motion. The owner wants a **hand-drawn feel**, including the opening animation.

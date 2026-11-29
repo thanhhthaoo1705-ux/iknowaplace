@@ -49,7 +49,7 @@ export default function PlaceCard({ place, onSaveToggle }: PlaceCardProps) {
         fallback={<BookCover name={place.name} neighbourhood={place.neighbourhood} className="h-full w-full" />}
       />
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <SourceLabel source={place.source} />
+        <SourceLabel place={place} />
         <h2 className="text-lg font-medium">
           {/* The ::after stretches this link over the whole card. */}
           <Link

@@ -23,6 +23,7 @@ const HEADER = [
   'Own photo? *',
   'Your note (why you love it / why it fails) *',
   'Has Claude suggestions? (purple cells)',
+  "Insider's pick? (your favourite)",
 ]
 
 type RowValues = Partial<Record<(typeof HEADER)[number], string | null>>
@@ -172,6 +173,42 @@ describe('convertPicks', () => {
     ])
     expect(places).toHaveLength(1)
     expect(warnings[0].message).toContain('No note yet')
+  })
+
+  it("marks only rows with \"Insider's pick?\" = yes as favourites (blank means no)", () => {
+    const fav = row({ 'Name *': 'Favourite Room', "Insider's pick? (your favourite)": 'Yes' })
+    const notFav = row({ 'Name *': 'Plain Room', "Insider's pick? (your favourite)": 'no' })
+    const { places, errors } = convertPicks([HEADER, fav, notFav, row()])
+    expect(errors).toEqual([])
+    expect(places.map((p) => [p.name, p.favourite])).toEqual([
+      ['Favourite Room', true],
+      ['Plain Room', undefined],
+      ['The Test Room', undefined],
+    ])
+  })
+
+  it("rejects an \"Insider's pick?\" value that isn't yes or no", () => {
+    const { errors } = convertPicks([HEADER, row({ "Insider's pick? (your favourite)": 'maybe' })])
+    expect(errors[0].message).toContain("must be yes, no or blank")
+  })
+
+  it('ignores, with a warning, a favourite on a row that fails the rule', () => {
+    const fails = row({
+      'Passes the rule? *': 'no',
+      "Insider's pick? (your favourite)": 'yes',
+    })
+    const { places, warnings } = convertPicks([HEADER, fails])
+    expect(places).toEqual([])
+    expect(warnings.map((w) => w.message)).toContain(
+      "Marked as an Insider's pick but doesn't pass the rule, so it was ignored.",
+    )
+  })
+
+  it('treats a sheet without the "Insider\'s pick?" column as having no favourites', () => {
+    const header = HEADER.filter((h) => !h.startsWith("Insider's pick?"))
+    const { places, errors } = convertPicks([header, row().slice(0, header.length)])
+    expect(errors).toEqual([])
+    expect(places[0].favourite).toBeUndefined()
   })
 
   it('reports a missing column instead of guessing', () => {

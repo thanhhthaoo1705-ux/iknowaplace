@@ -11,6 +11,8 @@ export type Place = {
   id: string
   name: string
   source: PlaceSource
+  /** One of the owner's favourites: shown with the "Insider's pick" label. Insider places only. */
+  favourite?: boolean
   placeType: PlaceType
   cuisineGroup?: CuisineGroup
   /** The specific cuisine shown on screen, e.g. "Vietnamese". */

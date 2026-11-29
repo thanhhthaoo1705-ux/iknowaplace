@@ -76,7 +76,7 @@ export default function Detail() {
       />
 
       <header className="space-y-2">
-        <SourceLabel source={place.source} />
+        <SourceLabel place={place} />
         <div className="flex items-start justify-between gap-4">
           <h1 className="text-3xl font-semibold">{place.name}</h1>
           <SaveButton id={place.id} name={place.name} />
