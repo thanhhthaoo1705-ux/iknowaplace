@@ -61,6 +61,12 @@ Occasion and area can be changed from the results page without starting again.
 - Photos, opening hours, open-now status and rating are **loaded live from Google** using each place's stored Google Place ID. They are never copied into our own files.
 - **Our own design:** Google's data is shown inside the iknowaplace layout, not Google's ready-made component. Required attribution is part of the design: "via Google" near the data, and photographer credits where provided.
 - Uses a Google **browser key**, restricted to the site's domain and to the specific Google APIs used. No backend is needed.
+- **Decided (29 Nov 2026): cost cap.** Google has no per-day limit for Places API (New), only per-minute limits, and budget alerts don't stop spending. So:
+  - Two keys. A **browser key** for the site, restricted to the site's addresses (localhost for now, the live domain at deploy) and to the Places API. A **pipeline key** for Place ID lookups, kept in `.env` and restricted to the Places API.
+  - Low per-minute limits on each Places request type.
+  - Budget email alerts at £1 and £3.
+  - A **hard cap at £5**: a budget notification triggers a small Cloud Run function that switches billing off for the project (Google's documented "cap costs by disabling billing" pattern). Every Google request then fails, and the site falls back to the candle-glow image.
+  - Free monthly allowances (checked 29 Nov 2026 on Google's pricing page): Place ID lookups (Text Search, IDs only) and photo lists (Place Details, IDs only) are unlimited. Photos are 1,000 a month, then $7 per 1,000. Hours and rating (Place Details Enterprise) are 1,000 a month, then $20 per 1,000. Business status (Place Details Pro) is 5,000 a month.
 - **Cost control:**
   - the list loads **one photo per card**, lazily (only when the card scrolls into view); extra photos load on the detail page only
   - set a hard daily request limit in Google Cloud
