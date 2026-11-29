@@ -5,21 +5,25 @@ import { cardPhotos, type GooglePhoto as Photo } from '../google/places'
 import { useInView } from '../google/useInView'
 import { placeMeta } from './format'
 import GooglePhoto from './GooglePhoto'
+import { BookCover } from './QuoteCard'
 import SaveButton from './SaveButton'
 import SourceLabel from './SourceLabel'
 
-/** The card's one Google photo, asked for only once the card is near the screen. */
-function useCardPhoto(placeId: string | undefined, visible: boolean): Photo | undefined {
-  const [photo, setPhoto] = useState<Photo>()
+/**
+ * The card's one Google photo, asked for only once the card is near the screen.
+ * undefined while waiting; null when there's none (no Google ID, or Google has no photos).
+ */
+function useCardPhoto(placeId: string | undefined, visible: boolean): Photo | null | undefined {
+  const [photo, setPhoto] = useState<Photo | null>()
   useEffect(() => {
     if (!placeId || !visible) return
     let current = true
-    cardPhotos(placeId).then((photos) => current && setPhoto(photos[0]))
+    cardPhotos(placeId).then((photos) => current && setPhoto(photos[0] ?? null))
     return () => {
       current = false
     }
   }, [placeId, visible])
-  return photo
+  return placeId ? photo : null
 }
 
 // One place in the results or Saved list. The whole card opens the detail page;
@@ -38,7 +42,12 @@ export default function PlaceCard({ place, onSaveToggle }: PlaceCardProps) {
       ref={ref}
       className="relative flex flex-col overflow-hidden rounded-2xl border border-parchment/15 focus-within:border-ember hover:border-ember/60"
     >
-      <GooglePhoto photo={photo} alt="" className="aspect-[4/3] w-full" />
+      <GooglePhoto
+        photo={photo}
+        alt=""
+        className="aspect-[4/3] w-full"
+        fallback={<BookCover name={place.name} neighbourhood={place.neighbourhood} className="h-full w-full" />}
+      />
       <div className="flex flex-1 flex-col gap-2 p-4">
         <SourceLabel source={place.source} />
         <h2 className="text-lg font-medium">
