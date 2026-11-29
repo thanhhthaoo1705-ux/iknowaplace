@@ -643,7 +643,7 @@
   {
     "id": "the-black-duke",
     "name": "The Black Duke",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Vauxhall",
     "zone": "South",
     "placeType": "cocktail-bar",
@@ -654,7 +654,7 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://brunswickhouse.london/",
-    "note": "Tucked inside Brunswick House, with vintage leather furniture, cocktails and a dedicated sound system. A darker, moodier alternative to dinner in the grand rooms upstairs."
+    "note": "Not listed separately on Google (it shares Brunswick House's listing), so no photos or hours of the bar itself. Removed: quality over quantity."
   },
   {
     "id": "upstairs-at-hausu",
@@ -1429,7 +1429,7 @@
   {
     "id": "gremio-de-brixton",
     "name": "Gremio de Brixton",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Brixton",
     "zone": "South",
     "placeType": "restaurant",
@@ -1441,7 +1441,7 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://gremiodebrixton.com/",
-    "note": "Spanish tapas inside an actual church crypt, with bare brick arches and flickering candles. A wonderfully unexpected setting for a date in the middle of Brixton."
+    "note": "Closed: Google lists it as permanently closed (checked 29 Nov 2026)."
   },
   {
     "id": "little-cellars",
