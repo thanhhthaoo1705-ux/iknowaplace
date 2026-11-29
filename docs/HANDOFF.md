@@ -1,90 +1,60 @@
 # iknowaplace — handoff
 
-Last updated: 26 Nov 2026. Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision below).
+Last updated: 29 Nov 2026. Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
 
-## Where things stand
-- **Planning is finished.** The product has been narrowed, and every vocabulary decision is locked in `docs/PRODUCT.md`.
-- **No code yet.** No git repo, no commits and no website skeleton.
-- **Insider picks sheet is mostly complete:** `data/insider-picks.xlsx`.
-  - 116 rows: 113 pass the entry rule, plus 3 test places that fail it (Casse-Croûte, Brat, Flat Iron Covent Garden).
-  - Every passing place has a zone, type, cuisine, occasions, price band, a website (or next-best link) and a button label.
-  - 23 places have booking links.
-  - Cells suggested by Claude rather than the owner are **light purple**, and the last column ("Has Claude suggestions?") says "yes" on those rows.
+**Deadline: v1 finished by about Sunday 13 December 2026.** Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Key decisions (details in PRODUCT.md)
-| Topic | Decision |
-|---|---|
-| Product | A London guide to **candlelit, romantic or intimate** restaurants, wine bars, cocktail bars and pubs. Portfolio project; the site never explains how it was built. |
-| Entry rule | Candlelit (low, warm light) is a must, **plus** romantic **or** intimate. Noise, size and formality don't matter. Applies to every place. |
-| Out of scope | Cafés, brunch spots, pop-ups, supper clubs, non-dining activities, events. |
-| Journey | Scroll-animated entry → **occasion** → **neighbourhood** (grouped by zone, with counts) → Airbnb-style results list with filters → detail page → outbound booking link. ♡ saves in localStorage. |
-| Occasions (5) | date night · special occasion · friends' night out · family · just me. First date was dropped (date night covers it). Friends' night out means 2+ friends, so in practice it matches date night. Just me only where walk-ins or solo bookings are confirmed. |
-| Filters | Price (ceiling) · cuisine · type. **Faceted:** filters only offer options that exist in the current results, with counts. A filter with a single option is hidden. Neighbourhood counts depend on the chosen occasion. |
-| Place types | restaurant · wine-bar · cocktail-bar · pub |
-| Cuisines | 15 groups plus "Bar" (used by wine and cocktail bars). Pubs use their food's cuisine. |
-| Price bands | £ up to £20 · ££ £20–40 · £££ £40–100 · ££££ £100+ per person, matching Google's price ranges (a meal, or a couple of drinks and a snack at a bar). Symbols only on screen. |
-| Dropped tags | Vibe picker, image grid, keyword dictionary, 👍/👎, Light, Aesthetic, **Mood** and **Seating**. |
-| Button labels | "Book a table on their site" only when a booking link exists; otherwise "Visit website". Never "Book now". |
-| Live data | Google photos, hours and rating loaded live by Place ID, in our own design, with attribution, a daily cap and a candle-glow fallback image. Only Place IDs are stored. |
-| Pipeline | OpenStreetMap discovery → Google Place ID → polite website reading → AI **qualify** (entry rule plus evidence) → AI **tag** → review low-confidence places → `places.json` + run report. Model: Gemini API free tier only for now (£0); Claude Haiku 5.5 is the deferred backup. |
-| Existing places | **Enrich only:** Place ID plus missing booking links, **added automatically**. The owner's tags are never changed. |
-| Closures | Places Google marks permanently closed **disappear from the site automatically**; the run report lists them. |
-| Scheduled runs (v1.1) | A monthly GitHub Actions run opens a pull request for the owner to approve. |
-| Budget | About £0–25 total; every paid service has a hard cap. |
+## Next up (in this order)
 
-## v1 plan
-1. **Set up:** git, a public GitHub repo, and the React + TypeScript + Vite skeleton. ← **next**
-2. **Finish the Insider picks sheet** (in parallel with the build; see the owner to-dos below).
-3. **Build the website journey** using the Insider picks, with tests for listing and filter logic and the sheet converter.
-4. **Build the pipeline**, run the answer-key test, and grow the list with AI-found places.
-5. **Live Google photos and hours** (Google Cloud account, restricted browser key, daily cap, fallback image), plus price-band suggestions from Google's price ranges.
-6. **Entry scroll animation** (respect `prefers-reduced-motion`).
-7. **Deploy** to a public URL.
-8. **README and accuracy write-up.**
+### 1. "Founder favourites" — start here
+The owner wants to mark their top places with a special label and mix them through the results.
+- **First task: find a name for the label.** Ideas raised so far: "Founder's favourite", "Founder's pick", "My favourite". The owner wants to explore new names before deciding. It must read clearly next to the existing labels **"Insider pick"** (every place the owner chose by hand) and **"AI-recommended"**, and suit the voice (a thoughtful, friendly London insider).
+- **Then build it** (proposed, not yet confirmed):
+  - a new **"Founder favourite?"** yes/no dropdown column in `data/insider-picks.xlsx`, read by the converter (`scripts/convert-picks/convert.ts`) into a new `Place` field
+  - a distinct card and detail label
+  - **mixing pattern** in the results, deterministic and tested (`src/listing/listing.ts`). The owner's example: "2 favourites → 2 normal places → 1 favourite, etc." Options offered, **not yet chosen**: **A** ★ ★ · · ★ · · ★ · · (two first, then one in every three) or **B** ★ ★ · · ★ ★ · · (alternating pairs). Filters apply first; the pattern runs within the matches.
+  - suggested number of favourites: 10–20, so the label stays special (not yet confirmed)
+  - update `docs/PRODUCT.md` (labels, listing rules) once decided
 
-v1.1 (stretch): scheduled monthly pipeline pull request, "Welcome back" home, motion polish.
+### 2. Design: the owner's own look and feel
+The layout and journey stay; the **look** changes: typography, colours, textures, spacing, illustration and motion. The owner wants a **hand-drawn feel**, including the opening animation.
+- Proposed process: the owner sends 3–6 references (sites, images, menus, magazines) and says what they like in each → Claude builds 2–3 style directions as clickable pages (same home and detail page in each) → the owner picks or mixes → it's applied across every screen.
+- Hand-drawn opening: SVG line drawings that "draw themselves" as you scroll (no library needed). **Open question:** does the owner draw? Their own pen sketches, photographed and turned into animated lines, would be the most personal option; otherwise Claude draws in a hand-drawn style.
+- The current entry ("lighting the candle", `src/screens/Entry.tsx` + `src/entry/scroll.ts`) and the quote card (`src/components/QuoteCard.tsx`) are the starting point and may be restyled.
 
-## Housekeeping (do during step 1)
-- [x] **Sheets renamed:** the real data is `data/insider-picks.xlsx`; the blank template is `data/insider-picks-template.xlsx`.
-- [x] **Sheet generator moved into the repo:** `scripts/make-insider-template.py`. Run `python3 scripts/make-insider-template.py`; it writes the blank template to `data/insider-picks-template.xlsx` and never touches the real data file. Needs `openpyxl`.
-- [x] **Backups moved into the repo:** `data/backups/` (see Gotchas). Decided: dated backups are git-ignored; `clean-dropdowns-reference.xlsx` is committed.
-- [x] **`.gitignore`:** `.env`, `node_modules`, build output, `.DS_Store`, `.claude/settings.local.json`, Excel lock files (`~$*.xlsx`).
-- [ ] **Button labels by link type:** derive the label in the site code from the link. Instagram → "See them on Instagram ↗"; guide listing (Michelin, SquareMeal) → "View listing ↗". *Proposed, not yet confirmed by the owner.*
+### 3. After that (see the full list in the last chat)
+- **Deploy.** Hosting not yet chosen: **Vercel** (recommended) or Netlify. The single-page app needs a rewrite rule so refreshing `/place/…` works. Suggested: deploy early to a private link so the owner can test on their phone during the design work.
+- **Launch-day Google settings** (also in project memory): add the live domain to the `iknowaplace-browser` key; raise the budget from £5 to **£20**; daily limits ≈ **140 photos** and **300 place requests**; write the date to drop back to £5 (launch + 3 months) into `docs/PRODUCT.md`.
+- Owner tests on phone and desktop.
+- Link preview (Open Graph image and title), accessibility and speed check (Lighthouse), gentle page transitions.
+- **README** (screenshots, architecture, the pipeline, the cost cap, how Claude Code was used, key decisions, accuracy results) and tidy the docs.
+- Optional, cut first if short of time: price-band suggestions from Google's price ranges; the owner rewriting the 28 AI-written "why it's on the list" lines (they now appear on the quote cards); a custom domain.
 
-## Owner to-dos on the sheet
-- Review the purple suggestions (occasions, prices, cuisines, websites, booking links, labels).
-- Add **2 more "no" test places** (target 5). Good examples: romantic but brightly lit, or candlelit but neither romantic nor intimate.
-- Fill in **"Your note"** where you have something to say (empty for all rows); for Insider picks it becomes the "why it's on the list" line. **Own photo?** is also empty.
-- Replace guide-listing links with Instagram if you know the handles: Hanar, The Crown Tavern, Jolene Newington Green, Santo Remedio Borough.
-- Check the single-source websites: Gremio de Brixton, Auberge Waterloo, Ffiona's.
-- Optional calls:
-  - add **just me** to wine bars you know take walk-ins (Sager + Wilde, Ducksoup, Bar Levan, Passione Vino, Little Cellars, The Winemakers Club, Humble Grape, Vivat Bacchus)
-  - **family** for Andrew Edmunds?
-  - **special occasion** for Mazi as well as Zephyr?
-  - re-add **Julie's** (removed on request, but it's open)
-  - add **Kudu at 7 Moxon Street, Marylebone** (its Peckham site closed and it moved)
+## Where things stand (v1 steps 1–6 done)
+- **Site:** the full journey works: entry → occasion → where → results (faceted filters) → detail → outbound links, plus ♡ Saved (localStorage). React 19 + TypeScript + Vite + Tailwind v4 + react-router.
+- **Places: 130** = 102 Insider picks (`src/data/places.json`, from the sheet via `npm run convert-picks`) + 28 AI-recommended (`src/data/ai-places.json`, via `npm run pipeline:merge`).
+- **Live Google data:** each place's Place ID is in `src/data/google-place-ids.json` (`npm run pipeline:place-ids`). Cards show 1 photo; the detail page shows 4 photos per place in total (the card's photo reused + 3 more on scroll), today's hours with open now, the week, the rating, photographer credits and Google Maps attribution. The "why it's on the list" line is a **"blind date with a book" quote card** after the photos. With no photo, a **book cover** (the name on brown paper) appears instead.
+- **Entry:** scroll-driven "lighting the candle" scene; a still version for reduced motion.
+- **Pipeline** (`pipeline/`): OpenStreetMap discovery → polite website reading (robots.txt, rate limits) → Gemini (free tier, `gemini-3.5-flash-lite`) qualifies and tags, using the venues' own photos → review spreadsheet → merge. Answer-key accuracy report: `docs/accuracy-report.md`. Run report: `pipeline/reports/2026-11-28-candidates.md`. Owner reviewed 68 + 5 spot checks: kept 28.
+- **Cost cap** (Google Cloud project `iknowaplace-places`, London region):
+  - £5 budget with alerts at 20/60/100% and a Pub/Sub topic `billing-cap`
+  - a Cloud Run function (`infra/billing-cap/`, deployed with `setup.sh`) that **switches billing off at the cap**, tested end to end on 29 Nov
+  - daily limits: 100 photos, 200 place requests, 300 text searches; every unused Places feature at 0
+  - each browser may use at most 40 photos a day; each photo is paid for once per visit (`skipHttpRedirect`)
+- **Tests:** 140 (listing, converter, pipeline helpers, Google helpers, scroll helpers, billing cap). Lint, build and tests pass. Everything is committed and pushed to `main`.
+
+## Key decisions made in the last session (all in PRODUCT.md)
+- Choice A for the pipeline: **no automatic inclusion**; every AI pass is reviewed. "Special occasion" was tightened, and "just me" needs website evidence (a code check).
+- **Google photos only**: the owner has no own photos. Generic drawings were rejected because they can't show a specific place; an AI picture made from Google photos is forbidden by Google's terms.
+- Photos per place: **1 on the card, 4 in total per place**, plus the quote card.
+- **Budget after launch:** £20 a month for 3 months, then £5 (an owner exception, noted in CLAUDE.md).
+- Removed: Gremio de Brixton (closed), The Black Duke (no Google listing of its own; quality over quantity), Dalloway Terrace, The Ivy Chelsea Garden and The Churchill Arms (not candlelit).
 
 ## Gotchas
-- **Close the sheet in Excel (Don't Save) before Claude edits it.** If Excel saves an old copy, it overwrites the edits. Excel also re-saves dropdowns in a format openpyxl drops; restore them from `data/backups/clean-dropdowns-reference.xlsx` (same column layout as the current sheet).
-- **Backups in `data/backups/`:**
-  - `2026-11-26-before-closure-removals.xlsx`: the sheet as the owner filled it, before any closed or out-of-scope places were removed.
-  - `2026-11-26-before-mood-drop.xlsx`: the sheet just before the Mood and Seating columns were removed (it includes cuisines and occasions).
-  - `clean-dropdowns-reference.xlsx`: an empty copy of the current layout, used to restore dropdowns.
-- The Coverage sheet's formulas are written by the generator. Don't delete columns in place; rebuild from the template and copy the data across instead.
-
-## Next step
-**v1 step 1 is in progress.** Decided 26 Nov 2026:
-- **Packages approved:** React, TypeScript, Vite, Tailwind CSS, React Router, Vitest (plus oxlint, which comes with the Vite template).
-- **GitHub: option B.** GitHub CLI (`gh`), owner logs in once.
-
-Done: `git init` (branch `main`), `.gitignore` (dated backups ignored; `clean-dropdowns-reference.xlsx` kept), the Vite skeleton with placeholder screens and routes, the locked vocabulary in `src/data/vocabulary.ts` with a test. Lint, build and tests pass.
-
-Also done: `gh` installed and logged in; git author set to the GitHub noreply email (keeps the personal email out of public history); sheets renamed; first commits pushed to the public repo.
-
-**v1 step 3 in progress.** Done: the sheet converter (`npm run convert-picks` → `src/data/places.json` with 113 places + `pipeline/answer-key.json` with 116 rows), with tests. Zone 2 is stored as `alsoInZone` and counts under both zones.
-
-Also done: the listing logic in `src/listing/` (occasion → area → faceted filters → sort, empty-state loosening, Where screen counts), with tests that also check every count against the real places.
-
-Also done: the full journey with plain styling. Occasion → Where (with "All of <zone>") → Results (filter bar, cards, ♡, empty state with loosening) → Detail (why it's on the list, good for, outbound links) → Saved (remove with undo). The search lives in the web address; saved places, last search and last visit date are in localStorage. Cards and detail use a CSS candle-glow image until photos arrive.
-
-**Next:** v1 step 4, the pipeline (or the design pass first, if preferred). Live Google photos and hours come in step 5.
+- **Excel:** check for a `~$…xlsx` lock file before editing a spreadsheet; if it exists, the file is open, so stop. Back up first, to `data/backups/2026-MM-DD-….xlsx` (git-ignored by name pattern). If Excel's save seems not to land, the edits may live only in auto-recovery: ask the owner to "Save As" before closing.
+- **gcloud** needs `CLOUDSDK_PYTHON=/opt/homebrew/bin/python3.14` (macOS's Python 3.9 is too old) and `PATH=/opt/homebrew/bin:$PATH`. Big quota cuts need `--allow-high-percentage-quota-decrease`.
+- **Gemini free tier:** 500 requests a day for flash-lite; the qualify script stops cleanly at the daily limit.
+- **Keys** live only in `.env` (`GEMINI_API_KEY`, `GOOGLE_PLACES_KEY`, `VITE_GOOGLE_BROWSER_KEY`). Never print or commit them. The browser key only works from `http://localhost:5173` (and `127.0.0.1:5173`) until the live domain is added.
+- **Screenshots:** headless Chrome; for screenshots at scroll positions, a small DevTools-protocol script was used from the scratchpad (not in the repo). Phone width needs about 420px (Chrome's window minimum).
+- **Fixing a wrong Google match:** add a better search to `pipeline/place-id-searches.json` (`""` means "no Google ID") and re-run `npm run pipeline:place-ids`.
+- The spreadsheet's Coverage formulas come from `scripts/make-insider-template.py`; don't delete columns in place. Restore dropdowns from `data/backups/clean-dropdowns-reference.xlsx` if Excel drops them.
