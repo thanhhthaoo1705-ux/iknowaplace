@@ -5,6 +5,21 @@
   --color-night: #1a1410;
   --color-ember: #f4b860;
   --color-parchment: #efe6d8;
+  /* Editorial serif for display type, from fonts already on the visitor's device (no download). */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+}
+
+/* The entry candle's gentle flicker (only runs when motion is allowed: motion-safe). */
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
+  30% { transform: scale(0.96, 1.04) rotate(-1.5deg); opacity: 0.92; }
+  60% { transform: scale(1.03, 0.97) rotate(1deg); opacity: 1; }
+}
+
+html,
+body {
+  /* Full-width scenes (the entry) must never cause sideways scrolling. */
+  overflow-x: clip;
 }
 
 body {
