@@ -1,0 +1,14 @@
+{
+  "name": "iknowaplace-billing-cap",
+  "private": true,
+  "description": "Switches billing off for the iknowaplace-places Google Cloud project when the £5 budget is reached. Deployed to Google Cloud Run functions by setup.sh; its dependencies are installed by Google at deploy time, not in this repo.",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@google-cloud/billing": "6.2.0",
+    "@google-cloud/functions-framework": "5.0.5"
+  }
+}
