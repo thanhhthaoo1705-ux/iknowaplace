@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import GooglePhotoView from '../components/GooglePhoto'
 import LiveDetails from '../components/LiveDetails'
+import { BookCover, QuoteCard } from '../components/QuoteCard'
 import SaveButton from '../components/SaveButton'
 import SourceLabel from '../components/SourceLabel'
+import CandleGlow from '../components/CandleGlow'
 import { chip, primaryButton, secondaryButton, textLink } from '../components/styles'
 import { places } from '../data/places'
 import type { Place } from '../data/types'
 import { OCCASION_LABELS, PLACE_TYPE_LABELS } from '../data/vocabulary'
 import { placeDetails, type GooglePhoto, type PlaceDetails } from '../google/places'
+import { useInView } from '../google/useInView'
 import { lastSearchParams } from '../state/history'
 import NotFound from './NotFound'
 
@@ -25,8 +28,11 @@ function typeLine(place: Place): string {
   return [PLACE_TYPE_LABELS[place.placeType], cuisine, place.priceBand].filter(Boolean).join(' · ')
 }
 
-/** How many Google photos the detail page shows (docs/PRODUCT.md: 5; the first loads straight away). */
-const DETAIL_PHOTOS = 5
+/**
+ * How many Google photos the detail page shows (docs/PRODUCT.md): the large one, which is the
+ * card's photo reused, plus 2 more that load when scrolled to. The quote card is the fourth.
+ */
+const DETAIL_PHOTOS = 3
 
 /** Live photos, hours and rating: undefined while loading, null if Google can't answer. */
 function useDetails(placeId: string | undefined): PlaceDetails | null | undefined {
@@ -50,6 +56,8 @@ export default function Detail() {
   const details = useDetails(place?.googlePlaceId)
   if (!place) return <NotFound />
   const photos = details?.photos.slice(0, DETAIL_PHOTOS) ?? []
+  // undefined while loading (candle glow); null when there's no photo (the book cover)
+  const hero = details === undefined ? undefined : (photos[0] ?? null)
 
   const state = location.state as { from?: unknown } | null
   const zones = [place.zone, place.alsoInZone].filter(Boolean).join(' / ')
@@ -60,7 +68,12 @@ export default function Detail() {
         ← Back
       </Link>
 
-      <GooglePhotoView photo={photos[0]} alt={`Inside ${place.name}`} className="aspect-[16/9] w-full rounded-2xl" />
+      <GooglePhotoView
+        photo={hero}
+        alt={`Inside ${place.name}`}
+        className="aspect-[16/9] w-full rounded-2xl"
+        fallback={<BookCover name={place.name} neighbourhood={place.neighbourhood} className="h-full w-full" />}
+      />
 
       <header className="space-y-2">
         <SourceLabel source={place.source} />
@@ -74,12 +87,7 @@ export default function Detail() {
         <p className="opacity-80">{typeLine(place)}</p>
       </header>
 
-      {place.shortDescription && (
-        <section className="space-y-2">
-          <h2 className="text-xl font-medium">Why it's on the list</h2>
-          <p className="max-w-prose text-lg">{place.shortDescription}</p>
-        </section>
-      )}
+      {place.shortDescription && <QuoteCard text={place.shortDescription} />}
 
       <section className="space-y-2">
         <h2 className="text-xl font-medium">Good for</h2>
@@ -102,25 +110,23 @@ export default function Detail() {
 }
 
 /**
- * Photos 2–5 load only when asked for, like a gallery: most visitors never need them,
- * which keeps the shared daily photo allowance for everyone (docs/PRODUCT.md).
+ * Photos 2 and 3, loaded only when the visitor scrolls to them, so a quick look at a place
+ * uses just the (already loaded) large photo.
  */
 function MorePhotos({ photos, placeName }: { photos: GooglePhoto[]; placeName: string }) {
-  const [open, setOpen] = useState(false)
-  if (!open) {
-    return (
-      <button type="button" onClick={() => setOpen(true)} className={secondaryButton}>
-        See all photos ({photos.length + 1})
-      </button>
-    )
-  }
+  const ref = useRef<HTMLUListElement>(null)
+  const visible = useInView(ref, '100px')
   return (
     <section className="space-y-2">
       <h2 className="text-xl font-medium">More photos</h2>
-      <ul className="grid grid-cols-2 gap-2">
+      <ul ref={ref} className="grid grid-cols-2 gap-2">
         {photos.map((photo, i) => (
           <li key={photo.name}>
-            <GooglePhotoView photo={photo} alt={`${placeName}, photo ${i + 2}`} className="aspect-square w-full rounded-xl" />
+            {visible ? (
+              <GooglePhotoView photo={photo} alt={`${placeName}, photo ${i + 2}`} className="aspect-square w-full rounded-xl" />
+            ) : (
+              <CandleGlow className="aspect-square w-full rounded-xl" />
+            )}
           </li>
         ))}
       </ul>

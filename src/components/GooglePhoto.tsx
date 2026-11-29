@@ -1,25 +1,31 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { photoImage, type GooglePhoto as Photo } from '../google/places'
 import CandleGlow from './CandleGlow'
 
 type Props = {
-  /** No photo (none on Google, limit reached, still loading) shows the candle glow. */
-  photo?: Photo
+  /** undefined while still loading (candle glow); null when there is no photo (the fallback). */
+  photo?: Photo | null
   alt: string
   className?: string
+  /** Shown when there's no photo after all (none on Google, allowance or limit reached). */
+  fallback?: ReactNode
 }
 
-/** The photo's reusable image address, asked for once per visit (see google/places.ts). */
-function useImage(photo: Photo | undefined): string | undefined {
-  const [image, setImage] = useState<{ name: string; src?: string }>()
+/**
+ * The photo's reusable image address, asked for once per visit (see google/places.ts).
+ * undefined while loading, null if Google wouldn't give one.
+ */
+function useImage(photo: Photo | null | undefined): string | null | undefined {
+  const [image, setImage] = useState<{ name: string; src: string | null }>()
   useEffect(() => {
     if (!photo) return
     let current = true
-    photoImage(photo).then((src) => current && setImage({ name: photo.name, src }))
+    photoImage(photo).then((src) => current && setImage({ name: photo.name, src: src ?? null }))
     return () => {
       current = false
     }
   }, [photo])
+  if (photo === null) return null
   return photo && image?.name === photo.name ? image.src : undefined
 }
 
@@ -29,11 +35,14 @@ function useImage(photo: Photo | undefined): string | undefined {
  * Mounted only where the photo is wanted (cards near the screen, an opened gallery),
  * because mounting it is what uses one photo from the allowance.
  */
-export default function GooglePhoto({ photo, alt, className = '' }: Props) {
+export default function GooglePhoto({ photo, alt, className = '', fallback }: Props) {
   const src = useImage(photo)
   const [failed, setFailed] = useState<string>()
   const [loaded, setLoaded] = useState<string>()
   const showing = src && failed !== src
+  const noPhoto = src === null || (src !== undefined && failed === src)
+
+  if (noPhoto && fallback) return <div className={`relative overflow-hidden ${className}`}>{fallback}</div>
 
   return (
     <div className={`relative overflow-hidden bg-night ${className}`}>
