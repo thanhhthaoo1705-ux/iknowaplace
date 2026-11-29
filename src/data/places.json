@@ -17,7 +17,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.andrewedmunds.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "gordons-wine-bar",
@@ -56,7 +57,8 @@
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.closmaggiore.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "la-poule-au-pot",
@@ -77,7 +79,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://pouleaupot.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "sessions-arts-club",
@@ -98,7 +101,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://sessionsartsclub.com/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "sager-wilde-hackney-road",
@@ -174,7 +178,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.primeurn5.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "trullo",
@@ -233,7 +238,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.sorellarestaurant.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "the-holly-bush",
@@ -311,7 +317,8 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.bistrofreddie.com/",
     "bookingUrl": "https://www.opentable.co.uk/r/bistro-freddie-london",
-    "bookingLabel": "Book a table on their site"
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   },
   {
     "id": "51-cave-a-manger",
@@ -332,7 +339,8 @@
     "priceBand": "££",
     "websiteUrl": "https://www.opentable.co.uk/r/51-wine-bar-london",
     "bookingUrl": "https://www.opentable.co.uk/r/51-wine-bar-london",
-    "bookingLabel": "Book a table on their site"
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   },
   {
     "id": "wc-clapham",
@@ -369,7 +377,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://blanchettesoho.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "le-beaujolais",
@@ -1972,5 +1981,27 @@
     "priceBand": "££",
     "websiteUrl": "https://www.sobar-richmond.co.uk/",
     "bookingLabel": "Visit website"
+  },
+  {
+    "id": "jiaonest",
+    "name": "Jiaonest",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Chinese",
+    "cuisineLabel": "Chongqing",
+    "zone": "East",
+    "neighbourhood": "Haggerston",
+    "shortDescription": "A tiny, homely room in Haggerston where the chef-owner cooks the fiery Chongqing food she grew up with.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://jiaonest.life",
+    "bookingLabel": "Visit website",
+    "favourite": true
   }
 ]
