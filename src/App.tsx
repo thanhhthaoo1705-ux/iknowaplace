@@ -46,8 +46,8 @@ export default function App() {
 
       <footer className="space-y-1 py-6 text-sm opacity-70">
         <p>
-          Insider picks are chosen by hand. AI-recommended places are found and tagged with AI help and
-          spot-checked.
+          Every place is chosen by hand, apart from those marked AI-recommended, which are found and
+          tagged with AI help and spot-checked. Insider’s picks are my favourites.
         </p>
       </footer>
     </div>

@@ -45,17 +45,22 @@ Occasion and area can be changed from the results page without starting again.
 - **Results:**
   - a summary line ("Date night · Soho") with Change links
   - a **Filters** button (showing how many are on, e.g. "Filters · 2") that opens the filter options; the options offer only what's available in the current results, each with a count. The list shows straight away, with filters closed
-  - cards: photo, name, neighbourhood · type · price band, a short "why it's on the list" line, Insider pick or AI-recommended label, and ♡
+  - cards: photo, name, neighbourhood · type · price band, a short "why it's on the list" line, the place's label (see Labels below), and ♡
   - an empty state that names the limiting filter and offers one-tap loosening (e.g. "Any price", "Anywhere in London")
 - **Place detail:**
   - photos with photographer credit
-  - name, Insider pick / AI-recommended label, neighbourhood, type, cuisine and price band
+  - name, label (see Labels below), neighbourhood, type, cuisine and price band
   - the occasions it suits, plus a short "why it's on the list" description (which can mention a garden, rooftop or counter seats when it matters)
   - live open-now status, hours and Google rating
   - ♡ save and the booking/website button
   - "Hours & photos via Google" attribution
 - **Saved:** list of ♡'d places, remove with undo, and an empty state linking back to the start.
-- **Footer / About line:** "Insider picks are chosen by hand. AI-recommended places are found and tagged with AI help and spot-checked." Plus OpenStreetMap and Google attribution.
+- **Labels (locked 29 Nov 2026):** three cases, shown on cards and the detail page:
+  - **"Insider's pick"**: the owner's favourites (suggested 10–20, so the label stays special). Marked with the "Insider's pick?" yes/no column in `data/insider-picks.xlsx`; blank means no. Only hand-chosen places can be one.
+  - **"AI-recommended"**: places found and tagged by the pipeline.
+  - **no label**: every other hand-chosen place.
+  - In the repo, "Insider picks" still names the sheet, the `insider` source and the answer key; only the on-site label is reserved for favourites.
+- **Footer / About line:** "Every place is chosen by hand, apart from those marked AI-recommended, which are found and tagged with AI help and spot-checked. Insider's picks are my favourites." Plus OpenStreetMap and Google attribution.
 
 ## Photos and live details (Google)
 - Photos, opening hours, open-now status and rating are **loaded live from Google** using each place's stored Google Place ID. They are never copied into our own files.
@@ -173,6 +178,7 @@ Seafood is not a group; seafood places go under their cuisine.
 Fields:
 - id, name
 - source (`insider` / `ai`)
+- favourite (optional; `insider` places only; shows the "Insider's pick" label)
 - placeType (restaurant / wine-bar / cocktail-bar / pub)
 - cuisineGroup (optional), cuisineLabel (optional)
 - zone, alsoInZone (optional; borderline places only), neighbourhood
@@ -194,7 +200,7 @@ Fields:
    - Each option shows a count (e.g. "££ · 4").
    - A filter with only one available option is hidden.
    - Because options with no places are never shown, filters alone can't produce an empty list.
-3. Sort Insider picks first, then AI-recommended places by confidence, then by name. The order is deterministic.
+3. Sort Insider picks first, then AI-recommended places by confidence, then by name. The order is deterministic. (To be replaced by the favourites mixing pattern, not yet decided.)
 4. If nothing matches, say which filter is limiting and offer one-tap loosening.
 5. The site's logic is deterministic and transparent. AI is used only in the offline pipeline, and is disclosed through the AI-recommended label and footer line.
 

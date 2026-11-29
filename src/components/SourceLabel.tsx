@@ -1,15 +1,21 @@
-import type { PlaceSource } from '../data/types'
+import type { Place } from '../data/types'
 
-// "Insider pick" (chosen by hand) or "AI-recommended" (found and tagged with AI help).
-export default function SourceLabel({ source }: { source: PlaceSource }) {
-  const insider = source === 'insider'
+// Three cases:
+// - the owner's favourites → "Insider's pick"
+// - places found with AI help → "AI-recommended"
+// - every other hand-chosen place → no label
+export default function SourceLabel({ place }: { place: Pick<Place, 'source' | 'favourite'> }) {
+  if (place.source === 'ai') {
+    return (
+      <span className="inline-block self-start rounded-full bg-parchment/10 px-2 py-0.5 text-xs font-medium text-parchment/80">
+        AI-recommended
+      </span>
+    )
+  }
+  if (!place.favourite) return null
   return (
-    <span
-      className={`inline-block self-start rounded-full px-2 py-0.5 text-xs font-medium ${
-        insider ? 'bg-ember/20 text-ember' : 'bg-parchment/10 text-parchment/80'
-      }`}
-    >
-      {insider ? 'Insider pick' : 'AI-recommended'}
+    <span className="inline-block self-start rounded-full bg-ember/20 px-2 py-0.5 text-xs font-medium text-ember">
+      Insider’s pick
     </span>
   )
 }

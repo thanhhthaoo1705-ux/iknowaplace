@@ -73,8 +73,13 @@ const COLUMNS = {
   booking: 'Booking link',
   buttonLabel: 'Button label',
   note: 'Your note',
+  favourite: "Insider's pick?",
 } as const
 type ColumnKey = keyof typeof COLUMNS
+
+// Columns a sheet may leave out. The AI review sheet has no "Insider's pick?" column,
+// so AI places can never be marked as favourites.
+const OPTIONAL_COLUMNS: ColumnKey[] = ['favourite']
 
 const OCCASION_COLUMNS: ColumnKey[] = ['occasion1', 'occasion2', 'occasion3', 'occasion4', 'occasion5']
 const EXAMPLE_PREFIX = '(EXAMPLE)'
@@ -127,7 +132,7 @@ export function convertPicks(rows: Cell[][]): ConvertResult {
   const columnIndex = {} as Record<ColumnKey, number>
   for (const [key, title] of Object.entries(COLUMNS) as [ColumnKey, string][]) {
     const index = headerText.findIndex((h) => h.startsWith(title))
-    if (index === -1) {
+    if (index === -1 && !OPTIONAL_COLUMNS.includes(key)) {
       result.errors.push({ row: 1, name: '', message: `Can't find the "${title}" column.` })
     }
     columnIndex[key] = index
@@ -184,6 +189,16 @@ export function convertPicks(rows: Cell[][]): ConvertResult {
     const bookingUrl = get('booking')
     for (const [label, url] of [['Website', websiteUrl], ['Booking link', bookingUrl]] as const) {
       if (url && !isUrl(url)) errors.push(`${label} '${url}' should start with http:// or https://.`)
+    }
+
+    // "Insider's pick?" marks the owner's favourites. Blank means no.
+    const favouriteText = get('favourite')?.toLowerCase()
+    if (favouriteText !== undefined && favouriteText !== 'yes' && favouriteText !== 'no') {
+      errors.push(`"Insider's pick?" must be yes, no or blank (found '${get('favourite')}').`)
+    }
+    const favourite = passesRule && favouriteText === 'yes'
+    if (!passesRule && favouriteText === 'yes') {
+      warn(`Marked as an Insider's pick but doesn't pass the rule, so it was ignored.`)
     }
 
     const note = get('note')
@@ -250,6 +265,7 @@ export function convertPicks(rows: Cell[][]): ConvertResult {
         websiteUrl,
         bookingUrl,
         bookingLabel: bookingLabelFor(bookingUrl, websiteUrl),
+        ...(favourite ? { favourite: true } : {}),
       })
     }
   })
