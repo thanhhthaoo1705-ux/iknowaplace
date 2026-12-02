@@ -29,7 +29,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 **What counts as a place:** restaurants, wine bars, cocktail bars and pubs in London. Cafés, brunch spots, pop-ups and supper clubs (no fixed address or hours) are out of scope.
 
 ## User journey
-1. **Entry:** a cinematic, scroll-activated animation (candle-glow, dark editorial feel). A visible "Find a place" button skips straight to step 2.
+1. **Entry:** a hand-drawn, storybook animation in three acts (see Entry animation below). A "Skip to places →" link is always visible, and a "Find a place" button appears at the end; both go straight to step 2.
 2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me.
 3. **Where?** Neighbourhoods grouped by zone, each with a count (e.g. "Soho · 8"), plus **Anywhere in London**. Neighbourhoods with fewer than 3 places are hidden.
 4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type).
@@ -39,7 +39,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 Occasion and area can be changed from the results page without starting again.
 
 ## Screens
-- **Entry:** scroll-driven visual, always-visible call to action.
+- **Entry:** three-act animation; always-visible skip link; "Find a place" button on the final frame.
 - **Occasion:** five large options; tapping one moves on.
 - **Where:** two steps. First Anywhere in London and the zones with counts (Central · North · East · South · West); picking a zone reveals "All of <zone>" plus its neighbourhood chips with counts. A zone with no neighbourhood chips goes straight to its results.
 - **Results:**
@@ -243,6 +243,24 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `ai-places.jso
 - The answer-key results are written up in `docs/` as the accuracy report.
 
 **Scheduled runs (v1.1):** a monthly GitHub Actions job runs the pipeline and opens a pull request ("12 new places found, 3 need review") with the run report. The owner approves it and the site updates. The AI spend per run has a hard cap.
+
+## Entry animation (decided 2 Dec 2026)
+Made by the owner with Higgsfield (AI video); the owner's plan allows public use, and the README credits it. Source clips live in `animation/` (desktop). It replaces the earlier "lighting the candle" entry and the self-drawing SVG idea.
+
+**The story (about 21 seconds):**
+- **Act 1** (plays automatically on arrival): grey London at dusk → a Georgian terrace → a sealed letter goes through a letterbox → by the fire, a woman opens it: a card reading "i know a place".
+- **Act 2** (on scroll): the card opens into a pop-up paper street; we move into it; one window lights up with a candle.
+- **Act 3** (on scroll): we walk to the lit window, go inside a candlelit room, are seated, and a date sits down opposite.
+
+**How it plays:**
+- **Desktop:** Act 1 autoplays; Acts 2 and 3 are scrubbed by scrolling (the film moves forwards and backwards with the scroll).
+- **Phone:** each scroll starts the next act, which plays at normal speed. Until the owner makes portrait phone clips (same folder structure), phones use the desktop clips, letterboxed.
+- **Silent.** Audio is stripped from the web versions.
+- **On screen:** a small "iknowaplace" logo top-left and a "Skip to places →" link top-right throughout; a small "Scroll ↓" hint after Act 1 and after Act 2, gone once the user scrolls; on the final frame, the line *"Candlelit tables in London, picked by someone who lives for a good vibe."* and a **Find a place** button fade in. No other captions.
+- **Every visit** plays the full film (the skip link is always there).
+- **Reduced motion:** no video; the owner's still of the candlelit shopfront (`animation/stills/reduced-motion-shopfront.jpg`) with the logo, end line and Find a place button.
+- **Variations (stretch):** the player reads each animation from a folder plus a short settings list, so later animations (planned with Claude Code + Higgsfield) can be added without new code and picked at random per visit.
+- **Web files:** clips are converted with a script using macOS's built-in video tools (no extra install): one size and frame rate, sound removed, scrub-friendly versions for Acts 2–3.
 
 ## Design direction
 - Candle-glow, dark editorial photography with a warm, friendly insider voice.
