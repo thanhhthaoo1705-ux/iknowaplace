@@ -17,7 +17,8 @@
     "pipeline:accuracy": "node pipeline/src/report.ts",
     "pipeline:review": "node pipeline/src/review.ts",
     "pipeline:merge": "node pipeline/src/merge.ts",
-    "pipeline:place-ids": "node pipeline/src/place-ids.ts"
+    "pipeline:place-ids": "node pipeline/src/place-ids.ts",
+    "convert-animation": "swift scripts/convert-animation.swift"
   },
   "dependencies": {
     "react": "^19.3.1",
