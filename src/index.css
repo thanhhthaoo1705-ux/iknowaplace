@@ -7,13 +7,22 @@
   --color-parchment: #efe6d8;
   /* Editorial serif for display type, from fonts already on the visitor's device (no download). */
   --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  /* Handwritten logo on the entry (one small file kept in the project; licence in public/fonts). */
+  --font-hand: 'La Belle Aurore', 'Bradley Hand', cursive;
 }
 
-/* The entry candle's gentle flicker (only runs when motion is allowed: motion-safe). */
-@keyframes flicker {
-  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
-  30% { transform: scale(0.96, 1.04) rotate(-1.5deg); opacity: 0.92; }
-  60% { transform: scale(1.03, 0.97) rotate(1deg); opacity: 1; }
+@font-face {
+  font-family: 'La Belle Aurore';
+  src: url('/fonts/la-belle-aurore.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The entry's "Scroll ↓" hint drifts gently downwards (only when motion is allowed: motion-safe). */
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
 }
 
 html,
