@@ -253,15 +253,15 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
 - **Act 3** (on scroll): we walk to the lit window, go inside a candlelit room, are seated, and a date sits down opposite.
 
 **How it plays:**
-- **Desktop:** Act 1 autoplays; Acts 2 and 3 are scrubbed by scrolling (the film moves forwards and backwards with the scroll).
-- **Phone:** each scroll starts the next act, which plays at normal speed. Until the owner makes portrait phone clips (same folder structure), phones use the desktop clips, letterboxed.
+- **Every device (changed 2 Dec 2026; scroll-scrubbing was tried and dropped as it made the experience worse):** Act 1 autoplays; each scroll, swipe up or ↓ key plays the next act at normal speed, even mid-act (scrolling during Act 3 skips to its end). Scrolling is ignored for 1 second after each act starts, so one flick can't skip two acts. Each act is one video file (3 in total).
+- **Desktop** fills the screen. **Phones**, until the owner makes portrait phone clips (same folder structure), show the desktop clips letterboxed.
 - **Silent.** Audio is stripped from the web versions.
-- **On screen:** a small "iknowaplace" logo top-left and a "Skip to places →" link top-right throughout; a small "Scroll ↓" hint after Act 1 and after Act 2, gone once the user scrolls; on the final frame, the line *"Candlelit tables in London, picked by someone who lives for a good vibe."* and a **Find a place** button fade in. No other captions.
+- **On screen:** a small "iknowaplace" logo top-left and a "Skip to places →" link top-right throughout; a "Scroll ↓" hint visible throughout until the ending; on the final frame, a **Find a place** button fades in between the two napkins on the table, with the line *"Candlelit tables in London, picked by someone who lives for a good vibe."* below. No other captions.
 - **Fonts:** the logo is handwritten in **La Belle Aurore** (Google Fonts, free licence; one font file kept in the project, not loaded from Google), to echo the handwriting on the "i know a place" card. The end line and button use the site's serif. On the reduced-motion still, the logo sits on the blank shop sign.
 - **Every visit** plays the full film (the skip link is always there).
 - **Reduced motion:** no video; the owner's still of the candlelit shopfront (`animation/stills/reduced-motion-shopfront.jpg`) with the logo, end line and Find a place button.
 - **Variations (stretch):** the player reads each animation from a folder plus a short settings list, so later animations (planned with Claude Code + Higgsfield) can be added without new code and picked at random per visit.
-- **Web files:** clips are converted with a script using macOS's built-in video tools (no extra install): one size and frame rate, sound removed, scrub-friendly versions for Acts 2–3.
+- **Web files:** clips are converted with a script using macOS's built-in video tools (no extra install): one size and frame rate, sound removed, about 7 MB for all three acts.
 
 ## Design direction
 - Candle-glow, dark editorial photography with a warm, friendly insider voice.

@@ -1,6 +1,6 @@
 // The words and buttons laid over the entry film: the logo, "Skip to places", the
 // "Scroll ↓" hint and the ending ("Find a place"). Shared by the desktop, phone and still versions.
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router'
 import { primaryButton } from '../styles'
 
@@ -32,7 +32,7 @@ export function TopBar({ showLogo = true }: { showLogo?: boolean }) {
   )
 }
 
-/** A small "Scroll ↓" that fades in when there's more to see. Clicking it does the same as scrolling. */
+/** A small "Scroll ↓", shown until the ending. Clicking it does the same as scrolling. */
 export function ScrollHint({ visible, onClick }: { visible: boolean; onClick: () => void }) {
   return (
     <button
@@ -49,29 +49,76 @@ export function ScrollHint({ visible, onClick }: { visible: boolean; onClick: ()
   )
 }
 
+/** The film's shape (1280 × 720). */
+const FILM_RATIO = 16 / 9
+
+/** Where the Find a place button sits on the film's last frame: the gap between the two napkins. */
+const BUTTON_SPOT = { left: '50%', top: '55.7%' }
+
 /**
- * The end line and Find a place button. `reveal` runs 0 → 1; while hidden it can't be
- * clicked or reached by keyboard. `animate` adds a soft fade for versions not driven by scroll.
+ * A box exactly over the visible video picture, so things placed inside it (in percentages
+ * of the picture) stay on the same spot of the drawing whatever the window's shape.
+ * `cover` matches a video that fills the screen; `contain` a letterboxed one.
  */
-export function Ending({ reveal, animate = false }: { reveal: number; animate?: boolean }) {
-  const style: CSSProperties = {
-    opacity: reveal,
-    transform: `translateY(${(1 - reveal) * 12}px)`,
-  }
+function FilmFrame({ fit, children }: { fit: 'cover' | 'contain'; children: ReactNode }) {
+  const width = `${fit === 'cover' ? 'max' : 'min'}(100vw, ${FILM_RATIO * 100}dvh)`
   return (
     <div
-      inert={reveal === 0}
-      style={style}
-      className={`absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-4 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 pt-24 pb-10 text-center ${
-        animate ? 'transition-[opacity,transform] duration-1000 ease-out' : ''
-      }`}
+      className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+      style={{ width, aspectRatio: `${FILM_RATIO}` }}
     >
-      <p className="max-w-xl font-[family-name:var(--font-display)] text-xl tracking-tight text-parchment sm:text-2xl">
-        {END_LINE}
-      </p>
-      <Link to="/occasion" className={`${primaryButton} text-lg`}>
-        Find a place
-      </Link>
+      {children}
+    </div>
+  )
+}
+
+const findButton = (
+  <Link to="/occasion" className={`${primaryButton} pointer-events-auto whitespace-nowrap`}>
+    Find a place
+  </Link>
+)
+
+const endLine = (
+  <p className="max-w-xl font-[family-name:var(--font-display)] text-xl tracking-tight text-parchment sm:text-2xl">
+    {END_LINE}
+  </p>
+)
+
+/**
+ * The ending: Find a place, then the end line. `reveal` runs 0 → 1; while hidden it can't be
+ * clicked or reached by keyboard. `animate` adds a soft fade.
+ * With `fit` (the film), the button sits between the napkins on the last frame and the line
+ * below; without it (the still), both stack at the bottom, button first.
+ */
+export function Ending({
+  reveal,
+  animate = false,
+  fit,
+}: {
+  reveal: number
+  animate?: boolean
+  fit?: 'cover' | 'contain'
+}) {
+  const style: CSSProperties = { opacity: reveal, transform: `translateY(${(1 - reveal) * 12}px)` }
+  const fade = animate ? 'transition-[opacity,transform] duration-1000 ease-out' : ''
+  const bottom = `absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-4 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 pt-24 pb-10 text-center ${fade}`
+
+  if (!fit) {
+    return (
+      <div inert={reveal === 0} style={style} className={bottom}>
+        {findButton}
+        {endLine}
+      </div>
+    )
+  }
+  return (
+    <div inert={reveal === 0} style={style} className={`absolute inset-0 z-10 ${fade}`}>
+      <FilmFrame fit={fit}>
+        <div className="absolute -translate-x-1/2 -translate-y-1/2" style={BUTTON_SPOT}>
+          {findButton}
+        </div>
+      </FilmFrame>
+      <div className={bottom}>{endLine}</div>
     </div>
   )
 }

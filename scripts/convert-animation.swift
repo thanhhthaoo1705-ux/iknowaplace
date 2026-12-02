@@ -6,16 +6,14 @@
 // Input:  animation/act 1/*, animation/act 2/*, animation/act 3/*  (clips play in filename order)
 //         animation/stills/reduced-motion-shopfront.jpg
 // Output: public/animation/desktop/act1.mp4, act2.mp4, act3.mp4
-//         public/animation/desktop/act{N}-first.jpg and act{N}-last.jpg (shown while a video loads)
+//         public/animation/desktop/act{N}-first.jpg (shown while a video loads)
 //         public/animation/desktop/still.jpg (the reduced-motion image)
 //
 // What it does to each act:
 // - joins the act's clips into one video
 // - resizes every clip to fill 1280×720 (a few pixels are trimmed at the edges where shapes differ)
 // - sets one frame rate (30 fps) and removes the sound
-// - Act 1 just plays, so it is a normal small video (a full picture every second).
-//   Acts 2 and 3 are scrubbed by scrolling, so EVERY frame is stored as a full picture.
-//   That makes them bigger, but the browser can jump to any moment instantly, forwards or backwards.
+// - saves it as a normal, compact web video (a full picture every second)
 
 import AVFoundation
 import CoreImage
@@ -29,14 +27,14 @@ let fps: Int32 = 30
 
 struct ActSettings {
   let number: Int
-  let keyframeEveryNFrames: Int  // 1 = every frame is a full picture (needed for smooth scrubbing)
+  let keyframeEveryNFrames: Int  // how often a full picture is stored (30 = once a second)
   let bitsPerSecond: Int
 }
 
 let acts = [
   ActSettings(number: 1, keyframeEveryNFrames: 30, bitsPerSecond: 2_500_000),
-  ActSettings(number: 2, keyframeEveryNFrames: 1, bitsPerSecond: 6_000_000),
-  ActSettings(number: 3, keyframeEveryNFrames: 1, bitsPerSecond: 6_000_000),
+  ActSettings(number: 2, keyframeEveryNFrames: 30, bitsPerSecond: 2_500_000),
+  ActSettings(number: 3, keyframeEveryNFrames: 30, bitsPerSecond: 2_500_000),
 ]
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
@@ -147,14 +145,13 @@ func saveJPEG(_ image: CGImage, to url: URL, quality: Double = 0.82) {
   CGImageDestinationFinalize(dest)
 }
 
-/// Saves the first and last frames of a finished video as JPEGs.
+/// Saves the first frame of a finished video as a JPEG.
 func savePosters(video: URL, act: Int) {
   let asset = AVURLAsset(url: video)
   let generator = AVAssetImageGenerator(asset: asset)
   generator.requestedTimeToleranceBefore = .zero
   generator.requestedTimeToleranceAfter = .zero
-  let last = CMTime(seconds: max(0, asset.duration.seconds - 1.0 / Double(fps)), preferredTimescale: 600)
-  for (name, time) in [("first", CMTime.zero), ("last", last)] {
+  for (name, time) in [("first", CMTime.zero)] {
     guard let image = try? generator.copyCGImage(at: time, actualTime: nil) else { fail("No \(name) frame for act \(act)") }
     saveJPEG(image, to: outputDir.appendingPathComponent("act\(act)-\(name).jpg"))
   }
