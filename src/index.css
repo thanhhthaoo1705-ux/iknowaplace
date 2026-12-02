@@ -19,6 +19,13 @@
   font-display: swap;
 }
 
+/* The entry's Find a place button: a candle glow that slowly breathes (motion-safe only). */
+@keyframes glow {
+  /* A dark drop shadow lifts it off the pale tablecloth; the warm glow breathes around it. */
+  0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 22px 4px rgba(244, 184, 96, 0.45); }
+  50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 44px 14px rgba(244, 184, 96, 0.8); }
+}
+
 /* The entry's "Scroll ↓" hint drifts gently downwards (only when motion is allowed: motion-safe). */
 @keyframes nudge {
   0%, 100% { transform: translateY(0); }

@@ -2,7 +2,6 @@
 // "Scroll ↓" hint and the ending ("Find a place"). Shared by the desktop, phone and still versions.
 import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router'
-import { primaryButton } from '../styles'
 
 export const END_LINE = 'Candlelit tables in London, picked by someone who lives for a good vibe.'
 
@@ -72,23 +71,35 @@ function FilmFrame({ fit, children }: { fit: 'cover' | 'contain'; children: Reac
   )
 }
 
+/** Button height in pixels (py-4 + text-lg), used to centre the button itself on its spot. */
+const BUTTON_HEIGHT = 60
+
+/** The main call to action: larger than other buttons, with a warm candle glow that gently breathes. */
 const findButton = (
-  <Link to="/occasion" className={`${primaryButton} pointer-events-auto whitespace-nowrap`}>
+  <Link
+    to="/occasion"
+    className={`pointer-events-auto inline-flex h-[60px] items-center rounded-full bg-ember px-9 text-lg font-semibold whitespace-nowrap text-night shadow-[0_8px_24px_rgba(0,0,0,0.55),0_0_28px_6px_rgba(244,184,96,0.55)] ring-2 ring-night/40 transition-transform hover:scale-105 motion-safe:animate-[glow_2.6s_ease-in-out_infinite] ${focus}`}
+  >
     Find a place
   </Link>
 )
 
+/** The end line, on a soft dark backing so it reads over the napkin and tablecloth. */
 const endLine = (
-  <p className="max-w-xl font-[family-name:var(--font-display)] text-xl tracking-tight text-parchment sm:text-2xl">
-    {END_LINE}
+  <p className="max-w-[min(36rem,calc(100vw-2rem))] rounded-2xl bg-black/55 px-5 py-2.5 text-center font-[family-name:var(--font-display)] text-lg tracking-tight text-parchment backdrop-blur-[3px] sm:text-xl">
+    {/* Two even lines on wider screens; phones wrap naturally. */}
+    Candlelit tables in London,
+    <br className="hidden sm:inline" /> picked by someone who lives for a good vibe.
   </p>
 )
 
+const group = 'flex w-max flex-col items-center gap-3'
+
 /**
- * The ending: Find a place, then the end line. `reveal` runs 0 → 1; while hidden it can't be
- * clicked or reached by keyboard. `animate` adds a soft fade.
- * With `fit` (the film), the button sits between the napkins on the last frame and the line
- * below; without it (the still), both stack at the bottom, button first.
+ * The ending: Find a place, immediately followed by the end line. `reveal` runs 0 → 1; while
+ * hidden it can't be clicked or reached by keyboard. `animate` adds a soft fade.
+ * With `fit` (the film), the button is centred between the two napkins on the last frame,
+ * with the line just below; without it (the still), the pair sits near the bottom.
  */
 export function Ending({
   reveal,
@@ -101,11 +112,14 @@ export function Ending({
 }) {
   const style: CSSProperties = { opacity: reveal, transform: `translateY(${(1 - reveal) * 12}px)` }
   const fade = animate ? 'transition-[opacity,transform] duration-1000 ease-out' : ''
-  const bottom = `absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-4 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 pt-24 pb-10 text-center ${fade}`
 
   if (!fit) {
     return (
-      <div inert={reveal === 0} style={style} className={bottom}>
+      <div
+        inert={reveal === 0}
+        style={style}
+        className={`absolute inset-x-0 bottom-0 z-10 ${group} bg-gradient-to-t from-black/70 to-transparent px-4 pt-24 pb-10 ${fade}`}
+      >
         {findButton}
         {endLine}
       </div>
@@ -114,11 +128,15 @@ export function Ending({
   return (
     <div inert={reveal === 0} style={style} className={`absolute inset-0 z-10 ${fade}`}>
       <FilmFrame fit={fit}>
-        <div className="absolute -translate-x-1/2 -translate-y-1/2" style={BUTTON_SPOT}>
+        {/* Anchored so the button's centre (not the pair's) lands on the spot. */}
+        <div
+          className={`absolute ${group}`}
+          style={{ ...BUTTON_SPOT, transform: `translate(-50%, -${BUTTON_HEIGHT / 2}px)` }}
+        >
           {findButton}
+          {endLine}
         </div>
       </FilmFrame>
-      <div className={bottom}>{endLine}</div>
     </div>
   )
 }
