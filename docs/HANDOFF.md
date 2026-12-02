@@ -13,7 +13,7 @@ Last updated: 29 Nov 2026 (evening). Read this first when picking the project up
 ### 2. Design: the owner's own look and feel
 The layout and journey stay; the **look** changes: typography, colours, textures, spacing, illustration and motion. The owner wants a **hand-drawn feel**, including the opening animation.
 - Proposed process: the owner sends 3–6 references (sites, images, menus, magazines) and says what they like in each → Claude builds 2–3 style directions as clickable pages (same home and detail page in each) → the owner picks or mixes → it's applied across every screen.
-- Hand-drawn opening: SVG line drawings that "draw themselves" as you scroll (no library needed). **Open question:** does the owner draw? Their own pen sketches, photographed and turned into animated lines, would be the most personal option; otherwise Claude draws in a hand-drawn style.
+- Hand-drawn opening: **decided 2 Dec**: the owner made a three-act animation with Higgsfield (`animation/`). See "Entry animation" in `docs/PRODUCT.md`.
 - The current entry ("lighting the candle", `src/screens/Entry.tsx` + `src/entry/scroll.ts`) and the quote card (`src/components/QuoteCard.tsx`) are the starting point and may be restyled.
 
 ### 3. After that (see the full list in the last chat)
