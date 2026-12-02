@@ -257,6 +257,7 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
 - **Phone:** each scroll starts the next act, which plays at normal speed. Until the owner makes portrait phone clips (same folder structure), phones use the desktop clips, letterboxed.
 - **Silent.** Audio is stripped from the web versions.
 - **On screen:** a small "iknowaplace" logo top-left and a "Skip to places →" link top-right throughout; a small "Scroll ↓" hint after Act 1 and after Act 2, gone once the user scrolls; on the final frame, the line *"Candlelit tables in London, picked by someone who lives for a good vibe."* and a **Find a place** button fade in. No other captions.
+- **Fonts:** the logo is handwritten in **La Belle Aurore** (Google Fonts, free licence; one font file kept in the project, not loaded from Google), to echo the handwriting on the "i know a place" card. The end line and button use the site's serif. On the reduced-motion still, the logo sits on the blank shop sign.
 - **Every visit** plays the full film (the skip link is always there).
 - **Reduced motion:** no video; the owner's still of the candlelit shopfront (`animation/stills/reduced-motion-shopfront.jpg`) with the logo, end line and Find a place button.
 - **Variations (stretch):** the player reads each animation from a folder plus a short settings list, so later animations (planned with Claude Code + Higgsfield) can be added without new code and picked at random per visit.
