@@ -1,0 +1,127 @@
+// The entry film. Act 1 plays on arrival; each scroll, swipe up, ↓ key (or the "Scroll ↓"
+// hint) plays the next act at normal speed. The hint stays on screen until the ending.
+// Desktop fills the screen; phones show the whole (landscape) picture, letterboxed, until
+// portrait phone clips exist.
+import { useEffect, useReducer, useRef } from 'react'
+import {
+  acceptsAdvance,
+  filmFinished,
+  filmStart,
+  filmStep,
+  type EntryAnimation,
+  type FilmEvent,
+  type FilmState,
+} from '../../entry/animation'
+import { Ending, FilmDescription, ScrollHint, TopBar } from './Overlays'
+
+/** How far (in pixels) a finger must travel upwards to count as a swipe. */
+const SWIPE_PX = 30
+
+export default function Film({ animation, fit }: { animation: EntryAnimation; fit: 'cover' | 'contain' }) {
+  const { acts } = animation
+  const section = useRef<HTMLElement>(null)
+  const videos = useRef<(HTMLVideoElement | null)[]>([])
+  const [state, dispatch] = useReducer((s: FilmState, e: FilmEvent) => filmStep(s, e, acts.length), filmStart)
+  const finished = filmFinished(state, acts.length)
+  const { actIndex, playing } = state
+
+  // When an act starts: play it from the beginning and pause any other.
+  // When the film is skipped to its end: show the last act's final frame.
+  const lastChangeAt = useRef(0)
+  useEffect(() => {
+    lastChangeAt.current = performance.now()
+    videos.current.forEach((video, i) => {
+      if (video && i !== actIndex) video.pause()
+    })
+    const video = videos.current[actIndex]
+    if (!video) return
+    if (playing) {
+      video.currentTime = 0
+      // If the browser refuses to play (e.g. a phone in Low Power Mode), treat the act as finished.
+      video.play().catch(() => dispatch('ended'))
+    } else if (!video.ended && Number.isFinite(video.duration)) {
+      video.pause()
+      video.currentTime = Math.max(0, video.duration - 0.05)
+    }
+  }, [actIndex, playing])
+
+  // "Move on": the scroll wheel or trackpad, a swipe up, or the ↓ / Page Down / space keys.
+  useEffect(() => {
+    const el = section.current
+    if (!el) return
+    const advance = () => {
+      const now = performance.now()
+      if (acceptsAdvance(now, lastChangeAt.current)) {
+        lastChangeAt.current = now
+        dispatch('advance')
+      }
+    }
+    let touchStartY: number | null = null
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0]?.clientY ?? null
+    }
+    const onTouchEnd = (e: TouchEvent) => {
+      const endY = e.changedTouches[0]?.clientY
+      if (touchStartY !== null && endY !== undefined && touchStartY - endY > SWIPE_PX) advance()
+      touchStartY = null
+    }
+    const onWheel = (e: WheelEvent) => {
+      if (e.deltaY > 4) advance()
+    }
+    const onKey = (e: KeyboardEvent) => {
+      // Only when nothing else is focused, so space still presses a focused button.
+      if (e.target !== document.body) return
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault()
+        advance()
+      }
+    }
+    el.addEventListener('touchstart', onTouchStart, { passive: true })
+    el.addEventListener('touchend', onTouchEnd, { passive: true })
+    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('keydown', onKey)
+    return () => {
+      el.removeEventListener('touchstart', onTouchStart)
+      el.removeEventListener('touchend', onTouchEnd)
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [])
+
+  return (
+    // Full screen, edge to edge, escaping the page's side padding.
+    <section
+      ref={section}
+      aria-label="Welcome"
+      className="relative left-1/2 h-dvh w-screen -translate-x-1/2 overflow-hidden overscroll-none bg-black"
+    >
+      {acts.map((act, i) => {
+        // Load the act on screen and the next one, so it's ready when the visitor scrolls.
+        const load = i <= actIndex + 1
+        return (
+          <video
+            key={act.src}
+            ref={(el) => {
+              videos.current[i] = el
+            }}
+            src={load ? act.src : undefined}
+            poster={act.firstFrame}
+            muted
+            playsInline
+            preload={load ? 'auto' : 'none'}
+            aria-hidden="true"
+            onEnded={i === actIndex ? () => dispatch('ended') : undefined}
+            className={`absolute inset-0 size-full transition-opacity duration-300 ${
+              fit === 'cover' ? 'object-cover' : 'object-contain'
+            } ${actIndex === i ? 'opacity-100' : 'opacity-0'}`}
+          />
+        )
+      })}
+
+      <FilmDescription />
+      <TopBar />
+      <ScrollHint visible={!finished} onClick={() => dispatch('advance')} />
+      <Ending reveal={finished ? 1 : 0} animate fit={fit} />
+    </section>
+  )
+}

@@ -1,12 +1,11 @@
 // The entry: the owner's three-act illustrated film (see "Entry animation" in docs/PRODUCT.md).
-// Desktop scrubs it with the scroll, phones play it act by act, and reduced motion gets a still.
+// Each scroll plays the next act; reduced motion gets a still.
 // "Skip to places" is visible throughout; "Find a place" appears at the end.
 import { useState, useSyncExternalStore } from 'react'
-import DesktopFilm from '../components/entry/DesktopFilm'
 import EntryStill from '../components/entry/EntryStill'
-import PhoneFilm from '../components/entry/PhoneFilm'
+import Film from '../components/entry/Film'
 import { animations, entryMode, pickAnimation, type EntryMode } from '../entry/animation'
-import { usePrefersReducedMotion } from '../entry/scroll'
+import { usePrefersReducedMotion } from '../entry/motion'
 
 const finePointerQuery = '(pointer: fine)'
 const wideQuery = '(min-width: 768px)'
@@ -37,6 +36,5 @@ export default function Entry() {
   const [animation] = useState(() => pickAnimation(animations, Math.random()))
 
   if (mode === 'still') return <EntryStill src={animation.still} />
-  if (mode === 'phone') return <PhoneFilm animation={animation} />
-  return <DesktopFilm animation={animation} />
+  return <Film animation={animation} fit={mode === 'desktop' ? 'cover' : 'contain'} />
 }
