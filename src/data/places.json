@@ -2086,5 +2086,25 @@
     "websiteUrl": "https://kismet.london",
     "bookingLabel": "Visit website",
     "favourite": true
+  },
+  {
+    "id": "rowleys",
+    "name": "Rowley's",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Steakhouse",
+    "zone": "Central",
+    "neighbourhood": "St James's",
+    "shortDescription": "An old-school St James's steakhouse, in a former butcher's shop that has kept its Victorian decor since 1976.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.rowleys.co.uk",
+    "bookingLabel": "Visit website",
+    "favourite": true
   }
 ]
