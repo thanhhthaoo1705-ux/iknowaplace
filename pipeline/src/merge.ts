@@ -1,8 +1,9 @@
-// Stage 5b — Merge: turn the owner's decisions in pipeline/review.xlsx into the site's
-// AI-recommended places (src/data/ai-places.json), and finish the run report.
+// Stage 5b — Merge: turn the owner's decisions in every round's review sheet
+// (pipeline/review.xlsx, then pipeline/review-<date>.xlsx) into the site's AI-recommended
+// places (src/data/ai-places.json), and finish each round's run report.
 //
 //   npm run pipeline:merge
-//   npm run pipeline:merge -- --dry-run   (checks the sheet, writes nothing)
+//   npm run pipeline:merge -- --dry-run   (checks the sheets, writes nothing)
 //
 // Each review row is mapped onto the Insider picks format and run through the same
 // converter, so both sheets get exactly the same checks. Nothing is written if a kept
@@ -15,7 +16,7 @@ import readXlsxFile from 'read-excel-file/node'
 import type { Place } from '../../src/data/types.ts'
 import { convertPicks, makeId, type Problem } from '../../scripts/convert-picks/convert.ts'
 import { AI_PLACES_FILE, PLACES_FILE } from './config.ts'
-import { DECISIONS, REVIEW_COLUMNS, REVIEW_FILE, RUN_STATS_FILE, reportFile, type Decision, type ReviewColumnKey } from './review.ts'
+import { DECISIONS, REVIEW_COLUMNS, reportFile, reviewFiles, statsFileFor, type Decision, type ReviewColumnKey } from './review.ts'
 import { renderRunReport, type ReviewOutcome, type RunStats } from './run-report.ts'
 
 type Cell = string | number | boolean | Date | null | undefined
@@ -30,7 +31,7 @@ export type MergeResult = {
 const text = (cell: Cell) => (cell === null || cell === undefined ? '' : String(cell).trim())
 
 /** Turns the review sheet's rows into AI-recommended places, checking every kept row. */
-export function mergeReview(sheet: Cell[][], insiderIds: Set<string>, today: string): MergeResult {
+export function mergeReview(sheet: Cell[][], insiderIds: Set<string>, today: string, earlierIds = new Set<string>()): MergeResult {
   const outcome: ReviewOutcome = { kept: 0, keptWithFixes: 0, rejected: 0, undecided: 0, spotChecksKept: [], spotChecksDecided: 0 }
   const result: MergeResult = { places: [], errors: [], warnings: [], outcome }
   const [header = [], ...body] = sheet
@@ -73,6 +74,8 @@ export function mergeReview(sheet: Cell[][], insiderIds: Set<string>, today: str
     }
     if (keep && insiderIds.has(makeId(name))) {
       result.errors.push({ row: i + 2, name, message: 'Already an Insider pick: reject this row, or rename it if it\'s a different place.' })
+    } else if (keep && earlierIds.has(makeId(name))) {
+      result.errors.push({ row: i + 2, name, message: 'Already kept in an earlier review sheet: reject this row, or rename it if it\'s a different place.' })
     }
     byId.set(makeId(name), cells)
     picks.push([...row, keep ? 'yes' : 'no', ''])
@@ -101,38 +104,64 @@ export function mergeReview(sheet: Cell[][], insiderIds: Set<string>, today: str
   return result
 }
 
+export type SheetResult = { name: string; outcome: ReviewOutcome }
+
+/**
+ * Merges every round's sheet, oldest first. A place kept in an earlier sheet can't be kept
+ * again in a later one. Problems carry the sheet's name, so the owner knows where to look.
+ */
+export function mergeReviews(sheets: { name: string; data: Cell[][] }[], insiderIds: Set<string>, today: string) {
+  const places: Place[] = []
+  const errors: Problem[] = []
+  const warnings: Problem[] = []
+  const results: SheetResult[] = []
+  const tag = (name: string) => (p: Problem) => ({ ...p, message: `[${name}] ${p.message}` })
+  for (const sheet of sheets) {
+    const merged = mergeReview(sheet.data, insiderIds, today, new Set(places.map((p) => p.id)))
+    places.push(...merged.places)
+    errors.push(...merged.errors.map(tag(sheet.name)))
+    warnings.push(...merged.warnings.map(tag(sheet.name)))
+    results.push({ name: sheet.name, outcome: merged.outcome })
+  }
+  return { places, errors, warnings, results }
+}
+
 const describe = (p: Problem) => `  Row ${p.row}, ${p.name || 'header'}: ${p.message}`
 
 async function main() {
-  const args = process.argv.slice(2)
-  const dryRun = args.includes('--dry-run')
-  const fileArg = args.indexOf('--file')
-  const file = fileArg >= 0 ? resolve(args[fileArg + 1]) : REVIEW_FILE
-  if (!existsSync(file)) throw new Error(`No ${file} yet: run \`npm run pipeline:review\` first.`)
-  if (existsSync(resolve(dirname(file), `~$${basename(file)}`))) {
-    throw new Error(`${basename(file)} is open in Excel. Save and close it first.`)
+  const dryRun = process.argv.includes('--dry-run')
+  const files = reviewFiles()
+  if (files.length === 0) throw new Error('No review sheet yet: run `npm run pipeline:review` first.')
+  const sheets: { name: string; data: Cell[][] }[] = []
+  for (const file of files) {
+    if (existsSync(resolve(dirname(file), `~$${basename(file)}`))) {
+      throw new Error(`${basename(file)} is open in Excel. Save and close it first.`)
+    }
+    const review = (await readXlsxFile(file)).find((s) => s.sheet === 'Review')
+    if (!review) throw new Error(`No "Review" tab in ${basename(file)}`)
+    sheets.push({ name: basename(file), data: review.data })
   }
-  const sheets = await readXlsxFile(file)
-  const review = sheets.find((s) => s.sheet === 'Review')
-  if (!review) throw new Error('No "Review" tab in pipeline/review.xlsx')
 
   const insider: Place[] = JSON.parse(await readFile(PLACES_FILE, 'utf8'))
   const today = new Date().toISOString().slice(0, 10)
-  const { places, errors, warnings, outcome } = mergeReview(review.data, new Set(insider.map((p) => p.id)), today)
+  const { places, errors, warnings, results } = mergeReviews(sheets, new Set(insider.map((p) => p.id)), today)
 
   for (const w of warnings) console.warn(describe(w))
   if (errors.length) {
-    console.error(`\n${errors.length} problem(s) to fix in review.xlsx. Nothing was written.`)
+    console.error(`\n${errors.length} problem(s) to fix in the review sheets. Nothing was written.`)
     errors.forEach((e) => console.error(describe(e)))
     process.exit(1)
   }
 
+  const summary = results
+    .map(({ name, outcome: o }) => `  ${name}: kept ${o.kept}, fixed ${o.keptWithFixes}, rejected ${o.rejected}, undecided ${o.undecided}`)
+    .join('\n')
   if (dryRun) {
-    console.log(`\n✓ Sheet is fine: ${places.length} places would be added (dry run, nothing written).`)
+    console.log(`\n✓ Sheets are fine: ${places.length} places would be added (dry run, nothing written).\n${summary}`)
     return
   }
   // Re-merging (e.g. after marking a favourite) keeps each place's original dates:
-  // the merge only reads the sheet, it doesn't check the place again.
+  // the merge only reads the sheets, it doesn't check the place again.
   const previous: Place[] = existsSync(AI_PLACES_FILE) ? JSON.parse(await readFile(AI_PLACES_FILE, 'utf8')) : []
   const before = new Map(previous.map((p) => [p.id, p]))
   const merged = places.map((p) => ({
@@ -141,14 +170,13 @@ async function main() {
     lastChecked: before.get(p.id)?.lastChecked ?? p.lastChecked,
   }))
   await writeFile(AI_PLACES_FILE, JSON.stringify(merged, null, 2) + '\n')
-  if (existsSync(RUN_STATS_FILE)) {
-    const stats: RunStats = JSON.parse(await readFile(RUN_STATS_FILE, 'utf8'))
+  for (const { name, outcome } of results) {
+    const statsFile = statsFileFor(name)
+    if (!existsSync(statsFile)) continue
+    const stats: RunStats = JSON.parse(await readFile(statsFile, 'utf8'))
     await writeFile(reportFile(stats.date), renderRunReport({ ...stats, outcome }))
   }
-  console.log(
-    `\n✓ ${places.length} AI-recommended places → src/data/ai-places.json` +
-      ` (kept ${outcome.kept}, fixed ${outcome.keptWithFixes}, rejected ${outcome.rejected}, undecided ${outcome.undecided})`,
-  )
+  console.log(`\n✓ ${places.length} AI-recommended places → src/data/ai-places.json\n${summary}`)
 }
 
 if (import.meta.main) await main()
