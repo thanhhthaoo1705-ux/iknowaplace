@@ -35,6 +35,9 @@ export function removeKnown(candidates: Candidate[], known: KnownPlace[]): Candi
   )
 }
 
+/** A candidate from an earlier round, in the shape removeKnown expects. */
+export const asKnown = (c: Candidate): KnownPlace => ({ name: c.name, websiteUrl: c.website, osmId: c.osmId })
+
 /** OSM sometimes lists the same venue twice (e.g. as a point and a building): keep the first. */
 export function removeDuplicates(candidates: Candidate[]): Candidate[] {
   const seen = new Set<string>()

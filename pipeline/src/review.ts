@@ -1,14 +1,18 @@
 // Stage 5a — Review: choose which AI answers the owner reviews, and make the review sheet.
 //
-//   npm run pipeline:review            (makes pipeline/review.xlsx and the run report)
-//   npm run pipeline:review -- --force (replaces an existing review.xlsx: your decisions are lost)
+//   npm run pipeline:review            (makes pipeline/review-<date>.xlsx and the run report)
+//   npm run pipeline:review -- --force (replaces today's sheet if it exists: its decisions are lost)
+//
+// Each pipeline round gets its own sheet, so earlier decisions are never overwritten.
+// Round 1 (28 Nov 2026) is pipeline/review.xlsx; later rounds are pipeline/review-<date>.xlsx.
+// pipeline:merge reads every sheet.
 //
 // Sends every AI "pass" and every "unsure" at REVIEW_RULES.unsureCutOff or above to review,
 // plus a few random spot checks from the places left out (see PRODUCT.md, pipeline step 6).
 // The sheet itself is drawn by pipeline/scripts/make-review.py (openpyxl), from the rows here.
 
 import { spawnSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { CUISINE_GROUPS, OCCASIONS, PLACE_TYPES, PRICE_BANDS, ZONES } from '../../src/data/vocabulary.ts'
@@ -19,9 +23,30 @@ import { assessmentFile, type SavedAssessment } from './qualify.ts'
 import { renderRunReport, type LeftOut, type RunStats } from './run-report.ts'
 
 export const REVIEW_RULES = { unsureCutOff: 0.6, spotChecks: 5 }
-export const REVIEW_FILE = resolve(ROOT, 'pipeline/review.xlsx')
+const PIPELINE_DIR = resolve(ROOT, 'pipeline')
+/** Round 1's review sheet (28 Nov 2026). Later rounds use reviewFile(date). */
+export const REVIEW_FILE = resolve(PIPELINE_DIR, 'review.xlsx')
 export const REVIEW_ROWS_FILE = resolve(CACHE_DIR, 'review-rows.json')
+/** Round 1's run stats. Later rounds use runStatsFile(date). */
 export const RUN_STATS_FILE = resolve(CACHE_DIR, 'run-stats.json')
+
+export const reviewFile = (date: string) => resolve(PIPELINE_DIR, `review-${date}.xlsx`)
+export const runStatsFile = (date: string) => resolve(CACHE_DIR, `run-stats-${date}.json`)
+
+/** The review sheet names of every round, oldest first: review.xlsx, then review-<date>.xlsx. */
+export function sortReviewSheets(names: string[]): string[] {
+  const dated = names.filter((n) => /^review-\d{4}-\d{2}-\d{2}\.xlsx$/.test(n)).sort()
+  return [...(names.includes('review.xlsx') ? ['review.xlsx'] : []), ...dated]
+}
+
+/** Every round's review sheet, oldest first. */
+export const reviewFiles = () => sortReviewSheets(readdirSync(PIPELINE_DIR)).map((n) => resolve(PIPELINE_DIR, n))
+
+/** The run stats that belong to a review sheet. */
+export function statsFileFor(sheet: string): string {
+  const date = /review-(\d{4}-\d{2}-\d{2})\.xlsx$/.exec(sheet)?.[1]
+  return date ? runStatsFile(date) : RUN_STATS_FILE
+}
 export const REPORTS_DIR = resolve(ROOT, 'pipeline/reports')
 
 export const DECISIONS = ['keep', 'keep but fix tags', 'reject'] as const
@@ -172,8 +197,10 @@ export const leftOutEntry = (i: Item): LeftOut => ({
 export const reportFile = (date: string) => resolve(REPORTS_DIR, `${date}-candidates.md`)
 
 async function main() {
-  if (existsSync(REVIEW_FILE) && !process.argv.includes('--force')) {
-    throw new Error('pipeline/review.xlsx already exists and may hold your decisions. Use --force to replace it.')
+  const date = new Date().toISOString().slice(0, 10)
+  const sheet = reviewFile(date)
+  if (existsSync(sheet) && !process.argv.includes('--force')) {
+    throw new Error(`pipeline/review-${date}.xlsx already exists and may hold your decisions. Use --force to replace it.`)
   }
   const candidates: Candidate[] = JSON.parse(await readFile(resolve(CACHE_DIR, 'candidates.json'), 'utf8'))
   const items: Item[] = []
@@ -207,14 +234,14 @@ async function main() {
   const lists = { Decision: DECISIONS, Zone: ZONES, PlaceType: PLACE_TYPES, CuisineGroup: CUISINE_GROUPS, Occasion: OCCASIONS, Price: PRICE_BANDS, YesNo: ['yes', 'no'] }
   await writeFile(REVIEW_ROWS_FILE, JSON.stringify({ columns: REVIEW_COLUMNS, lists, rows }, null, 2))
 
-  const python = spawnSync('python3', [resolve(ROOT, 'pipeline/scripts/make-review.py'), REVIEW_ROWS_FILE, REVIEW_FILE], {
+  const python = spawnSync('python3', [resolve(ROOT, 'pipeline/scripts/make-review.py'), REVIEW_ROWS_FILE, sheet], {
     stdio: 'inherit',
   })
   if (python.status !== 0) throw new Error('make-review.py failed (is openpyxl installed? `pip3 install openpyxl`)')
 
   const count = (f: (a: Assessment) => boolean) => items.filter((i) => f(i.assessment)).length
   const stats: RunStats = {
-    date: new Date().toISOString().slice(0, 10),
+    date,
     model,
     shortlisted: candidates.length,
     read: items.length + problems.filter((p) => p.startsWith('Other (not assessed')).length,
@@ -232,11 +259,11 @@ async function main() {
     tokens,
     leftOut: [...spot, ...leftOut].map(leftOutEntry).sort((a, b) => a.name.localeCompare(b.name)),
   }
-  await writeFile(RUN_STATS_FILE, JSON.stringify(stats, null, 2))
+  await writeFile(runStatsFile(date), JSON.stringify(stats, null, 2))
   await mkdir(REPORTS_DIR, { recursive: true })
   await writeFile(reportFile(stats.date), renderRunReport(stats))
 
-  console.log(`✓ ${review.length} places to review + ${spot.length} spot checks → pipeline/review.xlsx`)
+  console.log(`✓ ${review.length} places to review + ${spot.length} spot checks → pipeline/review-${date}.xlsx`)
   console.log(`✓ Run report → pipeline/reports/${stats.date}-candidates.md`)
 }
 

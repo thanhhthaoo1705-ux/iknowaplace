@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Assessment } from './assess.ts'
-import { mergeReview } from './merge.ts'
-import { REVIEW_COLUMNS, groupProblems, selectForReview, toReviewRow, type Item, type ReviewRow } from './review.ts'
+import { mergeReview, mergeReviews } from './merge.ts'
+import { REVIEW_COLUMNS, RUN_STATS_FILE, groupProblems, runStatsFile, selectForReview, sortReviewSheets, statsFileFor, toReviewRow, type Item, type ReviewRow } from './review.ts'
 import { renderRunReport, type RunStats } from './run-report.ts'
 
 const assessment = (overrides: Partial<Assessment> = {}): Assessment => ({
@@ -103,6 +103,50 @@ const row = (name: string, decision: string, overrides: Partial<ReviewRow> = {})
   ...toReviewRow(item(name)),
   decision,
   ...overrides,
+})
+
+describe('review sheets per round', () => {
+  it('lists round 1 first, then dated rounds in order, ignoring other files', () => {
+    expect(sortReviewSheets(['review-2026-12-03.xlsx', 'notes.md', 'review.xlsx', 'review-2027-01-05.xlsx', '~$review.xlsx'])).toEqual([
+      'review.xlsx',
+      'review-2026-12-03.xlsx',
+      'review-2027-01-05.xlsx',
+    ])
+  })
+
+  it('finds the run stats that belong to each sheet', () => {
+    expect(statsFileFor('/x/pipeline/review.xlsx')).toBe(RUN_STATS_FILE)
+    expect(statsFileFor('/x/pipeline/review-2026-12-03.xlsx')).toBe(runStatsFile('2026-12-03'))
+  })
+})
+
+describe('mergeReviews (every round)', () => {
+  it('adds the places of every sheet, keeping earlier rounds untouched', () => {
+    const round1 = toSheet([row('Candle Room', 'keep', { favourite: 'yes' })])
+    const round2 = toSheet([row('New Room', 'keep'), row('Skipped Room', 'reject')])
+    const { places, errors, results } = mergeReviews(
+      [{ name: 'review.xlsx', data: round1 }, { name: 'review-2026-12-03.xlsx', data: round2 }],
+      new Set(),
+      '2026-12-03',
+    )
+    expect(errors).toEqual([])
+    expect(places.map((p) => [p.name, p.favourite])).toEqual([['Candle Room', true], ['New Room', undefined]])
+    expect(results.map((r) => [r.name, r.outcome.kept, r.outcome.rejected])).toEqual([
+      ['review.xlsx', 1, 0],
+      ['review-2026-12-03.xlsx', 1, 1],
+    ])
+  })
+
+  it('refuses a place kept in an earlier sheet, naming the sheet', () => {
+    const sheet = toSheet([row('Candle Room', 'keep')])
+    const { errors } = mergeReviews(
+      [{ name: 'review.xlsx', data: sheet }, { name: 'review-2026-12-03.xlsx', data: sheet }],
+      new Set(),
+      '2026-12-03',
+    )
+    expect(errors).toHaveLength(1)
+    expect(errors[0].message).toContain('[review-2026-12-03.xlsx] Already kept in an earlier review sheet')
+  })
 })
 
 describe('mergeReview', () => {

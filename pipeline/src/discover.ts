@@ -3,12 +3,14 @@
 //
 //   npm run pipeline:discover            (reuses downloads saved in pipeline/cache/osm)
 //   npm run pipeline:discover -- --fresh (downloads everything again)
+//   npm run pipeline:discover -- --new-round --size 500
+//        (a new round: sets the last shortlist aside and picks 500 venues never shortlisted before)
 //
 // Writes pipeline/cache/candidates.json for the next stage.
 
-import { existsSync } from 'node:fs'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { existsSync, readdirSync } from 'node:fs'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { basename, resolve } from 'node:path'
 import type { Place } from '../../src/data/types.ts'
 import { slug } from '../../src/listing/url.ts'
 import {
@@ -22,10 +24,21 @@ import {
 } from './config.ts'
 import { nearestNeighbourhood, toCandidate, type NamedPoint, type OsmElement } from './osm.ts'
 import { neighbourhoodsQuery, runOverpass, venuesQuery } from './overpass.ts'
-import { countSite, removeDuplicates, removeKnown, shortlist, type Candidate, type KnownPlace } from './shortlist.ts'
+import { asKnown, countSite, removeDuplicates, removeKnown, shortlist, type Candidate, type KnownPlace } from './shortlist.ts'
 import { BOROUGHS, knownZones, shortBoroughName, zoneFor } from './zones.ts'
 
-const fresh = process.argv.includes('--fresh')
+const args = process.argv.slice(2)
+const fresh = args.includes('--fresh')
+const newRound = args.includes('--new-round')
+const sizeArg = args.indexOf('--size')
+const size = sizeArg >= 0 ? Number(args[sizeArg + 1]) : SHORTLIST_RULES.size
+if (!Number.isInteger(size) || size < 1) throw new Error('--size needs a whole number, e.g. --size 500')
+
+/** Shortlists from earlier rounds (pipeline/cache/candidates-<n>.json). */
+const earlierRoundFiles = () =>
+  readdirSync(CACHE_DIR)
+    .filter((n) => /^candidates-\d+\.json$/.test(n))
+    .map((n) => resolve(CACHE_DIR, n))
 const OSM_DIR = resolve(CACHE_DIR, 'osm')
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -78,11 +91,22 @@ async function main() {
     }
   }
 
-  const unique = removeDuplicates(candidates)
-  const notKnown = removeKnown(unique, [...places, ...answerKey])
-  const picked = shortlist(notKnown, countSite(places), SHORTLIST_RULES)
+  // A new round sets the last shortlist aside as candidates-<n>.json; every set-aside
+  // shortlist is skipped, so a round only ever reads and assesses new venues.
+  const current = resolve(CACHE_DIR, 'candidates.json')
+  if (newRound && existsSync(current)) {
+    const archived = resolve(CACHE_DIR, `candidates-${earlierRoundFiles().length + 1}.json`)
+    await rename(current, archived)
+    console.log(`Set the last shortlist aside → pipeline/cache/${basename(archived)}`)
+  }
+  const earlier: Candidate[] = []
+  for (const file of earlierRoundFiles()) earlier.push(...JSON.parse(await readFile(file, 'utf8')))
 
-  await writeFile(resolve(CACHE_DIR, 'candidates.json'), JSON.stringify(picked, null, 2) + '\n')
+  const unique = removeDuplicates(candidates)
+  const notKnown = removeKnown(unique, [...places, ...answerKey, ...earlier.map(asKnown)])
+  const picked = shortlist(notKnown, countSite(places), { ...SHORTLIST_RULES, size })
+
+  await writeFile(current, JSON.stringify(picked, null, 2) + '\n')
 
   const tally = (values: string[]) =>
     [...values.reduce((m, v) => m.set(v, (m.get(v) ?? 0) + 1), new Map<string, number>())]

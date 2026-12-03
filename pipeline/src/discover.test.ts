@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { distanceKm, nearestNeighbourhood, normaliseWebsite, toCandidate, websiteKey, type OsmElement } from './osm.ts'
 import { venuesQuery } from './overpass.ts'
-import { countSite, gapScore, removeDuplicates, removeKnown, shortlist, type Candidate } from './shortlist.ts'
+import { asKnown, countSite, gapScore, removeDuplicates, removeKnown, shortlist, type Candidate } from './shortlist.ts'
 import { knownZones, shortBoroughName, zoneFor } from './zones.ts'
 
 const HACKNEY = 'London Borough of Hackney'
@@ -121,6 +121,12 @@ describe('removeKnown and removeDuplicates', () => {
       { name: 'Holly Bush' },
     ]
     expect(removeKnown(list, known).map((c) => c.osmId)).toEqual(['node/4'])
+  })
+
+  it('drops venues shortlisted in an earlier round', () => {
+    const earlier = [candidate({ osmId: 'node/7', name: 'Old Round Bar' })]
+    const list = [candidate({ osmId: 'node/7', name: 'Old Round Bar' }), candidate({ osmId: 'node/8', name: 'Brand New Bar', website: 'https://new.example' })]
+    expect(removeKnown(list, earlier.map(asKnown)).map((c) => c.osmId)).toEqual(['node/8'])
   })
 
   it('drops the same venue listed twice', () => {
