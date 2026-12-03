@@ -2029,5 +2029,22 @@
     "priceBand": "£££",
     "websiteUrl": "https://kismet.london",
     "note": "An Istanbul-style meyhane tucked upstairs at a Borough Market pub, small and intimate, with tables spaced for proper conversation."
+  },
+  {
+    "id": "rowleys",
+    "name": "Rowley's",
+    "passesRule": true,
+    "neighbourhood": "St James's",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.rowleys.co.uk",
+    "note": "An old-school St James's steakhouse, in a former butcher's shop that has kept its Victorian decor since 1976."
   }
 ]
