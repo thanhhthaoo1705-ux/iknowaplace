@@ -1,7 +1,8 @@
 # Rebuilds every dropdown in the Insider picks sheet and the AI review sheet.
 #
-#   python3 scripts/fix-dropdowns.py              (both sheets)
+#   python3 scripts/fix-dropdowns.py              (every sheet, all review rounds included)
 #   python3 scripts/fix-dropdowns.py data/insider-picks.xlsx
+#   python3 scripts/fix-dropdowns.py pipeline/review-2026-12-03.xlsx
 #
 # Why this exists: when Excel saves a sheet, it may store dropdowns in a newer format
 # that openpyxl (the Python library used to edit the sheets) can't read, so any openpyxl
@@ -9,6 +10,7 @@
 # Dropdowns point at the "Lists" tab, so the allowed values always come from there.
 # Close the file in Excel first.
 
+import glob
 import os
 import sys
 import warnings
@@ -51,6 +53,20 @@ SHEETS = {
 }
 
 
+def settings_for(relative_path):
+    """Later review rounds (pipeline/review-<date>.xlsx) share round 1's layout."""
+    if relative_path in SHEETS:
+        return SHEETS[relative_path]
+    if os.path.basename(relative_path).startswith("review-"):
+        return SHEETS["pipeline/review.xlsx"]
+    sys.exit(f"Don't know the layout of {relative_path}.")
+
+
+def all_sheets():
+    rounds = sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, "pipeline/review-*.xlsx")))
+    return list(SHEETS.keys()) + rounds
+
+
 def list_ranges(lists_ws):
     """Maps each list name on the Lists tab to its cell range, e.g. "=Lists!$E$2:$E$3"."""
     ranges = {}
@@ -69,7 +85,7 @@ def fix(relative_path):
     folder, name = os.path.split(path)
     if os.path.exists(os.path.join(folder, "~$" + name)):
         sys.exit(f"{name} is open in Excel. Save and close it first.")
-    tab, mapping = SHEETS[relative_path]
+    tab, mapping = settings_for(relative_path)
     wb = openpyxl.load_workbook(path)
     ws = wb[tab]
     ranges = list_ranges(wb["Lists"])
@@ -95,5 +111,5 @@ def fix(relative_path):
     print(f"✓ {relative_path}: {len(added)} dropdowns: " + ", ".join(added))
 
 
-for target in sys.argv[1:] or SHEETS.keys():
+for target in sys.argv[1:] or all_sheets():
     fix(target)
