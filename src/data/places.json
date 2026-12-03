@@ -2026,5 +2026,65 @@
     "websiteUrl": "https://jiaonest.life",
     "bookingLabel": "Visit website",
     "favourite": true
+  },
+  {
+    "id": "quo-vadis",
+    "name": "Quo Vadis",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "British",
+    "zone": "Central",
+    "neighbourhood": "Soho",
+    "shortDescription": "Dark wood, stained glass and a century of Soho stories: a grown-up room for a long, lingering dinner.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://quovadissoho.co.uk",
+    "bookingLabel": "Visit website",
+    "favourite": true
+  },
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Modern British",
+    "zone": "Central",
+    "alsoInZone": "North",
+    "neighbourhood": "Clerkenwell",
+    "shortDescription": "Jackson Boxer's candlelit corner of Exmouth Market, with linen-laid tables made for slow evenings.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://vesper.restaurant",
+    "bookingLabel": "Visit website",
+    "favourite": true
+  },
+  {
+    "id": "kismet",
+    "name": "Kismet",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "cuisineLabel": "Turkish-Cypriot",
+    "zone": "South",
+    "neighbourhood": "Borough",
+    "shortDescription": "An Istanbul-style meyhane tucked upstairs at a Borough Market pub, small and intimate, with tables spaced for proper conversation.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://kismet.london",
+    "bookingLabel": "Visit website",
+    "favourite": true
   }
 ]

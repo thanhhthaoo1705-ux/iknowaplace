@@ -1978,5 +1978,56 @@
     "priceBand": "££",
     "websiteUrl": "https://jiaonest.life",
     "note": "A tiny, homely room in Haggerston where the chef-owner cooks the fiery Chongqing food she grew up with."
+  },
+  {
+    "id": "quo-vadis",
+    "name": "Quo Vadis",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://quovadissoho.co.uk",
+    "note": "Dark wood, stained glass and a century of Soho stories: a grown-up room for a long, lingering dinner."
+  },
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "passesRule": true,
+    "neighbourhood": "Clerkenwell",
+    "zone": "Central",
+    "alsoInZone": "North",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://vesper.restaurant",
+    "note": "Jackson Boxer's candlelit corner of Exmouth Market, with linen-laid tables made for slow evenings."
+  },
+  {
+    "id": "kismet",
+    "name": "Kismet",
+    "passesRule": true,
+    "neighbourhood": "Borough",
+    "zone": "South",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://kismet.london",
+    "note": "An Istanbul-style meyhane tucked upstairs at a Borough Market pub, small and intimate, with tables spaced for proper conversation."
   }
 ]

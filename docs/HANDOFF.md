@@ -8,6 +8,7 @@ Last updated: 29 Nov 2026 (evening). Read this first when picking the project up
 
 ### 1. Favourites ("Insider's pick") — done 29 Nov
 - Labels: "Insider's pick" (owner's favourites, wins over AI), "AI-recommended", or none. **37 favourites** (33 hand-chosen, 4 AI-found), marked in the last column of both sheets. Results mix them with pattern A (★ ★ · · ★ · · ★). Jiaonest was added as a new Insider pick. See Labels and Listing rules in `docs/PRODUCT.md`.
+- **3 Dec:** added Quo Vadis, Vesper and Kismet as Insider's picks (40 favourites). **Kismet is a year-long residency** upstairs at The Globe Tavern (opened July 2026): check in summer 2027 that it's still there.
 - To change favourites: edit the sheets, then `npm run convert-picks` and `npm run pipeline:merge` (and `python3 scripts/fix-dropdowns.py` after any scripted edit).
 
 ### 2. Design: the owner's own look and feel
