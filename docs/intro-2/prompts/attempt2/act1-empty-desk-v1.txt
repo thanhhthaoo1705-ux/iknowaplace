@@ -1,0 +1,5 @@
+Edit Image A only. Image B is a close crop of Image A's candle and desk, for reference.
+
+Just remove the map, together with the whole miniature city standing on it (every building, landmark, tree, vehicle and the boat). Show what is underneath: the same dark surface and old wooden desk visible around the map in Image A, continuing naturally where the map used to lie, lit warmly by the candle.
+
+Keep everything else exactly the same: the camera angle, framing, colour grading, depth of field, the candle and its flame in the same place, and the desk. No new objects, no text.

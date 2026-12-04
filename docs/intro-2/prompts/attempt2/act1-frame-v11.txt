@@ -1,0 +1,12 @@
+Edit Image A only.
+
+Image A is the direct edit target: a candlelit miniature London scene rising from an antique map on a dark wooden desk.
+Image B is the same scene with layout marks. The marks are placement instructions only: never draw any red box, white circle or white line in the result.
+
+Preserve Image A exactly everywhere that is not marked in Image B: the camera angle, framing, sharpness, colour grading, the candle, the river's printed ink-line shape and width, the whole north bank (Big Ben and the Houses of Parliament, the white church spire, St Paul's Cathedral, Tower Bridge, terraces, buses, trees), and on the south bank Tate Modern, Shakespeare's Globe, the Shard and all existing houses.
+
+Make only this one change: move the London Eye.
+1. Red box: remove the London Eye from this spot. In its place put a few miniature terraced houses with warm gold-lit windows and a small green with trees, matching the houses already on the south bank. The Houses of Parliament behind it stay exactly as they are.
+2. White circle and white line: the London Eye, a white observation wheel with its pods, slightly smaller than before. Its base stands exactly on the white line: on the south bank, on the near side of the river, below the printed river line, just left of Tate Modern, never on the river or the north bank. The wheel rises upward inside the white circle, in front of the river and the right end of the Houses of Parliament. Big Ben's clock tower stays fully visible to the right of the wheel.
+
+Only one London Eye in the whole image. Handmade stop-motion miniature style matching the existing city. No tray or base platform. Keep the river as a subtle printed ink line on paper, not water. Only one clock tower (Big Ben). Warm candle-gold lighting only, no neon, no readable signs, no extra text.

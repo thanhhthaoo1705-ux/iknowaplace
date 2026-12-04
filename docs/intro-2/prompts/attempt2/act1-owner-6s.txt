@@ -1,0 +1,21 @@
+Locked-off static camera. No zoom, pan, tilt or reframing.
+
+Use the reference frames as fixed story beats:
+- Start frame: the empty antique London map on the dark wooden desk beside the candle.
+- Middle frame: the fully formed miniature city has risen from the map, but all buildings remain dark and unlit.
+- End frame: the same miniature city, in the same composition, with warm golden window lights switched on.
+
+Animation progression:
+From the empty map, the miniature city rises directly out of the paper like a handcrafted pop-up model. Buildings, landmarks, trees must lift upwards first before all the vehicle. Buildings, landmarks, trees and streets lift upward from their printed footprints and assemble into a complete miniature London scene. The motion should feel physical and handcrafted, as if paper and model pieces are unfolding upward from the flat map.
+
+By the middle of the clip, the whole miniature city is fully formed and completely still, with all windows dark. Then, from the middle frame to the end frame, the buildings gradually slowly light up with warm golden window glow, spreading across the city while everything else remains stationary.
+
+Important constraints:
+- Preserve the camera angle, framing, desk, map shape, candle position, and overall composition throughout.
+- The city must rise from the map first; lighting happens only after the city is fully formed.
+- No movement after the buildings have risen, except the gradual window lights turning on.
+- No moving vehicles, no rotating London Eye, no drifting boat, no swaying trees.
+- The river remains a flat printed ink line on the map, not real water.
+- The candle stays in the same position with a steady flame.
+- No hands, no people, no text, no extra objects.
+- End exactly on the lit final miniature city matching the end reference frame.
