@@ -29,18 +29,19 @@ let height = 720
 let fps: Int32 = 30
 
 let keyframeEveryNFrames = 30  // how often a full picture is stored (30 = once a second)
-let bitsPerSecond = 2_500_000
 
 /// One entry film: where its clips are and where the web files go.
 struct Film {
   let source: String  // version folder inside animation/
   let output: String  // folder inside public/animation/ (the site reads from here)
   let still: String?  // reduced-motion image inside animation/stills/, if any
+  let bitsPerSecond: Int  // picture data per second: higher is sharper but a bigger download
 }
 
 let films = [
-  Film(source: "ver 01", output: "desktop", still: "reduced-motion-shopfront.jpg"),  // the letter
-  Film(source: "ver 02", output: "miniature", still: "reduced-motion-miniature.jpg"),  // stop-motion miniature London
+  Film(source: "ver 01", output: "desktop", still: "reduced-motion-shopfront.jpg", bitsPerSecond: 2_500_000),  // the letter
+  // Fine miniature detail (windows, leaves) needs more data than the drawn film to stay sharp.
+  Film(source: "ver 02", output: "miniature", still: "reduced-motion-miniature.jpg", bitsPerSecond: 8_000_000),  // stop-motion miniature London
 ]
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
@@ -128,7 +129,7 @@ func buildComposition(_ urls: [URL]) -> (AVMutableComposition, AVMutableVideoCom
   return (composition, videoComposition)
 }
 
-func encode(act: Int, to output: URL) {
+func encode(act: Int, bitsPerSecond: Int, to output: URL) {
   let (composition, videoComposition) = buildComposition(clips(forAct: act))
   try? FileManager.default.removeItem(at: output)
 
@@ -220,7 +221,7 @@ for film in chosen {
   for act in actNumbers() {
     print("Act \(act):")
     let out = outputDir.appendingPathComponent("act\(act).mp4")
-    encode(act: act, to: out)
+    encode(act: act, bitsPerSecond: film.bitsPerSecond, to: out)
     savePosters(video: out, act: act)
     let seconds = AVURLAsset(url: out).duration.seconds
     print("  → \(out.lastPathComponent): \(String(format: "%.2f", seconds))s, \(sizeText(out))")
