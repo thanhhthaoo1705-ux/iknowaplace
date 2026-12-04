@@ -1,13 +1,16 @@
 // Converts the owner's Higgsfield clips into web-ready entry videos.
 //
-// Run: npm run convert-animation   (macOS only: uses the built-in AVFoundation,
-// so nothing extra needs installing)
+// Run: npm run convert-animation              (converts every film in the list below)
+//      npm run convert-animation -- "ver 02"  (converts just that one)
+// macOS only: uses the built-in AVFoundation, so nothing extra needs installing.
 //
-// Input:  animation/act 1/*, animation/act 2/*, animation/act 3/*  (clips play in filename order)
-//         animation/stills/reduced-motion-shopfront.jpg
-// Output: public/animation/desktop/act1.mp4, act2.mp4, act3.mp4
-//         public/animation/desktop/act{N}-first.jpg (shown while a video loads)
-//         public/animation/desktop/still.jpg (the reduced-motion image)
+// Each film is a version folder in animation/ with one folder per act:
+//   animation/<version>/act 1/*, act 2/*, ...   (any number of acts; clips play in order of the
+//   number after the act number, e.g. "act 2 - 01", "act 2 - 02")
+// Output, in the film's folder under public/animation/:
+//   act1.mp4, act2.mp4, ...
+//   act{N}-first.jpg (shown while a video loads)
+//   still.jpg (the reduced-motion image, if the film has one)
 //
 // What it does to each act:
 // - joins the act's clips into one video
@@ -25,25 +28,50 @@ let width = 1280
 let height = 720
 let fps: Int32 = 30
 
-struct ActSettings {
-  let number: Int
-  let keyframeEveryNFrames: Int  // how often a full picture is stored (30 = once a second)
-  let bitsPerSecond: Int
+let keyframeEveryNFrames = 30  // how often a full picture is stored (30 = once a second)
+let bitsPerSecond = 2_500_000
+
+/// One entry film: where its clips are and where the web files go.
+struct Film {
+  let source: String  // version folder inside animation/
+  let output: String  // folder inside public/animation/ (the site reads from here)
+  let still: String?  // reduced-motion image inside animation/stills/, if any
 }
 
-let acts = [
-  ActSettings(number: 1, keyframeEveryNFrames: 30, bitsPerSecond: 2_500_000),
-  ActSettings(number: 2, keyframeEveryNFrames: 30, bitsPerSecond: 2_500_000),
-  ActSettings(number: 3, keyframeEveryNFrames: 30, bitsPerSecond: 2_500_000),
+let films = [
+  Film(source: "ver 01", output: "desktop", still: "reduced-motion-shopfront.jpg"),  // the letter
+  Film(source: "ver 02", output: "miniature", still: nil),  // stop-motion miniature London
 ]
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-let inputDir = root.appendingPathComponent("animation")
-let outputDir = root.appendingPathComponent("public/animation/desktop")
+let animationDir = root.appendingPathComponent("animation")
+// Set per film by the loop at the bottom.
+var inputDir = animationDir
+var outputDir = animationDir
 
 func fail(_ message: String) -> Never {
   FileHandle.standardError.write((message + "\n").data(using: .utf8)!)
   exit(1)
+}
+
+/// The film's act numbers, from its "act N" folders (1, 2, ...).
+func actNumbers() -> [Int] {
+  let names = (try? FileManager.default.contentsOfDirectory(atPath: inputDir.path)) ?? []
+  let numbers = names.compactMap { name -> Int? in
+    guard name.hasPrefix("act ") else { return nil }
+    return Int(name.dropFirst(4).trimmingCharacters(in: .whitespaces))
+  }.sorted()
+  if numbers.isEmpty { fail("No \"act N\" folders found in \(inputDir.path)") }
+  if numbers != Array(1...numbers.count) { fail("Act folders in \(inputDir.path) should be act 1, act 2, ... with no gaps") }
+  return numbers
+}
+
+/// The clip's number: the second number in its name ("act 2 - 03 - lit up" → 3), so spacing
+/// differences like "act 2-01" and "act 2 - 02" still sort correctly.
+func clipNumber(_ url: URL) -> Int {
+  let name = url.deletingPathExtension().lastPathComponent
+  let numbers = name.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+  return numbers.count >= 2 ? numbers[1] : Int.max
 }
 
 func clips(forAct n: Int) -> [URL] {
@@ -51,7 +79,11 @@ func clips(forAct n: Int) -> [URL] {
   let files = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []
   let videos = files
     .filter { ["mov", "mp4", "m4v"].contains($0.pathExtension.lowercased()) }
-    .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+    .sorted { a, b in
+      let (na, nb) = (clipNumber(a), clipNumber(b))
+      if na != nb { return na < nb }
+      return a.lastPathComponent.localizedStandardCompare(b.lastPathComponent) == .orderedAscending
+    }
   if videos.isEmpty { fail("No clips found in \(dir.path)") }
   return videos
 }
@@ -96,11 +128,11 @@ func buildComposition(_ urls: [URL]) -> (AVMutableComposition, AVMutableVideoCom
   return (composition, videoComposition)
 }
 
-func encode(_ act: ActSettings, to output: URL) {
-  let (composition, videoComposition) = buildComposition(clips(forAct: act.number))
+func encode(act: Int, to output: URL) {
+  let (composition, videoComposition) = buildComposition(clips(forAct: act))
   try? FileManager.default.removeItem(at: output)
 
-  guard let reader = try? AVAssetReader(asset: composition) else { fail("Could not read act \(act.number)") }
+  guard let reader = try? AVAssetReader(asset: composition) else { fail("Could not read act \(act)") }
   let readerOutput = AVAssetReaderVideoCompositionOutput(
     videoTracks: composition.tracks(withMediaType: .video),
     videoSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
@@ -114,8 +146,8 @@ func encode(_ act: ActSettings, to output: URL) {
     AVVideoWidthKey: width,
     AVVideoHeightKey: height,
     AVVideoCompressionPropertiesKey: [
-      AVVideoAverageBitRateKey: act.bitsPerSecond,
-      AVVideoMaxKeyFrameIntervalKey: act.keyframeEveryNFrames,
+      AVVideoAverageBitRateKey: bitsPerSecond,
+      AVVideoMaxKeyFrameIntervalKey: keyframeEveryNFrames,
       AVVideoAllowFrameReorderingKey: false,
       AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
     ],
@@ -158,8 +190,8 @@ func savePosters(video: URL, act: Int) {
 }
 
 /// Copies the reduced-motion still, at most 2048px wide, as a compressed JPEG.
-func saveStill() {
-  let source = inputDir.appendingPathComponent("stills/reduced-motion-shopfront.jpg")
+func saveStill(_ name: String) {
+  let source = animationDir.appendingPathComponent("stills/\(name)")
   guard let src = CGImageSourceCreateWithURL(source as CFURL, nil),
     let image = CGImageSourceCreateThumbnailAtIndex(src, 0, [
       kCGImageSourceCreateThumbnailFromImageAlways: true,
@@ -174,19 +206,32 @@ func sizeText(_ url: URL) -> String {
   return String(format: "%.1f MB", Double(bytes) / 1_000_000)
 }
 
-try? FileManager.default.createDirectory(at: outputDir, withIntermediateDirectories: true)
-for act in acts {
-  print("Act \(act.number):")
-  let out = outputDir.appendingPathComponent("act\(act.number).mp4")
-  encode(act, to: out)
-  savePosters(video: out, act: act.number)
-  let seconds = AVURLAsset(url: out).duration.seconds
-  print("  → \(out.lastPathComponent): \(String(format: "%.2f", seconds))s, \(sizeText(out))")
-}
-saveStill()
+// Convert every film, or only the one named on the command line.
+let wanted = CommandLine.arguments.dropFirst().first
+let chosen = films.filter { wanted == nil || $0.source == wanted }
+if chosen.isEmpty { fail("No film called \"\(wanted ?? "")\". Films: \(films.map(\.source).joined(separator: ", "))") }
 
-// Some sandboxed environments leave temporary copies (name.mp4.sb-…) behind; remove them.
-for file in (try? FileManager.default.contentsOfDirectory(atPath: outputDir.path)) ?? [] where file.contains(".sb-") {
-  try? FileManager.default.removeItem(at: outputDir.appendingPathComponent(file))
+for film in chosen {
+  inputDir = animationDir.appendingPathComponent(film.source)
+  outputDir = root.appendingPathComponent("public/animation/\(film.output)")
+  print("\(film.source) → public/animation/\(film.output)/")
+  try? FileManager.default.createDirectory(at: outputDir, withIntermediateDirectories: true)
+
+  for act in actNumbers() {
+    print("Act \(act):")
+    let out = outputDir.appendingPathComponent("act\(act).mp4")
+    encode(act: act, to: out)
+    savePosters(video: out, act: act)
+    let seconds = AVURLAsset(url: out).duration.seconds
+    print("  → \(out.lastPathComponent): \(String(format: "%.2f", seconds))s, \(sizeText(out))")
+  }
+  if let still = film.still {
+    saveStill(still)
+    print("Still → still.jpg: \(sizeText(outputDir.appendingPathComponent("still.jpg")))")
+  }
+
+  // Some sandboxed environments leave temporary copies (name.mp4.sb-…) behind; remove them.
+  for file in (try? FileManager.default.contentsOfDirectory(atPath: outputDir.path)) ?? [] where file.contains(".sb-") {
+    try? FileManager.default.removeItem(at: outputDir.appendingPathComponent(file))
+  }
 }
-print("Still → still.jpg: \(sizeText(outputDir.appendingPathComponent("still.jpg")))")

@@ -245,7 +245,7 @@ A script run locally in v1, and on a schedule in v1.1. It outputs `ai-places.jso
 **Scheduled runs (v1.1):** a monthly GitHub Actions job runs the pipeline and opens a pull request ("12 new places found, 3 need review") with the run report. The owner approves it and the site updates. The AI spend per run has a hard cap.
 
 ## Entry animation (decided 2 Dec 2026)
-Made by the owner with Higgsfield (AI video); the owner's plan allows public use, and the README credits it. Source clips live in `animation/` (desktop). It replaces the earlier "lighting the candle" entry and the self-drawing SVG idea.
+Made by the owner with Higgsfield (AI video); the owner's plan allows public use, and the README credits it. Source clips live in `animation/`, one version folder per film (`ver 01` is this film, `ver 02` is intro 2), each with an `act N` folder per act. It replaces the earlier "lighting the candle" entry and the self-drawing SVG idea.
 
 **The story (about 21 seconds):**
 - **Act 1** (plays automatically on arrival): grey London at dusk → a Georgian terrace → a sealed letter goes through a letterbox → by the fire, a woman opens it: a card reading "i know a place".
@@ -261,7 +261,8 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
 - **Every visit** plays the full film (the skip link is always there).
 - **Reduced motion:** no video; the owner's still of the candlelit shopfront (`animation/stills/reduced-motion-shopfront.jpg`) with the logo, end line and Find a place button.
 - **Variations (stretch):** the player reads each animation from a folder plus a short settings list, so later animations (planned with Claude Code + Higgsfield) can be added without new code and picked at random per visit.
-- **Web files:** clips are converted with a script using macOS's built-in video tools (no extra install): one size and frame rate, sound removed, about 7 MB for all three acts.
+  - **Intro 2 (started 2 Dec 2026):** a second film in a **stop-motion miniature** style (a handmade London of felt, clay and painted card, with real candle flames). Claude Code directs and runs Higgsfield through its CLI under strict model and credit rules; see `docs/intro-2/PRODUCTION.md`. **Finished by the owner as ver 02 (4 Dec 2026):** two acts, about 12 s. Act 1: a map drops onto a desk by a candle and a miniature London rises and lights up. Act 2: the camera flies into the streets, a leaf covers the lens, and it blows away to reveal a candlelit restaurant, ending inside on an empty laid table. The owner chose to put it on the site, with each visit picking one of the two films at random.
+- **Web files:** clips are converted with a script using macOS's built-in video tools (no extra install): one size and frame rate, sound removed. Each film goes to its own folder in `public/animation/` (`desktop` for the letter, about 7 MB; `miniature` for intro 2, about 4 MB). `npm run convert-animation` converts every film; add `-- "ver 02"` to convert one.
 
 ## Design direction
 - Candle-glow, dark editorial photography with a warm, friendly insider voice.
