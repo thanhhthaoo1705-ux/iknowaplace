@@ -1,0 +1,12 @@
+Edit Image A only.
+
+Image A is the direct edit target: a candlelit miniature London scene rising from an antique map on a dark wooden desk.
+Image B is the same scene with gold layout marks. The marks are placement instructions only: never draw any gold band or outline in the result.
+
+Preserve Image A exactly except for the changes below: the camera angle, framing, colour grading, the candle, the river's printed ink-line shape and width, the whole north bank (Big Ben and the Houses of Parliament, the white church spire, St Paul's Cathedral, Tower Bridge, terraces, buses, trees), and on the south bank the London Eye (same size, same place), Tate Modern, Shakespeare's Globe, the Shard, and all existing houses, trees and the green. Leave the bottom-left corner of the map as flat empty paper.
+
+Make only these changes:
+1. Gold areas: fill the strips of blank paper between the river's south edge and the south bank buildings with rows of miniature terraced houses with warm gold-lit windows, small trees and street lamps, plus a narrow riverside walk right along the river's edge. The houses follow the curve of the riverbank exactly, so the south bank meets the river with no empty gap. They stay low, so Tate Modern, the Globe and the London Eye remain clearly visible.
+2. Vehicles: add a few miniature red double-decker London buses and black London taxis driving on the south bank streets and along the riverside road, the same scale and style as the buses and cabs already on the north bank. About three buses and four or five cabs, spread out, not in a cluster.
+
+Handmade stop-motion miniature style matching the existing city, rising directly out of the map paper with no tray or platform. Keep the river as a subtle printed ink line on paper, not water. Only one clock tower (Big Ben), one London Eye and one Shard. Warm candle-gold lighting only, no neon, no readable signs, no extra text. Render sharp and detailed at full 2K resolution.

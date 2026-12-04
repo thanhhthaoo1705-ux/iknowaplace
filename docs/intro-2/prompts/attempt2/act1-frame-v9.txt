@@ -1,0 +1,29 @@
+Edit Image A only.
+
+Image A is the direct edit target: a candlelit miniature London scene rising from an antique map on a dark wooden desk.
+Image B is a style reference only for the added south bank buildings and monuments.
+
+Preserve Image A exactly: keep the camera angle, framing, sharpness, colour grading, old-film border, the candle, the river’s printed ink-line shape and width, and all existing north bank elements unchanged. Do not alter Big Ben and the Houses of Parliament, the white church spire, St Paul’s Cathedral, Tower Bridge, the terraces, buses, or trees.
+
+Only edit the blank paper area on the south bank: the near side of the river, below the printed river line, from the left edge of the frame across to Tower Bridge on the right.
+
+In that south bank area, add miniature handmade stop-motion models that rise directly out of the map paper, matching the handcrafted style of Image B and the existing city in Image A.
+
+Add these south bank landmarks in real west-to-east order:
+1. London Eye — directly opposite Big Ben, a large white observation wheel with pods on a small riverside green with trees.
+2. Tate Modern — a long brown brick building with one tall square central chimney.
+3. Shakespeare’s Globe — a small round white timber-framed theatre with a thatched roof.
+4. The Shard — a slim pointed glass spire, lit only dimly from inside.
+5. HMS Belfast — a grey warship positioned along the river line near Tower Bridge.
+
+Fill the remaining south bank with rows of terraced houses with warm gold-lit windows, small trees, and street lamps. These rows should curve naturally with the riverbank and include a narrow riverside walk between the houses and the river.
+
+Important constraints:
+- No tray, platform, or base under the new models.
+- The new models must rise directly out of the map paper.
+- Leave some visible paper between streets near the bottom edge so the miniature city fades into the flat map.
+- Keep the river as a subtle printed ink line on paper, not water.
+- Only one clock tower in the whole image: Big Ben on the north bank.
+- Use warm candle-gold lighting only.
+- No neon, no readable signs, no extra text.
+- Match the scale, density, and craftsmanship of the existing north bank miniature city.

@@ -1,0 +1,14 @@
+Edit Image A only.
+
+Image A is the direct edit target: a candlelit miniature London scene rising from an antique map on a dark wooden desk.
+Image B is the same scene with coloured layout marks. The marks are placement instructions only: never draw any coloured band, box, circle, triangle or line in the result.
+
+Preserve Image A exactly everywhere that is not marked in Image B: the camera angle, framing, sharpness, colour grading, the candle, the river's printed ink-line shape and width, the whole north bank (Big Ben and the Houses of Parliament, the white church spire, St Paul's Cathedral, Tower Bridge, terraces, buses, trees), Tate Modern and Shakespeare's Globe.
+
+Make only these changes, at the places marked in Image B:
+1. Gold band: fill the strip of blank paper between the river and the south bank buildings with rows of miniature terraced houses with warm gold-lit windows, small trees and street lamps, plus a narrow riverside walk right along the river's edge. The houses follow the curve of the riverbank exactly, so the south bank city meets the river with no empty gap.
+2. White circle: the London Eye, a large white observation wheel with pods, standing on the south bank riverside directly across the river from Big Ben. Its base sits on the riverside walk; the wheel may partly hide the base of the Houses of Parliament behind it, but Big Ben's clock face stays visible.
+3. Red box: the old London Eye in this spot is replaced by terraced houses with gold-lit windows and a small green with trees. Only one London Eye in the whole image, at the white circle.
+4. Cyan triangle: the Shard becomes much smaller, a slim pointed glass spire about as tall as Tate Modern's chimney, standing in the same place and lit only dimly from inside.
+
+All new models are handmade stop-motion miniatures matching the scale, density and craftsmanship of the existing city, rising directly out of the map paper with no tray, platform or base. Keep the river as a subtle printed ink line on paper, not water. Only one clock tower in the whole image (Big Ben on the north bank). Warm candle-gold lighting only, no neon, no readable signs, no extra text.

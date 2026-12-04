@@ -1,0 +1,12 @@
+Edit Image A only.
+
+Image A is the direct edit target: a candlelit miniature London scene rising from an antique map on a dark wooden desk.
+Image B is the same scene with cyan layout marks. The marks are size and placement instructions only: never draw any cyan circle, line or triangle in the result.
+
+Preserve Image A exactly except for the two changes below: the camera angle, framing, sharpness, colour grading, the candle, the river's printed ink-line shape and width, the whole north bank (Big Ben and the Houses of Parliament, the white church spire, St Paul's Cathedral, Tower Bridge, terraces, buses, trees), and on the south bank Tate Modern, Shakespeare's Globe and all houses and trees.
+
+Make only these two changes:
+1. London Eye: make it about two-thirds of its current size, so it fits inside the cyan circle. It stays in the same place, standing on the same base on the south bank (the cyan line, just behind Tate Modern). Where the bigger wheel used to cover the river and the north bank buildings, show the river ink line and those buildings as they would be behind it.
+2. The Shard: make it much smaller, about as tall as Tate Modern's chimney, so it fits inside the cyan triangle. Same place, same base, same slim pointed glass spire, lit only dimly from inside. Where the taller spire used to be, show the map paper, river ink line and Tower Bridge area behind it.
+
+Only one London Eye and one Shard in the image. Handmade stop-motion miniature style. Keep the river as a subtle printed ink line on paper, not water. Warm candle-gold lighting only, no neon, no readable signs, no extra text.

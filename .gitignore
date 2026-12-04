@@ -38,3 +38,9 @@ data/backups/2026-*.xlsx
 
 # Pipeline working files (OSM downloads, website text): regenerated, never committed
 pipeline/cache/
+
+# Intro 2 production media (large; only the tracker and prompts are kept in git)
+docs/intro-2/frames/
+docs/intro-2/clips/
+docs/intro-2/boards/
+docs/intro-2/refs/
