@@ -1,7 +1,7 @@
 // Converts the owner's Higgsfield clips into web-ready entry videos.
 //
 // Run: npm run convert-animation              (converts every film in the list below)
-//      npm run convert-animation -- "ver 02"  (converts just that one)
+//      npm run convert-animation -- "ver 02 upscaled"  (converts just that one)
 // macOS only: uses the built-in AVFoundation, so nothing extra needs installing.
 //
 // Each film is a version folder in animation/ with one folder per act:
@@ -14,7 +14,8 @@
 //
 // What it does to each act:
 // - joins the act's clips into one video
-// - resizes every clip to fill 1280×720 (a few pixels are trimmed at the edges where shapes differ)
+// - resizes every clip to fill the film's size, e.g. 1280×720 (a few pixels are trimmed at the edges
+//   where shapes differ)
 // - sets one frame rate (30 fps) and removes the sound
 // - saves it as a normal, compact web video (a full picture every second)
 
@@ -24,8 +25,9 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-let width = 1280
-let height = 720
+// Set per film by the loop at the bottom.
+var width = 1280
+var height = 720
 let fps: Int32 = 30
 
 let keyframeEveryNFrames = 30  // how often a full picture is stored (30 = once a second)
@@ -35,13 +37,20 @@ struct Film {
   let source: String  // version folder inside animation/
   let output: String  // folder inside public/animation/ (the site reads from here)
   let still: String?  // reduced-motion image inside animation/stills/, if any
+  let width: Int  // picture size of the web videos
+  let height: Int
   let bitsPerSecond: Int  // picture data per second: higher is sharper but a bigger download
 }
 
 let films = [
-  Film(source: "ver 01", output: "desktop", still: "reduced-motion-shopfront.jpg", bitsPerSecond: 2_500_000),  // the letter
+  Film(
+    source: "ver 01", output: "desktop", still: "reduced-motion-shopfront.jpg",
+    width: 1280, height: 720, bitsPerSecond: 2_500_000),  // the letter
+  // The owner's ver 02 edit upscaled to 1080p (Bytedance Video Upscale; see docs/intro-2/PRODUCTION.md).
   // Fine miniature detail (windows, leaves) needs more data than the drawn film to stay sharp.
-  Film(source: "ver 02", output: "miniature", still: "reduced-motion-miniature.jpg", bitsPerSecond: 8_000_000),  // stop-motion miniature London
+  Film(
+    source: "ver 02 upscaled", output: "miniature", still: "reduced-motion-miniature.jpg",
+    width: 1920, height: 1080, bitsPerSecond: 10_000_000),  // stop-motion miniature London
 ]
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
@@ -105,7 +114,7 @@ func buildComposition(_ urls: [URL]) -> (AVMutableComposition, AVMutableVideoCom
     let range = CMTimeRange(start: .zero, duration: source.timeRange.duration)
     do { try track.insertTimeRange(range, of: source, at: cursor) } catch { fail("Could not add \(url.lastPathComponent): \(error)") }
 
-    // Scale so the clip covers the whole 1280×720 frame, centred ("aspect fill").
+    // Scale so the clip covers the whole frame, centred ("aspect fill").
     let shown = source.naturalSize.applying(source.preferredTransform)
     let w = abs(shown.width), h = abs(shown.height)
     let scale = max(CGFloat(width) / w, CGFloat(height) / h)
@@ -213,9 +222,10 @@ let chosen = films.filter { wanted == nil || $0.source == wanted }
 if chosen.isEmpty { fail("No film called \"\(wanted ?? "")\". Films: \(films.map(\.source).joined(separator: ", "))") }
 
 for film in chosen {
+  (width, height) = (film.width, film.height)
   inputDir = animationDir.appendingPathComponent(film.source)
   outputDir = root.appendingPathComponent("public/animation/\(film.output)")
-  print("\(film.source) → public/animation/\(film.output)/")
+  print("\(film.source) → public/animation/\(film.output)/ (\(width)×\(height))")
   try? FileManager.default.createDirectory(at: outputDir, withIntermediateDirectories: true)
 
   for act in actNumbers() {
