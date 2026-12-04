@@ -1,4 +1,4 @@
-// The entry: the owner's three-act illustrated film (see "Entry animation" in docs/PRODUCT.md).
+// The entry: one of the owner's films, picked at random per visit (see "Entry animation" in docs/PRODUCT.md).
 // Each scroll plays the next act; reduced motion gets a still.
 // "Skip to places" is visible throughout; "Find a place" appears at the end.
 import { useState, useSyncExternalStore } from 'react'
@@ -32,9 +32,9 @@ function useEntryMode(): EntryMode {
 
 export default function Entry() {
   const mode = useEntryMode()
-  // One animation per visit (only one exists for now; more can be added in entry/animation.ts).
+  // One film per visit, picked at random (the list is in entry/animation.ts).
   const [animation] = useState(() => pickAnimation(animations, Math.random()))
 
-  if (mode === 'still') return <EntryStill src={animation.still} />
+  if (mode === 'still') return <EntryStill still={animation.still} description={animation.description} />
   return <Film animation={animation} fit={mode === 'desktop' ? 'cover' : 'contain'} />
 }

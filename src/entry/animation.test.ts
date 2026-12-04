@@ -29,14 +29,47 @@ describe('pickAnimation', () => {
   })
 })
 
-describe('the configured animation', () => {
-  it('has three acts, each with a video and a first-frame image', () => {
-    const { acts } = animations[0]
-    expect(acts).toHaveLength(3)
-    for (const a of acts) {
-      expect(a.src).toMatch(/\.mp4$/)
-      expect(a.firstFrame).toMatch(/\.jpg$/)
-    }
+describe('the configured films', () => {
+  const percent = (value: string) => {
+    expect(value).toMatch(/^\d+(\.\d+)?%$/)
+    return parseFloat(value)
+  }
+
+  it('has the letter (three acts) and the miniature (two acts)', () => {
+    expect(animations.map((a) => [a.id, a.acts.length])).toEqual([
+      ['the-letter', 3],
+      ['miniature', 2],
+    ])
+  })
+
+  it('gives every film a unique id', () => {
+    expect(new Set(animations.map((a) => a.id)).size).toBe(animations.length)
+  })
+
+  it.each(animations)('$id: every act has a video and a first-frame image in its own folder', ({ acts }) => {
+    const folder = acts[0].src.slice(0, acts[0].src.lastIndexOf('/'))
+    acts.forEach((a, i) => {
+      expect(a.src).toBe(`${folder}/act${i + 1}.mp4`)
+      expect(a.firstFrame).toBe(`${folder}/act${i + 1}-first.jpg`)
+    })
+  })
+
+  it('keeps each film in a different folder', () => {
+    const folders = animations.map((a) => a.acts[0].src.slice(0, a.acts[0].src.lastIndexOf('/')))
+    expect(new Set(folders).size).toBe(animations.length)
+  })
+
+  it.each(animations)('$id: the button and the logo sit inside the picture', ({ buttonSpot, still }) => {
+    for (const v of [buttonSpot.left, buttonSpot.top]) expect(percent(v)).toBeGreaterThanOrEqual(0)
+    for (const v of [buttonSpot.left, buttonSpot.top]) expect(percent(v)).toBeLessThanOrEqual(100)
+    expect(percent(still.sign.left) + percent(still.sign.width)).toBeLessThanOrEqual(100)
+    expect(percent(still.sign.top) + percent(still.sign.height)).toBeLessThanOrEqual(100)
+  })
+
+  it.each(animations)('$id: has a still and a description for screen readers', ({ still, description }) => {
+    expect(still.src).toMatch(/\/still\.jpg$/)
+    expect(still.ratio).toBeGreaterThan(1)
+    expect(description.length).toBeGreaterThan(20)
   })
 })
 

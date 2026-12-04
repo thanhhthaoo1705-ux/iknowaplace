@@ -40,7 +40,7 @@ struct Film {
 
 let films = [
   Film(source: "ver 01", output: "desktop", still: "reduced-motion-shopfront.jpg"),  // the letter
-  Film(source: "ver 02", output: "miniature", still: nil),  // stop-motion miniature London
+  Film(source: "ver 02", output: "miniature", still: "reduced-motion-miniature.jpg"),  // stop-motion miniature London
 ]
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)

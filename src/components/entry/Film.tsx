@@ -118,10 +118,10 @@ export default function Film({ animation, fit }: { animation: EntryAnimation; fi
         )
       })}
 
-      <FilmDescription />
+      <FilmDescription text={animation.description} />
       <TopBar />
       <ScrollHint visible={!finished} onClick={() => dispatch('advance')} />
-      <Ending reveal={finished ? 1 : 0} animate fit={fit} />
+      <Ending reveal={finished ? 1 : 0} animate fit={fit} spot={animation.buttonSpot} />
     </section>
   )
 }

@@ -2,6 +2,7 @@
 // "Scroll ↓" hint and the ending ("Find a place"). Shared by the desktop, phone and still versions.
 import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router'
+import type { Spot } from '../../entry/animation'
 
 export const END_LINE = 'Candlelit tables in London, picked by someone who lives for a good vibe.'
 
@@ -51,9 +52,6 @@ export function ScrollHint({ visible, onClick }: { visible: boolean; onClick: ()
 /** The film's shape (1280 × 720). */
 const FILM_RATIO = 16 / 9
 
-/** Where the Find a place button sits on the film's last frame: the gap between the two napkins. */
-const BUTTON_SPOT = { left: '50%', top: '55.7%' }
-
 /**
  * A box exactly over the visible video picture, so things placed inside it (in percentages
  * of the picture) stay on the same spot of the drawing whatever the window's shape.
@@ -84,7 +82,7 @@ const findButton = (
   </Link>
 )
 
-/** The end line, on a soft dark backing so it reads over the napkin and tablecloth. */
+/** The end line, on a soft dark backing so it reads over whatever is behind it. */
 const endLine = (
   <p className="max-w-[min(36rem,calc(100vw-2rem))] rounded-2xl bg-black/55 px-5 py-2.5 text-center font-[family-name:var(--font-display)] text-lg tracking-tight text-parchment backdrop-blur-[3px] sm:text-xl">
     {/* Two even lines on wider screens; phones wrap naturally. */}
@@ -98,27 +96,29 @@ const group = 'flex w-max flex-col items-center gap-3'
 /**
  * The ending: Find a place, immediately followed by the end line. `reveal` runs 0 → 1; while
  * hidden it can't be clicked or reached by keyboard. `animate` adds a soft fade.
- * With `fit` (the film), the button is centred between the two napkins on the last frame,
- * with the line just below; without it (the still), the pair sits near the bottom.
+ * With `fit` and `spot` (the film), the button is centred on the film's chosen spot on its last
+ * frame, with the line just below; without them (the still), the pair sits near the bottom.
  */
 export function Ending({
   reveal,
   animate = false,
   fit,
+  spot,
 }: {
   reveal: number
   animate?: boolean
   fit?: 'cover' | 'contain'
+  spot?: Spot
 }) {
   const style: CSSProperties = { opacity: reveal, transform: `translateY(${(1 - reveal) * 12}px)` }
   const fade = animate ? 'transition-[opacity,transform] duration-1000 ease-out' : ''
 
-  if (!fit) {
+  if (!fit || !spot) {
     return (
       <div
         inert={reveal === 0}
         style={style}
-        className={`absolute inset-x-0 bottom-0 z-10 ${group} bg-gradient-to-t from-black/70 to-transparent px-4 pt-24 pb-10 ${fade}`}
+        className={`absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-3 bg-gradient-to-t from-black/70 to-transparent px-4 pt-24 pb-10 ${fade}`}
       >
         {findButton}
         {endLine}
@@ -131,7 +131,7 @@ export function Ending({
         {/* Anchored so the button's centre (not the pair's) lands on the spot. */}
         <div
           className={`absolute ${group}`}
-          style={{ ...BUTTON_SPOT, transform: `translate(-50%, -${BUTTON_HEIGHT / 2}px)` }}
+          style={{ ...spot, transform: `translate(-50%, -${BUTTON_HEIGHT / 2}px)` }}
         >
           {findButton}
           {endLine}
@@ -142,14 +142,11 @@ export function Ending({
 }
 
 /** What the film shows, for screen readers (the videos themselves are decorative). */
-export function FilmDescription() {
+export function FilmDescription({ text }: { text: string }) {
   return (
     <>
       <h1 className="sr-only">iknowaplace: {END_LINE}</h1>
-      <p className="sr-only">
-        A short illustrated film: a letter arrives at a London townhouse, opens into a pop-up paper street, and leads to
-        a candlelit table for two.
-      </p>
+      <p className="sr-only">{text}</p>
     </>
   )
 }

@@ -1,11 +1,10 @@
-// Reduced-motion entry: the owner's still of the candlelit shopfront, with the handwritten
-// logo painted on the blank shop sign, and the ending below. No video, no movement.
+// Reduced-motion entry: the film's still picture, with the handwritten logo written on a blank
+// sign in it (the shop sign for the letter, the blackboard for the miniature), and the ending
+// below. No video, no movement.
+import type { Still } from '../../entry/animation'
 import { Ending, FilmDescription, hand, TopBar } from './Overlays'
 
-/** The still's shape (2048 × 1143). The frame keeps this shape so the sign stays in place. */
-const RATIO = 2048 / 1143
-
-export default function EntryStill({ src }: { src: string }) {
+export default function EntryStill({ still, description }: { still: Still; description: string }) {
   return (
     <section
       aria-label="Welcome"
@@ -16,28 +15,21 @@ export default function EntryStill({ src }: { src: string }) {
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 [container-type:inline-size]"
         style={{
-          width: `max(100vw, ${RATIO * 100}dvh)`,
-          aspectRatio: `${RATIO}`,
+          width: `max(100vw, ${still.ratio * 100}dvh)`,
+          aspectRatio: `${still.ratio}`,
         }}
       >
-        <img src={src} alt="" className="absolute inset-0 size-full" />
-        {/* The blank shop sign spans about 16–79% across and 9–23% down the picture. */}
+        <img src={still.src} alt="" className="absolute inset-0 size-full" />
         <p
           aria-hidden="true"
-          className={`${hand} absolute flex items-center justify-center text-[#2b2b38]/90`}
-          style={{
-            left: '16%',
-            width: '63%',
-            top: '9.5%',
-            height: '13%',
-            fontSize: '5.6cqw',
-          }}
+          className={`${hand} absolute flex items-center justify-center`}
+          style={{ ...still.sign, fontSize: still.logoSize, color: still.logoColour }}
         >
           iknowaplace
         </p>
       </div>
 
-      <FilmDescription />
+      <FilmDescription text={description} />
       <TopBar showLogo={false} />
       <Ending reveal={1} />
     </section>

@@ -39,7 +39,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 Occasion and area can be changed from the results page without starting again.
 
 ## Screens
-- **Entry:** three-act animation; always-visible skip link; "Find a place" button on the final frame.
+- **Entry:** one of two short films, picked at random per visit (the letter, three acts; the miniature, two acts); always-visible skip link; "Find a place" button on the final frame.
 - **Occasion:** five large options; tapping one moves on.
 - **Where:** two steps. First Anywhere in London and the zones with counts (Central · North · East · South · West); picking a zone reveals "All of <zone>" plus its neighbourhood chips with counts. A zone with no neighbourhood chips goes straight to its results.
 - **Results:**
@@ -259,8 +259,8 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
 - **On screen:** a small "iknowaplace" logo top-left and a "Skip to places →" link top-right throughout; a "Scroll ↓" hint visible throughout until the ending; on the final frame, a large, glowing **Find a place** button fades in between the two napkins on the table, immediately followed by the line *"Candlelit tables in London, picked by someone who lives for a good vibe."* on a soft dark backing. No other captions.
 - **Fonts:** the logo is handwritten in **La Belle Aurore** (Google Fonts, free licence; one font file kept in the project, not loaded from Google), to echo the handwriting on the "i know a place" card. The end line and button use the site's serif. On the reduced-motion still, the logo sits on the blank shop sign.
 - **Every visit** plays the full film (the skip link is always there).
-- **Reduced motion:** no video; the owner's still of the candlelit shopfront (`animation/stills/reduced-motion-shopfront.jpg`) with the logo, end line and Find a place button.
-- **Variations (stretch):** the player reads each animation from a folder plus a short settings list, so later animations (planned with Claude Code + Higgsfield) can be added without new code and picked at random per visit.
+- **Reduced motion:** no video; the film's still with the logo, end line and Find a place button. The letter uses the owner's candlelit shopfront (`animation/stills/reduced-motion-shopfront.jpg`, logo on the blank shop sign); the miniature uses its final frame (`animation/stills/reduced-motion-miniature.jpg`, logo chalked on the blank blackboard).
+- **Variations (live from 4 Dec 2026):** each film is a converted folder plus a short settings entry in `src/entry/animation.ts` (its acts, where the Find a place button sits on its last frame, its screen-reader description and its still), and each visit picks one at random. The miniature's button sits in the middle of the room, between the two laid tables.
   - **Intro 2 (started 2 Dec 2026):** a second film in a **stop-motion miniature** style (a handmade London of felt, clay and painted card, with real candle flames). Claude Code directs and runs Higgsfield through its CLI under strict model and credit rules; see `docs/intro-2/PRODUCTION.md`. **Finished by the owner as ver 02 (4 Dec 2026):** two acts, about 12 s. Act 1: a map drops onto a desk by a candle and a miniature London rises and lights up. Act 2: the camera flies into the streets, a leaf covers the lens, and it blows away to reveal a candlelit restaurant, ending inside on an empty laid table. The owner chose to put it on the site, with each visit picking one of the two films at random.
 - **Web files:** clips are converted with a script using macOS's built-in video tools (no extra install): one size and frame rate, sound removed. Each film goes to its own folder in `public/animation/` (`desktop` for the letter, about 7 MB; `miniature` for intro 2, about 4 MB). `npm run convert-animation` converts every film; add `-- "ver 02"` to convert one.
 
