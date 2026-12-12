@@ -1,0 +1,304 @@
+# Site visuals: production tracker
+
+Visuals for the 3D city and zone streets of the redesign, made with Higgsfield through its CLI.
+
+**Budget:** 200 credits (owner raised it from 100 on 10 Dec 2026, for 17 buildings per zone). Hard stop at 200.
+**Rules:**
+- Nano Banana Pro for images (2K, 16:9).
+- Kling 4.0 Flash or Kling 4.0 for video, and ask before each clip.
+- Check the cost before every run.
+- Show the reference pictures and get approval before any run that uses references.
+
+**Spent so far:** 118 credits.
+
+## Direction (10 Dec 2026)
+- **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
+- **Zone streets:** each zone gets its own street, built from the architecture of its neighbourhoods:
+  - Central: Soho Georgian townhouses
+  - East: Shoreditch warehouses and railway arches
+  - North: Islington and Camden terraces and canal
+  - South: Borough and Brixton viaducts and market halls
+  - West: Notting Hill stucco and mews
+- **Rules for every zone street (owner, 10 Dec 2026):**
+  - Venue fronts on **both** sides of the street, so places can sit left and right in the 3D street. No gardens, parks or rows of private front doors lining the street.
+  - Show each area through its architecture, never its people or culture.
+  - Blend the neighbourhoods where the zone's places are.
+  - Use a landmark only if it is accurate.
+  - No lettering; only silhouettes in the windows.
+
+## Log
+
+### Run 1: style directions (10 Dec 2026), 6 × 2 = 12 credits
+These are text prompts only, with no references. Prompts are in `prompts/` and images in `mockups/`. Option 1 is a Soho street and option 2 is a Shoreditch street.
+
+| Option | Style | Job id |
+|---|---|---|
+| A1 | Cut paper: lantern paper | cd41aaaa-ab3b-4085-bbf0-b7790455f70a |
+| A2 | Cut paper: pop-up colour card | 22373371-f5fd-4bb6-bb45-d332d47b761c |
+| B1 | Painted: gouache storybook | 079466cf-7b73-438c-952f-36386a954e36 |
+| B2 | Painted: ink and watercolour | ed85d3dd-e4e7-45a3-88fa-0b301ca8633f |
+| C1 | Modern 3D: soft clay render | 2d3bdc36-9016-4c52-883d-cabcabb12eaf |
+| C2 | Modern 3D: low-poly graphic | 942657bb-53a7-4dc3-889b-c6e43e748e53 |
+
+**Notes:**
+- A2 has invented lettering ("COCKTUIL EAR", "PUB") despite the prompt; future prompts must repeat "blank signs".
+- The owner picked **B1, gouache storybook** (10 Dec 2026).
+
+### Run 2: zone streets in B1 (10 Dec 2026), 5 × 2 = 10 credits
+Each run used the owner's chosen image (`mockups/B1.webp`) as the style reference. Images are in `zones/round-1/`.
+
+| Zone | Architecture | Job id |
+|---|---|---|
+| Central | Soho Georgian townhouses | f853c1d5-75c1-47ec-a1b5-c575416f55d7 |
+| East | Shoreditch warehouses and arches | 3130b2c1-93c8-4712-b7cf-b2498d0583fb |
+| North | Islington terraces and canal | 52cc9839-55bf-41ad-8d4b-f8d4a084515a |
+| South | Borough viaduct and market hall | c70446bf-5926-4a0c-896b-5b3dcc3442c5 |
+| West | Notting Hill stucco and mews | 745e0458-c30a-4184-a1d3-f7ca4627717a |
+
+**Notes:**
+- Central has an A-board reading "WINE BAR".
+- Central and West copy B1's end-of-street building.
+
+**Owner feedback on round 1:**
+- No people in the windows, only soft silhouettes (their crop, kept as `refs/window-silhouettes.png`).
+- A canal at street level isn't believable.
+- Each zone should be more distinctive.
+
+### Run 3: zone streets, round 2 (10 Dec 2026), 5 × 2 = 10 credits
+Each run used two references: `mockups/B1.webp` for the style (with a different composition) and `refs/window-silhouettes.png` for the windows. Prompts are in `prompts/zone-*.txt` and images in `zones/`.
+
+| Zone | Signature | Job id |
+|---|---|---|
+| Central | Crooked Soho lane, church tower | 9454c923-a448-4500-a6f5-62bb85558c69 |
+| East | Arches, train overhead, City towers | ac7fb723-b553-41e7-8b08-b4eb8db80ebe |
+| North | Hampstead hill lane, ivy, heath trees | 87126f61-7e7e-4460-8d07-1dfdde0196a1 |
+| South | Green iron rail bridge, market hall, Shard | 32743c04-9834-4440-bfad-67b0d2c79652 |
+| West | Pastel mews, stucco crescent | 97422a04-79d2-4d73-b33a-d68360e0931d |
+
+**Owner request after round 2:** check accuracy, because culture is sensitive. The owner chose to fix and lock **one zone at a time**, starting with Central.
+- **Approach:** show each zone through its architecture, never its people or culture. Blend the neighbourhoods where the zone's places actually are. Use a landmark only if it is accurate.
+
+### Run 4: Central, round 3 (10 Dec 2026), 2 × 2 = 4 credits
+The same references as run 3. The prompt is in `prompts/zone-central-round-3.txt` and the images are in `zones/central-round-3/`.
+- **Blend:** Soho, Clerkenwell, Marylebone and Covent Garden.
+- **Landmark:** the BT Tower replaces the inaccurate church tower.
+
+| Version | Job id | Notes |
+|---|---|---|
+| A | 5e61c8a8-1bd5-4f62-a479-a44f73efb3a6 | Pub has invented "PUB" lettering; the tower looks too close |
+| B | 7bc35491-cf1c-4ec7-b5a9-81f8bd642402 | No lettering; tarmac street (true to most of Soho). Recommended |
+
+**Locked:** Central = version B (owner, 10 Dec 2026). `zones/central.webp` is now this image.
+
+### Run 5: East, round 3 (10 Dec 2026), 2 × 2 = 4 credits
+The same references as run 3. The prompt is in `prompts/zone-east-round-3.txt` and the images are in `zones/east-round-3/`.
+- **Blend:** Shoreditch, Hackney, Dalston and Spitalfields.
+- **Removed:** the New York-style fire escapes.
+
+| Version | Job id | Notes |
+|---|---|---|
+| A | c739a971-aaa2-4945-9524-921797963fee | Murals on side walls; true to the area. Recommended |
+| B | 3c11b09d-8ee5-4114-90ce-f7437595fd3e | Mural painted over Georgian house fronts, which is unrealistic |
+
+**Locked:** East = version A (owner, 10 Dec 2026). `zones/east.webp` is now this image.
+
+### Run 6: North, round 3 (10 Dec 2026), 2 × 2 = 4 credits
+The same references as run 3. The prompt is in `prompts/zone-north-round-3.txt` and the images are in `zones/north-round-3/`.
+- **Blend:** mainly Islington, Canonbury, Highbury and Newington Green, with a hint of Hampstead.
+- **Landmark:** the King's Cross gasholders.
+- **Removed:** the canal and the weatherboarded houses.
+- **Artistic licence (both versions):** the gasholders sit above wooded heights, which isn't where they are.
+
+| Version | Job id | Notes |
+|---|---|---|
+| A | af3ace84-fb1f-4851-9fe8-1de6cc4dfa84 | Warm pub and shops. Recommended |
+| B | bbef2556-804a-4c6c-9e81-0443f854f2c6 | Dimmer pub and shops; bare gasholder frames |
+
+**Owner feedback on North round 3:** the green square left one side with no venue fronts. This led to the both-sides rule above.
+
+### Run 7: North, round 4 (10 Dec 2026), 2 × 2 = 4 credits
+The prompt is in `prompts/zone-north-round-4.txt` and the images are in `zones/north-round-4/`.
+- **Street:** an Islington dining street (Upper Street, Camden Passage) with venue fronts on both sides.
+- **Landmark:** the King's Cross gasholders on level ground.
+
+| Version | Job id | Notes |
+|---|---|---|
+| A | fdb0f99c-e673-4df3-8340-5e0665dfd9b8 | Bare trees; one small sign has marks |
+| B | 04fe815c-07a0-4095-8884-6626e8b38e2a | Painted fronts, leafy; gasholder group like the real "triplet". Recommended |
+
+**Locked:** North = round 4, version B (owner, 10 Dec 2026). `zones/north.webp` is now this image.
+
+### Run 8: South, round 4 (10 Dec 2026), 2 × 2 = 4 credits
+The prompt is in `prompts/zone-south-round-4.txt` and the images are in `zones/south-round-4/`.
+- **Blend:** weighted to Peckham, then Brixton and Borough.
+- **Landmark:** the Shard (seen across South London).
+- **Removed:** the cathedral and the string lights.
+
+| Version | Job id | Notes |
+|---|---|---|
+| A | 0308ff38-7f62-4121-9041-b52b9983e8bb | Shard too close; one chalkboard stand |
+| B | 030a2a29-8efb-426b-b793-23f39eb2176b | Bridge, arcade canopy, rooftop bar; Shard further back. Recommended |
+
+**Locked:** South = round 4, version B (owner, 10 Dec 2026). `zones/south.webp` is now this image.
+
+### Run 9: West, round 4 (10 Dec 2026), 2 × 2 = 4 credits
+The prompt is in `prompts/zone-west-round-4.txt` and the images are in `zones/west-round-4/`.
+- **Street:** in the style of Portobello Road and Westbourne Grove, blending Kensington, Notting Hill, Chelsea and Bayswater.
+- **No landmark:** none would be visible from a street like this.
+- **Removed:** the mews garage doors and the chalkboards.
+
+| Version | Job id | Notes |
+|---|---|---|
+| A | 6a3e351a-2e9c-4d7d-9a4b-20d54f4c602f | Deep-coloured shopfronts, clear fronts on both sides. Recommended |
+| B | 6a71d859-d145-49ae-bd77-3d894ef0663c | All-pastel; fewer fronts on the right; a plaque that may carry marks |
+
+**Owner question on West round 4:** do colourful houses sit next to red brick and white stucco? Pastel next to white stucco is real (Notting Hill, Bayswater). The red-brick "Pont Street Dutch" block belongs to Chelsea and Knightsbridge, so the owner chose to drop it.
+
+### Run 10: West, round 5 (10 Dec 2026), 2 × 2 = 4 credits
+- **References:** `zones/west-round-4/A.webp` (to keep the composition) and `refs/window-silhouettes.png`.
+- **Change:** the red-brick block is replaced with a cream stucco house.
+- **Files:** the prompt is in `prompts/zone-west-round-5.txt` and the images are in `zones/west-round-5/`.
+
+| Version | Job id | Notes |
+|---|---|---|
+| A | d513e0b0-1c8b-4585-9b4c-94311e1eedee | Rejected: painted "RESTAURANT" lettering |
+| B | fdb44419-42db-4c79-8c2b-39bdd9d09bcb | No lettering. Recommended |
+
+**Locked:** West = round 5, version A (owner, 10 Dec 2026), even though it has "RESTAURANT" painted on one shopfront. That lettering must not carry into the building fronts: their prompts keep every sign blank. `zones/west.webp` is now this image.
+
+**All five zone streets are locked** (10 Dec 2026): Central B, East A, North B, South B, West A.
+
+### Run 11: building-front test, Central (10 Dec 2026), 1 × 2 = 2 credits
+A pilot "sticker" strip: a straight-on row of four Central venue fronts with blank signs and silhouette windows, cut into four pieces and stuck along both sides of the 3D street. The sky is made see-through in the browser. The locked `zones/central.webp` painting closes the end of the street.
+- **References:** `zones/central.webp` (style and architecture) and `refs/window-silhouettes.png`.
+- **Files:** the prompt is in `prompts/front-central-1.txt` and the strip is in `fronts/central-1.jpg`.
+
+| Version | Job id | Notes |
+|---|---|---|
+| 1 | 74e3b1f2-f9a7-4c6a-8119-0424b509f99f | Works in the 3D street; with only four fronts, repeats are visible |
+
+**Owner feedback on the test:** stop the rain, and the mirror road didn't read as a street. Painted streets now have a dry cobbled road, pavements and kerbs, and there's no rain. The owner asked for 11 different Central buildings, locked one zone at a time, and for a mix of lit and dark windows.
+
+### Run 12: Central building fronts 2 and 3 (10 Dec 2026), 2 × 2 = 4 credits
+- **References:** `zones/central.webp`, `refs/window-silhouettes.png` and `fronts/central-1.jpg` (for the flat front-on layout).
+- **Files:** prompts are in `prompts/front-central-2.txt` and `prompts/front-central-3.txt`; strips are in `fronts/central-2.jpg` and `fronts/central-3.jpg`.
+- **Lights:** the site switches off a random mix of windows when it loads each building, about half the upper windows. Shopfronts stay lit for places; some other shops are dark, as if closed.
+
+| Strip | Buildings | Job id |
+|---|---|---|
+| 2 | Soho Georgian brown brick; cream Regency stucco with balconies; Tudor-revival timbered; Covent Garden yellow brick with bow window | ac9cd43c-f3bd-4b9e-8dda-a088233c0613 |
+| 3 | Marylebone red brick and stone with Dutch gable; Clerkenwell yellow-brick workshop; Portland stone; grey-brick Italianate with oxblood shopfront | 3b13bb4f-d224-49e4-8eb1-37ee5ca0917c |
+
+Central now has 12 buildings.
+
+**Owner feedback:** 17 buildings per zone, and the dark windows looked choppy. Fix: the site now groups the panes of each window (and each bay or shopfront) so a whole window is on or off, fading smoothly. A closed shop goes dark as a whole. The owner raised the budget to 200 credits.
+
+### Run 13: Central building fronts 4 (10 Dec 2026), 1 × 2 = 2 credits
+- **Format:** 21:9, so five buildings fit at the right shape.
+- **References:** the same as run 12.
+- **Files:** the prompt is in `prompts/front-central-4.txt` and the strip is in `fronts/central-4.jpg`.
+
+| Strip | Buildings | Job id |
+|---|---|---|
+| 4 | Soho stock brick with cast-iron shopfront; Seven Dials red brick with black shopfront; Marylebone terracotta mansion block; Clerkenwell polychrome warehouse with hoist; 1930s Art Deco faience | d65f83ec-9960-4725-ad68-8b03cc9c4a27 |
+
+Central now has **17 buildings**, awaiting the owner's lock.
+
+### Run 14: start-of-street paintings, round 1 (10 Dec 2026), 5 × 2 = 10 credits
+The owner can now turn round in the 3D street, so each zone needs a painting for the start of the street that shares nothing with its end painting.
+- **References:** that zone's locked end painting (style) and `refs/window-silhouettes.png`.
+- **Files:** prompts are in `prompts/start-*-round-1.txt` and images are in `starts/round-1/`.
+
+| Zone | Landmark | Job id | Notes |
+|---|---|---|---|
+| Central | Seven Dials sundial column | 0535c18a-65ef-4d73-9866-c4c4db6f3265 | Copies the end painting's buildings and layout; only the landmark changed |
+| East | Christ Church Spitalfields | 6b5a403d-a099-4993-9b7d-f2d74cbd8da6 | Distinct: shuttered Georgian houses, cobbles. Recommended |
+| North | St Pancras clock tower | 627659bf-0d9b-4c67-8a62-b51057d4d28c | Repeats the end's coloured shopfronts |
+| South | Lambeth Town Hall clock tower | d46781ae-4c01-4fc7-a0d2-a6bab28e8b16 | Repeats the end's shopfronts |
+| West | Trellick Tower | 2bd8a9cd-c5dd-4403-897d-d82cb32b889a | Repeats the end's shopfronts and lamp posts |
+
+**Lesson:** giving the zone's own end painting as a reference makes the model copy it. Retries should use a style reference that isn't the zone's end painting.
+
+### Run 15: start-of-street paintings, round 2 (10 Dec 2026), 4 × 2 = 8 credits
+Redo of Central, North, South and West. East round 1 is kept.
+- **References:** `starts/round-1/east.jpg` (style only; the prompt forbids copying its buildings or layout) and `refs/window-silhouettes.png`.
+- **Files:** prompts are in `prompts/start-*-round-2.txt` and images are in `starts/round-2/`.
+
+| Zone | Landmark | Job id | Notes |
+|---|---|---|---|
+| Central | Seven Dials sundial column | 82efb3f5-dd68-4e7d-b635-0a4830000091 | Nothing shared with the end. In the 3D street behind the start |
+| North | St Pancras clock tower | ad23a39c-277d-4b89-9f03-c7d314e63561 | Nothing shared with the end |
+| South | Lambeth Town Hall clock tower | 080980a6-bb44-4478-98fd-8ce419d21896 | Nothing shared with the end |
+| West | Trellick Tower | e4f03776-8556-4721-87d7-6efaf286c85b | Nothing shared with the end |
+
+**Note:** all four copied the East painting's layout (foreground shopfronts and sign positions), so the starts look alike across zones. Awaiting the owner's verdict.
+
+### Run 16: start-of-street paintings, round 3 (10 Dec 2026), 3 × 2 = 6 credits
+The owner asked for new street layouts for three starts. Central round 2 and East round 1 are kept.
+- **References:** only `refs/window-silhouettes.png` (it carries the style but no street layout to copy). Each prompt describes its own layout.
+- **Files:** prompts are in `prompts/start-*-round-3.txt` and images are in `starts/round-3/`.
+
+| Zone | Layout | Job id | Notes |
+|---|---|---|---|
+| North | Street curves left; St Pancras clock tower over the right-hand roofs | 0d64152d-6aad-43cd-9637-22bd623247c6 | Distinct layout |
+| South | Wide street opening onto a crossroads; Lambeth Town Hall on the left corner | 27eafe25-a548-4b06-91ae-4b4a341396df | Distinct layout; true to the corner site |
+| West | Street bends right; Trellick Tower over the right-hand roofs | 610cf7ec-af86-491f-ad74-bd9b34fe6821 | Distinct layout; two teal/green shopfronts slipped in |
+
+### Run 17: hanging sign designs (10 Dec 2026), 2 × 2 = 4 credits
+The owner disliked the code-drawn signs and four CSS mockups, and asked for Higgsfield. Each sheet shows six blank sign designs on wrought-iron brackets; the site letters the names onto the chosen design.
+- **References:** `zones/central.webp` and `refs/window-silhouettes.png`.
+- **Files:** prompts are in `prompts/signs-sheet-*.txt` and images are in `signs/`.
+
+| Sheet | Designs | Job id |
+|---|---|---|
+| 1 · classic | 1 shield, 2 swallowtail (came out ragged), 3 arched top, 4 oval in a ring, 5 under a lantern, 6 iron crest | 0f4b52c8-fe96-4fcf-a6ef-25a05496f49d |
+| 2 · unusual | 7 chamfered wood, 8 riveted tin, 9 gilded frame, 10 brass plaque with iron fringe, 11 fabric banner, 12 plank on chains | b63f43f3-fd95-4d14-846d-6f926e927f1d |
+
+All faces are blank, as asked.
+
+**Picked (10 Dec 2026): design 5, the board under a lantern.** It is used as the one sign for every zone, so it reads as an iknowaplace sign anywhere in London. The sign is cut from sheet 1 (`signs/sign-lantern.png`, no new credits). The site keys out the navy background, mirrors the art for the other side of the street, and letters the name, neighbourhood and Insider's pick onto the board. The lantern glows softly and brightens when you point at the place.
+
+### Run 18: modern sign sheet (10 Dec 2026), 2 credits
+After seeing the lantern sign in the street, the owner wanted something that feels like London in 2026, not 1026.
+- **References:** `zones/central.webp` and `refs/window-silhouettes.png`.
+- **Files:** the prompt is `prompts/signs-sheet-3-modern.txt` and the image is `signs/sheet-3-modern.jpg`.
+- **Job id:** 74fda599-4ca2-4c09-964f-e08c5c0db11c
+- **Designs:** 13 oxblood board with a brass edge, 14 black disc, 15 glowing lightbox, 16 tall green blade, 17 pale oak panel on a bar, 18 black panel in a neon outline. All are on flat black steel brackets with blank faces.
+
+### Run 19: sign sheet for all streets (10 Dec 2026), 2 credits
+The owner wanted a modern sign that fits every iknowaplace street, using the street pictures as references.
+- **References:** the 5 zone paintings `zones/{central,east,north,south,west}.webp` and `fronts/central-1.jpg`. Six references were accepted.
+- **Files:** the prompt is `prompts/signs-sheet-4-all-streets.txt` and the image is `signs/sheet-4-all-streets.jpg`.
+- **Job id:** c5514f0d-277c-4880-a933-f5f996a1a46b
+- **Designs (8 came back):**
+  - top row: 19 green box with a backlit halo, 20 glowing round disc in a brass rim, 21 brass pennant (an odd notch at the bottom), 22 copper pennant
+  - bottom row: 23 copper lantern box (no bracket), 24 arched black frame with glowing cream glass, 25 fluted-glass lightbox (no bracket), 26 fluted-glass lightbox on a bar
+
+### Run 20: painterly building-front test, Central (12 Dec 2026), 2 credits
+The owner judged the street's flat comic-style fronts, and a code-built 3D test street, short of the Higgsfield painting ("this is the only acceptable quality"). The cause of the flat look was the old prompt ("flat stage-flat elevation") and the flat-style window-silhouette reference. This test used only the painting as reference and asked for its brushwork.
+- **Reference:** `zones/central.webp` only.
+- **Files:** the prompt is `prompts/front-central-painterly-a.txt` and the image is `fronts/painterly/central-a.jpg`.
+- **Job id:** 2be873ac-69ff-4750-87a2-e6330552b709
+- **Result:** painterly brick, stucco and glowing sash windows with pendant lamps, much closer to the painting. Five buildings came back; the two narrow red ones in the middle are used as one plot.
+
+### Run 21: painterly building fronts B, C and D, Central (12 Dec 2026), 6 credits
+The owner approved the painterly test strip and asked for 17 different houses on the street. These three strips add 13 more (4 + 4 + 5), each a different London building type, mixing homes with restaurants, wine bars, cocktail bars and pubs.
+- **Reference:** `zones/central.webp` only.
+- **Files:** prompts `prompts/front-central-painterly-b.txt`, `-c.txt`, `-d.txt`; images `fronts/painterly/central-b.jpg`, `-c.jpg`, `-d.jpg`.
+- **Job ids:** d00659e0-3451-45eb-9b3c-9fc7534f1e1e (B), 81736a7a-a3e7-49a1-905e-b00b00755e2a (C), 617aaee8-0659-4f7f-896e-ec3771a9926d (D).
+- **Result:** good variety and quality; a little cleaner than strip A's brushwork. Higgsfield still painted railings and steps on the homes, and strip D has "COCKTAIL BAR" on a window. In post, the painted railings are replaced by a dark basement-well fade (3D railings stand in front), the lettering is painted out, and strip B is shifted down 100 px so its pavement lines up.
+
+### Run 22: people to silhouettes on the four Central strips (12 Dec 2026), 8 credits
+The owner asked to remove the detailed diners from the windows and keep only their shadows. An automatic (code) attempt could not tell people from glazing bars and furniture and was discarded. This run edited each cleaned strip with Nano Banana Pro.
+- **References:** each strip's own cleaned copy (painted railings already replaced by the basement fade).
+- **Files:** prompt `prompts/front-central-people-to-shadows.txt`; images `fronts/painterly/central-a-silhouettes.jpg` to `-d-silhouettes.jpg`.
+- **Job ids:** 58eaccc1-0545-4d67-867d-bf7d876b63bb (A), 802b2c68-1f88-4288-bbef-c4f6998523e7 (B), f741bc0e-173b-42af-8705-b53071d3db31 (C), c0482e6d-a358-4ff9-bf81-bbc63ece380f (D).
+- **Result:** soft, featureless figures against the warm glass; candles, lamps and tables kept. The edit stretched each image about 0.8–1.2% sideways (0.2–0.4% down); this was scaled back so house edges and doors line up within 1–3 px.
+
+### Run 23: contemporary sign sheet (12 Dec 2026), 2 credits
+The owner asked for a contemporary sign that fits every zone street.
+- **References:** `zones/central.webp` and the Central strip C front (for style and light).
+- **Files:** prompt `signs/signs-sheet-6-contemporary.txt`; image `signs/sheet-6-contemporary.jpg`.
+- **Job id:** a3d43bf4-90aa-4562-b671-db456ed0e51a
+- **Designs (8 came back):** matt steel blade, halo-lit black disc, frosted acrylic pill, brushed brass, smoked glass with a light-line edge, perforated green steel, green and cream colour-block, opal lightbox.
+- **Result:** none chosen. The owner then picked a square dark board with a pale frame on an iron wall bracket, with white lettering. It is built in 3D in code (no credits); Insider's picks get a gold version.

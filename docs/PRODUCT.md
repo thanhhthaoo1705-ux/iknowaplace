@@ -276,6 +276,7 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
 - Do not let the design obscure practical information.
 - Design reference for the scroll feel: https://contralabs.com/creative-intelligence-report-2026
 - Layout reference for the list: Airbnb-style cards and filter bar.
+- **Street hanging signs (approved 12 Dec 2026, for every zone street in the 3D redesign):** each place has a square dark board with a thin pale frame on a black iron wall bracket (arm, diagonal brace, end knob), lettered in white: the place's name, with its neighbourhood below. Built as real 3D in code, so it stays sharp as you walk past. **Insider's picks** get a gilded gold board with dark lettering, softly lit by two small brass sign-lights on the arm, and an oxblood silk ribbon reading "Insider's pick ♥" hung from the arm beside the board, the same length as the board. The ribbon sways gently, and hangs still with reduced motion. Earlier options rejected: a lantern ("1026, not 2026"), neon, glass and two sheets of contemporary designs.
 
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
