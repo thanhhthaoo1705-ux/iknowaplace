@@ -2,7 +2,7 @@
 
 Last updated: 29 Nov 2026 (evening). Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
 
-**Deadline: v1 finished by about Sunday 13 December 2026.** Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
+**Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
 ## Next up (in this order)
 
