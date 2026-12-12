@@ -1,0 +1,918 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;600;700&display=swap"><script src="vendor/three-bundle.js"></script></head>
+<body style="margin:0;background:#000"><div style="width:1440px;height:900px;position:relative"><canvas id="c" style="width:100%;height:100%;display:block"></canvas><div id="f" style="position:absolute;inset:0;background:#000;opacity:0;pointer-events:none"></div><div id="dbg" style="position:absolute;left:10px;bottom:10px;color:#0f0;font:12px monospace"></div></div>
+<script>
+let fakeT=0, cb=null; performance.now=()=>fakeT; window.requestAnimationFrame=(f)=>{cb=f;return 1}; window.cancelAnimationFrame=()=>{};
+class DCLogic{constructor(p){this.props=p||{}} setState(o){Object.assign(this.state,typeof o==='function'?o(this.state):o)}}
+const PLACES=[{"n":"Andrew Edmunds","nb":"Soho","z":"Central","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"An old Soho townhouse with handwritten menus, flickering candles and an extensive wine list. The sort of understated romance that never goes out of style.","f":true,"ai":false},{"n":"Gordon's Wine Bar","nb":"Embankment","z":"Central","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out","just-me"],"d":"Head straight for the underground cellar. Low vaulted ceilings, old wine barrels and tables illuminated by candles make it feel like you've slipped into another century.","f":false,"ai":false},{"n":"Clos Maggiore","nb":"Covent Garden","z":"Central","z2":"","t":"Restaurant","g":"French","c":"French","p":"££££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A glass-roofed conservatory that transforms after dark, with candlelight and a crackling fireplace in winter. One for when you want to go all out on the romance.","f":false,"ai":false},{"n":"La Poule au Pot","nb":"Pimlico","z":"Central","z2":"West","t":"Restaurant","g":"French","c":"French bistro","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A little pocket of rustic French charm in Belgravia. The kind of place to settle into for a long, unhurried dinner with someone you love.","f":true,"ai":false},{"n":"Sessions Arts Club","nb":"Clerkenwell","z":"Central","z2":"North","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A former courthouse with beautifully weathered walls, art and glowing candelabras. There's something almost cinematic about this room after dark.","f":true,"ai":false},{"n":"Sager + Wilde Hackney Road","nb":"Hackney","z":"East","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Candlelight, interesting wines and cheese toasties. A lovely spot for the kind of date where you don't feel the need to dress up or make elaborate plans.","f":false,"ai":false},{"n":"Nightjar","nb":"Shoreditch","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","special-occasion","friends-night-out","just-me"],"d":"An underground drinking den with elaborate cocktails and live jazz. Come here when you're craving a little old-school glamour.","f":false,"ai":false},{"n":"Experimental Cocktail Club","nb":"Chinatown","z":"Central","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out","just-me"],"d":"Hidden behind an unassuming door in Chinatown, this softly lit cocktail bar feels worlds away from the streets outside. A great spot to disappear into for the evening.","f":false,"ai":false},{"n":"Primeur","nb":"Canonbury","z":"North","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European small plates","p":"£££","o":["date-night","friends-night-out","family"],"d":"A former garage turned neighbourhood restaurant with communal tables, candles and natural wine. Romantic in a relaxed, distinctly East London sort of way.","f":true,"ai":false},{"n":"Trullo","nb":"Highbury","z":"North","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A low-lit Italian spot in Highbury. Think Negronis, beef shin ragù and the kind of comforting dinner that doesn't need a special occasion.","f":false,"ai":false},{"n":"Noble Rot Bloomsbury","nb":"Bloomsbury","z":"Central","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"£££","o":["date-night","special-occasion","friends-night-out","just-me"],"d":"Dark wooden walls, little tables and a fireplace, with wine very much at the heart of it all. Somewhere to take a person who appreciates a good bottle as much as good company.","f":false,"ai":false},{"n":"Sorella","nb":"Clapham","z":"South","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"£££","o":["date-night","friends-night-out","family"],"d":"An understated neighbourhood Italian with exposed brick, rustic wood and cooking inspired by the Amalfi Coast. Lovely for a date without too much fuss.","f":true,"ai":false},{"n":"The Holly Bush","nb":"Hampstead","z":"North","z2":"","t":"Pub","g":"British & Irish","c":"Pub dining","p":"££","o":["date-night","friends-night-out","family","just-me"],"d":"Tucked away up a hill in Hampstead, this historic pub feels more countryside than London. Find yourself a spot by the fireplace, preferably after a long winter walk.","f":false,"ai":false},{"n":"Brunswick House","nb":"Vauxhall","z":"South","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Dinner inside a Georgian mansion filled with antiques, mismatched furniture and an extravagant collection of chandeliers. The whole space feels wonderfully eccentric and romantic.","f":false,"ai":false},{"n":"Discount Suit Company","nb":"Spitalfields","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"A former tailor's storeroom turned candlelit basement bar. There's something particularly cool about sipping cocktails here to a soundtrack of Northern Soul and vintage rock and roll.","f":false,"ai":false},{"n":"Bistro Freddie","nb":"Shoreditch","z":"East","z2":"","t":"Restaurant","g":"British & Irish","c":"British bistro","p":"£££","o":["date-night","friends-night-out","family"],"d":"Cream walls, white tablecloths and candle wax dripping down old wine bottles. Pair that with a bottle from the all-French wine list and you've got the makings of a lovely evening.","f":true,"ai":false},{"n":"51 Cave à Manger","nb":"Clerkenwell","z":"Central","z2":"North","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out","just-me"],"d":"A rustic little wine spot on Exmouth Market. Somewhere to settle in over a good bottle when you're more interested in catching up than making a big night of it.","f":true,"ai":false},{"n":"WC Clapham","nb":"Clapham","z":"South","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Who knew an old Victorian public toilet could be this romantic? Think original tiles, candlelit booths, wine and charcuterie, all tucked beneath the streets of Clapham.","f":false,"ai":false},{"n":"Blanchette Soho","nb":"Soho","z":"Central","z2":"","t":"Restaurant","g":"French","c":"French bistro","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"Vintage furniture, whimsical murals and French sharing plates. A little bit of Paris tucked into the madness of Soho.","f":true,"ai":false},{"n":"Le Beaujolais","nb":"Covent Garden","z":"Central","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out","just-me"],"d":"A gloriously old-fashioned French wine bar that's been around since 1972. Come for the French reds and the charm of somewhere that hasn't tried to reinvent itself for a younger crowd.","f":false,"ai":false},{"n":"Paulette","nb":"Maida Vale","z":"West","z2":"","t":"Restaurant","g":"French","c":"French bistro","p":"££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Mustard-yellow walls, floral wallpaper on the ceiling and wonderfully mismatched lampshades. A French neighbourhood bistro with a personality of its own.","f":true,"ai":false},{"n":"Cloth Smithfield","nb":"Smithfield","z":"Central","z2":"","t":"Restaurant","g":"British & Irish","c":"Modern British","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Hidden down a historic City side street, with low ceilings, antique wall lights and dark wooden banquettes. Particularly lovely if wine is as important to your evening as the food.","f":true,"ai":false},{"n":"Toulouse Lautrec","nb":"Kennington","z":"South","z2":"","t":"Restaurant","g":"French","c":"French brasserie","p":"££","o":["date-night","special-occasion","friends-night-out","family"],"d":"French food, wine and live jazz under one roof. A dinner date with a little more character than your usual restaurant reservation.","f":false,"ai":false},{"n":"Hanar","nb":"Peckham","z":"South","z2":"","t":"Restaurant","g":"Greek & Middle Eastern","c":"Kurdish","p":"££","o":["date-night","friends-night-out","family"],"d":"A candlelit Kurdish restaurant tucked beneath the railway arches in Peckham. Bring your own wine, order some kebabs and enjoy the feeling of being in on a little local secret.","f":false,"ai":false},{"n":"Camille","nb":"Borough","z":"South","z2":"","t":"Restaurant","g":"French","c":"French","p":"£££","o":["date-night","friends-night-out","family"],"d":"Rustic French cooking in a small, understated dining room on the edge of Borough Market. An intimate little escape from the chaos of the market outside.","f":true,"ai":false},{"n":"Soraya","nb":"Marylebone","z":"Central","z2":"","t":"Restaurant","g":"Greek & Middle Eastern","c":"Persian","p":"£££","o":["date-night","friends-night-out","family"],"d":"Burgundy curtains, glass chandeliers and candles everywhere. Persian-inspired sharing plates in a particularly seductive setting, perfect for an excuse to dress up.","f":true,"ai":false},{"n":"Farm Shop Mayfair","nb":"Mayfair","z":"Central","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out","just-me"],"d":"Head downstairs from the farm shop and you'll find a tucked-away wine bar. A quieter, more understated way to spend an evening in Mayfair.","f":false,"ai":false},{"n":"Bar Levan","nb":"Peckham","z":"South","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"A little slice of Paris in Peckham, with natural wines, small plates and a wonderfully relaxed atmosphere. Equally suited to a spontaneous date or a glass of wine by yourself.","f":false,"ai":false},{"n":"Jazu","nb":"Deptford","z":"South","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Cocktails, vinyl records and a disco ball. One for when you want your evening to feel a little less predictable, especially if good music is your love language.","f":false,"ai":false},{"n":"Lulu's","nb":"Herne Hill","z":"South","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out","just-me"],"d":"A neighbourhood food shop by day and an intimate wine bar by night. With a menu that changes weekly, there's always a little excuse to go back.","f":true,"ai":false},{"n":"Ellie's","nb":"Dalston","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Soft lighting, martinis and a nostalgic alternative playlist. More like hanging out in the kitchen at a friend's house party than going to a fancy cocktail bar.","f":true,"ai":false},{"n":"Impala","nb":"Soho","z":"Central","z2":"","t":"Restaurant","g":"African & Caribbean","c":"North African grill","p":"£££","o":["date-night","friends-night-out"],"d":"Industrial interiors meet the bold flavours of North African cooking. A date spot for people who prefer something a little edgier than the traditional romantic restaurant.","f":true,"ai":false},{"n":"Shankey's","nb":"Hackney","z":"East","z2":"","t":"Restaurant","g":"Indian & South Asian","c":"Indian-Irish","p":"££","o":["date-night","friends-night-out"],"d":"An Indian-Irish restaurant in a former betting shop in Hackney. Moody interiors and a lively atmosphere, particularly suited to a date where you'd rather have fun than be formal.","f":false,"ai":false},{"n":"The Hart","nb":"Marylebone","z":"Central","z2":"","t":"Pub","g":"British & Irish","c":"Gastropub","p":"££","o":["date-night","friends-night-out","family","just-me"],"d":"Four floors of cosy pub interiors, narrow staircases, wooden panelling and fireplaces. Somewhere to retreat to when London is cold and all you want is good food and good company.","f":true,"ai":false},{"n":"Upstairs at Hausu","nb":"Peckham","z":"South","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"A hidden listening bar with interiors inspired by David Lynch's Red Room. Come for cocktails and vinyl, stay for a little dancing if the evening takes you there.","f":false,"ai":false},{"n":"La Palombe","nb":"Kensington","z":"West","z2":"","t":"Restaurant","g":"French","c":"French bistro","p":"££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A little French neighbourhood restaurant built around a wood-burning grill. One for an understated dinner date when you fancy something seasonal and a little out of the ordinary.","f":true,"ai":false},{"n":"Bottarga","nb":"Chelsea","z":"West","z2":"","t":"Restaurant","g":"Greek & Middle Eastern","c":"Greek","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Flickering candles, Greek-inspired sharing plates and the buzz of an open kitchen. Romantic without being quiet, and a particularly good excuse to dress up.","f":true,"ai":false},{"n":"The Port House","nb":"Covent Garden","z":"Central","z2":"","t":"Restaurant","g":"Spanish & Portuguese","c":"Spanish tapas","p":"££","o":["date-night","friends-night-out"],"d":"A dark, candlelit hideaway on the Strand. Order a few tapas, share a bottle of Spanish wine and forget you're in the middle of the West End.","f":false,"ai":false},{"n":"Bambi","nb":"London Fields","z":"East","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Natural wine, Mediterranean-inspired plates and a wall of records. For the kind of date that starts with dinner and ends on the dance floor.","f":true,"ai":false},{"n":"Nina","nb":"Marylebone","z":"Central","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Italian glamour with a playful, maximalist twist, tucked into a Marylebone basement. One for when you want dinner to feel like an occasion in itself.","f":true,"ai":false},{"n":"Kitty Fisher's","nb":"Mayfair","z":"Central","z2":"","t":"Restaurant","g":"British & Irish","c":"Modern British","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A tiny Mayfair hideaway with wine-red banquettes, dark wood and flickering candles. Head downstairs for a dinner that feels a little more intimate and indulgent.","f":false,"ai":false},{"n":"Little Duck The Picklery","nb":"Dalston","z":"East","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"££","o":["date-night","friends-night-out","family"],"d":"A cosy dining room centred around an open kitchen, where homemade pickles and ferments are part of the experience. Grab a seat at the counter and watch dinner come together.","f":false,"ai":false},{"n":"Ciro's","nb":"Islington","z":"North","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"££","o":["date-night","friends-night-out","family"],"d":"A neighbourhood Italian wine bar in Islington with a menu that changes with the seasons. Somewhere for a spontaneous evening of good food, wine and conversation.","f":false,"ai":false},{"n":"French Society","nb":"Hampstead","z":"North","z2":"","t":"Restaurant","g":"French","c":"French bistro","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Crisp table linens, playful interiors and an open kitchen. A little Parisian-inspired escape for when you fancy French bistro romance without leaving London.","f":true,"ai":false},{"n":"The Holy Tavern","nb":"Clerkenwell","z":"Central","z2":"North","t":"Pub","g":"British & Irish","c":"Pub dining","p":"££","o":["date-night","friends-night-out","just-me"],"d":"Old stone walls, candles and proper ale. Somewhere to spend an evening pretending you've gone back a few centuries.","f":false,"ai":false},{"n":"The Crown Tavern","nb":"Clerkenwell","z":"Central","z2":"North","t":"Pub","g":"British & Irish","c":"Pub dining","p":"££","o":["date-night","friends-night-out","just-me"],"d":"An old Clerkenwell pub with decorative mirrors, etched glass and traditional wooden panelling. A lovely alternative to a formal dinner date when all you really want is a cosy corner and a drink.","f":false,"ai":false},{"n":"The Mayflower","nb":"Rotherhithe","z":"South","z2":"","t":"Pub","g":"British & Irish","c":"Pub dining","p":"££","o":["date-night","friends-night-out","family","just-me"],"d":"A historic riverside pub tucked away along the cobbled streets of Rotherhithe. Candlelit dinner with a view of the Thames is a pretty hard combination to beat.","f":false,"ai":false},{"n":"MUSE at RSA House","nb":"Covent Garden","z":"Central","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"A discreet entrance just off the Strand leads to an elegant little cocktail bar inside the Royal Society of Arts. An especially lovely spot for drinks before or after the theatre.","f":false,"ai":false},{"n":"Humble Grape Bow Lane","nb":"the City","z":"Central","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Wine beneath the ancient stone arches of an eleventh-century church crypt. With candles and bottles from independent winemakers, it's a wonderfully unexpected escape from the City above.","f":false,"ai":false},{"n":"Diogenes the Dog","nb":"Walworth","z":"South","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out","just-me"],"d":"A cosy, plant-filled wine bar tucked away in Elephant and Castle. Let the staff introduce you to a bottle from somewhere you'd never thought to drink wine from before.","f":false,"ai":false},{"n":"The Winemakers Club","nb":"Farringdon","z":"Central","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Hidden beneath the Victorian arches of Holborn Viaduct, this wine bar comes into its own after dark. Bare brick, candlelight and unusual wines make it feel like a secret worth sharing.","f":false,"ai":false},{"n":"The Dreamery","nb":"De Beauvoir","z":"East","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Ice cream and natural wine beneath a hand-painted ceiling reflected in mirrored walls. A wonderfully whimsical alternative to the conventional drinks date.","f":true,"ai":false},{"n":"Ducksoup","nb":"Soho","z":"Central","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Blue curtains, little candlelit tables, handwritten menus and natural wines scribbled on chalkboards. Everything you could want from an understated Soho date spot.","f":false,"ai":false},{"n":"Carlotta","nb":"Marylebone","z":"Central","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"££","o":["date-night","special-occasion","friends-night-out"],"d":"Step behind the velvet curtain into a world of Italian-American glamour and extravagant interiors. A fun choice when subtle romance isn't quite what you're after.","f":false,"ai":false},{"n":"Passione Vino","nb":"Shoreditch","z":"East","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"An eccentric little Italian wine bar where choosing a bottle is part of the adventure. Tell the staff what you like and let them surprise you.","f":false,"ai":false},{"n":"The Dover","nb":"Mayfair","z":"Central","z2":"","t":"Restaurant","g":"French","c":"French","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A little bit of New York Italian glamour in Mayfair. Somewhere for martinis, pasta and an evening that feels effortlessly sophisticated.","f":false,"ai":false},{"n":"Sune","nb":"Hackney","z":"East","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"A canalside neighbourhood restaurant that glows with candlelight in the evening. Seasonal plates, good wine and a little buzz in the air without any unnecessary formality.","f":false,"ai":false},{"n":"Cycene","nb":"Shoreditch","z":"East","z2":"","t":"Restaurant","g":"Modern & global","c":"Tasting menu","p":"££££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Hidden inside Shoreditch's Blue Mountain School, this tiny tasting-menu restaurant feels more like stepping into someone's beautifully designed private home. One to save for a special occasion.","f":true,"ai":false},{"n":"Belvedere","nb":"Holland Park","z":"West","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Italian dining inside a historic ballroom surrounded by the gardens of Holland Park. The setting alone makes dinner here feel like an escape from London.","f":false,"ai":false},{"n":"Stem & Stem","nb":"the City","z":"Central","z2":"","t":"Restaurant","g":"British & Irish","c":"Modern British","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A restaurant, wine bar and florist all tucked into a cobbled City street. You can even arrange for a bouquet to accompany your dinner date.","f":false,"ai":false},{"n":"Bantof","nb":"Soho","z":"Central","z2":"","t":"Restaurant","g":"Modern & global","c":"Mediterranean sharing plates","p":"££","o":["date-night","friends-night-out"],"d":"A little Soho hideaway for Mediterranean cooking and creative cocktails. Somewhere to retreat to when you want dinner to feel a little more special.","f":false,"ai":false},{"n":"Doppo","nb":"Soho","z":"Central","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A cosy independent Italian in the heart of Soho with Tuscan-inspired cooking and an exceptional wine selection. A particularly good choice for a date with a fellow wine lover.","f":false,"ai":false},{"n":"Lita","nb":"Marylebone","z":"Central","z2":"","t":"Restaurant","g":"Modern & global","c":"Mediterranean live-fire","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Terracotta floors, exposed wooden beams and burnt-orange banquettes, with Mediterranean cooking centred around an open fire. Rustic warmth meets Marylebone sophistication.","f":false,"ai":false},{"n":"L'Oscar","nb":"Holborn","z":"Central","z2":"","t":"Restaurant","g":"Modern & global","c":"Nikkei & European","p":"££££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Mirrored ceilings, an illuminated onyx bar and unapologetically theatrical interiors. One for when you want an evening of old-fashioned decadence.","f":false,"ai":false},{"n":"Vivat Bacchus Farringdon","nb":"Farringdon","z":"Central","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"South African wines, steaks and an entire walk-in cheese room. If your idea of romance involves building the perfect cheeseboard together, this one's for you.","f":false,"ai":false},{"n":"Booking Office 1869","nb":"King's Cross","z":"North","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"Towering palm trees, brass chandeliers and grand Victorian architecture inside the former St Pancras ticket office. Worth visiting for a cocktail even if you're not staying for dinner.","f":false,"ai":false},{"n":"Perilla","nb":"Newington Green","z":"North","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A softly glowing corner restaurant in Newington Green with stripped-back interiors and inventive cooking. The kind of place that makes you wish it was your local.","f":false,"ai":false},{"n":"Jolene Newington Green","nb":"Newington Green","z":"North","z2":"","t":"Restaurant","g":"Modern & global","c":"Bakery restaurant","p":"££","o":["date-night","friends-night-out","family"],"d":"A bakery by day that comes into its own after dark, with candlelit tables, understated interiors and a beautiful long bar. Effortlessly romantic without trying too hard.","f":true,"ai":false},{"n":"One Club Row","nb":"Shoreditch","z":"East","z2":"","t":"Restaurant","g":"American & burgers","c":"American bistro","p":"££","o":["date-night","friends-night-out"],"d":"Tucked above a Shoreditch pub, this New York-inspired dining room brings a little downtown glamour to East London. Made for martinis and late dinners.","f":true,"ai":false},{"n":"Tavern","nb":"Shoreditch","z":"East","z2":"","t":"Restaurant","g":"British & Irish","c":"British bistro","p":"££","o":["date-night","friends-night-out"],"d":"Gothic-inspired interiors, sheepskin-covered seats and flickering candles. A particularly lovely hideaway for anyone drawn to a darker, more dramatic kind of romance.","f":false,"ai":false},{"n":"Galvin La Chapelle","nb":"Spitalfields","z":"East","z2":"","t":"Restaurant","g":"French","c":"French","p":"££££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Soaring vaulted ceilings and extraordinary architecture inside a former chapel. One to bookmark for when an ordinary dinner reservation just won't do.","f":false,"ai":false},{"n":"Campania & Jones","nb":"Bethnal Green","z":"East","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"££","o":["date-night","friends-night-out","family"],"d":"Dark wooden furniture, candlelight and homemade pasta tucked away near Columbia Road. A little taste of southern Italy with all the charm of an East London neighbourhood restaurant.","f":true,"ai":false},{"n":"My Neighbours the Dumplings Clapton","nb":"Clapton","z":"East","z2":"","t":"Restaurant","g":"Chinese","c":"Dumplings","p":"££","o":["date-night","friends-night-out","family"],"d":"Colourful hanging lanterns, weathered walls and baskets of handmade dumplings. Head to the plant-filled Hanging Garden for a slightly more intimate setting.","f":false,"ai":false},{"n":"Albers","nb":"De Beauvoir","z":"East","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"£££","o":["date-night","friends-night-out","family"],"d":"A friendly little bistro in De Beauvoir with a menu that follows the seasons. Particularly lovely for a dinner date with someone who appreciates vegetables as much as everything else on the menu.","f":false,"ai":false},{"n":"Rogues","nb":"Hackney","z":"East","z2":"","t":"Restaurant","g":"British & Irish","c":"Modern British","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"Creative British small plates and natural wines on Hackney Road. One for when you fancy something a little unconventional rather than the classic dinner date.","f":false,"ai":false},{"n":"Naughty Piglets","nb":"Brixton","z":"South","z2":"","t":"Restaurant","g":"Modern & global","c":"Small plates","p":"£££","o":["date-night","friends-night-out","family"],"d":"An intimate Brixton neighbourhood restaurant with rotating guest chefs and natural wines. The changing menus mean no two visits have to be quite the same.","f":false,"ai":false},{"n":"Little Cellars","nb":"Camberwell","z":"South","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"A cosy Camberwell wine bar with Parisian-inspired small plates and plenty of interesting wines available by the glass. Ideal for a spontaneous midweek catch-up.","f":false,"ai":false},{"n":"Peckham Bazaar","nb":"Peckham","z":"South","z2":"","t":"Restaurant","g":"Greek & Middle Eastern","c":"Balkan & Eastern Mediterranean","p":"£££","o":["date-night","friends-night-out","family"],"d":"A tucked-away neighbourhood restaurant celebrating the flavours of the Balkans and Eastern Mediterranean. One for the adventurous couple who always end up sharing their food anyway.","f":false,"ai":false},{"n":"Levan","nb":"Peckham","z":"South","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"£££","o":["date-night","friends-night-out"],"d":"Deep burgundy interiors, soft lighting, French-inspired cooking and a particularly good soundtrack. A lovely combination of Parisian bistro romance and Peckham cool.","f":false,"ai":false},{"n":"Arabica Borough Market","nb":"Borough","z":"South","z2":"","t":"Restaurant","g":"Greek & Middle Eastern","c":"Middle Eastern","p":"££","o":["date-night","friends-night-out","family"],"d":"Low lighting and exposed brick beneath a Victorian railway arch. Order a spread of Eastern Mediterranean mezze and settle in for the evening.","f":false,"ai":false},{"n":"Chez Lui","nb":"Notting Hill","z":"West","z2":"","t":"Restaurant","g":"French","c":"French bistro","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Deep red curtains, Art Deco details and the sounds of 1920s jazz. The sort of French bistro that makes you want to put on something nice just for dinner.","f":false,"ai":false},{"n":"Margaux","nb":"South Kensington","z":"West","z2":"","t":"Restaurant","g":"French","c":"French","p":"££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Exposed brick, copper accents and warm lighting give this French restaurant a slightly industrial edge. A lovely alternative to the more traditional Kensington dining rooms.","f":false,"ai":false},{"n":"Cheneston's","nb":"Kensington","z":"West","z2":"","t":"Restaurant","g":"British & Irish","c":"Modern British","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Rich mahogany furniture, wood-panelled walls and Victorian windows. One for those who appreciate the quiet elegance of an old-fashioned London hotel.","f":true,"ai":false},{"n":"The Abingdon","nb":"Kensington","z":"West","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"£££","o":["date-night","friends-night-out","family"],"d":"Deep red booths, candlelit tables and Art Deco touches. Exactly the sort of neighbourhood restaurant you'd want to retreat to on a cold London evening.","f":false,"ai":false},{"n":"Lush & Hush","nb":"Notting Hill","z":"West","z2":"","t":"Restaurant","g":"Modern & global","c":"Steak & seafood","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"Japanese Wagyu, seafood and indulgent sharing plates in a polished Notting Hill setting. One for when dinner itself is the celebration.","f":false,"ai":false},{"n":"Josephine Bistro Chelsea","nb":"Chelsea","z":"West","z2":"","t":"Restaurant","g":"French","c":"French bistro","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"White tablecloths, colourful French posters and hearty Lyonnais cooking. A little corner of France that feels refreshingly removed from London's restaurant trends.","f":false,"ai":false},{"n":"No. Fifty Cheyne","nb":"Chelsea","z":"West","z2":"","t":"Restaurant","g":"British & Irish","c":"Modern British grill","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Contemporary British cooking in an elegant dining room on Chelsea's Cheyne Walk. Somewhere to linger over dinner and cocktails, particularly when the fireplace is going.","f":false,"ai":false},{"n":"Maggie Jones's","nb":"Kensington","z":"West","z2":"","t":"Restaurant","g":"British & Irish","c":"British","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Candles in old wine bottles, wicker baskets hanging from the ceiling and proper British comfort food. Like escaping to a delightfully cluttered country cottage without leaving Kensington.","f":true,"ai":false},{"n":"Annie's Chiswick","nb":"Chiswick","z":"West","z2":"","t":"Restaurant","g":"British & Irish","c":"Modern British","p":"£££","o":["date-night","friends-night-out","family"],"d":"Ornate mirrors, little cherubs, fairy lights and flickering candles. A wonderfully eccentric neighbourhood restaurant, especially lovely after a stroll along the Thames.","f":false,"ai":false},{"n":"Tower House","nb":"Richmond","z":"West","z2":"","t":"Restaurant","g":"Modern & global","c":"Mediterranean","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"Candlelit tables and Mediterranean cooking by Richmond Bridge. A lovely excuse to venture further out of central London for dinner.","f":false,"ai":false},{"n":"Tilly's","nb":"Shepherd's Bush","z":"West","z2":"","t":"Wine bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Vintage furniture, softly glowing lamps and walls decorated with work by local artists. A little family-run wine bar tucked down a Shepherd's Bush side street.","f":false,"ai":false},{"n":"Chet's","nb":"Shepherd's Bush","z":"West","z2":"","t":"Restaurant","g":"Southeast Asian","c":"Thai-American","p":"££","o":["date-night","friends-night-out"],"d":"Retro American diner interiors, leather booths and punchy Thai flavours. A playful alternative to the traditional dinner date, especially if you're both into bold, spicy food.","f":false,"ai":false},{"n":"Evans & Peel Detective Agency","nb":"Earls Court","z":"West","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"You'll need to get past a detective and a secret bookcase before reaching this dimly lit, Prohibition-inspired cocktail bar. A date with a little mystery built into it.","f":true,"ai":false},{"n":"Ffiona's","nb":"Kensington","z":"West","z2":"","t":"Restaurant","g":"British & Irish","c":"British","p":"££","o":["date-night","special-occasion","friends-night-out","family"],"d":"An independent Kensington institution serving proper British comfort food. Somewhere that feels personal and full of character, rather than another polished London restaurant.","f":false,"ai":false},{"n":"The Thomas Cubitt","nb":"Belgravia","z":"Central","z2":"West","t":"Pub","g":"British & Irish","c":"Gastropub","p":"£££","o":["date-night","friends-night-out","family","just-me"],"d":"Wood-panelled interiors, fireplaces and an elegant oak bar inside a handsome Belgravia townhouse. Best enjoyed downstairs by the fire with a glass of something nice.","f":true,"ai":false},{"n":"La Famiglia","nb":"Chelsea","z":"West","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"An old-school, family-run Italian tucked away off the King's Road. One for those who prefer timeless Italian hospitality to whatever restaurant happens to be trending.","f":false,"ai":false},{"n":"Ruth's","nb":"Putney","z":"South","z2":"West","t":"Restaurant","g":"British & Irish","c":"British bistro","p":"£££","o":["date-night","friends-night-out","family","just-me"],"d":"A candlelit neighbourhood bistro in Putney that keeps half its space for walk-ins. Perfect for those evenings when a spontaneous glass of wine turns into dinner.","f":true,"ai":false},{"n":"Zephyr","nb":"Notting Hill","z":"West","z2":"","t":"Restaurant","g":"Greek & Middle Eastern","c":"Greek","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"A little escape to Greece in the middle of Notting Hill. Contemporary Greek sharing plates and a setting that gets moodier as the evening unfolds.","f":true,"ai":false},{"n":"Mazi","nb":"Notting Hill","z":"West","z2":"","t":"Restaurant","g":"Greek & Middle Eastern","c":"Greek","p":"£££","o":["date-night","friends-night-out","family"],"d":"Modern Greek cooking with sharing at its heart. The intimate, vine-covered back garden is particularly lovely for a summer evening with someone special.","f":false,"ai":false},{"n":"Old Mary's","nb":"Bayswater","z":"West","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"A tucked-away wine cellar beneath a pub near Hyde Park. Exposed brick, low lighting and little corners to lose yourself in conversation.","f":false,"ai":false},{"n":"Straker's","nb":"Notting Hill","z":"West","z2":"","t":"Restaurant","g":"British & Irish","c":"Modern British","p":"£££","o":["date-night","friends-night-out"],"d":"An intimate Notting Hill neighbourhood restaurant with good music, wood-fired cooking and much-loved flatbreads. Grab a seat at the kitchen counter for a date with a little more interaction.","f":false,"ai":false},{"n":"So Bar","nb":"Richmond","z":"West","z2":"","t":"Cocktail bar","g":"Bar","c":"Bar","p":"££","o":["date-night","friends-night-out"],"d":"Hidden down one of Richmond's historic lanes, this little candlelit cocktail bar is made for evenings spent lingering over drinks and conversation.","f":false,"ai":false},{"n":"Jiaonest","nb":"Haggerston","z":"East","z2":"","t":"Restaurant","g":"Chinese","c":"Chongqing","p":"££","o":["date-night","special-occasion","friends-night-out","family","just-me"],"d":"A tiny, homely room in Haggerston where the chef-owner cooks the fiery Chongqing food she grew up with.","f":true,"ai":false},{"n":"Quo Vadis","nb":"Soho","z":"Central","z2":"","t":"Restaurant","g":"British & Irish","c":"British","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"Dark wood, stained glass and a century of Soho stories: a grown-up room for a long, lingering dinner.","f":true,"ai":false},{"n":"Vesper","nb":"Clerkenwell","z":"Central","z2":"North","t":"Restaurant","g":"British & Irish","c":"Modern British","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"Jackson Boxer's candlelit corner of Exmouth Market, with linen-laid tables made for slow evenings.","f":true,"ai":false},{"n":"Kismet","nb":"Borough","z":"South","z2":"","t":"Restaurant","g":"Greek & Middle Eastern","c":"Turkish-Cypriot","p":"£££","o":["date-night","friends-night-out"],"d":"An Istanbul-style meyhane tucked upstairs at a Borough Market pub, small and intimate, with tables spaced for proper conversation.","f":true,"ai":false},{"n":"Rowley's","nb":"St James's","z":"Central","z2":"","t":"Restaurant","g":"British & Irish","c":"Steakhouse","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"An old-school St James's steakhouse, in a former butcher's shop that has kept its Victorian decor since 1976.","f":true,"ai":false},{"n":"Bistro Aix","nb":"Crouch End","z":"North","z2":"","t":"Restaurant","g":"French","c":"French","p":"£££","o":["date-night","special-occasion","friends-night-out"],"d":"A charming neighbourhood French bistro with candlelit tables, sweeping murals, and an intimate, romantic atmosphere that makes you feel miles away from London.","f":true,"ai":true},{"n":"Callooh Callay","nb":"Shoreditch","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Cocktails and snacks","p":"££","o":["date-night","friends-night-out"],"d":"A dimly lit Shoreditch institution with playful cocktails and hidden rooms. Perfect for a moody date night or late-night drinks with friends.","f":false,"ai":true},{"n":"Equal Parts","nb":"Haggerston","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Cocktails","p":"££","o":["date-night","friends-night-out","just-me"],"d":"A dimly lit East London cocktail spot with dark interiors and glowing amber lamps, made for late-night dates and relaxed drinks.","f":false,"ai":true},{"n":"Happiness Forgets","nb":"Shoreditch","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Cocktails","p":"££","o":["date-night","friends-night-out","just-me"],"d":"A subterranean speakeasy with low ceilings, flickering tea lights and expertly mixed drinks. A classic spot for an intimate date.","f":false,"ai":true},{"n":"High Water","nb":"Shacklewell","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Cocktails and wine","p":"££","o":["date-night","friends-night-out","just-me"],"d":"A charming, sophisticated neighbourhood cocktail bar in Dalston with low-lit rooms, candlelit tables, and a serious drinks list.","f":false,"ai":true},{"n":"In Vino Veritas","nb":"Hackney","z":"East","z2":"","t":"Wine bar","g":"Bar","c":"Wine bar plates","p":"££","o":["date-night","friends-night-out"],"d":"A dimly lit Hackney wine bar with exposed brick, flickering candles, and rich wooden interiors. An easygoing spot for a relaxed evening of wine.","f":false,"ai":true},{"n":"MAP Maison","nb":"De Beauvoir Town","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Cocktails & whisky","p":"£££","o":["date-night","friends-night-out"],"d":"A dimly lit East London whisky den lined with dark wood and plush velvet booths. Perfect for settling in with serious cocktails after dark.","f":false,"ai":true},{"n":"190 Queen’s Gate","nb":"South Kensington","z":"West","z2":"","t":"Restaurant","g":"British & Irish","c":"British","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A handsome, dark-walled dining room lit by chandeliers and table lamps. Ideal for pre-theatre dining or a refined date.","f":false,"ai":true},{"n":"28 Church Row","nb":"Vale of Health","z":"North","z2":"","t":"Restaurant","g":"Spanish & Portuguese","c":"Spanish & Italian","p":"£££","o":["date-night","friends-night-out"],"d":"Tucked away in a historic Georgian townhouse cellar, this intimate spot offers warm lighting, sharing plates and an inviting vibe.","f":false,"ai":true},{"n":"3 Gorges","nb":"East Marylebone","z":"North","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern Cantonese","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A sophisticated Fitzrovia dining room with a dark, moody atmosphere and refined modern Cantonese dishes.","f":false,"ai":true},{"n":"Bar Esteban","nb":"Crouch End","z":"North","z2":"","t":"Restaurant","g":"Spanish & Portuguese","c":"Spanish tapas","p":"££","o":["date-night","friends-night-out"],"d":"A cosy Crouch End spot with exposed brick, warm pendant lighting and an easygoing neighbourhood feel, perfect for sharing plates of Spanish tapas over a glass of sherry.","f":false,"ai":true},{"n":"Bar Rioja","nb":"King's Cross","z":"North","z2":"","t":"Wine bar","g":"Bar","c":"Rioja wine and pintxos","p":"££","o":["date-night","friends-night-out"],"d":"A tiny, candlelit King's Cross hideaway pouring exceptional Rioja wines alongside traditional Basque pintxos. Perfect for an intimate date or a relaxed evening of wine tasting.","f":false,"ai":true},{"n":"Behind This Wall","nb":"Lower Clapton","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Cocktails and snacks","p":"££","o":["date-night","friends-night-out"],"d":"A dimly lit basement cocktail bar tucked beneath Hackney Central, playing records on a vintage sound system. Ideal for easygoing dates over bespoke drinks.","f":true,"ai":true},{"n":"Bourne & Hollingsworth Buildings","nb":"Clerkenwell","z":"Central","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern British","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A sprawling, plant-filled townhouse with candlelit greenhouses and cosy corners, ideal for a romantic dinner or relaxed weekend brunch.","f":false,"ai":true},{"n":"Circle13","nb":"Hackney","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Highballs and pintxos","p":"££","o":["date-night","friends-night-out"],"d":"A low-lit neighbourhood bar in London Fields where glowing tabletop candles and session highballs create an intimate setting for casual dates or drinks with friends.","f":false,"ai":true},{"n":"Clarke's","nb":"Bayswater","z":"West","z2":"","t":"Restaurant","g":"Modern & global","c":"Modern European","p":"£££","o":["date-night","special-occasion","friends-night-out","family","just-me"],"d":"A candlelit neighbourhood dining room with warm lighting and seasonal menus. Perfect for a long celebratory dinner or a quiet evening out.","f":false,"ai":true},{"n":"Corrochio's Cantina Restaurant","nb":"Shacklewell","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Mexican bar snacks","p":"££","o":["date-night","friends-night-out","family"],"d":"A subterranean late-night den beneath Dalston, where warm candlelight meets stiff tequilas, tacos, and dancing until the early hours.","f":false,"ai":true},{"n":"De Amicis","nb":"Bayswater","z":"West","z2":"","t":"Restaurant","g":"Italian & pizza","c":"Italian","p":"££","o":["date-night","friends-night-out","family"],"d":"A long-standing neighbourhood Italian with an intimate, cosy dining room. Perfect for relaxed date nights and classic comforting pasta.","f":false,"ai":true},{"n":"Easy 8","nb":"Hackney","z":"East","z2":"","t":"Cocktail bar","g":"Bar","c":"Tacos and cocktails","p":"££","o":["date-night","friends-night-out"],"d":"A dimly lit Hackney dive bar pouring drinks and serving tacos in a moody, red-hued room.","f":false,"ai":true},{"n":"Joyau","nb":"Forest Gate","z":"East","z2":"","t":"Wine bar","g":"Bar","c":"Wine bar plates","p":"££","o":["date-night","friends-night-out","just-me"],"d":"Tucked beneath a railway arch, this warm wine bar glows with soft light and candles. An easy spot for low-key dates and natural pours.","f":false,"ai":true},{"n":"Keystone Crescent Club London","nb":"King's Cross","z":"North","z2":"","t":"Cocktail bar","g":"Bar","c":"Cocktails","p":"££","o":["date-night","friends-night-out"],"d":"A subterranean King's Cross lounge bar with a dimly lit, retro-inspired interior. Perfect for lingering over expertly crafted cocktails.","f":false,"ai":true},{"n":"Aphrodite Taverna","nb":"Bayswater","z":"West","z2":"","t":"Restaurant","g":"Greek & Middle Eastern","c":"Cypriot","p":"££","o":["date-night","friends-night-out","family"],"d":"A warmly lit, family-run Cypriot taverna in Bayswater offering a cosy atmosphere, generous portions and a classic neighbourhood feel.","f":false,"ai":true},{"n":"Bánh Bánh","nb":"Brixton","z":"South","z2":"","t":"Restaurant","g":"Southeast Asian","c":"Vietnamese","p":"££","o":["date-night","friends-night-out","family"],"d":"A warm, atmospheric South London spot serving comforting Vietnamese sharing plates in a softly lit, wood-panelled room.","f":true,"ai":true},{"n":"Belly","nb":"Kentish Town","z":"North","z2":"","t":"Restaurant","g":"Modern & global","c":"French-Filipino bistro","p":"£££","o":["date-night","special-occasion","friends-night-out","family"],"d":"A warm, intimate French-Filipino bistro in Kentish Town with soft lighting, candlelit tables and a relaxed neighbourhood atmosphere.","f":true,"ai":true},{"n":"Brilliant Corners","nb":"Dalston","z":"East","z2":"","t":"Restaurant","g":"Japanese","c":"Japanese","p":"£££","o":["date-night","friends-night-out","just-me"],"d":"A dimly lit Dalston music venue and Japanese restaurant with glowing orb lights, great for moody date nights and sharing small plates.","f":false,"ai":true},{"n":"Cadet","nb":"Newington Green","z":"North","z2":"","t":"Wine bar","g":"Bar","c":"Wine bar plates","p":"££","o":["date-night","friends-night-out","just-me"],"d":"A candlelit Newington Green wine bar and bistro serving natural pours and exceptional charcuterie in a relaxed, intimate room.","f":false,"ai":true},{"n":"Duke of Wellington","nb":"Spitalfields","z":"East","z2":"","t":"Pub","g":"British & Irish","c":"Pub drinks","p":"£","o":["date-night","friends-night-out"],"d":"A cosy Spitalfields local with dark red banquettes, warm lighting, and a relaxed neighbourhood feel for a casual pint.","f":false,"ai":true},{"n":"Bottle + Rye","nb":"Brixton","z":"South","z2":"","t":"Wine bar","g":"Bar","c":"Natural wine bar","p":"££","o":["date-night","friends-night-out","family"],"d":"A cosy natural wine and cocktail bar in Market Row with an intimate weekday atmosphere and a curved social bar.","f":false,"ai":true}];
+
+const OCCS = [['date-night', 'Date night', 'First date or fiftieth'], ['special-occasion', 'Special occasion', 'Anniversaries, birthdays, the big ones'], ['friends-night-out', 'Friends’ night out', 'A catch-up for two or a table of friends'], ['family', 'Family', 'Dinner with a parent, or the whole family'], ['just-me', 'Just me', 'A table, or a bar seat, for one']];
+const ZONES = ['Central', 'North', 'East', 'South', 'West'];
+const NB = {"Soho":[0,0],"Covent Garden":[0.7,0.2],"Chinatown":[0.2,0.2],"Embankment":[1,0.9],"Holborn":[1.4,-0.3],"Bloomsbury":[0.8,-0.8],"Clerkenwell":[2.6,-1.6],"Farringdon":[2.4,-1],"Smithfield":[2.8,-0.8],"the City":[4,-0.2],"Marylebone":[-1.6,-0.8],"Mayfair":[-1.2,0.4],"St James's":[-0.4,0.8],"Belgravia":[-1.6,2],"Pimlico":[-0.6,3],"Shoreditch":[4.8,-1.6],"Spitalfields":[5,-0.6],"Haggerston":[5,-3.2],"Hackney":[6,-4.4],"London Fields":[6.2,-3.6],"Dalston":[4.8,-4.4],"De Beauvoir":[4,-3.8],"De Beauvoir Town":[4,-3.8],"Shacklewell":[5.4,-5.4],"Clapton":[6.8,-5.6],"Lower Clapton":[7,-5],"Bethnal Green":[6.6,-1.8],"Forest Gate":[12,-3.5],"King's Cross":[1.2,-2.4],"Islington":[2.8,-3],"Canonbury":[3.4,-3.8],"Highbury":[3,-4.8],"Newington Green":[4,-5],"Crouch End":[1.2,-8],"Hampstead":[-2.4,-6.4],"Vale of Health":[-2.2,-7],"Kentish Town":[-0.2,-5],"East Marylebone":[-1,-1],"Borough":[3.6,1.4],"Vauxhall":[0.6,3.6],"Kennington":[2,3.8],"Walworth":[3.4,3.4],"Camberwell":[3.4,5],"Peckham":[5.4,5.4],"Brixton":[1.8,6.8],"Herne Hill":[2.8,8],"Clapham":[-0.6,7],"Putney":[-5.8,6.8],"Rotherhithe":[7,1.8],"Deptford":[8.6,3.8],"Bayswater":[-3.6,-0.6],"Notting Hill":[-4.8,-0.4],"Holland Park":[-5.6,0.6],"Kensington":[-4.2,1.4],"South Kensington":[-2.8,2.4],"Chelsea":[-2.4,3.6],"Earls Court":[-4.4,2.8],"Shepherd's Bush":[-6.8,0.4],"Maida Vale":[-3.6,-2.6],"Chiswick":[-9.8,3.4],"Richmond":[-13,8]};
+const THAMES = [[-14, 7.5], [-9, 4], [-6, 5.6], [-3.5, 4.3], [-1, 3.2], [0.4, 1.6], [1.2, 1], [2.5, 1.2], [4.5, 1], [6, 1.5], [7.2, 2.8], [8.8, 2.6], [9.5, 1.2], [11, 1.8], [15, 2.4]];
+const K = 14, ZS = 10, SP = 8;
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const ease3 = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const inZone = (p, z) => p.z === z || p.z2 === z;
+// Hanging-sign designs cut from the Higgsfield sign sheets. face = the blank board as fractions of the picture (x0, y0, x1, y1); cy = where the lettering is centred;
+// glow = where the light sits (lantern or glowing glass); post = width of the wall plate, so the bracket touches the wall; h = height in metres.
+const SIGN_STYLES = {
+  lantern: { url: 'assets/signs/sign5.png', ar: 1, h: 2, face: [0.18, 0.51, 0.896, 0.94], cy: 0.725, glow: [0.556, 0.264, 0.8], post: 0.04, e: [0.35, 0.5], gl: [0.25, 0.75], ink: '#F4E3BF', sub: 'rgba(244,227,191,.78)', shadow: 'rgba(20,8,2,.85)' },
+  neon: { url: 'assets/signs/sign18.png', ar: 743 / 564, h: 1.55, face: [0.2, 0.25, 0.9, 0.87], cy: 0.56, glow: [0.55, 0.55, 2.4], post: 0.05, e: [0.3, 0.6], gl: [0, 0], ink: '#F6E7C8', sub: 'rgba(246,231,200,.72)', shadow: 'rgba(0,0,0,.6)' },
+  arch: { url: 'assets/signs/sign24.png', ar: 454 / 633, h: 1.9, face: [0.25, 0.22, 0.81, 0.9], cy: 0.62, glow: [0.53, 0.56, 1.8], post: 0.06, e: [0.13, 0.12], gl: [0, 0], ink: '#2B1B10', sub: 'rgba(43,27,16,.72)', shadow: 'rgba(255,240,210,.35)' },
+  // Same rounded board for every place, each in its own colour from the streets' palette (the oxblood face of the art is repainted).
+  board: { url: 'assets/signs/sign13.png', ar: 750 / 495, h: 1.25, face: [0.18, 0.08, 0.95, 0.88], cy: 0.48, glow: [0.55, 0.5, 0], post: 0.03, e: [0.3, 0.5], gl: [0, 0], ink: '#F4E3BF', sub: 'rgba(244,227,191,.75)', shadow: 'rgba(0,0,0,.55)',
+    tints: [{ c: [83, 23, 23] }, { c: [26, 64, 48], ink: '#E9CF95', sub: 'rgba(233,207,149,.8)' }, { c: [24, 26, 32], ink: '#E9CF95', sub: 'rgba(233,207,149,.8)' }, { c: [222, 208, 182], ink: '#2B1B10', sub: 'rgba(43,27,16,.72)', shadow: 'rgba(255,245,225,.3)' }, { c: [132, 70, 40] }, { c: [36, 48, 82] }] },
+  glass: { url: 'assets/signs/sign26.png', ar: 495 / 585, h: 1.8, face: [0.23, 0.25, 0.87, 0.93], cy: 0.6, glow: [0.55, 0.6, 0], post: 0.05, e: [0.24, 0.14], gl: [0, 0], ink: '#1E120A', sub: 'rgba(30,18,10,.8)', shadow: 'rgba(255,240,210,.35)' },
+  // Contemporary sheet 6 (12 Dec 2026): blade, halo disc, frosted pill, brushed brass, smoked glass, perforated steel, colour-block, opal lightbox.
+  c1: { url: 'assets/signs/c1.png', ar: 390 / 597, h: 1.6, face: [0.3, 0.22, 0.72, 0.95], cy: 0.585, glow: [0.5, 0.5, 0], post: 0.04, e: [0.3, 0.55], gl: [0, 0], ink: '#F2E4C8', sub: 'rgba(242,228,200,.7)', shadow: 'rgba(0,0,0,.6)' },
+  c2: { url: 'assets/signs/c2.png', ar: 443 / 635, h: 1.6, face: [0.2, 0.45, 0.83, 0.86], cy: 0.655, glow: [0.5, 0.5, 0], post: 0.04, e: [0.3, 0.55], gl: [0, 0], ink: '#F2E4C8', sub: 'rgba(242,228,200,.7)', shadow: 'rgba(0,0,0,.6)' },
+  c3: { url: 'assets/signs/c3.png', ar: 382 / 604, h: 1.6, face: [0.26, 0.3, 0.74, 0.9], cy: 0.600, glow: [0.5, 0.5, 0], post: 0.04, e: [0.45, 0.6], gl: [0, 0], ink: '#3A2716', sub: 'rgba(58,39,22,.75)', shadow: 'rgba(255,245,225,.35)' },
+  c4: { url: 'assets/signs/c4.png', ar: 397 / 589, h: 1.6, face: [0.2, 0.22, 0.88, 0.95], cy: 0.585, glow: [0.5, 0.5, 0], post: 0.04, e: [0.3, 0.5], gl: [0, 0], ink: '#2A1D10', sub: 'rgba(42,29,16,.75)', shadow: 'rgba(255,240,200,.3)' },
+  c5: { url: 'assets/signs/c5.png', ar: 420 / 520, h: 1.6, face: [0.1, 0.24, 0.86, 0.95], cy: 0.595, glow: [0.5, 0.5, 0], post: 0.04, e: [0.3, 0.55], gl: [0, 0], ink: '#F2E4C8', sub: 'rgba(242,228,200,.7)', shadow: 'rgba(0,0,0,.6)' },
+  c6: { url: 'assets/signs/c6.png', ar: 420 / 558, h: 1.6, face: [0.2, 0.22, 0.8, 0.95], cy: 0.585, glow: [0.5, 0.5, 0], post: 0.04, e: [0.3, 0.55], gl: [0, 0], ink: '#F2E4C8', sub: 'rgba(242,228,200,.75)', shadow: 'rgba(0,0,0,.7)' },
+  c7: { url: 'assets/signs/c7.png', ar: 412 / 543, h: 1.6, face: [0.2, 0.6, 0.86, 0.95], cy: 0.775, glow: [0.5, 0.5, 0], post: 0.04, e: [0.3, 0.5], gl: [0, 0], ink: '#1F3A2C', sub: 'rgba(31,58,44,.8)', shadow: 'rgba(255,245,225,.3)' },
+  c8: { url: 'assets/signs/c8.png', ar: 398 / 398, h: 1.6, face: [0.06, 0.38, 0.94, 0.9], cy: 0.640, glow: [0.5, 0.5, 0], post: 0.04, e: [0.45, 0.6], gl: [0, 0], ink: '#3A2716', sub: 'rgba(58,39,22,.75)', shadow: 'rgba(255,245,225,.35)' },
+  // Square board on an iron wall bracket, built in 3D (no painted art). Insider's picks get gold: 'a' gilded board, 'b' gold frame + gold-leaf letters.
+  square: { geo: 1, h: 0.78, e: [0.32, 0.5], gl: [0, 0], gold: 'a', goldGl: [0.14, 0.12] },
+};
+let SIGN_STYLE = 'square'; let BLOOM_T = 0.55; let SIGN_GOLD_TEST = null;
+// 'painted' = flat painted fronts; 'model' = the test street of real 3D buildings.
+let STREET_MODE = 'painted';
+const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [0, 590, 1311, 1990, 2752]], ['assets/fronts/old-central-strip-2.jpg', [0, 640, 1388, 2035, 2752]], ['assets/fronts/old-central-strip-3.jpg', [0, 600, 1317, 2021, 2752]], ['assets/fronts/old-central-strip-4.jpg', [0, 656, 1294, 1885, 2539, 3168]]], end: 'assets/paintings/central-end.webp', start: 'assets/paintings/central-start.jpg', sky: ['#172c4b', '#2c4766'], fog: '#22344b', road: 0xc4c6cf, roadGlow: 0x262a35 } };
+// Seeded random numbers, so each building's lights are switched off the same way on every visit.
+const rng = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const ZC = { Central: [0.6, 0], North: [1.4, -5], East: [5.6, -3], South: [3, 5.4], West: [-5, 1.6] };
+const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
+const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
+const NOF = { nb: null, price: null, types: [], cuisines: [] };
+const mix = (list) => { const fav = list.filter((p) => p.f), rest = list.filter((p) => !p.f), out = []; let i = 0, j = 0; if (fav.length) out.push(...fav.slice(0, 2)); i = Math.min(2, fav.length); while (i < fav.length || j < rest.length) { out.push(...rest.slice(j, j + 2)); j += 2; if (i < fav.length) out.push(fav[i++]); } return out; };
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { stage: 'occ', count: 100, occ: 'date-night', area: null, hoverArea: null, active: -1, clock: '18:00', hover: null, sel: null, saved: ['Andrew Edmunds'], noGL: false, filter: false, fa: NOF, fd: NOF, fmsg: '' };
+    this.t = 0; this.tt = 0; this.yaw = 0; this.cyaw = 0; this.mx = 0; this.my = 0; this.cmx = 0; this.cmy = 0; this.lightUp = 0; this.cityLight = 0.15; this.ang = 0.6;
+    this.shops = []; this.wins = []; this.hits = []; this.markers = {};
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  forOcc(occ) { return PLACES.filter((p) => p.o.includes(occ)); }
+  zonePlaces(area, occ) { const all = this.forOcc(occ || this.state.occ); return !area || area.kind === 'all' ? all : all.filter((p) => inZone(p, area.name)); }
+  areaPlaces(area, f) {
+    f = f || this.state.fa;
+    const list = this.zonePlaces(area).filter((p) => (!f.nb || p.nb === f.nb) && (!f.price || PRICES.indexOf(p.p) <= PRICES.indexOf(f.price)) && (!f.types.length || f.types.includes(p.t)) && (!f.cuisines.length || f.cuisines.includes(p.g)));
+    return mix(list).slice(0, 40);
+  }
+  areaTitle(a) { return !a ? '' : a.kind === 'all' ? 'Anywhere in London' : ZTITLE[a.name]; }
+  componentDidMount() {
+    if (this.reduce) this.setState({ count: 100 });
+    else this.timer = setInterval(() => { const c = Math.min(100, this.state.count + 1); this.setState({ count: c }); if (c >= 100) clearInterval(this.timer); }, 24);
+    this.boot();
+  }
+  componentWillUnmount() { clearInterval(this.timer); cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); if (this.renderer) this.renderer.dispose(); }
+  componentDidUpdate(pp, ps) { if (ps && this.city && ps.occ !== this.state.occ) this.buildMarkers(); }
+  async boot() {
+    const T = window.THREE;
+    if (!T || !this.canvas) { this.tries = (this.tries || 0) + 1; if (this.tries < 60) setTimeout(() => this.boot(), 100); else this.setState({ noGL: true }); return; }
+    try { await Promise.all([document.fonts.load('italic 500 64px "Bodoni Moda"'), document.fonts.load('600 20px "Hanken Grotesk"')]); } catch (e) {}
+    try { this.init(T); } catch (e) { console.error(e); this.setState({ noGL: true }); }
+  }
+  init(T) {
+    const r = this.renderer = new T.WebGLRenderer({ canvas: this.canvas, antialias: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
+    this.camera = new T.PerspectiveCamera(46, 1, 0.1, 2000); this.camera.position.set(0, 420, 420);
+    this.look = new T.Vector3(0, 0, 0);
+    this.city = new T.Scene(); this.city.background = new T.Color(0x070a13); this.city.fog = new T.FogExp2(0x070a13, 0.0019);
+    this.city.add(new T.HemisphereLight(0x3a4a80, 0x05070d, 0.9));
+    this.streetScene = new T.Scene(); this.streetScene.background = new T.Color(0x0a0e19); this.streetScene.fog = new T.FogExp2(0x0a0e19, 0.028);
+    this.streetScene.add(this.hemi = new T.HemisphereLight(0x4a5c98, 0x0a0d16, 1.4));
+    const moon = new T.DirectionalLight(0x8090c0, 0.9); moon.position.set(-5, 20, 10); this.streetScene.add(moon);
+    this.brick = this.tex(T, 'brick'); this.cobble = this.tex(T, 'cobble'); this.dot = this.dotTex(T); this.dot.userData.keep = true; this.signArt(); Object.keys(FRONTS).forEach((zn) => this.loadFronts(T, zn));
+    this.rp = new T.RenderPass(this.city, this.camera);
+    this.composer = new T.EffectComposer(r); this.composer.addPass(this.rp);
+    this.composer.addPass(new T.UnrealBloomPass(new T.Vector2(512, 512), 0.8, 0.6, BLOOM_T)); this.composer.addPass(this.paintPass = this.makePaintPass(T));
+    [this.composer.renderTarget1, this.composer.renderTarget2].forEach((rt) => { rt.depthTexture = new T.DepthTexture(); rt.depthTexture.type = T.UnsignedIntType; });
+    this.composer.addPass(this.dofPass = this.makeDofPass(T)); this.composer.addPass(new T.OutputPass()); this.composer.addPass(this.gradePass = this.makeGradePass(T));
+    this.ray = new T.Raycaster(); this.ndc = new T.Vector2(9, 9);
+    this.rain = this.makeRain(T); this.streetScene.add(this.rain);
+    // Modelled street only: a soft blue fill on each side (so front walls read) and warm lights that travel with the nearest street lamps.
+    this.fills = [-1, 1].map((q) => { const d = new T.DirectionalLight(0x7d8fc4, 0); d.position.set(q * 10, 9, -6); this.streetScene.add(d); this.streetScene.add(d.target); return d; });
+    this.lampL = []; for (let i = 0; i < 4; i++) { const l = new T.PointLight(0xffc27e, 0, 12, 1.4); this.streetScene.add(l); this.lampL.push(l); }
+    this.pool = []; for (let i = 0; i < 6; i++) { const l = new T.PointLight(0xff8f50, 0, 14, 1.3); this.streetScene.add(l); this.pool.push(l); }
+    this.buildCity(T); this.buildMarkers();
+    this.resize(); this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this.canvas.parentElement);
+    const loop = () => { this.raf = requestAnimationFrame(loop); this.frame(T); }; loop();
+  }
+  resize() { const el = this.canvas.parentElement, w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; this.renderer.setSize(w, h, false); this.composer.setSize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); }
+  dotTex(T) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,220,170,.8)'); gr.addColorStop(1, 'rgba(255,160,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); }
+  riverDist(x, z) { let best = 1e9; for (let i = 0; i < THAMES.length - 1; i++) { const a = THAMES[i], b = THAMES[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))), px = a[0] + dx * t - x, pz = a[1] + dz * t - z; best = Math.min(best, Math.hypot(px, pz)); } return best; }
+  buildCity(T) {
+    const sc = this.city;
+    const ground = new T.Mesh(new T.PlaneGeometry(1200, 900), new T.MeshStandardMaterial({ color: 0x0b0f1b, roughness: 1 })); ground.rotation.x = -Math.PI / 2; sc.add(ground);
+    const curve = new T.CatmullRomCurve3(THAMES.map((p) => new T.Vector3(p[0] * K, 0.3, p[1] * K))), pts = curve.getPoints(200), pos = [], idx = [];
+    pts.forEach((p, i) => { const q = pts[Math.min(i + 1, pts.length - 1)], r0 = pts[Math.max(i - 1, 0)], dx = q.x - r0.x, dz = q.z - r0.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l * 3.2, nz = dx / l * 3.2; pos.push(p.x + nx, 0.3, p.z + nz, p.x - nx, 0.3, p.z - nz); if (i) { const a = i * 2; idx.push(a - 2, a - 1, a, a - 1, a + 1, a); } });
+    const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals();
+    sc.add(new T.Mesh(rg, new T.MeshStandardMaterial({ color: 0x0f1d3d, emissive: 0x0c1a3a, emissiveIntensity: 0.9, roughness: 0.2, metalness: 0.7, side: T.DoubleSide })));
+    const box = new T.BoxGeometry(1, 1, 1), mat = new T.MeshStandardMaterial({ color: 0x141a2b, roughness: 0.85 });
+    const cells = []; for (let x = -15; x <= 15; x += 0.42) for (let z = -10; z <= 10; z += 0.42) { if (this.riverDist(x, z) < 0.45 || Math.random() < 0.18) continue; cells.push([x, z]); }
+    const inst = new T.InstancedMesh(box, mat, cells.length), m = new T.Matrix4(), lightPos = [], lightCol = [], col = new T.Color();
+    cells.forEach(([x, z], i) => {
+      const d = Math.hypot(x, z * 1.2), h = (0.6 + Math.random() * 2.2) * (d < 3 ? 2.2 : d < 7 ? 1.4 : 1), w = 0.3 * K * (0.6 + Math.random() * 0.3), dd = 0.3 * K * (0.6 + Math.random() * 0.3);
+      m.makeScale(w, h * 3, dd); m.setPosition(x * K, h * 1.5, z * K); inst.setMatrixAt(i, m);
+      const n = Math.random() < 1 / (1 + d * 0.25) ? 3 : 1;
+      for (let j = 0; j < n; j++) { lightPos.push(x * K + (Math.random() - 0.5) * w, Math.random() * h * 3 + 0.5, z * K + (Math.random() - 0.5) * dd); col.setHSL(0.07 + Math.random() * 0.04, 0.9, 0.55 + Math.random() * 0.25); lightCol.push(col.r, col.g, col.b); }
+    });
+    sc.add(inst);
+    const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(lightPos, 3)); lg.setAttribute('color', new T.Float32BufferAttribute(lightCol, 3));
+    this.cityPts = new T.PointsMaterial({ size: 2.4, map: this.dot, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.15 });
+    sc.add(new T.Points(lg, this.cityPts));
+  }
+  labelTex(T, name, sub) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 200; const g = c.getContext('2d'); g.textAlign = 'center';
+    g.font = 'italic 500 92px "Bodoni Moda", serif'; g.fillStyle = '#F3F1EC'; g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 18; g.fillText(name, 512, 100);
+    g.font = '700 24px "Hanken Grotesk", sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '6px'; g.fillStyle = '#FF8a66'; g.fillText(sub.toUpperCase(), 512, 160);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+  }
+  buildMarkers() {
+    const T = window.THREE; if (!this.city) return;
+    if (this.markerGroup) { this.city.remove(this.markerGroup); this.markerGroup.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== this.dot) o.material.map.dispose(); o.material.dispose(); } }); }
+    const g = this.markerGroup = new T.Group(); this.city.add(g); this.markers = {}; this.hits = [];
+    ZONES.filter((zn) => this.zonePlaces({ kind: 'zone', name: zn }).length).forEach((n) => {
+      const [x, z] = ZC[n], X = x * K, Z = z * K;
+      const beamMat = new T.MeshBasicMaterial({ color: 0xff7a4a, transparent: true, opacity: 0.55, blending: T.AdditiveBlending, depthWrite: false });
+      const beam = new T.Mesh(new T.CylinderGeometry(0.7, 2.4, 60, 16, 1, true), beamMat); beam.position.set(X, 30, Z); g.add(beam);
+      const glowMat = new T.SpriteMaterial({ map: this.dot, color: 0xffb27a, transparent: true, depthWrite: false, blending: T.AdditiveBlending });
+      const glow = new T.Sprite(glowMat); glow.position.set(X, 2, Z); glow.scale.set(40, 40, 1); g.add(glow);
+      const label = new T.Sprite(new T.SpriteMaterial({ map: this.labelTex(T, n, this.teaser(n)), transparent: true, depthWrite: false })); label.position.set(X, 72, Z); label.scale.set(72, 14, 1); g.add(label);
+      const hit = new T.Mesh(new T.CylinderGeometry(22, 22, 90, 8), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); hit.position.set(X, 40, Z); hit.userData.name = n; g.add(hit); this.hits.push(hit);
+      this.markers[n] = { beamMat, glow, label };
+    });
+  }
+  teaser(zone) { const c = {}; this.zonePlaces({ kind: 'zone', name: zone }).forEach((p) => { if (p.z === zone) c[p.nb] = (c[p.nb] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 3).join(' · '); }
+  tex(T, kind) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    if (kind === 'brick') { g.fillStyle = '#121118'; g.fillRect(0, 0, 256, 256); for (let row = 0; row < 16; row++) for (let x = -32; x < 256; x += 32) { const v = 40 + Math.random() * 30; g.fillStyle = 'rgb(' + (v + 26) + ',' + (v + 4) + ',' + (v + 8) + ')'; g.fillRect(x + (row % 2 ? 16 : 0) + 1, row * 16 + 1, 30, 14); } }
+    else { g.fillStyle = '#05070c'; g.fillRect(0, 0, 256, 256); for (let row = 0; row < 8; row++) for (let x = -32; x < 256; x += 32) { const v = 30 + Math.random() * 26; g.fillStyle = 'rgb(' + v + ',' + (v + 4) + ',' + (v + 14) + ')'; g.beginPath(); g.roundRect(x + (row % 2 ? 16 : 0) + 2, row * 32 + 2, 28, 28, 7); g.fill(); } }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  // Painterly filter (Kuwahara): each pixel takes the calmest of four neighbouring patches, which turns the render into soft flat brush patches like gouache.
+  makePaintPass(T) {
+    const mat = new T.ShaderMaterial({ uniforms: { tDiffuse: { value: null }, res: { value: new T.Vector2(1, 1) }, rad: { value: 2 } }, depthTest: false, depthWrite: false,
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 res; uniform int rad; varying vec2 vUv;
+        void main(){ vec2 px = 1.0 / res; vec3 m[4]; vec3 s2[4]; for (int k = 0; k < 4; k++) { m[k] = vec3(0.0); s2[k] = vec3(0.0); }
+          float n = 0.0;
+          for (int j = 0; j <= 4; j++) for (int i = 0; i <= 4; i++) { if (i > rad || j > rad) continue; n += 1.0;
+            vec3 a = texture2D(tDiffuse, vUv + vec2(-i, -j) * px).rgb; m[0] += a; s2[0] += a * a;
+            vec3 b = texture2D(tDiffuse, vUv + vec2(i, -j) * px).rgb; m[1] += b; s2[1] += b * b;
+            vec3 c = texture2D(tDiffuse, vUv + vec2(i, j) * px).rgb; m[2] += c; s2[2] += c * c;
+            vec3 d = texture2D(tDiffuse, vUv + vec2(-i, j) * px).rgb; m[3] += d; s2[3] += d * d; }
+          float best = 1e9; vec3 col = texture2D(tDiffuse, vUv).rgb;
+          for (int k = 0; k < 4; k++) { vec3 mu = m[k] / n; vec3 v = abs(s2[k] / n - mu * mu); float sig = v.r + v.g + v.b; if (sig < best) { best = sig; col = mu; } }
+          gl_FragColor = vec4(col, 1.0); }` });
+    const sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); sc.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat));
+    return { enabled: false, needsSwap: true, clear: false, renderToScreen: false, setSize: (w, h) => mat.uniforms.res.value.set(w, h), dispose: () => mat.dispose(),
+      render(renderer, writeBuffer, readBuffer) { mat.uniforms.tDiffuse.value = readBuffer.texture; mat.uniforms.res.value.set(readBuffer.width, readBuffer.height); renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer); renderer.render(sc, cam); } };
+  }
+  // A full-screen pass object for EffectComposer from a fragment shader (tDiffuse = previous frame).
+  screenPass(T, frag, uniforms, onRender) {
+    const mat = new T.ShaderMaterial({ uniforms: Object.assign({ tDiffuse: { value: null }, res: { value: new T.Vector2(1, 1) } }, uniforms), depthTest: false, depthWrite: false,
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: frag });
+    const sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); sc.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat));
+    return { enabled: true, needsSwap: true, clear: false, renderToScreen: false, uniforms: mat.uniforms, setSize: (w, h) => mat.uniforms.res.value.set(w, h), dispose: () => mat.dispose(),
+      render(renderer, writeBuffer, readBuffer) { mat.uniforms.tDiffuse.value = readBuffer.texture; mat.uniforms.res.value.set(readBuffer.width, readBuffer.height); if (onRender) onRender(mat.uniforms, readBuffer); renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer); renderer.render(sc, cam); } };
+  }
+  // Depth of field: the street near you stays sharp; it softens with distance like a camera lens, so the eye goes to the shops in front.
+  makeDofPass(T) {
+    return this.screenPass(T, `uniform sampler2D tDiffuse; uniform sampler2D tDepth; uniform vec2 res; uniform float near; uniform float far; uniform float focus; uniform float amount; varying vec2 vUv;
+      float dist(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
+      void main(){ vec4 base = texture2D(tDiffuse, vUv); float d = dist(vUv); float coc = clamp((d - focus) / (focus * 3.5), 0.0, 1.0) * amount * res.y / 900.0;
+        if (coc < 0.15) { gl_FragColor = base; return; }
+        vec3 acc = base.rgb; float wsum = 1.0;
+        for (int i = 0; i < 24; i++) { float fi = float(i) + 0.5; float r = sqrt(fi / 24.0) * coc; float a = fi * 2.39996;
+          vec2 uv = vUv + vec2(cos(a), sin(a)) * r / res; float w = clamp((dist(uv) - focus) / (focus * 3.5), 0.0, 1.0); acc += texture2D(tDiffuse, uv).rgb * w; wsum += w; }
+        gl_FragColor = vec4(acc / wsum, base.a); }`,
+      { tDepth: { value: null }, near: { value: 0.1 }, far: { value: 2000 }, focus: { value: 9 }, amount: { value: 0 } },
+      (u, rb) => { u.tDepth.value = rb.depthTexture; u.near.value = this.camera.near; u.far.value = this.camera.far; });
+  }
+  // Finish: gentle filmic contrast, cool shadows and warm highlights, a soft vignette and moving film grain.
+  makeGradePass(T) {
+    return this.screenPass(T, `uniform sampler2D tDiffuse; uniform vec2 res; uniform float time; uniform float amount; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; vec3 g = c;
+        float l = dot(g, vec3(0.299, 0.587, 0.114));
+        g = mix(g, g * g * (3.0 - 2.0 * g), 0.22);
+        g *= mix(vec3(0.93, 0.98, 1.08), vec3(1.05, 1.0, 0.92), smoothstep(0.15, 0.75, l));
+        vec2 q = (vUv - 0.5) * vec2(res.x / res.y, 1.0); g *= mix(0.68, 1.0, smoothstep(1.05, 0.35, length(q)));
+        g += (h(floor(vUv * res) + fract(time) * 91.7) - 0.5) * 0.045;
+        gl_FragColor = vec4(mix(c, g, amount), 1.0); }`,
+      { time: { value: 0 }, amount: { value: 0 } });
+  }
+  // One street lamp: lathe-turned dark iron column, glass lantern with a warm bulb, and a pool of light on the ground.
+  lamp(T, g, x, z) {
+    if (!this._lampKit) { const prof = [[0.16, 0], [0.16, 0.08], [0.12, 0.14], [0.12, 0.42], [0.075, 0.55], [0.06, 0.62], [0.05, 3.7], [0.07, 3.76], [0.05, 3.82], [0.09, 3.9], [0.0, 3.92]].map(([r, y]) => new T.Vector2(r, y));
+      this._lampKit = { col: new T.LatheGeometry(prof, 20), glass: new T.CylinderGeometry(0.13, 0.1, 0.42, 6, 1, true), cap: new T.ConeGeometry(0.2, 0.18, 6), iron: new T.MeshStandardMaterial({ color: 0x1c2421, roughness: 0.38, metalness: 0.7 }),
+        glow: new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc98a, emissiveIntensity: 0, side: T.DoubleSide, transparent: true, opacity: 0.92 }) }; }
+    const K = this._lampKit, col = new T.Mesh(K.col, K.iron); col.position.set(x, 0.16, z); g.add(col);
+    const gl = new T.Mesh(K.glass, K.glow); gl.position.set(x, 4.3, z); g.add(gl); const cap = new T.Mesh(K.cap, K.iron); cap.position.set(x, 4.6, z); g.add(cap);
+    const halo = new T.Sprite(new T.SpriteMaterial({ map: this.dot, color: 0xffb877, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending })); halo.scale.set(1.6, 1.6, 1); halo.position.set(x, 4.3, z); g.add(halo);
+    this.groundPool(T, g, x * 0.92, z, 2.6, 2.6, 0.5); (this.lampGlow = this.lampGlow || []).push(halo.material);
+  }
+  // Painted facades light themselves so the street reads at night. On near-white, colourless paint (white stucco, cream stone, white frames)
+  // that pushes past the bloom threshold and glares, so there the self-light is halved and warmed. Lit windows are bright but strongly coloured, so they keep full glow.
+  softPale(m) {
+    m.onBeforeCompile = (sh) => {
+      // paleK from the painted colour as the eye sees it (sqrt ~ back to screen brightness): light and nearly colourless.
+      sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `float paleK = 0.0;
+      #include <map_fragment>
+      #ifdef USE_MAP
+      { vec3 c = sqrt(max(sampledDiffuseColor.rgb, 0.0)); float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)); float L = dot(c, vec3(0.3, 0.59, 0.11));
+        paleK = smoothstep(0.5, 0.78, L) * (1.0 - smoothstep(0.18, 0.36, (mx - mn) / max(mx, 0.001)));
+        diffuseColor.rgb *= mix(1.0, 0.55, paleK); }
+      #endif`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      totalEmissiveRadiance *= mix(vec3(1.0), vec3(0.36, 0.31, 0.25), paleK);`);
+    };
+    m.customProgramCacheKey = () => 'softPale'; return m;
+  }
+  // A recessed doorway, built as children of the facade plane (local x across, y up, +z towards the street):
+  // the painted door set back D, the wall's own stone doorcase stretched into side and top reveals, a threshold, and steps up from the pavement.
+  doorway(T, f, [u0, u1, v0, v1, op], FW, FH, mat, stone) {
+    op = op || {}; const D = op.depth || 0.16, x0 = (u0 - 0.5) * FW, x1 = (u1 - 0.5) * FW, yT = (0.5 - v0) * FH, yGround = 0.16 - f.position.y, yB = Math.max((0.5 - (op.door || v1)) * FH, yGround), w = x1 - x0, h = yT - yB, vB = 0.5 + yB / FH;
+    const uvRect = (geo, a0, a1, b0, b1) => { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, a0 + (a1 - a0) * uv.getX(i), b0 + (b1 - b0) * uv.getY(i)); return geo; };
+    const door = new T.Mesh(uvRect(new T.PlaneGeometry(w, h), u0, u1, vB, 1 - v0), mat(op.win ? 0.62 : 0.6)); door.position.set((x0 + x1) / 2, (yT + yB) / 2, -D); f.add(door);
+    // Arched openings: straight reveals up to where the arch springs, then a curved soffit made of short strips round the arch.
+    const yS = op.arch ? yT - w / 2 : yT, vS = 0.5 + yS / FH, hj = yS - yB;
+    [[x0, u0 - 0.006], [x1, u1 + 0.006]].forEach(([x, u]) => { const j = new T.Mesh(uvRect(new T.PlaneGeometry(D + 0.01, hj + 0.01), u, u, vB, vS), mat(0.3)); j.rotation.y = Math.PI / 2; j.position.set(x, (yS + yB) / 2, -D / 2 + 0.005); f.add(j); });
+    if (op.arch) { const R = w / 2, cx = (x0 + x1) / 2, n = 10; for (let i = 0; i < n; i++) { const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n, am = (a0 + a1) / 2, seg = 2 * R * Math.sin((a1 - a0) / 2), vv = 1 - v0 + 0.004 - (1 - Math.sin(am)) * R / FH;
+        const sf = new T.Mesh(uvRect(new T.PlaneGeometry(seg, D), 0.5 + (cx + Math.cos(am) * R) / FW, 0.5 + (cx + Math.cos(am) * R) / FW, vv, vv), mat(0.26)); sf.position.set(cx + Math.cos(am) * R, yS + Math.sin(am) * R, -D / 2); sf.rotation.set(Math.PI / 2, 0, 0); sf.rotation.order = 'ZXY'; sf.rotation.z = am - Math.PI / 2; f.add(sf); } }
+    else { const top = new T.Mesh(uvRect(new T.PlaneGeometry(w, D), u0, u1, 1 - v0 + 0.004, 1 - v0 + 0.004), mat(0.26)); top.rotation.x = Math.PI / 2; top.position.set((x0 + x1) / 2, yT, -D / 2); f.add(top); }
+    // Windows: a thin reveal floor from the painted frame bottom, just behind the wall face (no z-fight with the painted sill). Doors: a stone sill.
+    if (op.win) { const fl = new T.Mesh(uvRect(new T.PlaneGeometry(w, D), u0, u1, vB + 0.004, vB + 0.004), mat(0.3)); fl.rotation.x = -Math.PI / 2; fl.position.set((x0 + x1) / 2, yB, -D / 2 - 0.004); f.add(fl); }
+    else { const sill = new T.Mesh(new T.BoxGeometry(w + 0.02, 0.06, D), stone); sill.position.set((x0 + x1) / 2, yB - 0.03, -D / 2); f.add(sill); }
+    // Steps: real stone treads from the pavement up to the threshold. A tall flight starts inside the doorway and keeps to about a metre in front of the wall.
+    const rise = op.win ? 0 : yB - yGround, n = Math.round(rise / 0.17), sw = op.steps ? (op.steps[1] - op.steps[0]) * FW : w + 0.3, sx = op.steps ? ((op.steps[0] + op.steps[1]) / 2 - 0.5) * FW : (x0 + x1) / 2;
+    const z0 = op.door ? -D : 0, tread = op.door ? Math.min(0.28, (1.0 + D) / Math.max(1, n)) : 0.3;
+    if (op.flight) { this.paintedFlight(T, f, op, FW, FH, D, yGround, mat, uvRect); return; }
+    for (let i = 0; i < n; i++) { const tH = rise - i * (rise / n), L = tread * (i + 1), st = new T.Mesh(new T.BoxGeometry(sw, tH, L), stone); st.position.set(sx, yGround + tH / 2, z0 + L / 2); f.add(st); }
+  }
+  // Front steps built from the painting itself: op.flight lists the painted step edges (v, door threshold first, pavement last).
+  // Each step's front is its own painted riser band, its top a stretch of its painted nosing, its sides the painted stone beside it,
+  // so the stone, light and brushwork are the painting's, just standing out in 3D.
+  paintedFlight(T, f, op, FW, FH, D, yGround, mat, uvRect) {
+    const [su0, su1] = op.steps, F = op.flight, n = F.length - 1, x0 = (su0 - 0.5) * FW, x1 = (su1 - 0.5) * FW, w = x1 - x0, cx = (x0 + x1) / 2, T0 = 0.27;
+    const yOf = (v) => Math.max((0.5 - v) * FH, yGround), add = (geo, m, px, py, pz, rx, ry) => { const o = new T.Mesh(geo, m); o.position.set(px, py, pz); o.rotation.set(rx || 0, ry || 0, 0); f.add(o); };
+    for (let i = 0; i < n; i++) {
+      const yt = yOf(F[i]), yb = yOf(F[i + 1]), zf = -D + (i + 1) * T0, zb = -D + i * T0, hF = yt - yb;
+      // riser (front), from the painted band between this edge and the next
+      if (hF > 0.005) add(uvRect(new T.PlaneGeometry(w, hF), su0, su1, 1 - F[i + 1], 1 - F[i]), mat(0.6), cx, (yt + yb) / 2, zf);
+      // tread (top), stretched from the lit nosing at the top of the band
+      add(uvRect(new T.PlaneGeometry(w, T0 * (i === 0 ? 1 : 1)), su0, su1, 1 - F[i] - 0.004, 1 - F[i] - 0.001), mat(0.7), cx, yt, (zf + zb) / 2, -Math.PI / 2);
+      // sides: the stone at the flight's edges, from the pavement up to this tread
+      const hs = yt - yGround; if (hs > 0.01) [[x0, -Math.PI / 2], [x1, Math.PI / 2]].forEach(([x, ry]) => add(uvRect(new T.PlaneGeometry(T0, hs), (su0 + su1) / 2, (su0 + su1) / 2, 1 - F[0] - 0.003, 1 - F[0] - 0.003), mat(0.34), x, yGround + hs / 2, (zf + zb) / 2, 0, ry));
+    }
+    // soft contact shadow where the flight meets the pavement
+    const sh = new T.Mesh(new T.PlaneGeometry(w + 0.3, n * T0 + 0.25), new T.MeshBasicMaterial({ map: this.poolTex(T), color: 0x000000, transparent: true, opacity: 0.45, depthWrite: false }));
+    sh.rotation.x = -Math.PI / 2; sh.position.set(cx, yGround + 0.003, -D + n * T0 / 2 + 0.05); f.add(sh);
+  }
+  // Front-area railings, as on London terraces: they stand out on the pavement in front of the basement well (not flat on the wall),
+  // with spear-topped bars, top and bottom rails, a stone kerb, and short returns back to the house at each end. Collected, then drawn as instances.
+  railing(rk, s, wallX, za, zb) {
+    const out = 0.85, rx = wallX - out, z0 = Math.min(za, zb) + 0.05, z1 = Math.max(za, zb) - 0.05;
+    for (let z = z0; z <= z1 + 1e-3; z += 0.12) rk.bars.push([s * rx, z]);
+    [z0, z1].forEach((z) => { for (let x = rx + 0.12; x < wallX - 0.05; x += 0.12) rk.bars.push([s * x, z]); rk.rails.push([s * (rx + wallX) / 2, z, wallX - rx, 'x']); });
+    rk.rails.push([s * rx, (z0 + z1) / 2, z1 - z0, 'z']); rk.wells.push([s * (rx + wallX) / 2, (z0 + z1) / 2, wallX - rx, z1 - z0]);
+  }
+  buildRailings(T, g, rk) {
+    if (!rk.bars.length) return; const iron = new T.MeshStandardMaterial({ color: 0x111614, roughness: 0.35, metalness: 0.75 }), m4 = new T.Matrix4(), Y0 = 0.16, H = 1.05;
+    const bars = new T.InstancedMesh(new T.CylinderGeometry(0.011, 0.011, H, 6), iron, rk.bars.length), tips = new T.InstancedMesh(new T.ConeGeometry(0.026, 0.09, 6), iron, rk.bars.length);
+    rk.bars.forEach(([x, z], i) => { bars.setMatrixAt(i, m4.makeTranslation(x, Y0 + H / 2, z)); tips.setMatrixAt(i, m4.makeTranslation(x, Y0 + H + 0.04, z)); }); g.add(bars); g.add(tips);
+    rk.rails.forEach(([x, z, L, ax]) => [Y0 + 0.12, Y0 + H - 0.08].forEach((y) => { const b = new T.Mesh(ax === 'x' ? new T.BoxGeometry(L, 0.03, 0.03) : new T.BoxGeometry(0.03, 0.03, L), iron); b.position.set(x, y, z); g.add(b); }));
+    // The basement well: a dark drop behind the railings, with a stone kerb along the pavement edge.
+    const well = new T.MeshStandardMaterial({ color: 0x07080c, roughness: 1 }), kerb = new T.MeshStandardMaterial({ color: 0x8e8a86, emissive: 0x15120f, roughness: 0.6 });
+    rk.wells.forEach(([x, z, w, l]) => { const p = new T.Mesh(new T.PlaneGeometry(w, l), well); p.rotation.x = -Math.PI / 2; p.position.set(x, Y0 + 0.004, z); g.add(p); });
+    rk.rails.filter((r) => r[3] === 'z').forEach(([x, z, L]) => { const k = new T.Mesh(new T.BoxGeometry(0.16, 0.1, L + 0.1), kerb); k.position.set(x, Y0 + 0.05, z); g.add(k); });
+  }
+  // A pool of warm light lying on the pavement/road (additive), faded in with the street lights.
+  groundPool(T, g, x, z, w, l, k) {
+    const m = new T.MeshBasicMaterial({ map: this.poolTex(T), color: 0xffa860, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, fog: true }); m.userData.k = k;
+    const p = new T.Mesh(new T.PlaneGeometry(w, l), m); p.rotation.x = -Math.PI / 2; p.position.set(x, 0.17, z); p.renderOrder = 2; g.add(p); (this.poolMats = this.poolMats || []).push(m);
+  }
+  // Soft round light texture for the pools of lamp and window light on the ground.
+  poolTex(T) {
+    if (this._pool) return this._pool; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    const t = new T.CanvasTexture(c); t.userData.keep = true; return (this._pool = t);
+  }
+  // York-stone paving: big slabs with dark joints and a painterly unevenness, warmer than the road.
+  paveTex(T) {
+    if (this._pave) return this._pave; const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = '#2a2622'; g.fillRect(0, 0, 256, 512);
+    for (let y = 0; y < 512; y += 128) for (let x = 0; x < 256; x += 128) { const v = 92 + Math.random() * 26; g.fillStyle = `rgb(${v + 6},${v},${v - 8})`; g.fillRect(x + 3, y + 3, 122, 122);
+      for (let k = 0; k < 40; k++) { const w = 10 + Math.random() * 30, b = v + (Math.random() - 0.5) * 24; g.fillStyle = `rgba(${b + 8},${b},${b - 10},0.35)`; g.fillRect(x + 4 + Math.random() * (120 - w), y + 4 + Math.random() * 118, w, 3 + Math.random() * 5); } }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.userData.keep = true; return (this._pave = t);
+  }
+  // Puddle mask for the road: white = wet tarmac, dark blobs = standing water that mirrors the street.
+  puddleTex(T) {
+    if (this._pud) return this._pud; const c = document.createElement('canvas'); c.width = 256; c.height = 1024; const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 1024); g.filter = 'blur(6px)';
+    for (let k = 0; k < 16; k++) { const x = 30 + Math.random() * 196, y = Math.random() * 1024, rx = 8 + Math.random() * 26, ry = 14 + Math.random() * 50; g.fillStyle = 'rgba(0,0,0,' + (0.55 + Math.random() * 0.45) + ')'; g.beginPath(); g.ellipse(x, y, rx, ry, Math.random() * 0.6 - 0.3, 0, Math.PI * 2); g.fill(); }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.userData.keep = true; return (this._pud = t);
+  }
+  roomTex(T) {
+    const c = document.createElement('canvas'); c.width = 320; c.height = 250; const g = c.getContext('2d');
+    const bg = g.createRadialGradient(160, 150, 10, 160, 140, 220); bg.addColorStop(0, '#ffcf96'); bg.addColorStop(0.45, '#e07a3c'); bg.addColorStop(1, '#3a140a'); g.fillStyle = bg; g.fillRect(0, 0, 320, 250);
+    g.fillStyle = 'rgba(40,14,8,.55)'; g.fillRect(0, 0, 320, 34);
+    [70, 160, 250].forEach((x) => { g.strokeStyle = 'rgba(30,10,6,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 60); g.stroke(); const l = g.createRadialGradient(x, 66, 1, x, 66, 26); l.addColorStop(0, '#fff3d6'); l.addColorStop(1, 'rgba(255,200,140,0)'); g.fillStyle = l; g.beginPath(); g.arc(x, 66, 26, 0, 7); g.fill(); });
+    g.fillStyle = 'rgba(28,10,6,.85)';
+    [[50, 200], [160, 212], [270, 198]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x, y, 46, 9, 0, 0, 7); g.fill(); g.fillRect(x - 3, y, 6, 40); g.beginPath(); g.arc(x - 40, y - 30, 13, 0, 7); g.fill(); g.fillRect(x - 52, y - 20, 24, 40); g.beginPath(); g.arc(x + 40, y - 28, 12, 0, 7); g.fill(); g.fillRect(x + 29, y - 18, 22, 38); });
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+  }
+  // The chosen sign design: its navy background is keyed out once, then each place's name is lettered onto the blank face.
+  signArt() {
+    if (this.signArtC || this.signArtLoading || SIGN_STYLES[SIGN_STYLE].geo) return; this.signArtLoading = true; const D = SIGN_STYLES[SIGN_STYLE];
+    const img = new Image(); img.onload = () => {
+      const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, W, H), a = d.data, sr = a[(4 * W + 4) * 4], sg = a[(4 * W + 4) * 4 + 1], sb = a[(4 * W + 4) * 4 + 2];
+      // Key out every navy pixel, including pockets enclosed by the bracket or frame (the signs themselves are never mid-navy).
+      for (let i = 0; i < a.length; i += 4) { const r = a[i], gg = a[i + 1], b = a[i + 2]; if (Math.abs(r - sr) + Math.abs(gg - sg) + Math.abs(b - sb) < 55 || (b > r + 8 && b > 72 && r < 110)) a[i + 3] = 0; }
+      g.putImageData(d, 0, 0); this.signArtC = c;
+      // Colour variants: repaint the oxblood face, keeping its brush shading (brightness relative to the base red).
+      if (D.tints) this.signArtV = D.tints.map((tn) => { const v = document.createElement('canvas'); v.width = W; v.height = H; const vg = v.getContext('2d'); const o = new ImageData(new Uint8ClampedArray(a), W, H), q = o.data; for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const r = q[i]; if (r > 30 && r > q[i + 1] * 2.2 && r > q[i + 2] * 2.2) { const l = r / 83; q[i] = Math.min(255, tn.c[0] * l); q[i + 1] = Math.min(255, tn.c[1] * l); q[i + 2] = Math.min(255, tn.c[2] * l); } } vg.putImageData(o, 0, 0); return v; });
+      (this.signWait || []).forEach((f) => f()); this.signWait = [];
+    };
+    img.src = D.url;
+  }
+  signTex(T, p, flip) {
+    const D = SIGN_STYLES[SIGN_STYLE], SW = 1024, SH = Math.round(SW / D.ar), c = document.createElement('canvas'); c.width = SW; c.height = SH; const g = c.getContext('2d');
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+    const draw = () => {
+      let hsh = 0; for (const ch of p.n) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0; const tn = D.tints ? D.tints[hsh % D.tints.length] : {}, art = D.tints ? this.signArtV[hsh % D.tints.length] : this.signArtC, ink = tn.ink || D.ink, sub = tn.sub || D.sub;
+      g.clearRect(0, 0, SW, SH); g.save(); if (flip) { g.translate(SW, 0); g.scale(-1, 1); } g.drawImage(art, 0, 0, SW, SH); g.restore();
+      const fx = (D.face[0] + D.face[2]) / 2, cx = (flip ? 1 - fx : fx) * SW, cy = D.cy * SH, maxW = (D.face[2] - D.face[0]) * SW * 0.84, big = Math.min(92, (D.face[3] - D.face[1]) * SH * 0.24);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = tn.shadow || D.shadow; g.shadowBlur = 6; g.shadowOffsetY = 2; g.fillStyle = ink;
+      let fs = big; const font = (z) => 'italic 500 ' + z + 'px "Bodoni Moda", serif';
+      do { g.font = font(fs); fs -= 3; } while (g.measureText(p.n).width > maxW && fs > big * 0.62);
+      if (g.measureText(p.n).width > maxW) { const w = p.n.split(' '), h = Math.ceil(w.length / 2), f2 = Math.round(big * 0.64); g.font = font(f2); g.fillText(w.slice(0, h).join(' '), cx, cy - f2 * 0.95); g.fillText(w.slice(h).join(' '), cx, cy - f2 * 0.05); } else g.fillText(p.n, cx, cy - big * 0.3);
+      g.font = '600 ' + Math.round(big * 0.29) + 'px "Hanken Grotesk", sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '6px'; g.fillStyle = sub; g.fillText(p.nb.toUpperCase(), cx, cy + big * 0.72);
+      if (p.f) { g.fillStyle = ink === '#2B1B10' ? '#B8401F' : '#FF8A5C'; g.font = '700 ' + Math.round(big * 0.22) + 'px "Hanken Grotesk", sans-serif'; g.fillText("INSIDER'S PICK", cx, cy + big * 1.25); }
+      t.needsUpdate = true;
+    };
+    if (this.signArtC) draw(); else { (this.signWait = this.signWait || []).push(draw); this.signArt(); }
+    return t;
+  }
+  // Hang one sign off the facade: two one-sided faces (art mirrored on one) so the bracket meets the wall from either direction, plus a soft glow at its light.
+  // Paint one face of the square board: dark board, thin frame, name + neighbourhood. gold: null | 'a' | 'b'.
+  squareTex(T, p, gold) {
+    const S = 1024, c = document.createElement('canvas'); c.width = S; c.height = S; const g = c.getContext('2d'); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+    let r = 7; for (const ch of p.n) r = (r * 31 + ch.charCodeAt(0)) >>> 0; const rnd = () => ((r = (r * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const leaf = (x0, y0, x1, y1) => { const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, '#E9C877'); gr.addColorStop(0.45, '#B8873A'); gr.addColorStop(0.7, '#F2D894'); gr.addColorStop(1, '#9C6E2C'); return gr; };
+    const board = gold === 'a' ? leaf(0, 0, S, S) : '#2A2622';
+    g.fillStyle = board; g.fillRect(0, 0, S, S);
+    // Soft brush strokes so the board reads as painted, not flat vector.
+    for (let i = 0; i < 260; i++) { g.globalAlpha = 0.05 + rnd() * 0.06; g.fillStyle = gold === 'a' ? (rnd() < 0.5 ? '#FFF1C4' : '#6E4A1C') : (rnd() < 0.5 ? '#4A433B' : '#141210'); const y = rnd() * S; g.fillRect(rnd() * S * 0.3, y, S * (0.4 + rnd() * 0.6), 4 + rnd() * 14); }
+    g.globalAlpha = 1;
+    const fr = gold === 'a' ? '#4A3214' : gold === 'b' ? leaf(0, 0, S, S) : '#CFC7B8';
+    g.strokeStyle = fr; g.lineWidth = 16; g.strokeRect(8, 8, S - 16, S - 16); g.lineWidth = 4; g.strokeRect(58, 58, S - 116, S - 116);
+    const ink = gold === 'a' ? '#1A0F05' : gold === 'b' ? leaf(0, S * 0.3, 0, S * 0.6) : '#F4EEE2', sub = gold === 'a' ? 'rgba(26,15,5,.85)' : gold === 'b' ? '#D9B66E' : 'rgba(244,238,226,.72)';
+    const draw = () => {
+      const cx = S / 2, cy = S * 0.47, maxW = S * 0.78, big = 200; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.shadowColor = gold === 'a' ? 'rgba(255,240,200,.35)' : 'rgba(0,0,0,.55)'; g.shadowBlur = 4; g.shadowOffsetY = 2;
+      let fs = big; const font = (z) => 'italic ' + (gold === 'a' ? 700 : 500) + ' ' + z + 'px "Bodoni Moda", serif';
+      do { g.font = font(fs); fs -= 4; } while (g.measureText(p.n).width > maxW && fs > big * 0.6);
+      if (g.measureText(p.n).width > maxW) { const w = p.n.split(' '), h = Math.ceil(w.length / 2), f2 = Math.round(big * 0.62); g.font = font(f2); g.fillText(w.slice(0, h).join(' '), cx, cy - f2 * 0.6); g.fillText(w.slice(h).join(' '), cx, cy + f2 * 0.45); } else g.fillText(p.n, cx, cy);
+      g.shadowBlur = 0; g.font = '600 44px "Hanken Grotesk", sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '8px'; g.fillStyle = sub; g.fillText(p.nb.toUpperCase(), cx, S * 0.74);
+      t.needsUpdate = true;
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw); draw();
+    return t;
+  }
+  // Silk ribbon tag for Insider's picks: oxblood satin with a sheen, swallowtail end, gold border and lettering.
+  silkTex(T) {
+    if (this.silkT) return this.silkT; const W = 300, H = 1120, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const notch = H - 110, shape = () => { g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W, H); g.lineTo(W / 2, notch); g.lineTo(0, H); g.closePath(); };
+    const gr = g.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, '#3E0C12'); gr.addColorStop(0.22, '#7A1E26'); gr.addColorStop(0.38, '#B4434A'); gr.addColorStop(0.5, '#7A1E26'); gr.addColorStop(0.8, '#5A121A'); gr.addColorStop(1, '#2E080C');
+    const paint = () => {
+      g.clearRect(0, 0, W, H); g.save(); shape(); g.clip(); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      for (let i = 0; i < 70; i++) { g.globalAlpha = 0.05; g.fillStyle = i % 2 ? '#FFD6C8' : '#1A0306'; g.fillRect(0, (i * 53) % H, W, 2 + (i % 3)); } g.globalAlpha = 1;
+      g.strokeStyle = '#D9B66E'; g.lineWidth = 4; g.beginPath(); g.moveTo(16, 0); g.lineTo(16, H - 30); g.moveTo(W - 16, 0); g.lineTo(W - 16, H - 30); g.stroke();
+      g.fillStyle = '#E8C985'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 3;
+      g.font = 'italic 600 60px "Bodoni Moda", serif'; g.fillText("Insider's", W / 2, H * 0.36); g.fillText('pick', W / 2, H * 0.45);
+      g.font = '700 30px "Hanken Grotesk", sans-serif'; g.fillText('♥', W / 2, H * 0.55); g.restore();
+    };
+    paint(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.userData.keep = true; this.silkT = t;
+    if (document.fonts) document.fonts.ready.then(() => { paint(); t.needsUpdate = true; });
+    return t;
+  }
+  // Hangs from the bracket arm at (y = arm, z), on two hooks, top level with the board's top; th = board height.
+  silkTag(T, shop, bx, yArm, z, drop, th) {
+    const tw = 0.2, pivot = new T.Group(); pivot.position.set(bx, yArm, z); shop.add(pivot);
+    const mat = this.silkMat || (this.silkMat = new T.MeshStandardMaterial({ map: this.silkTex(T), emissive: 0xffffff, emissiveMap: this.silkTex(T), emissiveIntensity: 0.3, roughness: 0.35, alphaTest: 0.5 }));
+    [1, -1].forEach((sd) => { const geo = new T.PlaneGeometry(tw, th, 6, 20); geo.rotateY(sd * Math.PI / 2); geo.translate(0, -drop - th / 2, 0); const P = geo.attributes.position; for (let i = 0; i < P.count; i++) { const v = (-P.getY(i) - drop) / th; P.setX(i, P.getX(i) + sd * 0.002 + 0.02 * Math.sin(v * Math.PI) * v + 0.006 * Math.sin(P.getZ(i) * 30)); } geo.computeVertexNormals(); pivot.add(new T.Mesh(geo, mat)); });
+    [-0.34, 0.34].forEach((f) => { const h = new T.Mesh(new T.CylinderGeometry(0.006, 0.006, drop, 6), this.ironMat); h.position.set(0, -drop / 2, f * tw); pivot.add(h); });
+    return pivot;
+  }
+  // Square sign: iron bracket (wall plate, arm, diagonal brace, knob, two hooks) and a 4 cm board in 3D.
+  hangSquare(T, shop, p, bx, y0) {
+    const D = SIGN_STYLES[SIGN_STYLE], w = D.h, k = (this.sqN = (this.sqN || 0) + 1);
+    const gold = SIGN_GOLD_TEST || (p.f ? D.gold : null);
+    const iron = this.ironMat || (this.ironMat = new T.MeshStandardMaterial({ color: 0x17181a, roughness: 0.55, metalness: 0.3 }));
+    const yc = y0 + 0.15, yA = yc + w / 2 + 0.12, zc = 0.24 + w / 2, tagZ = zc + w / 2 + 0.07 + 0.1, L = gold ? tagZ + 0.1 + 0.12 : zc + w / 2 + 0.16;
+    const add = (geo, x, y, z, rx) => { const m = new T.Mesh(geo, iron); m.position.set(x, y, z); if (rx) m.rotation.x = rx; shop.add(m); return m; };
+    add(new T.BoxGeometry(0.07, 0.62, 0.03), bx, yA - 0.24, 0.015);
+    add(new T.BoxGeometry(0.035, 0.04, L), bx, yA, L / 2);
+    const dy = 0.5, dz = 0.62, bl = Math.hypot(dy, dz); add(new T.BoxGeometry(0.025, 0.025, bl), bx, yA - dy / 2, 0.03 + dz / 2, -Math.atan2(dy, dz));
+    add(new T.SphereGeometry(0.035, 12, 8), bx, yA, L);
+    [-0.36, 0.36].forEach((f) => add(new T.CylinderGeometry(0.008, 0.008, 0.12, 6), bx, yA - 0.07, zc + f * w));
+    const tex = this.squareTex(T, p, gold), face = new T.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: gold === 'a' ? D.e[0] * 0.95 : D.e[0], roughness: gold ? 0.45 : 0.8 });
+    const edge = new T.MeshStandardMaterial({ color: gold === 'a' ? 0x8a6428 : 0x1c1a18, roughness: 0.6 });
+    const board = new T.Mesh(new T.BoxGeometry(0.04, w, w), [face, face, edge, edge, edge, edge]); board.position.set(bx, yc, zc); shop.add(board);
+    // Gilded (Insider's pick): a small brass sign-light over each face and a warm halo in front of each face.
+    const glow = new T.Group(); glow.material = { set opacity(v) { glow.children.forEach((c) => { if (c.userData.k) c.material.opacity = v * c.userData.k; }); } };
+    if (gold === 'a') {
+      const brass = this.brassMat || (this.brassMat = new T.MeshStandardMaterial({ color: 0x8a6428, roughness: 0.4, metalness: 0.6 })), bulb = this.bulbMat || (this.bulbMat = new T.MeshBasicMaterial({ color: 0xb89a6a }));
+      [-1, 1].forEach((sd) => {
+        const rod = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 0.2, 6), brass); rod.rotation.z = Math.PI / 2; rod.position.set(bx + sd * 0.1, yA - 0.02, zc); shop.add(rod);
+        const shade = new T.Mesh(new T.CylinderGeometry(0.03, 0.06, 0.07, 14, 1, true), brass); shade.position.set(bx + sd * 0.2, yA - 0.06, zc); shade.rotation.z = sd * 0.5; shop.add(shade);
+        const b = new T.Mesh(new T.SphereGeometry(0.022, 10, 6), bulb); b.position.set(bx + sd * 0.205, yA - 0.075, zc); shop.add(b);
+        const hal = new T.Sprite(new T.SpriteMaterial({ map: this.dot, color: 0xffd08a, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); hal.userData.k = 1.6; hal.scale.set(0.16, 0.16, 1); hal.position.copy(b.position); glow.add(hal);
+        const wg = new T.PlaneGeometry(w * 1.8, w * 1.8); wg.rotateY(sd * Math.PI / 2); const wash = new T.Mesh(wg, new T.MeshBasicMaterial({ map: this.dot, color: 0xffb860, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); wash.userData.k = 0.8; wash.position.set(bx + sd * 0.035, yc + 0.03, zc); glow.add(wash);
+      });
+    }
+    glow.material.opacity = gold === 'a' ? D.goldGl[0] : 0; shop.add(glow);
+    const tag = gold ? this.silkTag(T, shop, bx, yA, tagZ, yA - (yc + w / 2), w) : null;
+    return { tag, signMats: [face], glow, se: gold === 'a' ? [D.e[0] * 0.95, D.e[1]] : D.e, sgl: gold === 'a' ? D.goldGl : D.gl };
+  }
+  hangSign(T, shop, p, bx, y0) {
+    if (SIGN_STYLES[SIGN_STYLE].geo) return this.hangSquare(T, shop, p, bx, y0);
+    const D = SIGN_STYLES[SIGN_STYLE], h = D.h, w = h * D.ar, zc = w / 2 - D.post * w, y = y0 + (D.cy - 0.5) * h;
+    const geo = new T.PlaneGeometry(w, h), mats = [false, true].map((flip) => { const st = this.signTex(T, p, flip); return new T.MeshStandardMaterial({ map: st, emissive: 0xffffff, emissiveMap: st, emissiveIntensity: D.e[0], alphaTest: 0.5 }); });
+    mats.forEach((m, k) => { const sg = new T.Mesh(geo, m); sg.position.set(bx, y, zc); sg.rotation.y = k ? Math.PI / 2 : -Math.PI / 2; shop.add(sg); });
+    const glow = new T.Sprite(new T.SpriteMaterial({ map: this.dot, color: 0xffc27a, transparent: true, opacity: D.gl[0], depthWrite: false, blending: T.AdditiveBlending })); glow.position.set(bx, y + (0.5 - D.glow[1]) * h, zc + (D.glow[0] - 0.5) * w); glow.scale.set(D.glow[2], D.glow[2], 1); shop.add(glow);
+    return { signMats: mats, glow, se: D.e, sgl: D.gl };
+  }
+  // A vertical fade so the top of the end painting melts into the 3D sky instead of showing a hard edge.
+  fadeTop(T) { if (this.fadeTex) return this.fadeTex; const c = document.createElement('canvas'); c.width = 2; c.height = 128; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#000'); gr.addColorStop(0.38, '#fff'); gr.addColorStop(1, '#fff'); g.fillStyle = gr; g.fillRect(0, 0, 2, 128); this.fadeTex = new T.CanvasTexture(c); this.fadeTex.userData.keep = true; return this.fadeTex; }
+  loadFronts(T, zn) {
+    // Each building gets two light patterns: v0 keeps the shopfront lit (used for places), v1 may also close the shop.
+    this.frontTex = this.frontTex || {}; const F = FRONTS[zn]; if (!F) return null; if (this.frontTex[zn]) return this.frontTex[zn];
+    const set = this.frontTex[zn] = { fronts: [], end: null }, BW = 688, BH = 1536;
+    const blank = () => { const c = document.createElement('canvas'); c.width = BW; c.height = BH; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.userData.keep = true; return t; };
+    F.strips.forEach(([, cuts]) => cuts.slice(0, -1).forEach(() => set.fronts.push([blank(), blank()])));
+    // Optional relief (depth) and normal maps per strip: mid-grey = wall plane, lighter = sticks out (bays, pilasters), darker = set back (windows, doors).
+    const flat = (fill) => { const c = document.createElement('canvas'); c.width = BW / 2; c.height = BH / 2; const x = c.getContext('2d'); x.fillStyle = fill; x.fillRect(0, 0, c.width, c.height); const t = new T.CanvasTexture(c); t.userData.keep = true; return t; };
+    set.relief = []; set.normal = []; let r0 = 0;
+    // Railings: [[u0, u1], ...] spans per building. Doors: [u0, u1, v0, v1] as fractions of the building (left→right, top→bottom); they are cut out of the wall and rebuilt set back in 3D.
+    set.rails = []; set.doors = []; set.doorMask = []; set.wpx = []; set.skip = []; F.strips.forEach((st) => st[1].slice(0, -1).forEach((_, b) => { set.wpx.push(st[1][b + 1] - st[1][b]); set.skip.push(!!(st[6] && st[6][b])); set.rails.push(st[4] ? st[4][b] : null); const d = st[5] && st[5][b]; set.doors.push(d || null);
+      if (!d) { set.doorMask.push(null); return; } const c = document.createElement('canvas'); c.width = 1024; c.height = 2048; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 2048); x.fillStyle = '#000';
+      const ar = (st[1][b + 1] - st[1][b]) / 1536; d.forEach(([u0, u1, v0, v1, op]) => { if (op && op.arch) { const rx = (u1 - u0) * 512, ry = (u1 - u0) / 2 * ar * 2048; x.fillRect(u0 * 1024, v0 * 2048 + ry, (u1 - u0) * 1024, (v1 - v0) * 2048 - ry); x.beginPath(); x.ellipse((u0 + u1) * 512, v0 * 2048 + ry, rx, ry, 0, Math.PI, 0); x.fill(); } else x.fillRect(u0 * 1024 + 1.5, v0 * 2048 + 1.5, (u1 - u0) * 1024 - 3, (v1 - v0) * 2048 - 1.5); if (op && op.steps) { const vEnd = Math.min(op.flight ? op.flight[op.flight.length - 1] : v1, 0.928); x.fillRect(op.steps[0] * 1024, op.door * 2048, (op.steps[1] - op.steps[0]) * 1024, (vEnd - op.door) * 2048 + 2); } }); const t = new T.CanvasTexture(c); t.userData.keep = true; set.doorMask.push(t); }));
+    F.strips.forEach(([, cuts, ru, nu]) => { const from = r0; r0 += cuts.length - 1; cuts.slice(0, -1).forEach(() => { set.relief.push(ru ? flat('#808080') : null); set.normal.push(nu ? flat('#8080ff') : null); });
+      [[ru, set.relief], [nu, set.normal]].forEach(([u, arr]) => { if (!u) return; const im = new Image(); im.onload = () => cuts.slice(0, -1).forEach((x0, b) => { const t = arr[from + b], cv = t.image; cv.getContext('2d').drawImage(im, x0, 0, cuts[b + 1] - x0, im.height, 0, 0, cv.width, cv.height); t.needsUpdate = true; }); im.src = u; }); });
+    set.end = new T.TextureLoader().load(F.end); set.end.colorSpace = T.SRGBColorSpace; set.end.userData.keep = true;
+    set.start = F.start ? new T.TextureLoader().load(F.start) : set.end; set.start.colorSpace = T.SRGBColorSpace; set.start.userData.keep = true;
+    let first = 0;
+    F.strips.forEach(([url, cuts], si) => {
+      const start = first; first += cuts.length - 1;
+      const img = new Image(); img.onload = () => {
+        const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, W, H), a = d.data, sr = a[(20 * W + 20) * 4], sg = a[(20 * W + 20) * 4 + 1], sb = a[(20 * W + 20) * 4 + 2];
+        const seen = new Uint8Array(W * H), st = []; for (let x = 0; x < W; x++) st.push(x);
+        while (st.length) { const q = st.pop(); if (seen[q]) continue; seen[q] = 1; const i = q * 4; if (Math.abs(a[i] - sr) + Math.abs(a[i + 1] - sg) + Math.abs(a[i + 2] - sb) > 54) continue; a[i + 3] = 0; const x = q % W, y = (q / W) | 0; if (x > 0) st.push(q - 1); if (x < W - 1) st.push(q + 1); if (y < H - 1) st.push(q + W); if (y > 0) st.push(q - W); }
+        g.putImageData(d, 0, 0);
+        cuts.slice(0, -1).forEach((x0, b) => {
+          const pair = set.fronts[start + b], cc = pair[0].image, cg = cc.getContext('2d', { willReadFrequently: true });
+          cg.drawImage(c, x0, 0, cuts[b + 1] - x0, H, 0, 0, BW, BH);
+          const src = cg.getImageData(0, 0, BW, BH), lab = this.windowLabels(src.data, BW, BH);
+          pair.forEach((t, v) => {
+            const out = new ImageData(new Uint8ClampedArray(src.data), BW, BH), o = out.data, r = rng((si * 16 + b) * 2 + v + 7), off = new Uint8Array(lab.count + 1);
+            const shut = false; for (let k = 1; k <= lab.count; k++) off[k] = lab.ground[k] ? shut : r() < 0.5;
+            for (let k = 1; k <= lab.count; k++) { if (!off[k]) continue; const [x0, y0, x1, y1] = lab.box[k]; for (let y = Math.max(0, y0 - 3); y <= Math.min(BH - 1, y1 + 3); y++) for (let x = Math.max(0, x0 - 3); x <= Math.min(BW - 1, x1 + 3); x++) { const i = (y * BW + x) * 4; if (!o[i + 3]) continue; const t = Math.max(0, Math.min(1, (o[i] - o[i + 2] - 48) / 40)) * Math.max(0, Math.min(1, (o[i] - 60) / 50)); if (t > 0) { const l = (o[i] + o[i + 1] + o[i + 2]) / 765; o[i] += (14 + l * 22 - o[i]) * t; o[i + 1] += (19 + l * 26 - o[i + 1]) * t; o[i + 2] += (34 + l * 34 - o[i + 2]) * t; } } }
+            t.image.getContext('2d').putImageData(out, 0, 0); t.needsUpdate = true;
+          });
+        });
+      };
+      img.src = url;
+    });
+    return set;
+  }
+  // Finds the lit windows in a painted building: warm glowing pixels, grouped into one window per cluster.
+  windowLabels(a, W, H) {
+    const S = 2, w = W / S | 0, h = H / S | 0, m = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = ((y * S) * W + x * S) * 4; if (a[i + 3] > 0 && a[i] > 205 && a[i + 1] > 140 && a[i] - a[i + 2] > 25) m[y * w + x] = 1; }
+    const R = 4, dm = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (!m[y * w + x]) continue; for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < w && yy < h) dm[yy * w + xx] = 1; } }
+    const sid = new Int32Array(w * h), ground = [0], sumY = [0], cnt = [0]; let count = 0;
+    for (let p = 0; p < w * h; p++) { if (!dm[p] || sid[p]) continue; count++; sumY.push(0); cnt.push(0); const st = [p]; sid[p] = count; while (st.length) { const q = st.pop(); sumY[count] += (q / w) | 0; cnt[count]++; const x = q % w; [x > 0 ? q - 1 : -1, x < w - 1 ? q + 1 : -1, q - w, q + w].forEach((n) => { if (n >= 0 && n < w * h && dm[n] && !sid[n]) { sid[n] = count; st.push(n); } }); } }
+    // Group the panes of one window (and a whole bay or shopfront) so a window is either fully on or fully off.
+    const bx = [null]; for (let k = 1; k <= count; k++) bx.push([1e9, 1e9, -1, -1, 0, 0]);
+    for (let p = 0; p < w * h; p++) { const k = sid[p]; if (!k) continue; const b = bx[k], x = p % w, y = (p / w) | 0; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; b[4] += y; b[5]++; }
+    const par = bx.map((_, k) => k), find = (k) => (par[k] === k ? k : (par[k] = find(par[k]))), M = 5;
+    for (let a2 = 1; a2 <= count; a2++) for (let b2 = a2 + 1; b2 <= count; b2++) { const A = bx[a2], B = bx[b2]; if (A[0] - M <= B[2] && B[0] - M <= A[2] && A[1] - M <= B[3] && B[1] - M <= A[3]) par[find(a2)] = find(b2); }
+    const roots = new Map(), box = [null];
+    for (let k = 1; k <= count; k++) { const r = find(k), b = bx[k]; let g = roots.get(r); if (!g) { g = [1e9, 1e9, -1, -1, 0, 0]; roots.set(r, g); } g[0] = Math.min(g[0], b[0]); g[1] = Math.min(g[1], b[1]); g[2] = Math.max(g[2], b[2]); g[3] = Math.max(g[3], b[3]); g[4] += b[4]; g[5] += b[5]; }
+    roots.forEach((g) => { box.push([g[0] * S, g[1] * S, Math.min(W - 1, g[2] * S + S - 1), Math.min(H - 1, g[3] * S + S - 1)]); ground.push(g[4] / g[5] > h * 0.68 ? 1 : 0); });
+    return { count: roots.size, ground, box };
+  }
+  makeRain(T) {
+    const n = 0, pos = new Float32Array(n * 6);
+    for (let i = 0; i < n; i++) { const x = (Math.random() - 0.5) * 12, y = Math.random() * 12, z = (Math.random() - 0.5) * 36; pos.set([x, y, z, x + 0.02, y - 0.35, z], i * 6); }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+    const l = new T.LineSegments(geo, new T.LineBasicMaterial({ color: 0x9fb0d8, transparent: true, opacity: 0.16 })); l.frustumCulled = false; return l;
+  }
+  // ---------- Modelled street (test): real 3D buildings with painted-style textures ----------
+  // Painterly canvas textures, made once. Light neutral colours, so each building can tint them with its own palette (vertex colours).
+  mTextures(T) {
+    if (this.mTex) return this.mTex;
+    const mk = (draw, n = 512, srgb = true) => { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); draw(g, n, rng(n + draw.length)); const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; t.userData.keep = true; return t; };
+    const dabs = (g, n, r, count, a, light) => { g.filter = 'blur(5px)'; for (let i = 0; i < count; i++) { const x = r() * n, y = r() * n, w = 20 + r() * 70, h = 6 + r() * 18, v = light ? 255 : 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (a * r()) + ')'; g.beginPath(); g.ellipse(x, y, w * 0.8, h * 1.6, r() * 3.14, 0, 7); g.fill(); } g.filter = 'none'; };
+    // Brick: 24 courses and 8 bricks per course across one 1.8 m tile (about London brick size), each brick a slightly different value, then soft gouache dabs on top.
+    const brickDraw = (bump) => (g, n, r) => {
+      const ch = n / 24, bw = n / 8; g.fillStyle = bump ? '#202020' : '#d8d2c8'; g.fillRect(0, 0, n, n);
+      for (let row = 0; row < 24; row++) for (let k = -1; k < 9; k++) { const x = k * bw + (row % 2 ? bw / 2 : 0), v = bump ? 150 + r() * 60 : 196 + (r() - 0.5) * 46, warm = bump ? 0 : (r() - 0.5) * 18; g.fillStyle = 'rgb(' + (v + warm) + ',' + (v - 4) + ',' + (v - 10 - warm) + ')'; g.fillRect(x + 2, row * ch + 2, bw - 4, ch - 3); }
+      if (!bump) { dabs(g, n, r, 60, 0.12, true); dabs(g, n, r, 70, 0.12, false); }
+    };
+    const plainDraw = (lines) => (g, n, r) => { g.fillStyle = '#e4dfd6'; g.fillRect(0, 0, n, n); dabs(g, n, r, 70, 0.07, true); dabs(g, n, r, 70, 0.06, false); if (lines) { g.strokeStyle = 'rgba(60,50,40,.28)'; g.lineWidth = 2; for (let y = 0; y < n; y += n / 4) { g.beginPath(); g.moveTo(0, y + 1); g.lineTo(n, y + 1); g.stroke(); } } };
+    const paintDraw = (g, n, r) => { g.fillStyle = '#e6e6e6'; g.fillRect(0, 0, n, n); for (let i = 0; i < 160; i++) { const x = r() * n, v = r() < 0.5 ? 255 : 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (0.05 * r()) + ')'; g.fillRect(x, 0, 2 + r() * 10, n); } };
+    const slateDraw = (g, n, r) => { g.fillStyle = '#9a9ca4'; g.fillRect(0, 0, n, n); const ch = n / 12, w = n / 6; for (let row = 0; row < 12; row++) for (let k = -1; k < 7; k++) { const v = 130 + r() * 50; g.fillStyle = 'rgb(' + v + ',' + v + ',' + (v + 8) + ')'; g.fillRect(k * w + (row % 2 ? w / 2 : 0) + 1, row * ch + 1, w - 2, ch - 2); } dabs(g, n, r, 40, 0.1, true); };
+    const roomDraw = (g, n, r) => {
+      const bg = g.createLinearGradient(0, 0, 0, n); bg.addColorStop(0, '#d9a066'); bg.addColorStop(0.5, '#ffe7bf'); bg.addColorStop(1, '#c98f55'); g.fillStyle = bg; g.fillRect(0, 0, n, n);
+      g.fillStyle = 'rgba(120,70,36,.35)'; g.fillRect(0, n * 0.12, n, 3); // picture rail
+      for (let i = 0; i < 3; i++) { const x = (i + 0.5) * n / 3 + (r() - 0.5) * 16; g.strokeStyle = 'rgba(60,32,16,.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, n * 0.24); g.stroke(); const gr = g.createRadialGradient(x, n * 0.27, 1, x, n * 0.27, 34); gr.addColorStop(0, 'rgba(255,252,236,1)'); gr.addColorStop(0.25, 'rgba(255,236,190,.8)'); gr.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, n * 0.27, 34, 0, 7); g.fill(); g.fillStyle = '#5a3418'; g.beginPath(); g.moveTo(x - 12, n * 0.25); g.lineTo(x + 12, n * 0.25); g.lineTo(x + 6, n * 0.22); g.lineTo(x - 6, n * 0.22); g.fill(); }
+      g.fillStyle = 'rgba(66,34,18,.78)';
+      for (let i = 0; i < 3; i++) { const x = (i + 0.5) * n / 3 + (r() - 0.5) * 20; g.fillRect(x - 26, n * 0.72, 52, 5); g.fillRect(x - 2, n * 0.72, 4, n * 0.2); [-1, 1].forEach((q) => { if (r() < 0.7) { const px = x + q * 34; g.beginPath(); g.arc(px, n * 0.56, 9, 0, 7); g.fill(); g.beginPath(); g.ellipse(px, n * 0.7, 13, 22, 0, 0, 7); g.fill(); } }); const fl = g.createRadialGradient(x, n * 0.7, 0, x, n * 0.7, 7); fl.addColorStop(0, 'rgba(255,250,220,1)'); fl.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = fl; g.beginPath(); g.arc(x, n * 0.7, 7, 0, 7); g.fill(); g.fillStyle = 'rgba(66,34,18,.78)'; }
+    };
+    this.mTex = { room: mk(roomDraw, 256), brick: mk(brickDraw(false)), brickBump: mk(brickDraw(true), 512, false), stucco: mk(plainDraw(false)), rust: mk(plainDraw(true)), paint: mk(paintDraw, 256), slate: mk(slateDraw, 256) };
+    return this.mTex;
+  }
+  modelStreet(T, g, list, zNear, zFar, FW, shopMats) {
+    const tx = this.mTextures(T), S = 1.8;
+    const std = (o, glow) => { const m = new T.MeshStandardMaterial(Object.assign({ vertexColors: true, roughness: 0.9 }, o)); if (glow) { m.emissive = new T.Color(glow); m.emissiveMap = o.map; } return m; };
+    const M = {
+      brick: std({ map: tx.brick, bumpMap: tx.brickBump, bumpScale: 1.5 }, 0x553826), stucco: std({ map: tx.stucco }, 0x3e3328), rust: std({ map: tx.rust }, 0x3e3328), stone: std({ map: tx.stucco }, 0x4a3c2c),
+      paint: std({ map: tx.paint, roughness: 0.55 }, 0x1a1612), slate: std({ map: tx.slate, roughness: 0.8 }),
+      dark: new T.MeshStandardMaterial({ color: 0x24304a, roughness: 0.25, metalness: 0.3 }),
+      lit: new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffdcaa, emissiveMap: tx.room, emissiveIntensity: 0.5 }),
+      lit2: new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffcf94, emissiveMap: tx.room, emissiveIntensity: 0.42 }),
+    };
+    this.modelMats = M;
+    // Box packer: every box of one material in a chunk of the street becomes one mesh (fast to draw, no extra library).
+    const bins = {};
+    const C = new T.Color();
+    const put = (key, chunk, x0, x1, y0, y1, z0, z1, col, unit) => {
+      const id = key + '|' + chunk, b = bins[id] || (bins[id] = { key, p: [], n: [], uv: [], c: [], i: [] });
+      if (x1 < x0) [x0, x1] = [x1, x0]; if (z1 < z0) [z0, z1] = [z1, z0];
+      C.set(col || 0xffffff); C.convertSRGBToLinear();
+      const F = [[[1, 0, 0], [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], 'zy'], [[-1, 0, 0], [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], 'zy'], [[0, 1, 0], [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], 'xz'], [[0, -1, 0], [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], 'xz'], [[0, 0, 1], [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], 'xy'], [[0, 0, -1], [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], 'xy']];
+      F.forEach(([nn, vs, ax]) => { const base = b.p.length / 3; vs.forEach((v, k) => { b.p.push(v[0], v[1], v[2]); b.n.push(nn[0], nn[1], nn[2]); b.c.push(C.r, C.g, C.b); if (unit) b.uv.push(k === 1 || k === 2 ? 1 : 0, k >= 2 ? 1 : 0); else { const a = ax[0] === 'x' ? v[0] : v[2], bb = ax[1] === 'y' ? v[1] : v[2]; b.uv.push(a / S, bb / S); } }); b.i.push(base, base + 1, base + 2, base, base + 2, base + 3); });
+    };
+    let lamps = [];
+    [-1, 1].forEach((s) => {
+      const base = s < 0 ? 4 : -4;
+      for (let m = Math.ceil((zNear - base) / FW); base + m * FW > zFar; m--) {
+        const zc = base + m * FW, isShop = m <= 0 && m % 3 === 0 && list.some((p, i) => (i % 2 ? 1 : -1) === s && Math.abs(4 - i * SP - zc) < 0.1);
+        const r = rng(((m + 400) * 2 + (s > 0 ? 1 : 0)) * 7919), chunk = s + ':' + Math.floor(m / 6);
+        // Building-local coordinates: lx across the front (to the right as you face it), y up, lz out towards the street. W = plot width.
+        const W = FW, wallX = s * 4.02, box = (key, lx0, lx1, y0, y1, lz0, lz1, col, unit) => put(key, chunk, wallX - s * lz0, wallX - s * lz1, y0, y1, zc + s * lx0, zc + s * lx1, col, unit);
+        const pick = (a) => a[Math.floor(r() * a.length)];
+        const type = pick(['georgian', 'georgian', 'victorian', 'stucco', 'deco', 'warehouse']);
+        const P = { georgian: { wall: 'brick', col: pick([0xb59c74, 0xa48c6a, 0x9c8a70]), dress: 0xd8cfbb, win: 3 }, victorian: { wall: 'brick', col: pick([0x8e4a36, 0x7f3f30, 0x93503a]), dress: 0xd6ccb4, win: 3 }, stucco: { wall: 'rust', col: pick([0xdcd2bf, 0xd2c8b4, 0xcfd0c8]), dress: 0xe8e1d0, win: 3 }, deco: { wall: 'stucco', col: pick([0xe2d6bc, 0xd9cdb0]), dress: 0x2b2f36, win: 2 }, warehouse: { wall: 'brick', col: pick([0x5a4038, 0x4f3a33, 0x63463a]), dress: 0x2a2c32, win: 2 } }[type];
+        const f = r() * 0.18, GH = 3.8, ups = 2 + Math.floor(r() * 3), FL = [3.3, 3.0, 2.8, 2.6, 2.5];
+        let y = GH; const H = GH + FL.slice(0, ups).reduce((a, b) => a + b, 0);
+        const shopCol = pick([0x2f5e4a, 0x26282e, 0x6e2a26, 0x2c3c62, 0x4a6a68, 0x3a4a34, 0x7a5a3a]), sash = type === 'warehouse' || type === 'deco' ? 0x22252c : 0xe6dfcf;
+        // The building's mass behind the front (stops anything showing through the windows), with a slate roof.
+        box(P.wall, -W / 2, W / 2, 0, H, -6, f - 0.3, P.col); box('slate', -W / 2, W / 2, H, H + 0.05, -6, f - 0.3, 0x4a4d58);
+        // Upper floors: real openings between piers and spandrels, so every window is set back into the wall.
+        const nb = P.win, span = W / nb, ww = type === 'warehouse' ? span * 0.72 : span * 0.56;
+        for (let fl = 0; fl < ups; fl++) {
+          const fh = FL[fl], wh = fh * (type === 'warehouse' ? 0.66 : fl === 0 ? 0.64 : 0.56), sill = y + (fh - wh) * 0.42, head = sill + wh;
+          box(P.wall, -W / 2, W / 2, y, sill, f - 0.35, f, P.col); box(P.wall, -W / 2, W / 2, head, y + fh, f - 0.35, f, P.col);
+          for (let k = 0; k <= nb; k++) { const a = k === 0 ? -W / 2 : -W / 2 + (k - 0.5) * span + ww / 2, b2 = k === nb ? W / 2 : -W / 2 + (k + 0.5) * span - ww / 2; box(P.wall, a, b2, sill, head, f - 0.35, f, P.col); }
+          for (let k = 0; k < nb; k++) {
+            const cx = -W / 2 + (k + 0.5) * span, x0 = cx - ww / 2, x1 = cx + ww / 2, lit = r() < 0.45;
+            box(r() < 0.62 ? (r() < 0.5 ? 'lit' : 'lit2') : 'dark', x0, x1, sill, head, f - 0.27, f - 0.25, 0xffffff, true);
+            const fz0 = f - 0.24, fz1 = f - 0.19, t = 0.05; // sash frame, meeting rail and glazing bars
+            box('paint', x0, x1, sill, sill + t, fz0, fz1, sash); box('paint', x0, x1, head - t, head, fz0, fz1, sash); box('paint', x0, x0 + t, sill, head, fz0, fz1, sash); box('paint', x1 - t, x1, sill, head, fz0, fz1, sash);
+            const mid = (sill + head) / 2; box('paint', x0, x1, mid - 0.035, mid + 0.035, fz0 - 0.02, fz1, sash);
+            if (type !== 'warehouse') { [1, 2].forEach((q) => box('paint', x0 + (ww * q) / 3 - 0.012, x0 + (ww * q) / 3 + 0.012, sill, head, fz0, fz1 - 0.02, sash)); [0.5].forEach((q) => { box('paint', x0, x1, sill + (mid - sill) * q - 0.012, sill + (mid - sill) * q + 0.012, fz0, fz1 - 0.02, sash); box('paint', x0, x1, mid + (head - mid) * q - 0.012, mid + (head - mid) * q + 0.012, fz0, fz1 - 0.02, sash); }); }
+            else { [1, 2, 3].forEach((q) => box('paint', x0 + (ww * q) / 4 - 0.015, x0 + (ww * q) / 4 + 0.015, sill, head, fz0, fz1 - 0.02, sash)); }
+            box('stone', x0 - 0.1, x1 + 0.1, sill - 0.09, sill, f - 0.05, f + 0.09, P.dress); // projecting sill
+            if (type === 'victorian' || type === 'stucco') box('stone', x0 - 0.12, x1 + 0.12, head, head + 0.2, f, f + 0.06, P.dress); // stone lintel / hood
+            else if (type === 'georgian') box('brick', x0 - 0.06, x1 + 0.06, head, head + 0.22, f, f + 0.02, 0x8a5a44); // gauged brick flat arch
+          }
+          if (fl === 0 && type !== 'warehouse') box('stone', -W / 2, W / 2, y - 0.18, y, f, f + 0.1, P.dress); // string course
+          y += fh;
+        }
+        // Crown: cornice in two steps, parapet with coping; Deco gets a stepped centre instead.
+        if (type === 'deco') { box('stucco', -W / 2, W / 2, H, H + 0.6, f - 0.3, f, P.col); box('stucco', -W / 4, W / 4, H + 0.6, H + 1.2, f - 0.3, f, P.col); box('paint', -W / 2, W / 2, H - 0.12, H, f, f + 0.06, P.dress); [-1, 1].forEach((q) => box('stucco', q * W / 2 - 0.25 * (q + 1) / 2 * 2 + (q < 0 ? 0 : 0), q * W / 2 + (q < 0 ? 0.25 : -0.25), GH, H + 0.6, f, f + 0.08, P.col)); }
+        else { box('stone', -W / 2, W / 2, H - 0.12, H, f, f + 0.16, P.dress); box('stone', -W / 2, W / 2, H, H + 0.22, f - 0.05, f + 0.3, P.dress); box(P.wall, -W / 2, W / 2, H + 0.22, H + 0.85, f - 0.35, f, P.col); box('stone', -W / 2 - 0.01, W / 2 + 0.01, H + 0.85, H + 0.93, f - 0.4, f + 0.04, P.dress); }
+        if (r() < 0.7) { const cx = (r() < 0.5 ? -1 : 1) * (W / 2 - 0.5); box('brick', cx - 0.45, cx + 0.45, H, H + 1.9, -2.6, -1.8, P.wall === 'brick' ? P.col : 0x8a6a55); for (let k = -1; k <= 1; k++) box('paint', cx + k * 0.25 - 0.07, cx + k * 0.25 + 0.07, H + 1.9, H + 2.25, -2.3, -2.1, 0x8a4a34); }
+        // Ground floor: a shopfront (pilasters, fascia, stall riser, glazing, recessed door), or a house front with railings.
+        const shopfront = isShop || r() < 0.78;
+        if (shopfront) {
+          [-1, 1].forEach((q) => { box('paint', q * W / 2 - (q > 0 ? 0.32 : 0), q * W / 2 + (q < 0 ? 0.32 : 0), 0, GH - 0.2, f, f + 0.14, shopCol); box('paint', q * W / 2 - (q > 0 ? 0.36 : 0), q * W / 2 + (q < 0 ? 0.36 : 0), GH - 1.0, GH - 0.15, f, f + 0.24, shopCol); });
+          box('paint', -W / 2 + 0.32, W / 2 - 0.32, GH - 0.9, GH - 0.3, f, f + 0.18, shopCol); box('paint', -W / 2, W / 2, GH - 0.3, GH - 0.12, f - 0.05, f + 0.32, 0x1a1c22);
+          box(P.wall, -W / 2, W / 2, GH - 0.12, GH, f - 0.35, f, P.col);
+          const dx = r() < 0.5 ? -1 : 1, d0 = dx < 0 ? -W / 2 + 0.32 : W / 2 - 1.42, d1 = d0 + 1.1, g0 = dx < 0 ? d1 : -W / 2 + 0.32, g1 = dx < 0 ? W / 2 - 0.32 : d0;
+          box('paint', g0, g1, 0, 0.6, f - 0.06, f + 0.06, shopCol); // stall riser
+          if (isShop) { const pm = new T.MeshStandardMaterial({ color: 0x000000, emissive: new T.Color(0xffd8a8).multiplyScalar(2.4), emissiveMap: tx.room, emissiveIntensity: 0 }); const gm = new T.Mesh(new T.PlaneGeometry(Math.abs(g1 - g0), GH - 0.9 - 0.6), pm); gm.position.set(wallX - s * (f - 0.12), 0.6 + (GH - 1.5) / 2, zc + s * (g0 + g1) / 2); gm.rotation.y = s < 0 ? Math.PI / 2 : -Math.PI / 2; g.add(gm); shopMats[zc.toFixed(2) + s] = pm; }
+          else box(r() < 0.72 ? 'lit' : 'dark', g0, g1, 0.6, GH - 0.9, f - 0.13, f - 0.11, 0xffffff, true);
+          box('paint', g0, g1, GH - 1.45, GH - 1.39, f - 0.1, f - 0.04, shopCol); box('paint', (g0 + g1) / 2 - 0.035, (g0 + g1) / 2 + 0.035, 0.6, GH - 0.9, f - 0.1, f - 0.04, shopCol);
+          box('paint', d0, d1, 0, 2.4, f - 0.95, f - 0.9, shopCol); box('lit', d0 + 0.08, d1 - 0.08, 2.45, GH - 0.95, f - 0.93, f - 0.91, 0xffffff, true); box('paint', d0, d1, 2.4, 2.45, f - 0.95, f - 0.05, shopCol);
+          [d0, d1].forEach((xx, k) => box('paint', k ? xx - 0.04 : xx, k ? xx : xx + 0.04, 0, GH - 0.9, f - 0.95, f - 0.05, shopCol)); box('paint', d0, d1, GH - 0.95, GH - 0.9, f - 0.95, f, shopCol);
+          box('stone', d0, d1, 0, 0.02, f - 0.95, f, 0x9a948a);
+        } else {
+          box('rust', -W / 2, W / 2, 0, GH, f - 0.35, f, 0xd9d0bf); const dxx = W / 2 - 1.3;
+          box('paint', dxx, dxx + 1.0, 0, 2.5, f - 0.45, f - 0.4, 0x15171c); box('lit', dxx + 0.08, dxx + 0.92, 2.55, 3.1, f - 0.43, f - 0.41, 0xffffff, true);
+          [-1.6, -0.4].forEach((cx) => { box('dark', cx - 0.45, cx + 0.45, 1.0, 2.9, f - 0.3, f - 0.28, 0xffffff, true); box('stone', cx - 0.52, cx + 0.52, 0.92, 1.0, f - 0.05, f + 0.08, 0xe0d8c8); });
+          for (let xx = -W / 2 + 0.1; xx < W / 2 - 1.4; xx += 0.13) box('paint', xx, xx + 0.025, 0.16, 1.15, f + 0.85, f + 0.875, 0x101216); box('paint', -W / 2 + 0.1, W / 2 - 1.4, 1.1, 1.14, f + 0.83, f + 0.9, 0x101216);
+        }
+      }
+    });
+    Object.values(bins).forEach((b) => { const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(b.p, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(b.n, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(b.uv, 2)); geo.setAttribute('color', new T.Float32BufferAttribute(b.c, 3)); geo.setIndex(b.i); geo.computeBoundingSphere(); g.add(new T.Mesh(geo, M[b.key])); });
+  }
+  buildStreet(list) {
+    const T = window.THREE, sc = this.streetScene;
+    if (this.street) { sc.remove(this.street); this.street.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map && o.material.map !== this.brick && o.material.map !== this.cobble && o.material.map !== this.room && !o.material.map.userData.keep) o.material.map.dispose(); if (o.isReflector) o.dispose(); }); }
+    const g = this.street = new T.Group(); sc.add(g);
+    this.places = list; const n = Math.max(list.length, 1);
+    const ar = this.state.area, zn = ar && ar.kind === 'zone' ? ar.name : (list.length && list.every((p) => p.z === list[0].z) ? list[0].z : null), PF = zn && FRONTS[zn] ? this.loadFronts(T, zn) : null;
+    this.paintMats = null; this.modelMode = false; this.poolMats = []; this.lampGlow = []; const Fz = PF ? FRONTS[zn] : null; this.streetScene.fog.density = PF ? 0.021 : 0.028;
+    // Painted streets take their sky, fog and road colours from the zone's end painting, so the 3D street and the painting read as one place.
+    if (this.skyTex) { this.skyTex.dispose(); this.skyTex = null; }
+    if (Fz) { const c = document.createElement('canvas'); c.width = 2; c.height = 256; const gx = c.getContext('2d'), gr = gx.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, Fz.sky[0]); gr.addColorStop(0.55, Fz.sky[1]); gr.addColorStop(1, Fz.sky[1]); gx.fillStyle = gr; gx.fillRect(0, 0, 2, 256); this.skyTex = new T.CanvasTexture(c); this.skyTex.colorSpace = T.SRGBColorSpace; this.streetScene.background = this.skyTex; this.streetScene.fog.color.set(Fz.fog); }
+    else { this.streetScene.background = new T.Color(0x0a0e19); this.streetScene.fog.color.set(0x0a0e19); }
+    const zEnd = this.zEnd = 4 - (n - 1) * SP - 10, zFar = zEnd - 24, zNear = ZS + 50, len = zNear - zFar, zMid = (zNear + zFar) / 2;
+    const cob = this.cobble.clone(); cob.needsUpdate = true; cob.repeat.set(3, len / 3);
+    if (PF) {
+      // Painted streets: a solid, dry road with lit pavements and kerbs, so it reads as a street, not water.
+      // Dry night road: matt cobbles with a faint sheen where the lamps catch them.
+      cob.repeat.set(6, len / 1.4);
+      const road = new T.Mesh(new T.PlaneGeometry(5.2, len), new T.MeshStandardMaterial({ map: cob, color: Fz.road, emissive: Fz.roadGlow, roughness: 0.72, metalness: 0.04 })); road.rotation.x = -Math.PI / 2; road.position.set(0, 0, zMid); g.add(road);
+      const pave = this.paveTex(T).clone(); pave.needsUpdate = true; pave.repeat.set(1, len / 2.8);
+      const flag = new T.MeshStandardMaterial({ map: pave, color: 0xd8d0c6, emissive: 0x15120f, roughness: 0.55 }), kerb = new T.MeshStandardMaterial({ color: 0x8e8a86, emissive: 0x15120f, roughness: 0.6 });
+      [-1, 1].forEach((s) => {
+        const pv = new T.Mesh(new T.BoxGeometry(1.5, 0.16, len), flag); pv.position.set(s * 3.27, 0.08, zMid); g.add(pv);
+        const kb = new T.Mesh(new T.BoxGeometry(0.16, 0.18, len), kerb); kb.position.set(s * 2.52, 0.09, zMid); g.add(kb);
+      });
+    } else {
+    const refl = new T.Reflector(new T.PlaneGeometry(8, len), { clipBias: 0.003, textureWidth: 1024, textureHeight: 1024, color: 0x8a8f9c }); refl.rotation.x = -Math.PI / 2; refl.position.set(0, 0, zMid); g.add(refl);
+    const wet = new T.Mesh(new T.PlaneGeometry(8, len), new T.MeshStandardMaterial({ map: cob, transparent: true, opacity: 0.6, roughness: 0.3, metalness: 0.2 })); wet.rotation.x = -Math.PI / 2; wet.position.set(0, 0.01, zMid); g.add(wet);
+    const stone = new T.MeshStandardMaterial({ color: 0x1d2029, roughness: 0.7 });
+    [-1, 1].forEach((s) => { const pv = new T.Mesh(new T.BoxGeometry(1.4, 0.16, len), stone); pv.position.set(s * 3.3, 0.08, zMid); g.add(pv); });
+    }
+    this.brick.repeat.set(2, 3);
+    const walls = [0xffffff, 0xd9c4bc, 0xb4bcd6].map((c) => new T.MeshStandardMaterial({ map: this.brick, color: c, roughness: 0.95 }));
+    const dark = new T.MeshStandardMaterial({ color: 0x0b101c, roughness: 0.15, metalness: 0.6 });
+    this.litMats = [0xffa860, 0xffc488, 0xff8f5a].map((c) => new T.MeshStandardMaterial({ color: 0x000000, emissive: c, emissiveIntensity: 0 }));
+    const ink = new T.MeshStandardMaterial({ color: 0x0d1220, roughness: 0.6 }), winGeo = new T.PlaneGeometry(0.95, 1.45);
+    if (!this.room) this.room = this.roomTex(T);
+    this.lampPos = [];
+    [-1, 1].forEach((s) => {
+      if (!PF) for (let z = zNear - 4; z > zFar; z -= 6.6) {
+        const h = 7 + Math.random() * 6, b = new T.Mesh(new T.BoxGeometry(5, h, 6.4), walls[Math.floor(Math.random() * 3)]); b.position.set(s * 6.5, h / 2, z); g.add(b);
+        const cor = new T.Mesh(new T.BoxGeometry(5.3, 0.3, 6.5), ink); cor.position.set(s * 6.4, h, z); g.add(cor);
+        for (let y = 4.4; y < h - 1; y += 2.4) [-1.5, 1.5].forEach((dz) => { const w = new T.Mesh(winGeo, Math.random() < 0.32 ? this.litMats[Math.floor(Math.random() * 3)] : dark); w.position.set(s * 3.98, y, z + dz); w.rotation.y = s < 0 ? Math.PI / 2 : -Math.PI / 2; g.add(w); });
+      }
+      for (let z = zNear - 10; z > zFar; z -= 14) {
+        const lz = z + (s > 0 ? 7 : 0); this.lampPos.push([s * 3.55, 4.1, lz]);
+        if (PF) { this.lamp(T, g, s * 3.55, lz); continue; }
+        const pole = new T.Mesh(new T.CylinderGeometry(0.05, 0.07, 4.2, 8), ink); pole.position.set(s * 3.55, 2.1, lz); g.add(pole);
+        const bulb = new T.Mesh(new T.SphereGeometry(0.17, 16, 12), new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffd6a0, emissiveIntensity: 0.56 })); bulb.position.set(s * 3.55, 4.3, lz); g.add(bulb);
+      }
+    });
+    const FW = 16 / 3, FH = FW * 1536 / 688, shopMats = {};
+    if (PF) {
+      // Relief: each building's own depth map pushes bays out and windows in; amplitude varies by building like real London fronts.
+      const N = PF.fronts.length, amp = (k) => 0.55 + 0.45 * (((k * 0.618) % 1)); this.paintMats = PF.fronts.map((pair, k) => pair.map((t) => { const r = PF.relief && PF.relief[k]; const m = this.softPale(new T.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0, alphaTest: 0.5, roughness: 1, color: 0x3a3e4a, side: T.DoubleSide })); if (r) { m.displacementMap = r; m.displacementScale = amp(k); m.displacementBias = -amp(k) / 2; } if (PF.normal && PF.normal[k]) { m.normalMap = PF.normal[k]; m.normalScale.set(1.4, 1.4); } if (PF.doorMask[k]) m.alphaMap = PF.doorMask[k]; return m; }));
+      const doorMats = {}, doorMat = (k, v, em) => { const key = k + '_' + v + '_' + em; if (!doorMats[key]) { const b = this.paintMats[k][v], m = this.softPale(new T.MeshStandardMaterial({ map: b.map, emissive: 0xffffff, emissiveMap: b.map, emissiveIntensity: 0, roughness: 1, color: 0x2e313b, side: T.DoubleSide })); m.userData.em = em; doorMats[key] = m; this.paintMats.push([m]); } return doorMats[key]; };
+      const fgR = new T.PlaneGeometry(FW, FH, 72, 160), retMats = {}, retMat = (k, v, u) => { const key = k + '_' + v + '_' + u; if (!retMats[key]) { const b = this.paintMats[k][v], m = this.softPale(new T.MeshStandardMaterial({ map: b.map, emissive: 0xffffff, emissiveMap: b.map, emissiveIntensity: 0, alphaTest: 0.5, roughness: 1, color: 0x2a2d36, side: T.DoubleSide })); m.userData.em = 0.22; retMats[key] = m; this.paintMats.push([m]); } return retMats[key]; };
+      // Set-back per plot (metres behind the pavement line). Places stay on the line so their sign and window line up.
+      const setback = (m, s, shop) => shop ? 0 : [0, 0, 0.35, 0.7, 1.1, 0.2][(((Math.round(Math.sin(m * 7.13 + s * 3.7) * 1000)) % 6) + 6) % 6];
+      const fg = new T.PlaneGeometry(FW, FH), rk = { bars: [], rails: [], wells: [] }, stoneMat = new T.MeshStandardMaterial({ color: 0xd2c3ad, emissive: 0x3a2d20, roughness: 0.8 }); this.modelMode = STREET_MODE === 'model'; if (this.modelMode) { const c2 = this.skyTex.image, gx2 = c2.getContext('2d'), gr2 = gx2.createLinearGradient(0, 0, 0, 256); gr2.addColorStop(0, '#24406a'); gr2.addColorStop(0.6, '#4a6a96'); gr2.addColorStop(1, '#5c7aa2'); gx2.fillStyle = gr2; gx2.fillRect(0, 0, 2, 256); this.skyTex.needsUpdate = true; this.streetScene.fog.color.set(0x2e4264); }
+      if (this.modelMode) { this.paintMats = null; this.modelStreet(T, g, list, zNear, zFar, FW, shopMats); } else [-1, 1].forEach((s) => {
+        // Lay out this side house by house at each painting's true width. Places sit on a shopfront house centred on their own spot;
+        // the gaps between places are filled with the next houses in turn, nudged at most ~25% wider or narrower to fit exactly.
+        const wOf = (k) => PF.wpx[k] / 1536 * FH, home = (k) => !!PF.rails[k], off = s > 0 ? 7 : 0; let n = 0;
+        const next = (shop) => { for (let t = 0; t < 2 * N; t++) { const k = (((n++) * 5 + off) % N + N) % N; if (PF.skip[k]) continue; if (!shop || !home(k)) return k; } return 0; };
+        const shopZ = list.map((p, i) => ((i % 2 ? 1 : -1) === s ? 4 - i * SP : null)).filter((v) => v != null);
+        const plots = [], fill = (top, bot) => { const G = top - bot; if (G < 0.5) return; let ks = [], sum = 0; while (sum < G) { const k = next(false); ks.push(k); sum += wOf(k); }
+          if (ks.length > 1 && Math.abs(sum - wOf(ks[ks.length - 1]) - G) < Math.abs(sum - G)) { sum -= wOf(ks.pop()); n--; } const sc = G / sum; let z = top; ks.forEach((k) => { const w = wOf(k) * sc; plots.push({ k, zc: z - w / 2, w, shop: false }); z -= w; }); };
+        const shops = shopZ.map((z) => { const k = next(true), w = wOf(k); return { k, zc: z, w, shop: true }; });
+        let top = zNear; shops.forEach((sp) => { fill(top, sp.zc + sp.w / 2); plots.push(sp); top = sp.zc - sp.w / 2; }); fill(top, zFar - 6);
+        plots.sort((p1, p2) => p2.zc - p1.zc);
+        const geos = {}, geoW = (w) => geos[w.toFixed(3)] || (geos[w.toFixed(3)] = new T.PlaneGeometry(w, FH));
+        plots.forEach((P, idx) => { P.o = setback(idx, s, P.shop); });
+        plots.forEach((P, idx) => {
+          const { k, zc: z, w, shop: isShop, o } = P, h1 = ((Math.sin(idx * 12.9898 + s * 78.233) * 43758.5453) % 1 + 1) % 1;
+          let mat = this.paintMats[k][isShop || h1 < 0.5 ? 0 : 1]; if (isShop) { mat = mat.clone(); shopMats[z.toFixed(2) + s] = mat; }
+          const f = new T.Mesh(geoW(w), mat); f.position.set(s * (4.02 + o), FH / 2 - 0.68, z); f.rotation.y = s < 0 ? Math.PI / 2 : -Math.PI / 2; g.add(f);
+          this.groundPool(T, g, s * 3.25, z, 1.9, w * 0.85, isShop ? 0.55 : mat === this.paintMats[k][0] ? 0.4 : 0.22);
+          const vv = mat.map === this.paintMats[k][1].map ? 1 : 0;
+          if (PF.doors[k]) PF.doors[k].forEach((d) => this.doorway(T, f, d, w, FH, (em) => doorMat(k, vv, em), stoneMat));
+          if (!isShop && PF.rails[k]) PF.rails[k].forEach(([u0, u1]) => { const zz = (u) => (s < 0 ? z + w / 2 - u * w : z - w / 2 + u * w); this.railing(rk, s, 4.02 + o, zz(u0), zz(u1)); });
+          // Side return where this house and the next one down the street stand at different depths: a strip of the forward house's own edge.
+          const Q = plots[idx + 1]; if (Q && Math.abs(o - Q.o) > 0.05) { const fwd = o < Q.o, kk = fwd ? k : Q.k, vq = fwd ? vv : 0, u = fwd ? (s < 0 ? 0.995 : 0.005) : (s < 0 ? 0.005 : 0.995);
+            const rg = new T.PlaneGeometry(Math.abs(o - Q.o), FH), uv = rg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, u); const rm = new T.Mesh(rg, retMat(kk, vq, u)); rm.position.set(s * (4.02 + (o + Q.o) / 2), FH / 2 - 0.68, z - w / 2); g.add(rm); }
+        });
+      });
+      if (!this.modelMode) this.buildRailings(T, g, rk);
+      const end = new T.Mesh(new T.PlaneGeometry(22, 12.3), new T.MeshBasicMaterial({ map: PF.end, color: 0x9aa2b8, fog: false, transparent: true, alphaMap: this.fadeTop(T), depthWrite: false })); end.position.set(0, 2.9, zFar - 0.5); g.add(end); const back = new T.Mesh(end.geometry, end.material.clone()); back.material.map = PF.start; back.position.set(0, 2.9, zNear + 0.5); back.rotation.y = Math.PI; g.add(back);
+    }
+    this.shops = []; this.wins = [];
+    list.forEach((p, i) => {
+      const s = i % 2 ? 1 : -1, sz = 4 - i * SP, shop = new T.Group();
+      shop.position.set(s * 3.97, 0, sz); shop.rotation.y = s < 0 ? Math.PI / 2 : -Math.PI / 2; g.add(shop);
+      const pm = PF && shopMats[sz.toFixed(2) + s];
+      if (pm) {
+        const win = new T.Mesh(new T.PlaneGeometry(FW - 0.4, 3.6), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); win.position.set(0, 1.8, 0.05); win.userData.i = i; shop.add(win); this.wins.push(win);
+        const hs = this.hangSign(T, shop, p, s < 0 ? -1.9 : 1.9, 3.7);
+        this.shops.push(Object.assign(hs, { winMat: pm, candleMat: new T.MeshBasicMaterial(), z: sz, side: s, lx: s * 2.57, k: 0.21 })); return;
+      }
+      const winMat = new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: this.room, emissiveIntensity: 0 });
+      const win = new T.Mesh(new T.PlaneGeometry(2.8, 2.2), winMat); win.position.set(0, 1.55, 0.02); win.userData.i = i; shop.add(win); this.wins.push(win);
+      [[3.0, 0.12, 0.16, 0, 2.7, 0.07], [3.0, 0.14, 0.26, 0, 0.4, 0.1], [0.08, 2.2, 0.1, 0, 1.55, 0.05], [2.8, 0.06, 0.1, 0, 2.25, 0.05], [4.4, 0.55, 0.14, 0.6, 3.1, 0.07]].forEach((d) => { const m = new T.Mesh(new T.BoxGeometry(d[0], d[1], d[2]), ink); m.position.set(d[3], d[4], d[5]); shop.add(m); });
+      const candleMat = new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffe2a8, emissiveIntensity: 0 });
+      [[-0.85, 0.85], [0.15, 0.8], [0.9, 0.9]].forEach((c) => { const m = new T.Mesh(new T.SphereGeometry(0.045, 10, 8), candleMat); m.position.set(c[0], c[1], 0.05); shop.add(m); });
+      const door = new T.Mesh(new T.PlaneGeometry(1.1, 2.3), new T.MeshStandardMaterial({ color: 0x22325e, roughness: 0.45 })); door.position.set(2.15, 1.15, 0.01); shop.add(door);
+      const hs = this.hangSign(T, shop, p, s < 0 ? -1.7 : 1.7, 3.5);
+      this.shops.push(Object.assign(hs, { winMat, candleMat, z: sz, side: s, lx: s * 2.57 }));
+    });
+  }
+  goTo(i) { if (!this.shops.length) return; i = Math.max(0, Math.min(this.shops.length - 1, i)); const nt = clamp((ZS - (this.shops[i].z + 5)) / (ZS - (this.zEnd + 8))); if (Math.abs(nt - this.tt) > 1e-4) this.face(nt > this.tt ? 0 : Math.PI); this.tt = nt; }
+  // Turn to a heading by the shortest way round (0 = down the street, PI = back towards the start).
+  face(a) { const d = a - this.yaw; this.yaw += d - Math.PI * 2 * Math.round(d / (Math.PI * 2)); }
+  facing() { return Math.cos(this.yaw) >= 0 ? 1 : -1; }
+  relight(list) {
+    if (this.anim) return;
+    this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.35, update: (k) => this.setFade(k), done: () => {
+      this.buildStreet(list); this.t = this.tt = 0; this.yaw = this.cyaw = 0; this.lightUp = 0.2; this.camera.position.set(0, 1.65, ZS); this.look.set(0, 1.75, ZS - 10);
+      this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.6, update: (k) => this.setFade(1 - k), done: () => this.setFade(0) };
+    } };
+  }
+  setFade(v) { if (this.fadeEl) this.fadeEl.style.opacity = String(v); }
+  dive(area) {
+    if (!this.renderer || this.anim) return;
+    const T = window.THREE, cam = this.camera, list = this.areaPlaces(area, NOF);
+    let mx = 0, mz = 0;
+    if (area.kind === 'zone') { mx = ZC[area.name][0] * K; mz = ZC[area.name][1] * K; }
+    this.setState({ stage: 'dive', area, sel: null, active: -1, hover: null, hoverArea: null, filter: false, fa: NOF, fd: NOF, fmsg: '' });
+    const p0 = cam.position.clone(), l0 = this.look.clone(), P = [p0, new T.Vector3(mx, 170, mz + 110), new T.Vector3(mx, 34, mz + 26), new T.Vector3(mx, 5, mz + 5)], tgt = new T.Vector3(mx, 0, mz);
+    const bez = (k) => { const u = 1 - k; return P[0].clone().multiplyScalar(u * u * u).add(P[1].clone().multiplyScalar(3 * u * u * k)).add(P[2].clone().multiplyScalar(3 * u * k * k)).add(P[3].clone().multiplyScalar(k * k * k)); };
+    this.anim = { t: 0, dur: this.reduce ? 0.01 : 2.2, update: (k) => { const e = ease3(k); cam.position.copy(bez(e)); this.look.lerpVectors(l0, tgt, Math.min(1, e * 1.4)); this.setFade(k > 0.78 ? (k - 0.78) / 0.22 : 0); },
+      done: () => {
+        this.buildStreet(list); this.scene = 'street'; this.rp.scene = this.streetScene; this.lightUp = 0; this.t = this.tt = 0; this.yaw = this.cyaw = 0;
+        const a0 = new T.Vector3(0, 44, ZS + 46), a1 = new T.Vector3(0, 1.65, ZS), b0 = new T.Vector3(0, 0, ZS - 26), b1 = new T.Vector3(0, 1.75, ZS - 10);
+        this.anim = { t: 0, dur: this.reduce ? 0.01 : 2.6, update: (k) => { const e = 1 - Math.pow(1 - k, 3); cam.position.lerpVectors(a0, a1, e); this.look.lerpVectors(b0, b1, e); this.setFade(Math.max(0, 1 - k * 3)); this.lightUp = k; },
+          done: () => { this.setFade(0); this.setState({ stage: 'street' }); } };
+      } };
+  }
+  toMap() {
+    if (this.anim) return; const T = window.THREE, cam = this.camera;
+    this.setState({ sel: null, hover: null });
+    this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.5, update: (k) => this.setFade(k), done: () => {
+      this.scene = 'city'; this.rp.scene = this.city; const a = this.state.area, n = a && a.kind === 'nb' && NB[a.name] ? NB[a.name] : [0, 0];
+      cam.position.set(n[0] * K, 30, n[1] * K + 30); this.look.set(n[0] * K, 0, n[1] * K); this.setState({ stage: 'area' });
+      this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.6, update: (k) => this.setFade(1 - k), done: () => this.setFade(0) };
+    } };
+  }
+  frame(T) {
+    const now = performance.now(), dt = Math.min(0.05, (now - (this.last || now)) / 1000), time = now / 1000; this.last = now;
+    const s = this.state, cam = this.camera, ease = this.reduce ? 1 : Math.min(1, dt * 1.6);
+    if (this.anim) { const a = this.anim; a.t += dt; const k = Math.min(1, a.t / a.dur); a.update(k); if (k >= 1) { this.anim = null; a.done(); } }
+    const streetOn = this.scene === 'street';
+    if (!streetOn) {
+      this.cityLight += ((s.stage === 'load' ? 0.35 : 1) - this.cityLight) * Math.min(1, dt * 0.8); this.cityPts.opacity = this.cityLight;
+      this.cmx += (this.mx - this.cmx) * Math.min(1, dt * 3); this.cmy += (this.my - this.cmy) * Math.min(1, dt * 3);
+      if (!this.anim) {
+        let px, py, pz, lx = 0, lz = 0;
+        if (s.stage === 'area') { px = 60 + this.cmx * 40; py = 210 - this.cmy * 20; pz = 230; lx = 40; lz = -10; }
+        else { if (!this.reduce) this.ang += dt * 0.035; const R = s.stage === 'load' ? 520 : 330, H = s.stage === 'load' ? 420 : 170; px = Math.sin(this.ang) * R - 60; py = H; pz = Math.cos(this.ang) * R; lx = -60; }
+        cam.position.x += (px - cam.position.x) * ease; cam.position.y += (py - cam.position.y) * ease; cam.position.z += (pz - cam.position.z) * ease;
+        this.look.x += (lx - this.look.x) * ease; this.look.y += (0 - this.look.y) * ease; this.look.z += (lz - this.look.z) * ease;
+      }
+      cam.lookAt(this.look);
+      const showM = s.stage === 'area' || s.stage === 'dive';
+      Object.keys(this.markers).forEach((n, i) => { const m = this.markers[n], on = s.hoverArea === n, f = this.reduce ? 1 : 0.85 + 0.15 * Math.sin(time * 3 + i); m.beamMat.opacity = showM ? (on ? 0.95 : 0.45 * f) : 0; m.glow.material.opacity = showM ? 1 : 0; m.label.material.opacity = showM ? 1 : 0; const sc = on ? 1.2 : 1; m.label.scale.set(72 * sc, 14 * sc, 1); });
+      if (s.stage === 'area' && this.pointerIn && !this.anim) { this.ray.setFromCamera(this.ndc, cam); const hit = this.ray.intersectObjects(this.hits, false)[0], h = hit ? hit.object.userData.name : null; if (h !== this.hoverMarker) { this.hoverMarker = h; this.canvas.style.cursor = h ? 'pointer' : 'grab'; this.setState({ hoverArea: h }); } }
+    } else {
+      if (!this.anim) {
+        this.lightUp = Math.min(1, this.lightUp + dt / 2);
+        this.t += (this.tt - this.t) * (this.reduce ? 1 : Math.min(1, dt * 3));
+        const e4 = this.reduce ? 1 : Math.min(1, dt * 4); this.cmx += (this.mx - this.cmx) * e4; this.cmy += (this.my - this.cmy) * e4;
+        const zA = ZS, zB = this.zEnd + 8, S = s.sel != null ? this.shops[s.sel] : null;
+        // Look around like a 360 camera: with the pointer towards the left or right edge, the view keeps turning that way; the calm middle of the screen holds still.
+        if (!S && this.pointerIn && !this.dragging) { const ax = Math.abs(this.mx), dz = 0.18; if (ax > dz) this.yaw -= Math.sign(this.mx) * Math.pow((ax - dz) / (0.5 - dz), 2) * 2 * dt; }
+        this.cyaw += (this.yaw - this.cyaw) * (this.reduce ? 1 : Math.min(1, dt * 5)); const yw = this.cyaw - this.cmx * 0.12;
+        let tx = 0, tz = zA + (zB - zA) * this.t, pitch = this.cmy > 0 ? this.cmy * 0.8 : this.cmy * 0.5, lx = -Math.sin(yw) * 10, ly = 1.65 + Math.tan(pitch) * 10, lz = tz - Math.cos(yw) * 10;
+        if (S) { tx = S.side * 0.4; tz = S.z + 4.6; lx = S.side * 4; ly = 1.9; lz = S.z; }
+        cam.position.x += (tx - cam.position.x) * e4; cam.position.z += (tz - cam.position.z) * e4; cam.position.y = 1.65 + (this.reduce ? 0 : Math.sin(cam.position.z * 1.2) * 0.02);
+        const e8 = this.reduce ? 1 : Math.min(1, dt * 8); this.look.x += (lx - this.look.x) * e8; this.look.y += (ly - this.look.y) * e8; this.look.z += (lz - this.look.z) * e8;
+      }
+      cam.lookAt(this.look);
+      this.litMats.forEach((m, i) => { m.emissiveIntensity = this.lightUp * (0.7 + i * 0.12); });
+      if (this.paintMats) this.paintMats.forEach((pr) => pr.forEach((m) => { m.emissiveIntensity = this.lightUp * (m.userData.em != null ? m.userData.em : 0.62); }));
+      let act = -1, best = 1e9;
+      // Steady light, no flicker: a place only brightens (smoothly) while the pointer is on it.
+      this.shops.forEach((sh, i) => { const want = s.sel === i ? 0.75 : this.hoverIdx === i ? 1.9 : 1; sh.b = sh.b == null ? want : sh.b + (want - sh.b) * (this.reduce ? 1 : Math.min(1, dt * 6)); sh.winMat.emissiveIntensity = this.lightUp * (sh.k || 1.5) * sh.b; sh.candleMat.emissiveIntensity = this.lightUp * 3; sh.f = sh.b > 1 ? 1 + (sh.b - 1) * 1.33 : sh.b; const up = Math.max(0, sh.b - 1); if (sh.signMats) sh.signMats.forEach((m) => { m.emissiveIntensity = sh.se[0] + up * sh.se[1]; }); if (sh.glow) sh.glow.material.opacity = sh.sgl[0] + up * sh.sgl[1]; if (sh.tag && !this.reduce) { sh.tag.rotation.z = 0.035 * Math.sin(time * 0.9 + i * 1.7); sh.tag.rotation.x = 0.02 * Math.sin(time * 0.6 + i); } const d = cam.position.z - sh.z; if (d > -1.5 && d < best) { best = d; act = i; } });
+      if (best > 15) act = -1;
+      this.shops.map((sh) => [Math.abs(cam.position.z - 4 - sh.z), sh]).sort((x, y) => x[0] - y[0]).slice(0, this.pool.length).forEach(([d, sh], i) => { const l = this.pool[i]; l.position.set(sh.lx, 1.5, sh.z); l.intensity = this.lightUp * (this.paintMats ? 0.98 : this.modelMode ? 2.2 : 7) * (sh.f || 1) * clamp((28 - d) / 10); });
+      for (let i = this.shops.length; i < this.pool.length; i++) this.pool[i].intensity = 0;
+      if (this.paintPass) this.paintPass.enabled = false;
+      if (this.poolMats) this.poolMats.forEach((m) => { m.opacity = this.lightUp * m.userData.k; });
+      if (this.lampGlow) this.lampGlow.forEach((m) => { m.opacity = this.lightUp * 0.55; }); if (this._lampKit) this._lampKit.glow.emissiveIntensity = this.lightUp * 2.2;
+      this.dofPass.uniforms.focus.value = s.sel != null ? 5 : 9; this.dofPass.uniforms.amount.value = this.paintMats ? 3.2 : 0;
+      if (this.hemi) this.hemi.intensity = this.modelMode ? 1.7 : 1.4;
+      this.fills.forEach((d) => { d.intensity = this.modelMode ? 1.05 * (0.4 + 0.6 * this.lightUp) : 0; });
+      if (this.modelMode && this.lampPos) this.lampPos.map((p) => [Math.abs(cam.position.z - 3 - p[2]), p]).sort((x, y) => x[0] - y[0]).slice(0, 4).forEach(([d, p], i) => { const l = this.lampL[i]; l.position.set(p[0] * 0.9, p[1], p[2]); l.intensity = this.lightUp * 10 * clamp((24 - d) / 8); });
+      else this.lampL.forEach((l) => { l.intensity = 0; });
+      if (this.rain.geometry.attributes.position.count) { const a = this.rain.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 6) { a[i + 1] -= dt * 15; a[i + 4] -= dt * 15; if (a[i + 4] < 0) { a[i + 1] += 12; a[i + 4] += 12; } } this.rain.geometry.attributes.position.needsUpdate = true; this.rain.position.z = cam.position.z - 10; }
+      if (this.pointerIn && s.stage === 'street' && s.sel == null && !this.anim) { this.ray.setFromCamera(this.ndc, cam); const hit = this.ray.intersectObjects(this.wins, false)[0], h = hit ? hit.object.userData.i : null; if (h !== this.hoverIdx) { this.hoverIdx = h; this.canvas.style.cursor = h != null ? 'pointer' : 'grab'; this.setState({ hover: h }); } }
+      const mins = Math.round(this.t * 390), clock = String((18 + Math.floor(mins / 60)) % 24).padStart(2, '0') + ':' + String(Math.floor((mins % 60) / 5) * 5).padStart(2, '0');
+      if (act !== s.active || clock !== s.clock) this.setState({ active: act, clock });
+      if (this.rangeEl && document.activeElement !== this.rangeEl) this.rangeEl.value = String(Math.round(this.tt * 1000));
+    }
+    const fin = this.scene === 'street' && !this.reduce; this.dofPass.enabled = fin && !!this.paintMats; this.gradePass.enabled = this.scene === 'street'; this.gradePass.uniforms.time.value = time; this.gradePass.uniforms.amount.value = 1;
+    this.composer.render();
+  }
+  renderVals() {
+    const s = this.state, occ = OCCS.find((o) => o[0] === s.occ), forOcc = this.forOcc(s.occ);
+    const list = this.places || [], idx = s.hover != null ? s.hover : s.active, ip = idx != null && idx >= 0 ? list[idx] : null;
+    const sel = s.sel != null && list[s.sel] ? list[s.sel] : list[0] || PLACES[0], isSaved = s.saved.includes(sel.n);
+    const zoneItems = [{ label: 'Anywhere in London', teaser: 'the whole city', key: null, pick: () => this.dive({ kind: 'all', name: 'London' }) }]
+      .concat(ZONES.filter((z) => forOcc.some((p) => inZone(p, z))).map((z) => ({ label: ZTITLE[z], teaser: this.teaser(z), key: z, pick: () => this.dive({ kind: 'zone', name: z }) })))
+      .map((z) => Object.assign(z, { color: z.key && s.hoverArea === z.key ? '#FF5A36' : '#F3F1EC', hover: () => this.setState({ hoverArea: z.key }), unhover: () => this.setState({ hoverArea: null }) }));
+    const zp = this.zonePlaces(s.area), fd = s.fd;
+    const chip = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? '#F3F1EC' : 'transparent', fg: on ? '#0a0e19' : '#F3F1EC', border: on ? '#F3F1EC' : 'rgba(201,211,227,.4)' });
+    const setD = (patch) => this.setState({ fd: Object.assign({}, fd, patch), fmsg: '' });
+    const tog = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : arr.concat(v));
+    const nbs = Array.from(new Set(zp.map((p) => p.nb))).sort(), gs = Array.from(new Set(zp.map((p) => p.g))).sort();
+    const filterGroups = [
+      { title: 'Neighbourhood', opts: [Object.assign({ label: 'Any', pick: () => setD({ nb: null }) }, chip(!fd.nb))].concat(nbs.map((n) => Object.assign({ label: n, pick: () => setD({ nb: fd.nb === n ? null : n }) }, chip(fd.nb === n)))) },
+      { title: 'Up to', opts: [Object.assign({ label: 'Any', pick: () => setD({ price: null }) }, chip(!fd.price))].concat(PRICES.map((v) => Object.assign({ label: v, pick: () => setD({ price: v }) }, chip(fd.price === v)))) },
+      { title: 'Type', opts: TYPES.map((v) => Object.assign({ label: v, pick: () => setD({ types: tog(fd.types, v) }) }, chip(fd.types.includes(v)))) },
+      { title: 'Cuisine', opts: gs.map((v) => Object.assign({ label: v, pick: () => setD({ cuisines: tog(fd.cuisines, v) }) }, chip(fd.cuisines.includes(v)))) },
+    ];
+    const nActive = (s.fa.nb ? 1 : 0) + (s.fa.price ? 1 : 0) + s.fa.types.length + s.fa.cuisines.length;
+    const steps = { load: 'Candlelit · romantic · intimate', occ: 'Step 1 of 2 · the occasion', area: 'Step 2 of 2 · ' + occ[1], dive: occ[1], street: occ[1] + ' · ' + this.areaTitle(s.area) };
+    const point = (e) => { const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; if (this.ndc) this.ndc.set(x * 2 - 1, -(y * 2 - 1)); this.mx = x - 0.5; this.my = 0.5 - y; };
+    const open = (i) => { if (i != null && i >= 0) this.setState({ sel: i }); };
+    return {
+      canvasRef: (el) => { this.canvas = el; }, rangeRef: (el) => { this.rangeEl = el; }, fadeRef: (el) => { this.fadeEl = el; },
+      sceneLabel: s.stage === 'street' ? 'A candlelit street in ' + this.areaTitle(s.area) + ', with a lit window for each place.' : 'A miniature London at night, lit by candles.',
+      isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showTicker: s.stage === 'occ' || s.stage === 'area', noGL: s.noGL,
+      count3: String(s.count).padStart(3, '0'), ready: s.count >= 100, enter: () => this.setState({ stage: 'occ' }),
+      stepLabel: steps[s.stage], savedCount: s.saved.length,
+      occItems: OCCS.map(([id, label, hint], i) => ({ num: '0' + (i + 1), label, hint, pick: () => this.setState({ occ: id, stage: 'area', hoverArea: null }) })),
+      occLabel: occ[1], occLower: occ[1].toLowerCase(), zoneItems,
+      backToOcc: () => this.setState({ stage: 'occ', hoverArea: null }),
+      areaName: this.areaTitle(s.area), areaSub: 'Candles on · ' + occ[1].toLowerCase(),
+      showFilter: s.filter && s.stage === 'street', filterGroups, filterMsg: s.fmsg, filterOpen: s.filter ? 'true' : 'false',
+      filterLabel: nActive ? 'Filter · ' + nActive : 'Filter', filterBg: nActive ? '#FF5A36' : 'rgba(10,14,25,.55)', filterFg: nActive ? '#0a0e19' : '#FF5A36',
+      openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', sel: null }), closeFilter: () => this.setState({ filter: false }),
+      clearFilter: () => this.setState({ fd: NOF, fmsg: '' }),
+      applyFilter: () => { const l = this.areaPlaces(s.area, fd); if (!l.length) { this.setState({ fmsg: 'Nothing candlelit matches all of that. Try removing a filter.' }); return; } this.setState({ fa: fd, filter: false, sel: null, hover: null, active: -1 }); this.relight(l); },
+      backToMap: () => this.toMap(),
+      infoEyebrow: ip ? (s.hover != null ? 'In the window' : 'Where you are') : 'Walk on',
+      infoName: ip ? ip.n : 'Candlelit tonight',
+      infoMeta: ip ? ip.nb + ' · ' + ip.t + ' · ' + ip.p : 'Candles lit · ' + occ[1].toLowerCase(),
+      infoHint: ip ? 'Click the lit window to step up' : 'Scroll down the street', clock: s.clock,
+      onScrub: (e) => { this.tt = clamp(Number(e.target.value) / 1000); },
+      prev: () => this.goTo((s.active < 0 ? 0 : s.active) - 1), next: () => this.goTo(s.active < 0 ? 0 : s.active + 1),
+      onWheel: (e) => { if (s.stage === 'street' && s.sel == null) this.tt = clamp(this.tt + e.deltaY * 0.000225 * this.facing()); },
+      turnAround: () => { if (s.stage === 'street' && s.sel == null) this.yaw += Math.PI; },
+      onDown: (e) => { point(e); this.dragging = true; this.dragMoved = false; this.dragY = e.clientY; this.dragX = e.clientX; this.dragT = this.tt; this.dragYaw = this.yaw; this.dragDir = this.facing(); },
+      onMove: (e) => { point(e); this.pointerIn = true; if (this.dragging && s.stage === 'street' && s.sel == null) { const dy = this.dragY - e.clientY, dx = e.clientX - this.dragX; if (Math.abs(dy) > 6 || Math.abs(dx) > 6) this.dragMoved = true; if (this.dragMoved) { this.tt = clamp(this.dragT + dy * 0.0016 * this.dragDir); this.yaw = this.dragYaw + dx * 0.006; } } },
+      onUp: (e) => {
+        point(e); const moved = this.dragMoved; this.dragging = false; if (moved || !this.ray || this.anim) return;
+        this.ray.setFromCamera(this.ndc, this.camera);
+        if (s.stage === 'area') { const hit = this.ray.intersectObjects(this.hits, false)[0]; if (hit) this.dive({ kind: 'zone', name: hit.object.userData.name }); }
+        else if (s.stage === 'street' && s.sel == null) { const hit = this.ray.intersectObjects(this.wins, false)[0]; if (hit) open(hit.object.userData.i); }
+      },
+      onLeave: () => { this.dragging = false; this.pointerIn = false; this.mx = 0; },
+      onKey: (e) => {
+        if (s.stage !== 'street') return;
+        const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, walk = s.sel == null && e.target === e.currentTarget;
+        if (walk && (k === 'ArrowUp' || k === 'w')) { e.preventDefault(); this.tt = clamp(this.tt + 0.012 * this.facing()); }
+        else if (walk && (k === 'ArrowDown' || k === 's')) { e.preventDefault(); this.tt = clamp(this.tt - 0.012 * this.facing()); }
+        else if (walk && (k === 'ArrowLeft' || k === 'a')) { e.preventDefault(); this.yaw += Math.PI / 8; }
+        else if (walk && (k === 'ArrowRight' || k === 'd')) { e.preventDefault(); this.yaw -= Math.PI / 8; }
+        else if (e.key === 'Enter' && s.sel == null && e.target === e.currentTarget) open(s.active);
+        else if (e.key === 'Escape') this.setState({ sel: null });
+      },
+      hasSel: s.sel != null && s.stage === 'street', sel, close: () => this.setState({ sel: null }),
+      selLabel: sel.f ? "Insider's pick" : sel.ai ? 'AI-recommended' : 'On the list', selLabelColor: sel.f ? '#7FB3A3' : '#C9D3E3',
+      savedPressed: isSaved ? 'true' : 'false', heartFill: isSaved ? '#FF5A36' : 'none', saveLabel: isSaved ? 'Saved' : 'Save',
+      toggleSave: () => this.setState({ saved: isSaved ? s.saved.filter((n) => n !== sel.n) : s.saved.concat(sel.n) }),
+    };
+  }
+}
+const q=new URLSearchParams(location.search);
+if(q.get('street')) STREET_MODE=q.get('street'); if(q.get('f2')) FRONTS.Central.strips=[['assets/fronts/central-a6.png',[0,550,1397,2050,2752],null,null,[[[0.47,0.98]],null,null,null],[[[0.2,0.39,0.735,0.915]],[[0.8,0.93,0.74,0.925]],[[0.1,0.22,0.78,0.94],[0.43,0.53,0.795,0.94]],[[0.4,0.55,0.72,0.935]]]],['assets/fronts/central-b6.png',[52,748,1385,2026,2704],null,null,[null,[[0.02,0.68]],null,null],[[[0.40,0.555,0.73,0.93]],[[0.724,0.914,0.70,0.95,{door:0.879,steps:[0.665,0.965],flight:[0.879,0.898,0.911,0.926,0.942,0.96]}]],[[0.088,0.247,0.725,0.93]],[[0.094,0.254,0.735,0.93],[0.728,0.893,0.735,0.93]]]],['assets/fronts/central-c6.png',[0,822,1414,2138,2752],null,null,[null,[[0.32,0.95]],null,[[0.42,0.97]]],[[[0.40,0.595,0.655,0.93,{arch:1,depth:0.18}],[0.115,0.315,0.655,0.87,{win:1,arch:1,depth:0.14}],[0.69,0.89,0.655,0.87,{win:1,arch:1,depth:0.14}],[0.14,0.285,0.345,0.565,{win:1,arch:1,depth:0.14}],[0.425,0.575,0.345,0.565,{win:1,arch:1,depth:0.14}],[0.715,0.86,0.345,0.565,{win:1,arch:1,depth:0.14}]],[[0.08,0.27,0.735,0.935]],[[0.09,0.233,0.765,0.935],[0.767,0.91,0.765,0.935]],[[0.10,0.30,0.705,0.935]]]],['assets/fronts/central-d5.png',[0,662,1261,1777,2245,2752],null,null,[null,[[0.43,0.985]],null,null,null],[[[0.09,0.235,0.73,0.93],[0.82,0.955,0.73,0.93]],[[0.17,0.345,0.71,0.93,{door:0.872,steps:[0.12,0.40],flight:[0.872,0.889,0.902,0.916,0.94]}]],[[0.107,0.297,0.74,0.93]],[[0.055,0.246,0.73,0.93],[0.77,0.94,0.73,0.93]],[[0.10,0.29,0.76,0.93]]],[0,1,0,0,0]]]; if(q.get('sign')) SIGN_STYLE=q.get('sign'); if(q.get('gold')) SIGN_GOLD_TEST=q.get('gold'); if(q.get('bt')) BLOOM_T=+q.get('bt'); if(q.get('f2') && !q.get('nowin')) { const WINS=[[0,0,0.1764,0.3836,0.2897,0.4017,{"win":1,"depth":0.12}],[0,0,0.6291,0.84,0.2904,0.3984,{"win":1,"depth":0.12}],[0,0,0.1709,0.3945,0.4889,0.638,{"win":1,"depth":0.12}],[0,0,0.6182,0.8582,0.4883,0.6406,{"win":1,"depth":0.12}],[0,0,0.5891,0.8764,0.7051,0.8431,{"win":1,"depth":0.12}],[0,1,0.0767,0.1275,0.3184,0.4141,{"win":1,"depth":0.12}],[0,1,0.4734,0.5242,0.3184,0.418,{"win":1,"depth":0.12}],[0,1,0.0767,0.1381,0.5104,0.6465,{"win":1,"depth":0.12}],[0,1,0.4664,0.5266,0.513,0.6471,{"win":1,"depth":0.12}],[0,1,0.281,0.3506,0.1758,0.2292,{"win":1,"depth":0.12}],[0,1,0.7615,0.8512,0.2982,0.3711,{"win":1,"depth":0.12}],[0,1,0.7639,0.8548,0.4349,0.5176,{"win":1,"depth":0.12}],[0,1,0.7674,0.856,0.5885,0.6803,{"win":1,"depth":0.12}],[0,2,0.1194,0.2772,0.3145,0.4818,{"win":1,"depth":0.12,"arch":1}],[0,2,0.4181,0.5773,0.3145,0.4818,{"win":1,"depth":0.12,"arch":1}],[0,2,0.7121,0.876,0.3145,0.4818,{"win":1,"depth":0.12,"arch":1}],[0,2,0.1194,0.2772,0.5384,0.6706,{"win":1,"depth":0.12}],[0,2,0.4181,0.562,0.5384,0.6719,{"win":1,"depth":0.12}],[0,2,0.7198,0.8744,0.5391,0.6725,{"win":1,"depth":0.12}],[0,3,0.4003,0.5356,0.2845,0.3926,{"win":1,"depth":0.12}],[0,3,0.7179,0.849,0.2917,0.3906,{"win":1,"depth":0.12}],[0,3,0.3789,0.5513,0.4779,0.64,{"win":1,"depth":0.12}],[0,3,0.6937,0.8647,0.4824,0.6478,{"win":1,"depth":0.12}],[1,0,0.1466,0.3003,0.265,0.3841,{"win":1,"depth":0.12}],[1,0,0.421,0.5747,0.2578,0.3841,{"win":1,"depth":0.12}],[1,0,0.6897,0.8477,0.2578,0.3841,{"win":1,"depth":0.12}],[1,0,0.1336,0.2989,0.4753,0.6185,{"win":1,"depth":0.12}],[1,0,0.4095,0.5733,0.4759,0.6185,{"win":1,"depth":0.12}],[1,0,0.681,0.8477,0.4759,0.6185,{"win":1,"depth":0.12}],[1,1,0.1209,0.2857,0.2669,0.3809,{"win":1,"depth":0.12}],[1,1,0.4192,0.584,0.2669,0.3809,{"win":1,"depth":0.12}],[1,1,0.7174,0.8744,0.2669,0.3809,{"win":1,"depth":0.12}],[1,1,0.1366,0.2857,0.7031,0.8301,{"win":1,"depth":0.12}],[1,1,0.4301,0.584,0.7031,0.8301,{"win":1,"depth":0.12}],[1,2,0.3339,0.6427,0.2806,0.3841,{"win":1,"depth":0.12}],[1,2,0.2262,0.7473,0.4902,0.612,{"win":1,"depth":0.12}],[1,3,0.1475,0.3112,0.2546,0.3874,{"win":1,"depth":0.12}],[1,3,0.4395,0.6003,0.2669,0.3861,{"win":1,"depth":0.12}],[1,3,0.7242,0.8835,0.2533,0.3874,{"win":1,"depth":0.12}],[1,3,0.149,0.3201,0.4766,0.625,{"win":1,"depth":0.12}],[1,3,0.441,0.6018,0.4779,0.625,{"win":1,"depth":0.12}],[1,3,0.7242,0.882,0.4674,0.625,{"win":1,"depth":0.12}],[2,1,0.3598,0.6672,0.194,0.2702,{"win":1,"depth":0.12}],[2,1,0.0912,0.2584,0.3542,0.459,{"win":1,"depth":0.12}],[2,1,0.0912,0.2584,0.5339,0.651,{"win":1,"depth":0.12}],[2,1,0.402,0.576,0.7331,0.8561,{"win":1,"depth":0.12}],[2,1,0.6858,0.8615,0.7331,0.8561,{"win":1,"depth":0.12}],[2,2,0.1395,0.2666,0.3034,0.4069,{"win":1,"depth":0.12}],[2,2,0.4213,0.5608,0.3118,0.4069,{"win":1,"depth":0.12}],[2,2,0.721,0.8481,0.304,0.4069,{"win":1,"depth":0.12}],[2,2,0.1395,0.2721,0.4954,0.6283,{"win":1,"depth":0.12}],[2,2,0.4144,0.576,0.4954,0.6283,{"win":1,"depth":0.12}],[2,2,0.7182,0.855,0.4967,0.6283,{"win":1,"depth":0.12}],[2,3,0.1091,0.2752,0.2793,0.3841,{"win":1,"depth":0.12}],[2,3,0.4283,0.5896,0.278,0.3841,{"win":1,"depth":0.12}],[2,3,0.7394,0.9007,0.2786,0.3841,{"win":1,"depth":0.12}],[2,3,0.1091,0.2769,0.4714,0.6152,{"win":1,"depth":0.12}],[2,3,0.4283,0.5928,0.4701,0.6152,{"win":1,"depth":0.12}],[2,3,0.741,0.9039,0.4701,0.6152,{"win":1,"depth":0.12}],[2,3,0.43,0.601,0.7083,0.8529,{"win":1,"depth":0.12}],[2,3,0.7427,0.9137,0.709,0.8529,{"win":1,"depth":0.12}],[3,0,0.1057,0.1707,0.1947,0.2884,{"win":1,"depth":0.12}],[3,0,0.8565,0.923,0.2005,0.2891,{"win":1,"depth":0.12}],[3,0,0.1042,0.1737,0.3626,0.4616,{"win":1,"depth":0.12}],[3,0,0.855,0.9245,0.3542,0.4603,{"win":1,"depth":0.12}],[3,0,0.1027,0.1737,0.5254,0.6302,{"win":1,"depth":0.12}],[3,0,0.855,0.9245,0.526,0.6302,{"win":1,"depth":0.12}],[3,3,0.1859,0.3825,0.4043,0.4818,{"win":1,"depth":0.12}],[3,3,0.5983,0.7927,0.4043,0.4818,{"win":1,"depth":0.12}],[3,3,0.1859,0.3868,0.5579,0.6706,{"win":1,"depth":0.12}],[3,3,0.5983,0.797,0.5579,0.6706,{"win":1,"depth":0.12}],[3,4,0.2032,0.3826,0.3568,0.4557,{"win":1,"depth":0.12}],[3,4,0.6134,0.8205,0.3659,0.4447,{"win":1,"depth":0.12}],[3,4,0.1953,0.426,0.5417,0.6283,{"win":1,"depth":0.12}],[3,4,0.6016,0.8343,0.541,0.6283,{"win":1,"depth":0.12}],[3,4,0.4241,0.568,0.1999,0.2832,{"win":1,"depth":0.12,"arch":1}]]; WINS.forEach(([si,b,...r])=>{ const st=FRONTS.Central.strips[si]; if(!st[5]) st[5]=[]; if(!st[5][b]) st[5][b]=[]; st[5][b].push(r); }); }
+const c=new Component({}); const v=c.renderVals(); v.canvasRef(document.getElementById('c')); v.fadeRef(document.getElementById('f'));
+c.componentDidMount();
+const run=(n)=>{ for(let i=0;i<n;i++){ fakeT+=33; if(cb) cb(); } };
+const go=()=>{ if(!c.renderer) return setTimeout(go,100); try{
+ const st=q.get('stage'); c.state.count=135; c.state.stage=st==='occ'?'occ':'area';
+ if(st==='area') c.state.hoverArea='East';
+ run(+(q.get('n')||150));
+ if(st==='street'){ c.dive({kind:'zone',name:q.get('nb')||'Central'}); if(q.get('f')){ run(200); const v=c.renderVals(); c.state.fd={nb:null,price:null,types:['Wine bar'],cuisines:[]}; c.renderVals().applyFilter(); } run(+(q.get('d')||200)); if(q.get('t')) { c.tt=+q.get('t'); if(q.get('yaw')) c.yaw=+q.get('yaw'); run(120); if(q.get('hov')){ const nm=q.get('hov'); c.hoverIdx=c.places.findIndex(p=>p.n===nm); run(60);} if(q.get('px')){ c.pointerIn=true; c.mx=+q.get('px'); c.my=+(q.get('py')||0); run(+(q.get('pn')||45)); c.pointerIn=false; c.mx=0; run(30);} } if(q.get('sel')){ c.state.sel=+q.get('sel'); run(80);} }
+ document.getElementById('dbg').textContent='stage='+c.state.stage+' shops='+c.shops.length+' names='+(c.places||[]).slice(0,4).map(p=>p.n+'/'+p.t).join(',')+' fmsg='+c.state.fmsg+' fgroups='+c.renderVals().filterGroups.map(g=>g.title+':'+g.opts.length).join(',')+' cam='+c.camera.position.toArray().map(x=>x.toFixed(1));
+ }catch(e){ document.getElementById('dbg').textContent='ERR '+e.message+' '+e.stack; } };
+setTimeout(go,+(q.get("w")||0));
+</script></body></html>
