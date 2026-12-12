@@ -59,6 +59,7 @@ export type Decision = (typeof DECISIONS)[number]
  */
 export const REVIEW_COLUMNS = [
   { key: 'decision', header: 'Your decision *', list: 'Decision', width: 18 },
+  { key: 'favourite', header: "Insider's pick? (your favourite)", list: 'YesNo', width: 14 },
   { key: 'spotCheck', header: 'Spot check?', width: 12 },
   { key: 'name', header: 'Name *', width: 26 },
   { key: 'neighbourhood', header: 'Neighbourhood *', width: 18 },
@@ -77,7 +78,6 @@ export const REVIEW_COLUMNS = [
   { key: 'booking', header: 'Booking link', width: 30 },
   { key: 'bookingToCheck', header: 'Suggested booking page (check it, then copy to Booking link)', width: 30 },
   { key: 'note', header: "Your note (why it's on the list) *", width: 50, wide: true },
-  { key: 'favourite', header: "Insider's pick? (your favourite)", list: 'YesNo', width: 14 },
   { key: 'verdict', header: 'AI verdict', width: 10 },
   { key: 'confidence', header: 'AI confidence', width: 10 },
   { key: 'quotes', header: 'Quotes from their website', width: 50, wide: true },
