@@ -4,7 +4,11 @@ A walkable, steerable 3D test of the **Central** zone street for the iknowaplace
 
 ## Try it
 
-From this folder:
+**Easiest:** double-click `open-street.command` in this folder (on a Mac). It starts a small local web server and opens the street in your browser. Close the Terminal window to stop it.
+
+Don't double-click `index.html`: opened as a file, the browser blocks the page from reading its own paintings, so the street shows only dark window shapes on blue fog.
+
+Or, from this folder in Terminal:
 
 ```sh
 python3 -m http.server 8766
@@ -36,8 +40,10 @@ The first load is heavy (four large paintings). The green line at the bottom is 
 
 - **Building fronts:** four Higgsfield paintings (`assets/fronts/central-*.png`, 16 houses; one house is skipped by a flag). Each house is cut out at its true width and set along both sides of a 3D street, with small setbacks between houses.
 - **3D detail on the paintings:** recessed doors with stone steps, 76 recessed windows (12 cm deep, positions in `tools/wins.json`), iron railings standing out from the wall round a dark basement well.
-- **Street:** York stone pavement, dry cobbled road, iron lamp posts, warm light pools, fog, depth of field, bloom, grain and a colour grade.
-- **Signs:** the approved square board on an iron bracket, white lettering. Insider's picks get a gilded board, two brass sign-lights and an oxblood silk ribbon hanging from the arm.
+- **Street:** York stone pavement, pale cobbled road, dim iron lamp posts (always kept clear of the signs), warm light pools, fog, depth of field, bloom, grain and a colour grade.
+- **Sky:** a small crescent moon low over the far end and dim, gently twinkling stars (still with reduced motion). They follow the camera, so they read as infinitely far away.
+- **Street-end chalkboards:** an A-frame chalkboard in the road at each end ("Wrong way, love…" / "End of the line. Mind the gap, then turn around."). Lines for the other zones are in `docs/PRODUCT.md`.
+- **Signs:** a landscape dark board on an iron bracket, the name in upright white lettering on up to three lines, lit by a small brass sign-light. Insider's picks get a gilded board, a warmer glow and an oxblood silk ribbon ("Insider's pick", written vertically) hanging from the arm. Stepping up to a place frames its whole sign.
 - **Start and end paintings:** `assets/paintings/` close each end of the street.
 
 Decisions and their reasons are in `docs/PRODUCT.md` (Design direction) and `docs/site-visuals/PRODUCTION.md` (every Higgsfield run and credit).

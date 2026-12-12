@@ -199,12 +199,12 @@ const SIGN_STYLES = {
   c7: { url: 'assets/signs/c7.png', ar: 412 / 543, h: 1.6, face: [0.2, 0.6, 0.86, 0.95], cy: 0.775, glow: [0.5, 0.5, 0], post: 0.04, e: [0.3, 0.5], gl: [0, 0], ink: '#1F3A2C', sub: 'rgba(31,58,44,.8)', shadow: 'rgba(255,245,225,.3)' },
   c8: { url: 'assets/signs/c8.png', ar: 398 / 398, h: 1.6, face: [0.06, 0.38, 0.94, 0.9], cy: 0.640, glow: [0.5, 0.5, 0], post: 0.04, e: [0.45, 0.6], gl: [0, 0], ink: '#3A2716', sub: 'rgba(58,39,22,.75)', shadow: 'rgba(255,245,225,.35)' },
   // Square board on an iron wall bracket, built in 3D (no painted art). Insider's picks get gold: 'a' gilded board, 'b' gold frame + gold-leaf letters.
-  square: { geo: 1, h: 0.78, e: [0.32, 0.5], gl: [0, 0], gold: 'a', goldGl: [0.14, 0.12] },
+  square: { geo: 1, h: 0.72, w: 1.15, e: [0.32, 0.5], gl: [0, 0], gold: 'a', goldGl: [0.14, 0.12], lampGl: [0.13, 0.02], darkE: [0.416, 0.1] },
 };
 let SIGN_STYLE = 'square'; let BLOOM_T = 0.55; let SIGN_GOLD_TEST = null;
 // 'painted' = flat painted fronts; 'model' = the test street of real 3D buildings.
 let STREET_MODE = 'painted';
-const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [0, 590, 1311, 1990, 2752]], ['assets/fronts/old-central-strip-2.jpg', [0, 640, 1388, 2035, 2752]], ['assets/fronts/old-central-strip-3.jpg', [0, 600, 1317, 2021, 2752]], ['assets/fronts/old-central-strip-4.jpg', [0, 656, 1294, 1885, 2539, 3168]]], end: 'assets/paintings/central-end.webp', start: 'assets/paintings/central-start.jpg', sky: ['#172c4b', '#2c4766'], fog: '#22344b', road: 0xc4c6cf, roadGlow: 0x262a35 } };
+const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [0, 590, 1311, 1990, 2752]], ['assets/fronts/old-central-strip-2.jpg', [0, 640, 1388, 2035, 2752]], ['assets/fronts/old-central-strip-3.jpg', [0, 600, 1317, 2021, 2752]], ['assets/fronts/old-central-strip-4.jpg', [0, 656, 1294, 1885, 2539, 3168]]], end: 'assets/paintings/central-end.webp', start: 'assets/paintings/central-start.jpg', sky: ['#172c4b', '#2c4766'], fog: '#22344b', road: 0xeceae6, roadGlow: 0x3a3e4a } };
 // Seeded random numbers, so each building's lights are switched off the same way on every visit.
 const rng = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const ZC = { Central: [0.6, 0], North: [1.4, -5], East: [5.6, -3], South: [3, 5.4], West: [-5, 1.6] };
@@ -379,8 +379,8 @@ class Component extends DCLogic {
         glow: new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffc98a, emissiveIntensity: 0, side: T.DoubleSide, transparent: true, opacity: 0.92 }) }; }
     const K = this._lampKit, col = new T.Mesh(K.col, K.iron); col.position.set(x, 0.16, z); g.add(col);
     const gl = new T.Mesh(K.glass, K.glow); gl.position.set(x, 4.3, z); g.add(gl); const cap = new T.Mesh(K.cap, K.iron); cap.position.set(x, 4.6, z); g.add(cap);
-    const halo = new T.Sprite(new T.SpriteMaterial({ map: this.dot, color: 0xffb877, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending })); halo.scale.set(1.6, 1.6, 1); halo.position.set(x, 4.3, z); g.add(halo);
-    this.groundPool(T, g, x * 0.92, z, 2.6, 2.6, 0.5); (this.lampGlow = this.lampGlow || []).push(halo.material);
+    const halo = new T.Sprite(new T.SpriteMaterial({ map: this.dot, color: 0xffb877, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending })); halo.scale.set(1.05, 1.05, 1); halo.position.set(x, 4.3, z); g.add(halo);
+    this.groundPool(T, g, x * 0.92, z, 2.6, 2.6, 0.36); (this.lampGlow = this.lampGlow || []).push(halo.material);
   }
   // Painted facades light themselves so the street reads at night. On near-white, colourless paint (white stucco, cream stone, white frames)
   // that pushes past the bloom threshold and glares, so there the self-light is halved and warmed. Lit windows are bright but strongly coloured, so they keep full glow.
@@ -527,23 +527,26 @@ class Component extends DCLogic {
   // Hang one sign off the facade: two one-sided faces (art mirrored on one) so the bracket meets the wall from either direction, plus a soft glow at its light.
   // Paint one face of the square board: dark board, thin frame, name + neighbourhood. gold: null | 'a' | 'b'.
   squareTex(T, p, gold) {
-    const S = 1024, c = document.createElement('canvas'); c.width = S; c.height = S; const g = c.getContext('2d'); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+    const S = 1024, SH = Math.round(S * SIGN_STYLES.square.h / SIGN_STYLES.square.w), c = document.createElement('canvas'); c.width = S; c.height = SH; const g = c.getContext('2d'); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
     let r = 7; for (const ch of p.n) r = (r * 31 + ch.charCodeAt(0)) >>> 0; const rnd = () => ((r = (r * 1664525 + 1013904223) >>> 0) / 4294967296);
     const leaf = (x0, y0, x1, y1) => { const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, '#E9C877'); gr.addColorStop(0.45, '#B8873A'); gr.addColorStop(0.7, '#F2D894'); gr.addColorStop(1, '#9C6E2C'); return gr; };
-    const board = gold === 'a' ? leaf(0, 0, S, S) : '#2A2622';
-    g.fillStyle = board; g.fillRect(0, 0, S, S);
+    const board = gold === 'a' ? leaf(0, 0, S, SH) : '#2A2622';
+    g.fillStyle = board; g.fillRect(0, 0, S, SH);
     // Soft brush strokes so the board reads as painted, not flat vector.
-    for (let i = 0; i < 260; i++) { g.globalAlpha = 0.05 + rnd() * 0.06; g.fillStyle = gold === 'a' ? (rnd() < 0.5 ? '#FFF1C4' : '#6E4A1C') : (rnd() < 0.5 ? '#4A433B' : '#141210'); const y = rnd() * S; g.fillRect(rnd() * S * 0.3, y, S * (0.4 + rnd() * 0.6), 4 + rnd() * 14); }
+    for (let i = 0; i < 260; i++) { g.globalAlpha = 0.05 + rnd() * 0.06; g.fillStyle = gold === 'a' ? (rnd() < 0.5 ? '#FFF1C4' : '#6E4A1C') : (rnd() < 0.5 ? '#4A433B' : '#141210'); const y = rnd() * SH; g.fillRect(rnd() * S * 0.3, y, S * (0.4 + rnd() * 0.6), 4 + rnd() * 14); }
     g.globalAlpha = 1;
-    const fr = gold === 'a' ? '#4A3214' : gold === 'b' ? leaf(0, 0, S, S) : '#CFC7B8';
-    g.strokeStyle = fr; g.lineWidth = 16; g.strokeRect(8, 8, S - 16, S - 16); g.lineWidth = 4; g.strokeRect(58, 58, S - 116, S - 116);
-    const ink = gold === 'a' ? '#1A0F05' : gold === 'b' ? leaf(0, S * 0.3, 0, S * 0.6) : '#F4EEE2', sub = gold === 'a' ? 'rgba(26,15,5,.85)' : gold === 'b' ? '#D9B66E' : 'rgba(244,238,226,.72)';
+    const fr = gold === 'a' ? '#4A3214' : gold === 'b' ? leaf(0, 0, S, SH) : '#CFC7B8';
+    g.strokeStyle = fr; g.lineWidth = 14; g.strokeRect(7, 7, S - 14, SH - 14); g.lineWidth = 4; g.strokeRect(40, 40, S - 80, SH - 80);
+    const ink = gold === 'a' ? '#1A0F05' : gold === 'b' ? leaf(0, SH * 0.3, 0, SH * 0.6) : '#F4EEE2', sub = gold === 'a' ? 'rgba(26,15,5,.85)' : gold === 'b' ? '#D9B66E' : 'rgba(244,238,226,.72)';
     const draw = () => {
-      const cx = S / 2, cy = S * 0.47, maxW = S * 0.78, big = 200; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.shadowColor = gold === 'a' ? 'rgba(255,240,200,.35)' : 'rgba(0,0,0,.55)'; g.shadowBlur = 4; g.shadowOffsetY = 2;
-      let fs = big; const font = (z) => 'italic ' + (gold === 'a' ? 700 : 500) + ' ' + z + 'px "Bodoni Moda", serif';
-      do { g.font = font(fs); fs -= 4; } while (g.measureText(p.n).width > maxW && fs > big * 0.6);
-      if (g.measureText(p.n).width > maxW) { const w = p.n.split(' '), h = Math.ceil(w.length / 2), f2 = Math.round(big * 0.62); g.font = font(f2); g.fillText(w.slice(0, h).join(' '), cx, cy - f2 * 0.6); g.fillText(w.slice(h).join(' '), cx, cy + f2 * 0.45); } else g.fillText(p.n, cx, cy);
-      g.shadowBlur = 0; g.font = '600 44px "Hanken Grotesk", sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '8px'; g.fillStyle = sub; g.fillText(p.nb.toUpperCase(), cx, S * 0.74);
+      const cx = S / 2, cy = SH * 0.41, maxW = S * 0.86, big = 190; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.shadowColor = gold === 'a' ? 'rgba(255,240,200,.35)' : 'rgba(0,0,0,.55)'; g.shadowBlur = 4; g.shadowOffsetY = 2;
+      let fs = big; const font = (z) => (gold === 'a' ? 700 : 600) + ' ' + z + 'px "Bodoni Moda", serif';
+      // Fit the name on 1, 2 or 3 lines, whichever lets the letters be largest; lines are split where they come out most even.
+      const words = p.n.split(' '), ref = 100; g.font = font(ref); const wd = (x) => g.measureText(x).width;
+      const splits = (k) => { if (k === 1) return [[p.n]]; if (words.length < k) return []; const out = []; const rec = (st, k2, acc) => { if (k2 === 1) { out.push([...acc, words.slice(st).join(' ')]); return; } for (let i = st + 1; i <= words.length - k2 + 1; i++) rec(i, k2 - 1, [...acc, words.slice(st, i).join(' ')]); }; rec(0, k, []); return out; };
+      let best = null; [[1, big], [2, Math.round(big * 0.66)], [3, Math.round(big * 0.56)]].forEach(([k, cap]) => splits(k).filter((ls) => !ls.slice(1).some((l) => /^[&+]/.test(l))).forEach((ls) => { const f = Math.min(cap, Math.floor(ref * maxW / Math.max(...ls.map(wd)))); if (!best || f > best.f + 4) best = { ls, f }; }));
+      fs = best.f; g.font = font(fs); const lh = fs * 1.02; best.ls.forEach((l, i) => g.fillText(l, cx, cy + (i - (best.ls.length - 1) / 2) * lh));
+      g.shadowBlur = 0; g.font = '600 40px "Hanken Grotesk", sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '8px'; g.fillStyle = sub; g.fillText(p.nb.toUpperCase(), cx, SH * 0.8); if ('letterSpacing' in g) g.letterSpacing = '0px';
       t.needsUpdate = true;
     };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw); draw();
@@ -559,8 +562,8 @@ class Component extends DCLogic {
       for (let i = 0; i < 70; i++) { g.globalAlpha = 0.05; g.fillStyle = i % 2 ? '#FFD6C8' : '#1A0306'; g.fillRect(0, (i * 53) % H, W, 2 + (i % 3)); } g.globalAlpha = 1;
       g.strokeStyle = '#D9B66E'; g.lineWidth = 4; g.beginPath(); g.moveTo(16, 0); g.lineTo(16, H - 30); g.moveTo(W - 16, 0); g.lineTo(W - 16, H - 30); g.stroke();
       g.fillStyle = '#E8C985'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 3;
-      g.font = 'italic 600 60px "Bodoni Moda", serif'; g.fillText("Insider's", W / 2, H * 0.36); g.fillText('pick', W / 2, H * 0.45);
-      g.font = '700 30px "Hanken Grotesk", sans-serif'; g.fillText('♥', W / 2, H * 0.55); g.restore();
+      g.save(); g.translate(W / 2, (notch - 120) / 2 + 12); g.rotate(Math.PI / 2); let fs = 150; do { g.font = 'italic 600 ' + fs + 'px "Bodoni Moda", serif'; fs -= 4; } while (g.measureText("Insider's pick").width > notch - 250 && fs > 80); g.fillText("Insider's pick", 0, 6); g.restore();
+      g.font = '700 40px "Hanken Grotesk", sans-serif'; g.fillText('♥', W / 2, notch - 50); g.restore();
     };
     paint(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.userData.keep = true; this.silkT = t;
     if (document.fonts) document.fonts.ready.then(() => { paint(); t.needsUpdate = true; });
@@ -574,36 +577,90 @@ class Component extends DCLogic {
     [-0.34, 0.34].forEach((f) => { const h = new T.Mesh(new T.CylinderGeometry(0.006, 0.006, drop, 6), this.ironMat); h.position.set(0, -drop / 2, f * tw); pivot.add(h); });
     return pivot;
   }
+  // Night sky: a soft crescent moon low over the far end of the street and a scatter of dim stars. The group follows the camera, so they sit at
+  // an endless distance like the real sky; the buildings still hide them. Kept dimmer than the signs, which stay the focal point.
+  nightSky(T) {
+    const grp = this.skyGroup = new T.Group(); this.streetScene.add(grp); const R = 400;
+    const C = 256, c = document.createElement('canvas'); c.width = C; c.height = C; const g = c.getContext('2d');
+    g.fillStyle = '#F4E7C6'; g.beginPath(); g.arc(C / 2, C / 2, C * 0.36, 0, Math.PI * 2); g.fill();
+    g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(C / 2 + C * 0.17, C / 2 - C * 0.08, C * 0.33, 0, Math.PI * 2); g.fill(); g.globalCompositeOperation = 'source-over';
+    const mt = new T.CanvasTexture(c); mt.colorSpace = T.SRGBColorSpace; mt.userData.keep = true;
+    const dir = new T.Vector3(0.07, 0.3, -1).normalize().multiplyScalar(R);
+    const moon = new T.Sprite(new T.SpriteMaterial({ map: mt, color: 0xd8ccae, transparent: true, fog: false, depthWrite: false })); moon.scale.set(15.4, 15.4, 1); moon.position.copy(dir); grp.add(moon);
+    const halo = new T.Sprite(new T.SpriteMaterial({ map: this.dot, color: 0x9fa6c4, transparent: true, opacity: 0.09, fog: false, depthWrite: false, blending: T.AdditiveBlending })); halo.scale.set(66.5, 66.5, 1); halo.position.copy(dir).multiplyScalar(1.01); grp.add(halo);
+    // Stars on the upper half of a dome, in three sets that twinkle out of step.
+    let r = 29; const rnd = () => ((r = (r * 1664525 + 1013904223) >>> 0) / 4294967296); this.stars = [];
+    // Most stars sit in the band of sky the street frames (ahead and behind), the rest across the dome.
+    [[260, 1.6, 0.5], [110, 2.2, 0.65], [26, 3, 0.8]].forEach(([n, size, o]) => {
+      const pos = []; for (let i = 0; i < n; i++) { const band = rnd() < 0.75, az = band ? (rnd() < 0.5 ? 0 : Math.PI) + (rnd() - 0.5) * 0.7 : rnd() * Math.PI * 2, el = band ? 0.21 + rnd() * 0.7 : 0.21 + Math.pow(rnd(), 0.7) * 1.25; pos.push(Math.cos(el) * Math.sin(az) * R * 0.98, Math.sin(el) * R * 0.98, -Math.cos(el) * Math.cos(az) * R * 0.98); }
+      const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      const m = new T.PointsMaterial({ color: 0xe8e4f4, size, sizeAttenuation: false, transparent: true, opacity: o, fog: false, depthWrite: false }); m.userData.o = o; this.stars.push(m); grp.add(new T.Points(geo, m));
+    });
+  }
+  // Pavement A-frame chalkboard: two wooden-framed slate panels leaning together, hand-lettered in chalk. ry = which way it faces.
+  chalkTex(T, lines) {
+    const W = 720, H = 1040, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+    const paint = () => {
+      g.fillStyle = '#1E2421'; g.fillRect(0, 0, W, H);
+      // Old chalk ghosts and smudges, so the slate looks used.
+      let r = 11; const rnd = () => ((r = (r * 1664525 + 1013904223) >>> 0) / 4294967296);
+      for (let i = 0; i < 90; i++) { g.globalAlpha = 0.03 + rnd() * 0.05; g.fillStyle = '#DAD6CC'; g.beginPath(); g.ellipse(rnd() * W, rnd() * H, 20 + rnd() * 120, 6 + rnd() * 30, rnd() * 3, 0, 7); g.fill(); }
+      g.globalAlpha = 1; g.fillStyle = '#F1EDE3'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(241,237,227,.35)'; g.shadowBlur = 3;
+      const fs = 90, lh = 112, y0 = H / 2 - ((lines.length - 1) * lh) / 2 - 50; g.font = fs + 'px "La Belle Aurore", cursive'; g.strokeStyle = '#F1EDE3'; g.lineWidth = 2.5; g.lineJoin = 'round';
+      lines.forEach((l, i) => { g.fillText(l, W / 2, y0 + i * lh); g.strokeText(l, W / 2, y0 + i * lh); });
+      // A chalk heart and a turn-around arrow underneath.
+      g.shadowBlur = 0; g.strokeStyle = '#E9C985'; g.lineWidth = 6; g.lineCap = 'round';
+      const ay = y0 + lines.length * lh + 30; g.beginPath(); g.arc(W / 2, ay, 46, Math.PI * 0.15, Math.PI * 1.75); g.stroke();
+      const ex = W / 2 + 46 * Math.cos(Math.PI * 1.75), ey = ay + 46 * Math.sin(Math.PI * 1.75); g.beginPath(); g.moveTo(ex - 22, ey - 4); g.lineTo(ex + 2, ey + 2); g.lineTo(ex - 4, ey + 24); g.stroke();
+      t.needsUpdate = true;
+    };
+    paint(); if (document.fonts) document.fonts.load('90px "La Belle Aurore"').then(paint);
+    return t;
+  }
+  chalkBoard(T, g, x, z, ry, lines) {
+    const grp = new T.Group(); grp.position.set(x, 0, z); grp.rotation.y = ry; grp.scale.setScalar(1.35); g.add(grp);
+    const wood = new T.MeshStandardMaterial({ color: 0x4a3322, roughness: 0.75 }), tex = this.chalkTex(T, lines);
+    const slate = new T.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32, roughness: 0.95 });
+    const PW = 0.66, PH = 0.95, lean = 0.2;
+    [1, -1].forEach((sd) => {
+      const pan = new T.Group(); pan.position.set(0, 0, sd * 0.2); pan.rotation.x = -sd * lean; grp.add(pan);
+      const board = new T.Mesh(new T.BoxGeometry(PW, PH, 0.025), [wood, wood, wood, wood, sd > 0 ? slate : wood, sd > 0 ? wood : slate]); board.position.set(0, PH / 2 + 0.12, 0); pan.add(board);
+      [[0, PH + 0.14, PW + 0.08, 0.05], [0, 0.1, PW + 0.08, 0.05], [-(PW / 2 + 0.02), PH / 2 + 0.12, 0.05, PH + 0.08], [PW / 2 + 0.02, PH / 2 + 0.12, 0.05, PH + 0.08]].forEach(([fx, fy, fw, fh]) => { const m = new T.Mesh(new T.BoxGeometry(fw, fh, 0.045), wood); m.position.set(fx, fy, 0); pan.add(m); });
+      [-1, 1].forEach((lx) => { const leg = new T.Mesh(new T.BoxGeometry(0.05, 0.16, 0.045), wood); leg.position.set(lx * (PW / 2 + 0.02), 0.04, 0); pan.add(leg); });
+    });
+    this.groundPool(T, g, x, z, 1.6, 1.6, 0.28);
+    return grp;
+  }
   // Square sign: iron bracket (wall plate, arm, diagonal brace, knob, two hooks) and a 4 cm board in 3D.
   hangSquare(T, shop, p, bx, y0) {
-    const D = SIGN_STYLES[SIGN_STYLE], w = D.h, k = (this.sqN = (this.sqN || 0) + 1);
+    const D = SIGN_STYLES[SIGN_STYLE], w = D.w || D.h, bh = D.h, k = (this.sqN = (this.sqN || 0) + 1);
     const gold = SIGN_GOLD_TEST || (p.f ? D.gold : null);
     const iron = this.ironMat || (this.ironMat = new T.MeshStandardMaterial({ color: 0x17181a, roughness: 0.55, metalness: 0.3 }));
-    const yc = y0 + 0.15, yA = yc + w / 2 + 0.12, zc = 0.24 + w / 2, tagZ = zc + w / 2 + 0.07 + 0.1, L = gold ? tagZ + 0.1 + 0.12 : zc + w / 2 + 0.16;
+    const yc = y0 + 0.15, yA = yc + bh / 2 + 0.12, zc = 0.24 + w / 2, tagZ = zc + w / 2 + 0.07 + 0.1, L = gold ? tagZ + 0.1 + 0.12 : zc + w / 2 + 0.16;
     const add = (geo, x, y, z, rx) => { const m = new T.Mesh(geo, iron); m.position.set(x, y, z); if (rx) m.rotation.x = rx; shop.add(m); return m; };
     add(new T.BoxGeometry(0.07, 0.62, 0.03), bx, yA - 0.24, 0.015);
     add(new T.BoxGeometry(0.035, 0.04, L), bx, yA, L / 2);
     const dy = 0.5, dz = 0.62, bl = Math.hypot(dy, dz); add(new T.BoxGeometry(0.025, 0.025, bl), bx, yA - dy / 2, 0.03 + dz / 2, -Math.atan2(dy, dz));
     add(new T.SphereGeometry(0.035, 12, 8), bx, yA, L);
     [-0.36, 0.36].forEach((f) => add(new T.CylinderGeometry(0.008, 0.008, 0.12, 6), bx, yA - 0.07, zc + f * w));
-    const tex = this.squareTex(T, p, gold), face = new T.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: gold === 'a' ? D.e[0] * 0.95 : D.e[0], roughness: gold ? 0.45 : 0.8 });
+    const tex = this.squareTex(T, p, gold), face = new T.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: gold === 'a' ? D.e[0] * 0.95 : D.darkE[0], roughness: gold ? 0.45 : 0.8 });
     const edge = new T.MeshStandardMaterial({ color: gold === 'a' ? 0x8a6428 : 0x1c1a18, roughness: 0.6 });
-    const board = new T.Mesh(new T.BoxGeometry(0.04, w, w), [face, face, edge, edge, edge, edge]); board.position.set(bx, yc, zc); shop.add(board);
-    // Gilded (Insider's pick): a small brass sign-light over each face and a warm halo in front of each face.
+    const board = new T.Mesh(new T.BoxGeometry(0.04, bh, w), [face, face, edge, edge, edge, edge]); board.position.set(bx, yc, zc); shop.add(board);
+    // Every sign: a small brass sign-light over each face, casting a warm pool on the name (wider and warmer on the gilded Insider's picks).
     const glow = new T.Group(); glow.material = { set opacity(v) { glow.children.forEach((c) => { if (c.userData.k) c.material.opacity = v * c.userData.k; }); } };
-    if (gold === 'a') {
+    {
       const brass = this.brassMat || (this.brassMat = new T.MeshStandardMaterial({ color: 0x8a6428, roughness: 0.4, metalness: 0.6 })), bulb = this.bulbMat || (this.bulbMat = new T.MeshBasicMaterial({ color: 0xb89a6a }));
       [-1, 1].forEach((sd) => {
         const rod = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 0.2, 6), brass); rod.rotation.z = Math.PI / 2; rod.position.set(bx + sd * 0.1, yA - 0.02, zc); shop.add(rod);
         const shade = new T.Mesh(new T.CylinderGeometry(0.03, 0.06, 0.07, 14, 1, true), brass); shade.position.set(bx + sd * 0.2, yA - 0.06, zc); shade.rotation.z = sd * 0.5; shop.add(shade);
         const b = new T.Mesh(new T.SphereGeometry(0.022, 10, 6), bulb); b.position.set(bx + sd * 0.205, yA - 0.075, zc); shop.add(b);
         const hal = new T.Sprite(new T.SpriteMaterial({ map: this.dot, color: 0xffd08a, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); hal.userData.k = 1.6; hal.scale.set(0.16, 0.16, 1); hal.position.copy(b.position); glow.add(hal);
-        const wg = new T.PlaneGeometry(w * 1.8, w * 1.8); wg.rotateY(sd * Math.PI / 2); const wash = new T.Mesh(wg, new T.MeshBasicMaterial({ map: this.dot, color: 0xffb860, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); wash.userData.k = 0.8; wash.position.set(bx + sd * 0.035, yc + 0.03, zc); glow.add(wash);
+        const wg = gold === 'a' ? new T.PlaneGeometry(w * 1.6, bh * 1.9) : new T.PlaneGeometry(w * 1.05, bh * 1.1); wg.rotateY(sd * Math.PI / 2); const wash = new T.Mesh(wg, new T.MeshBasicMaterial({ map: this.dot, color: gold === 'a' ? 0xffb860 : 0xffc88a, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); wash.userData.k = gold === 'a' ? 0.8 : 1; wash.position.set(bx + sd * 0.035, gold === 'a' ? yc + 0.03 : yc + bh * 0.08, zc); glow.add(wash);
       });
     }
-    glow.material.opacity = gold === 'a' ? D.goldGl[0] : 0; shop.add(glow);
-    const tag = gold ? this.silkTag(T, shop, bx, yA, tagZ, yA - (yc + w / 2), w) : null;
-    return { tag, signMats: [face], glow, se: gold === 'a' ? [D.e[0] * 0.95, D.e[1]] : D.e, sgl: gold === 'a' ? D.goldGl : D.gl };
+    glow.material.opacity = gold === 'a' ? D.goldGl[0] : D.lampGl[0]; shop.add(glow);
+    const tag = gold ? this.silkTag(T, shop, bx, yA, tagZ, yA - (yc + bh / 2), bh) : null;
+    return { tag, signMats: [face], glow, se: gold === 'a' ? [D.e[0] * 0.95, D.e[1]] : D.darkE, sgl: gold === 'a' ? D.goldGl : D.lampGl };
   }
   hangSign(T, shop, p, bx, y0) {
     if (SIGN_STYLES[SIGN_STYLE].geo) return this.hangSquare(T, shop, p, bx, y0);
@@ -800,6 +857,7 @@ class Component extends DCLogic {
     const ar = this.state.area, zn = ar && ar.kind === 'zone' ? ar.name : (list.length && list.every((p) => p.z === list[0].z) ? list[0].z : null), PF = zn && FRONTS[zn] ? this.loadFronts(T, zn) : null;
     this.paintMats = null; this.modelMode = false; this.poolMats = []; this.lampGlow = []; const Fz = PF ? FRONTS[zn] : null; this.streetScene.fog.density = PF ? 0.021 : 0.028;
     // Painted streets take their sky, fog and road colours from the zone's end painting, so the 3D street and the painting read as one place.
+    if (!this.skyGroup) this.nightSky(T);
     if (this.skyTex) { this.skyTex.dispose(); this.skyTex = null; }
     if (Fz) { const c = document.createElement('canvas'); c.width = 2; c.height = 256; const gx = c.getContext('2d'), gr = gx.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, Fz.sky[0]); gr.addColorStop(0.55, Fz.sky[1]); gr.addColorStop(1, Fz.sky[1]); gx.fillStyle = gr; gx.fillRect(0, 0, 2, 256); this.skyTex = new T.CanvasTexture(c); this.skyTex.colorSpace = T.SRGBColorSpace; this.streetScene.background = this.skyTex; this.streetScene.fog.color.set(Fz.fog); }
     else { this.streetScene.background = new T.Color(0x0a0e19); this.streetScene.fog.color.set(0x0a0e19); }
@@ -810,6 +868,9 @@ class Component extends DCLogic {
       // Dry night road: matt cobbles with a faint sheen where the lamps catch them.
       cob.repeat.set(6, len / 1.4);
       const road = new T.Mesh(new T.PlaneGeometry(5.2, len), new T.MeshStandardMaterial({ map: cob, color: Fz.road, emissive: Fz.roadGlow, roughness: 0.72, metalness: 0.04 })); road.rotation.x = -Math.PI / 2; road.position.set(0, 0, zMid); g.add(road);
+      // Chalkboards at the two ends of the walk: one ahead where the street runs out, one just behind where you start.
+      this.chalkBoard(T, g, 0, zEnd + 4, 0, ['End of the line.', '', 'Mind the gap,', 'then turn around.']);
+      this.chalkBoard(T, g, 0, ZS + 4, Math.PI, ['Wrong way, love.', '', 'The good tables', 'are behind you.']);
       const pave = this.paveTex(T).clone(); pave.needsUpdate = true; pave.repeat.set(1, len / 2.8);
       const flag = new T.MeshStandardMaterial({ map: pave, color: 0xd8d0c6, emissive: 0x15120f, roughness: 0.55 }), kerb = new T.MeshStandardMaterial({ color: 0x8e8a86, emissive: 0x15120f, roughness: 0.6 });
       [-1, 1].forEach((s) => {
@@ -836,7 +897,10 @@ class Component extends DCLogic {
         for (let y = 4.4; y < h - 1; y += 2.4) [-1.5, 1.5].forEach((dz) => { const w = new T.Mesh(winGeo, Math.random() < 0.32 ? this.litMats[Math.floor(Math.random() * 3)] : dark); w.position.set(s * 3.98, y, z + dz); w.rotation.y = s < 0 ? Math.PI / 2 : -Math.PI / 2; g.add(w); });
       }
       for (let z = zNear - 10; z > zFar; z -= 14) {
-        const lz = z + (s > 0 ? 7 : 0); this.lampPos.push([s * 3.55, 4.1, lz]);
+        // Never let a lamp stand in front of a sign: keep it at least 2.6 m along the street from every sign on its side (signs hang 1.9 m past their shop's centre).
+        let lz = z + (s > 0 ? 7 : 0); const signZ = list.map((q, j) => [j % 2 ? 1 : -1, 4 - j * SP + 1.9]).filter(([ss]) => ss === s).map(([, zz]) => zz);
+        for (let n = 0; n < 4; n++) { const hit = signZ.find((zz) => Math.abs(zz - lz) < 2.6); if (hit === undefined) break; lz = hit + (lz >= hit ? 2.6 : -2.6); }
+        this.lampPos.push([s * 3.55, 4.1, lz]);
         if (PF) { this.lamp(T, g, s * 3.55, lz); continue; }
         const pole = new T.Mesh(new T.CylinderGeometry(0.05, 0.07, 4.2, 8), ink); pole.position.set(s * 3.55, 2.1, lz); g.add(pole);
         const bulb = new T.Mesh(new T.SphereGeometry(0.17, 16, 12), new T.MeshStandardMaterial({ color: 0x000000, emissive: 0xffd6a0, emissiveIntensity: 0.56 })); bulb.position.set(s * 3.55, 4.3, lz); g.add(bulb);
@@ -966,8 +1030,9 @@ class Component extends DCLogic {
         if (!S && this.pointerIn && !this.dragging) { const ax = Math.abs(this.mx), dz = 0.18; if (ax > dz) this.yaw -= Math.sign(this.mx) * Math.pow((ax - dz) / (0.5 - dz), 2) * 2 * dt; }
         this.cyaw += (this.yaw - this.cyaw) * (this.reduce ? 1 : Math.min(1, dt * 5)); const yw = this.cyaw - this.cmx * 0.12;
         let tx = 0, tz = zA + (zB - zA) * this.t, pitch = this.cmy > 0 ? this.cmy * 0.8 : this.cmy * 0.5, lx = -Math.sin(yw) * 10, ly = 1.65 + Math.tan(pitch) * 10, lz = tz - Math.cos(yw) * 10;
-        if (S) { tx = S.side * 0.4; tz = S.z + 4.6; lx = S.side * 4; ly = 1.9; lz = S.z; }
-        cam.position.x += (tx - cam.position.x) * e4; cam.position.z += (tz - cam.position.z) * e4; cam.position.y = 1.65 + (this.reduce ? 0 : Math.sin(cam.position.z * 1.2) * 0.02);
+        // Stepped up to a place: stand back across the road and aim a little high, so the lit front and its whole sign (about 3.5-4.3 m up) are in view.
+        if (S) { tx = -S.side * 0.5; tz = S.z + 6.2; lx = S.side * 4; ly = 2.75; lz = S.z + 0.9; }
+        cam.position.x += (tx - cam.position.x) * e4; if (this.skyGroup) { this.skyGroup.position.copy(cam.position); if (!this.reduce) this.stars.forEach((m, i) => { m.opacity = m.userData.o * (0.75 + 0.25 * Math.sin(time * (0.7 + i * 0.37) + i * 2.1)); }); } cam.position.z += (tz - cam.position.z) * e4; cam.position.y = 1.65 + (this.reduce ? 0 : Math.sin(cam.position.z * 1.2) * 0.02);
         const e8 = this.reduce ? 1 : Math.min(1, dt * 8); this.look.x += (lx - this.look.x) * e8; this.look.y += (ly - this.look.y) * e8; this.look.z += (lz - this.look.z) * e8;
       }
       cam.lookAt(this.look);
@@ -981,7 +1046,7 @@ class Component extends DCLogic {
       for (let i = this.shops.length; i < this.pool.length; i++) this.pool[i].intensity = 0;
       if (this.paintPass) this.paintPass.enabled = false;
       if (this.poolMats) this.poolMats.forEach((m) => { m.opacity = this.lightUp * m.userData.k; });
-      if (this.lampGlow) this.lampGlow.forEach((m) => { m.opacity = this.lightUp * 0.55; }); if (this._lampKit) this._lampKit.glow.emissiveIntensity = this.lightUp * 2.2;
+      if (this.lampGlow) this.lampGlow.forEach((m) => { m.opacity = this.lightUp * 0.05; }); if (this._lampKit) this._lampKit.glow.emissiveIntensity = this.lightUp * 0.19;
       this.dofPass.uniforms.focus.value = s.sel != null ? 5 : 9; this.dofPass.uniforms.amount.value = this.paintMats ? 3.2 : 0;
       if (this.hemi) this.hemi.intensity = this.modelMode ? 1.7 : 1.4;
       this.fills.forEach((d) => { d.intensity = this.modelMode ? 1.05 * (0.4 + 0.6 * this.lightUp) : 0; });
@@ -1040,7 +1105,7 @@ class Component extends DCLogic {
       infoHint: ip ? 'Click the lit window to step up' : 'Scroll down the street', clock: s.clock,
       onScrub: (e) => { this.tt = clamp(Number(e.target.value) / 1000); },
       prev: () => this.goTo((s.active < 0 ? 0 : s.active) - 1), next: () => this.goTo(s.active < 0 ? 0 : s.active + 1),
-      onWheel: (e) => { if (s.stage === 'street' && s.sel == null) this.tt = clamp(this.tt + e.deltaY * 0.000225 * this.facing()); },
+      onWheel: (e) => { if (s.stage === 'street' && s.sel == null) this.tt = clamp(this.tt + e.deltaY * 0.000102375 * this.facing()); },
       turnAround: () => { if (s.stage === 'street' && s.sel == null) this.yaw += Math.PI; },
       onDown: (e) => { point(e); this.dragging = true; this.dragMoved = false; this.dragY = e.clientY; this.dragX = e.clientX; this.dragT = this.tt; this.dragYaw = this.yaw; this.dragDir = this.facing(); },
       onMove: (e) => { point(e); this.pointerIn = true; if (this.dragging && s.stage === 'street' && s.sel == null) { const dy = this.dragY - e.clientY, dx = e.clientX - this.dragX; if (Math.abs(dy) > 6 || Math.abs(dx) > 6) this.dragMoved = true; if (this.dragMoved) { this.tt = clamp(this.dragT + dy * 0.0016 * this.dragDir); this.yaw = this.dragYaw + dx * 0.006; } } },
