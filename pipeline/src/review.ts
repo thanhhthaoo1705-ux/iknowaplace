@@ -7,7 +7,8 @@
 // Round 1 (28 Nov 2026) is pipeline/review.xlsx; later rounds are pipeline/review-<date>.xlsx.
 // pipeline:merge reads every sheet.
 //
-// Sends every AI "pass" and every "unsure" at REVIEW_RULES.unsureCutOff or above to review,
+// Sends every AI "pass" and every "unsure" at REVIEW_RULES.unsureCutOff or above (with
+// enough character) to review,
 // plus a few random spot checks from the places left out (see PRODUCT.md, pipeline step 6).
 // The sheet itself is drawn by pipeline/scripts/make-review.py (openpyxl), from the rows here.
 
@@ -16,10 +17,10 @@ import { existsSync, readdirSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { CUISINE_GROUPS, OCCASIONS, PLACE_TYPES, PRICE_BANDS, ZONES } from '../../src/data/vocabulary.ts'
-import type { Assessment } from './assess.ts'
+import { MIN_CHARACTER_FOR_PASS, type Assessment } from './assess.ts'
 import { CACHE_DIR, GEMINI_MODEL, ROOT } from './config.ts'
 import { evidenceFile, type Evidence } from './gather.ts'
-import { assessmentFile, type SavedAssessment } from './qualify.ts'
+import { assessmentFile, type SavedAssessment } from './assessments.ts'
 import { renderRunReport, type LeftOut, type RunStats } from './run-report.ts'
 
 export const REVIEW_RULES = { unsureCutOff: 0.6, spotChecks: 5 }
@@ -100,7 +101,15 @@ export type Candidate = {
 
 export type Item = { candidate: Candidate; key: string; assessment: Assessment; evidence: Evidence }
 
-const needsReview = (a: Assessment) => a.verdict === 'pass' || (a.verdict === 'unsure' && a.confidence >= REVIEW_RULES.unsureCutOff)
+/**
+ * Whether an AI answer goes in the owner's review sheet: every pass, and every confident
+ * "unsure" whose room has enough character (answers from before the character score count).
+ */
+export const needsReview = (a: Assessment) =>
+  a.verdict === 'pass' ||
+  (a.verdict === 'unsure' &&
+    a.confidence >= REVIEW_RULES.unsureCutOff &&
+    (a.character === undefined || a.character.score >= MIN_CHARACTER_FOR_PASS))
 
 /** A small seeded random-number generator, so the same run always picks the same spot checks. */
 function seeded(seed: string) {
@@ -113,10 +122,11 @@ function seeded(seed: string) {
   }
 }
 
-/** Splits the AI's answers into places to review (strongest first), spot checks and the rest. */
+/** Splits the AI's answers into places to review (passes first, then most character, then most confident), spot checks and the rest. */
 export function selectForReview(items: Item[], spotChecks = REVIEW_RULES.spotChecks, seed = 'review') {
   const order = (a: Item, b: Item) =>
     (a.assessment.verdict === 'pass' ? 0 : 1) - (b.assessment.verdict === 'pass' ? 0 : 1) ||
+    (b.assessment.character?.score ?? 0) - (a.assessment.character?.score ?? 0) ||
     b.assessment.confidence - a.assessment.confidence ||
     a.candidate.name.localeCompare(b.candidate.name)
   const review = items.filter((i) => needsReview(i.assessment)).sort(order)

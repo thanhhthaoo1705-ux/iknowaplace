@@ -145,3 +145,27 @@ describe('checkAnswer', () => {
     expect(a.shortDescription).toBe('Bright and canteen-like.')
   })
 })
+
+describe('checkAnswer: character (the owner\'s taste)', () => {
+  it('keeps a pass when the room has enough character', () => {
+    const a = checkAnswer({ ...goodAnswer, character: { score: 4, reason: 'Victorian decor kept intact.' } }, SITE)
+    expect(a.verdict).toBe('pass')
+    expect(a.character).toEqual({ score: 4, reason: 'Victorian decor kept intact.' })
+  })
+
+  it('turns a pass with too little character into a weak unsure', () => {
+    const a = checkAnswer({ ...goodAnswer, character: { score: 3, reason: 'A nice gastropub.' } }, SITE)
+    expect(a.verdict).toBe('unsure')
+    expect(a.confidence).toBeLessThanOrEqual(0.5)
+    expect(a.warnings.join(' ')).toMatch(/Character 3\/5/)
+  })
+
+  it('keeps scores between 1 and 5', () => {
+    expect(checkAnswer({ ...goodAnswer, character: { score: 9, reason: '' } }, SITE).character?.score).toBe(5)
+  })
+
+  it('asks the AI for the character score first', () => {
+    expect(Object.keys(ANSWER_SCHEMA.properties)[0]).toBe('character')
+    expect(ANSWER_SCHEMA.required).toContain('character')
+  })
+})

@@ -17,10 +17,15 @@ export type Verdict = 'pass' | 'fail' | 'unsure'
 
 export type Tag<T> = { value: T; confidence: number; reason: string }
 
+/** A pass needs at least this character score (1–5): the room's personality, the owner's taste. */
+export const MIN_CHARACTER_FOR_PASS = 4
+
 /** A checked AI answer. Tags are present only when the AI gave valid ones. */
 export type Assessment = {
   verdict: Verdict
   confidence: number
+  /** How distinct the room's personality is, 1–5 (see the prompt, section 2). */
+  character?: { score: number; reason: string }
   /** Quotes that really appear in the website text (made-up quotes are dropped). */
   evidence: string[]
   /** What the AI saw in the venue's own photos, e.g. "photo 2: candles on every table". */
@@ -94,6 +99,12 @@ const tagSchema = (values: readonly string[]) => ({
 export const ANSWER_SCHEMA = {
   type: 'object',
   properties: {
+    // First, so the AI weighs the room's character before it decides the verdict.
+    character: {
+      type: 'object',
+      properties: { score: { type: 'integer', minimum: 1, maximum: 5 }, reason: { type: 'string' } },
+      required: ['score', 'reason'],
+    },
     verdict: { type: 'string', enum: ['pass', 'fail', 'unsure'] },
     confidence: { type: 'number' },
     evidence: { type: 'array', items: { type: 'string' } },
@@ -113,7 +124,7 @@ export const ANSWER_SCHEMA = {
     },
     shortDescription: { type: 'string' },
   },
-  required: ['verdict', 'confidence', 'evidence', 'shortDescription'],
+  required: ['character', 'verdict', 'confidence', 'evidence', 'shortDescription'],
 }
 
 // ---------- Checking the answer ----------
@@ -164,9 +175,22 @@ export function checkAnswer(raw: unknown, websiteText: string, photoCount = 0): 
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
 
   const verdictText = str(r.verdict)
-  const verdict: Verdict = verdictText === 'pass' || verdictText === 'fail' ? verdictText : 'unsure'
+  let verdict: Verdict = verdictText === 'pass' || verdictText === 'fail' ? verdictText : 'unsure'
   if (verdict === 'unsure' && verdictText !== 'unsure') warnings.push(`Unclear verdict "${verdictText}", treated as unsure.`)
   let confidence = clamp(r.confidence)
+
+  const char = (r.character && typeof r.character === 'object' ? r.character : {}) as Record<string, unknown>
+  const character =
+    typeof char.score === 'number' && Number.isFinite(char.score)
+      ? { score: Math.min(5, Math.max(1, Math.round(char.score))), reason: str(char.reason) }
+      : undefined
+  // The owner's taste is a hard rule: a "pass" without enough character drops to a weak
+  // "unsure", below the review sheet's cut-off, so it doesn't fill the sheet.
+  if (verdict === 'pass' && character && character.score < MIN_CHARACTER_FOR_PASS) {
+    warnings.push(`Character ${character.score}/5 is below the ${MIN_CHARACTER_FOR_PASS} a pass needs, so treated as unsure.`)
+    verdict = 'unsure'
+    confidence = Math.min(confidence, 0.5)
+  }
 
   const source = squash(websiteText)
   const quotes = Array.isArray(r.evidence) ? r.evidence.map(str).filter(Boolean) : []
@@ -181,10 +205,10 @@ export function checkAnswer(raw: unknown, websiteText: string, photoCount = 0): 
   }
   if (verdict === 'pass' && evidence.length === 0 && photoEvidence.length === 0) {
     warnings.push('A "pass" with no real quotes or photo notes, so treated as unsure.')
-    return { verdict: 'unsure', confidence: Math.min(confidence, 0.4), evidence, photoEvidence, warnings }
+    return { verdict: 'unsure', confidence: Math.min(confidence, 0.4), ...(character && { character }), evidence, photoEvidence, warnings }
   }
 
-  const assessment: Assessment = { verdict, confidence, evidence, photoEvidence, warnings }
+  const assessment: Assessment = { verdict, confidence, ...(character && { character }), evidence, photoEvidence, warnings }
   if (verdict !== 'fail') {
     assessment.placeType = readTag(r.placeType, PLACE_TYPES, 'Place type', warnings)
     assessment.cuisineGroup = readTag(r.cuisineGroup, CUISINE_GROUPS, 'Cuisine group', warnings)

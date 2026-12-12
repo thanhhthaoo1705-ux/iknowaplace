@@ -6,6 +6,8 @@
 //   npm run pipeline:qualify -- --limit 3     (just the first few)
 //   npm run pipeline:qualify -- --run key-text (save answers under a named run, to compare runs)
 //   npm run pipeline:qualify -- --no-photos   (text only: don't show the AI the venue's photos)
+//   npm run pipeline:qualify -- --reviewed --run taste-v2
+//        (every place the owner has kept or rejected, for the taste test: see taste.ts)
 //
 // Needs GEMINI_API_KEY in .env. Answers are saved in pipeline/cache/assessments/, and places
 // already assessed are skipped, so a run can be stopped and restarted.
@@ -14,24 +16,11 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { GoogleGenAI } from '@google/genai'
-import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer, type Assessment } from './assess.ts'
+import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer } from './assess.ts'
 import { AI_PAUSE_MS, ANSWER_KEY_FILE, CACHE_DIR, GEMINI_MODEL, MAX_EVIDENCE_CHARS, PROMPT_FILE, ROOT } from './config.ts'
+import { assessmentDir, assessmentFile, type SavedAssessment } from './assessments.ts'
 import { evidenceFile, type Evidence } from './gather.ts'
-
-export type SavedAssessment = {
-  key: string
-  name: string
-  model: string
-  assessedOn: string
-  photos: number
-  assessment: Assessment
-  tokens?: number
-}
-
-/** Each run keeps its answers in its own folder, e.g. pipeline/cache/assessments/key-text/. */
-export const assessmentDir = (run: string) => resolve(CACHE_DIR, 'assessments', run)
-export const assessmentFile = (run: string, key: string) =>
-  resolve(assessmentDir(run), `${key.replace(/[^a-z0-9-]/gi, '_')}.json`)
+import { readDecisions } from './taste.ts'
 
 /** Thrown when the free tier's daily allowance for the model is used up: no point retrying. */
 export class DailyLimitError extends Error {}
@@ -47,6 +36,10 @@ const usePhotos = !args.includes('--no-photos')
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function targets(): Promise<Target[]> {
+  if (args.includes('--reviewed')) {
+    if (runArg < 0) throw new Error('--reviewed needs its own --run name, so the original answers are kept')
+    return (await readDecisions()).map((d) => ({ key: d.key, name: d.name, neighbourhood: d.neighbourhood }))
+  }
   if (args.includes('--answer-key')) {
     const key: { id: string; name: string; neighbourhood?: string }[] = JSON.parse(await readFile(ANSWER_KEY_FILE, 'utf8'))
     // Only the name and area: the owner's verdict and tags are what we're testing against.

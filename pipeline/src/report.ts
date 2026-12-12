@@ -12,7 +12,7 @@ import { OCCASION_LABELS, OCCASIONS } from '../../src/data/vocabulary.ts'
 import { measure, type Accuracy, type KeyEntry } from './accuracy.ts'
 import type { Assessment } from './assess.ts'
 import { ANSWER_KEY_FILE, GEMINI_MODEL, ROOT } from './config.ts'
-import { assessmentFile, type SavedAssessment } from './qualify.ts'
+import { assessmentFile, type SavedAssessment } from './assessments.ts'
 
 const pct = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : '—')
 

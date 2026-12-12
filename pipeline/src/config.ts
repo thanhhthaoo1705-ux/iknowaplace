@@ -19,7 +19,8 @@ export const OVERPASS_PAUSE_MS = 3_000
 /** How the shortlist for the website-reading stage is chosen (see PRODUCT.md, pipeline step 1). */
 export const SHORTLIST_RULES = {
   size: 300,
-  typeShares: { restaurant: 0.5, bar: 0.25, pub: 0.25 },
+  // Pubs cut to 10% (12 Dec 2026): the owner kept 2 of 26 pubs in round 2.
+  typeShares: { restaurant: 0.55, bar: 0.35, pub: 0.1 },
   maxZoneShare: 0.35,
   maxPerNeighbourhood: 8,
 }
