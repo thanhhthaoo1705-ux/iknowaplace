@@ -18,11 +18,34 @@ A place belongs in the guide only if **both** are true:
 
 Noise, size, price and formality don't matter. A loud, buzzy candlelit bar can qualify. A quiet, bright, elegant dining room can't.
 
-Choose a verdict:
+**The light must be the evening light.** Look for candles, a dim room, lamps or a fireplace glow in the photos, or words like "candlelit", "candles", "dimly lit" or "low lighting" in the text. Words such as "cosy", "warm", "relaxed" or "great atmosphere" don't prove low light on their own: almost every website uses them.
 
-- **"pass"**: the evidence clearly shows low, warm light **and** something romantic or intimate.
-- **"fail"**: the evidence clearly shows it doesn't fit: bright or canteen-like, a sports bar, a café, fast food, a chain feel, or a family restaurant with nothing intimate about it.
-- **"unsure"**: the evidence doesn't say enough either way. Websites often don't mention lighting; that's "unsure", not "pass". A person will look at it.
+## 2. Character: the owner's taste
+
+The guide is small and personal. Candles alone don't earn a place: plenty of ordinary restaurants and pubs light a candle. The places the owner loves have a room with a **strong, distinct personality**, somewhere you'd describe to a friend afterwards. The owner's favourites include:
+
+- a glamorous, playful, maximalist Italian dining room in a basement
+- an industrial room with bold North African cooking: edgier than a traditional romantic restaurant
+- an old-school steakhouse in a former butcher's shop that has kept its Victorian decor for decades
+- a tiny, homely room where the chef-owner cooks the food she grew up with
+
+Score **character** from 1 to 5, from the evidence only:
+
+- **5**: an unmistakable room: preserved historic interiors, bold or eccentric design, a cellar or speakeasy that feels like another world, or a tiny, deeply personal place.
+- **4**: clear personality: a distinctive design, real history, or an independent, personal story (a family, a chef-owner) you can feel in the room.
+- **3**: pleasant but generic: a nice neighbourhood restaurant, a smart gastropub, a well-run bar that could be anywhere.
+- **2**: ordinary or formulaic: a chain or chain-like brand, a standard local pub, a sports or music-first venue, a hotel lobby bar.
+- **1**: no atmosphere to speak of.
+
+What counts: history and preserved interiors, bold or eccentric design, a tiny or tucked-away room, a personal, independent story, a cellar or speakeasy feel. What doesn't count on its own: "cosy", "stylish", "warm welcome", "relaxed", "vibrant", a fireplace, fairy lights, or a pretty garden. Most pubs and gastropubs score 3 or lower, even with a fire and candles: only a pub with a truly special room (preserved Victorian snugs, a historic interior) scores 4 or more. Give a short reason for the score.
+
+## 3. The verdict
+
+- **"pass"**: the evidence clearly shows low, warm evening light, something romantic or intimate, **and** character 4 or 5.
+- **"fail"**: the evidence clearly shows it doesn't fit: bright or canteen-like, a sports bar, a café, fast food, a chain feel, a family restaurant with nothing intimate about it, or character 2 or lower.
+- **"unsure"**: the evidence doesn't say enough either way, or the light is right but the character is only 3. Websites often don't mention lighting; that's "unsure", not "pass". A person will look at it.
+
+When torn between "pass" and "unsure", choose "unsure": the owner would rather see fewer, better places.
 
 **Photos.** Up to five photos from the venue's own website may be attached. Lighting and mood often show only in photos, so look at them carefully: candles on tables, lamps, a dim warm glow, a dark moody room, a fireplace, banquettes and close tables. Photos can count as evidence on their own, even if the text never says "candlelit". Be fair about what they show: a bright daytime shot, food close-ups or an empty room in daylight don't prove the evening is bright, and don't prove it's candlelit either. If the photos clearly show a candlelit or softly lit room, that supports "pass"; if they only show food or the outside, rely on the text.
 
@@ -32,7 +55,7 @@ Give a **confidence** from 0 to 1 for your verdict (1 = the evidence states it p
 
 **Photo evidence** (up to 4): short notes on what you see, naming the photo, e.g. "photo 2: candles on every table, dark red banquettes". Only describe what is actually visible.
 
-## 2. Tags (only if the verdict is "pass" or "unsure")
+## 4. Tags (only if the verdict is "pass" or "unsure")
 
 Use **only** the values listed. Never invent a new one.
 
@@ -53,7 +76,7 @@ Use **only** the values listed. Never invent a new one.
 - family: dinner with family, from two people (a parent and a grown-up son or daughter) to a bigger group: somewhere you can talk, and it takes bookings. Not very loud, late-night or bar-only places.
 - just-me: **only** if the website text says it welcomes walk-ins or solo diners, or has bar or counter seating. A cosy atmosphere or "a quiet moment" isn't enough. If the text doesn't say, leave it out.
 
-## 3. "Why it's on the list"
+## 5. "Why it's on the list"
 
 Write one or two sentences (under 40 words) in the guide's voice: a thoughtful, friendly London insider, conversational, British English, never corporate. Say what the room feels like and who or what it's good for. Here are lines the owner wrote, for the tone:
 
@@ -67,6 +90,6 @@ Rules for this line:
 - No hype words such as "nestled", "hidden gem", "culinary journey", "unforgettable", "must-visit".
 - If the verdict is "fail", write instead one short sentence on why it doesn't fit.
 
-## 4. Answer format
+## 6. Answer format
 
-Answer with JSON only, matching the schema you're given. For every tag, give a confidence from 0 to 1 and a short reason.
+Answer with JSON only, matching the schema you're given. Fill in **character** first, then the verdict. For every tag, give a confidence from 0 to 1 and a short reason.
