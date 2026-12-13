@@ -91,8 +91,8 @@
     "note": "A former courthouse with beautifully weathered walls, art and glowing candelabras. There's something almost cinematic about this room after dark."
   },
   {
-    "id": "sager-wilde-hackney-road",
-    "name": "Sager + Wilde Hackney Road",
+    "id": "sager-wilde",
+    "name": "Sager + Wilde",
     "passesRule": true,
     "neighbourhood": "Hackney",
     "zone": "East",
@@ -370,8 +370,8 @@
     "note": "Who knew an old Victorian public toilet could be this romantic? Think original tiles, candlelit booths, wine and charcuterie, all tucked beneath the streets of Clapham."
   },
   {
-    "id": "blanchette-soho",
-    "name": "Blanchette Soho",
+    "id": "blanchette",
+    "name": "Blanchette",
     "passesRule": true,
     "neighbourhood": "Soho",
     "zone": "Central",
@@ -422,8 +422,8 @@
     "note": "Mustard-yellow walls, floral wallpaper on the ceiling and wonderfully mismatched lampshades. A French neighbourhood bistro with a personality of its own."
   },
   {
-    "id": "cloth-smithfield",
-    "name": "Cloth Smithfield",
+    "id": "cloth",
+    "name": "Cloth",
     "passesRule": true,
     "neighbourhood": "Smithfield",
     "zone": "Central",
@@ -608,7 +608,7 @@
   },
   {
     "id": "shankeys",
-    "name": "Shankey's",
+    "name": "Shankeys",
     "passesRule": true,
     "neighbourhood": "Hackney",
     "zone": "East",
@@ -1704,8 +1704,8 @@
     "note": "Candles in old wine bottles, wicker baskets hanging from the ceiling and proper British comfort food. Like escaping to a delightfully cluttered country cottage without leaving Kensington."
   },
   {
-    "id": "annies-chiswick",
-    "name": "Annie's Chiswick",
+    "id": "annies",
+    "name": "Annie's",
     "passesRule": true,
     "neighbourhood": "Chiswick",
     "zone": "West",

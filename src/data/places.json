@@ -104,8 +104,8 @@
     "favourite": true
   },
   {
-    "id": "sager-wilde-hackney-road",
-    "name": "Sager + Wilde Hackney Road",
+    "id": "sager-wilde",
+    "name": "Sager + Wilde",
     "source": "insider",
     "placeType": "wine-bar",
     "cuisineGroup": "Bar",
@@ -360,8 +360,8 @@
     "bookingLabel": "Visit website"
   },
   {
-    "id": "blanchette-soho",
-    "name": "Blanchette Soho",
+    "id": "blanchette",
+    "name": "Blanchette",
     "source": "insider",
     "placeType": "restaurant",
     "cuisineGroup": "French",
@@ -420,8 +420,8 @@
     "favourite": true
   },
   {
-    "id": "cloth-smithfield",
-    "name": "Cloth Smithfield",
+    "id": "cloth",
+    "name": "Cloth",
     "source": "insider",
     "placeType": "restaurant",
     "cuisineGroup": "British & Irish",
@@ -637,7 +637,7 @@
   },
   {
     "id": "shankeys",
-    "name": "Shankey's",
+    "name": "Shankeys",
     "source": "insider",
     "placeType": "restaurant",
     "cuisineGroup": "Indian & South Asian",
@@ -1732,8 +1732,8 @@
     "favourite": true
   },
   {
-    "id": "annies-chiswick",
-    "name": "Annie's Chiswick",
+    "id": "annies",
+    "name": "Annie's",
     "source": "insider",
     "placeType": "restaurant",
     "cuisineGroup": "British & Irish",
