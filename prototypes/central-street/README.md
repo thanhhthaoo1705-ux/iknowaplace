@@ -67,7 +67,8 @@ Decisions and their reasons are in `docs/PRODUCT.md` (Design direction) and `doc
 - `unwell.py`: later repair. It put the original painting back under three houses' windows, where the first clean-up had smeared them, with only the painted railing bars removed.
 - `detect.py` and `snap.py`: find and measure the windows. `detect.py` was an automatic attempt that caught about a third. `snap.py` takes hand-marked boxes and snaps each edge to the painted frame. Its output is `wins.json`.
 - `clean_east.py`: cleans the East strips (railings in B, lettering in D) and shifts each strip so its pavement line matches Central's. Needs numpy, opencv-python-headless and pillow.
-- `east_wins.py`: measures East's openings from hand-marked boxes, snapping each to its painted frame; writes `east-wins.json`.
+- `east_wins.py`: measures East's openings from hand-marked boxes, snapping each to its painted frame; writes `east-wins.json`. An `in=X0:X1:Y0` flag marks the entrance door inside a big opening (the railway arches), set a further 0.4 m back.
+- `sync_places.py`: refreshes the street's place list (`const PLACES=` in `index.html`) from `src/data/places.json` and `src/data/ai-places.json`. Run it whenever the site's data changes, then rebuild the canvas.
 - `rebuild.py`: rebuild `index.html` from `journey-template.html`.
 
 The clean-up scripts read the original files from the working folder they ran in (`hf/fronts2/`), which isn't kept here. Only their results are kept.
