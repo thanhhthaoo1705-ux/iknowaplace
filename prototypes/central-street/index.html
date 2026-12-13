@@ -76,7 +76,7 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
     end: 'assets/paintings/east-end.webp', start: 'assets/paintings/east-start.jpg', sky: ['#13243e', '#25405f'], fog: '#1d3048',
     chalk: { start: ['Psst.', "You're facing", 'the wrong way.'], end: ["You've walked", 'it all.', 'Missed one?', 'Turn around,', "they're still lit."] } },
   // North: Islington, Camden, King's Cross, Hampstead, Stoke Newington and Highbury. Five painterly strips (Runs 27–28), lined up by
-  // tools/clean_north.py. Strip B's Dutch-gabled house (a near-repeat of Central's) is skipped (7th entry: skip flags per building).
+  // tools/clean_north.py. Strip B's Dutch-gabled house (a near-repeat of Central's) is skipped (7th entry: skip flags per building; 1 = never used, 0.5 = used on every other round only, for a building too recognisable to repeat often).
   // Strip D stops at the corner (x = 2908): the corner building's side wall, painted in perspective, is left out.
   North: { strips: [
     ['assets/fronts/north-a.png', [0, 875, 1358, 2142, 2752]],
@@ -96,14 +96,14 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
   // The three bay-window houses (B 4th, C 5th, D 1st) are closed shops or homes ([]), so no sign ever hangs beside a bay.
   South: { strips: [
     ['assets/fronts/south-a.png', [326, 961, 1517, 2057, 2752]],
-    ['assets/fronts/south-b.png', [0, 903, 1444, 2019, 2713], null, null, [null, null, [], []]],
+    ['assets/fronts/south-b.png', [0, 903, 1444, 2019, 2713], null, null, [null, null, [], []], null, [0, 0, 0, 0.5]],
     ['assets/fronts/south-c.png', [0, 983, 1415, 1870, 2308, 2752], null, null, [null, null, null, null, []]],
     ['assets/fronts/south-d.png', [59, 596, 1752, 2238, 2878, 3168], null, null, [[], null, [], null, []]],
     // Three more strips (Run 36): Bermondsey, Borough and Southwark; Clapham, Peckham, Greenwich, Camberwell (four fronts came back unlit: closed shops);
     // a terrace of Brixton bay-fronted homes.
     ['assets/fronts/south-e.png', [0, 627, 1395, 2098, 2752], null, null, [[], null, null, []]],
     ['assets/fronts/south-f.png', [0, 779, 1393, 2013, 2752], null, null, [[], null, [], null]],
-    ['assets/fronts/south-g.png', [0, 664, 1369, 2064, 2752], null, null, [[], [], [], []], null, [0, 0, 1, 1]]],
+    ['assets/fronts/south-g.png', [0, 664, 1369, 2064, 2752], null, null, [[], [], [], []], null, [0.5, 0.5, 1, 1]]],
     end: 'assets/paintings/south-end.webp', start: 'assets/paintings/south-start.jpg', sky: ['#0a2630', '#3a4656'], fog: '#4a3846',
     chalk: { start: ['Wrong way, love.', '', 'The candles are', 'behind you.'], end: ['Every good night', 'ends somewhere.', 'Not yet, though.', 'Turn back.'] } },
   // West: Notting Hill, Bayswater, Kensington, Holland Park, Belgravia, Chelsea, Fulham, Hammersmith, Shepherd's Bush and Richmond.
@@ -760,7 +760,7 @@ class Component extends DCLogic {
     set.side = []; set.top = []; set.wait = []; F.strips.forEach(([, cuts]) => cuts.slice(0, -1).forEach(() => { const c = document.createElement('canvas'); c.width = 40; c.height = BH; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = T.RepeatWrapping; t.anisotropy = 8; t.userData.keep = true; set.side.push(t); set.top.push(null); set.wait.push([]); }));
     set.relief = []; set.normal = []; let r0 = 0;
     // Railings: [[u0, u1], ...] spans per building. Doors: [u0, u1, v0, v1] as fractions of the building (left→right, top→bottom); they are cut out of the wall and rebuilt set back in 3D.
-    set.rails = []; set.doors = []; set.doorMask = []; set.wpx = []; set.skip = []; F.strips.forEach((st) => st[1].slice(0, -1).forEach((_, b) => { set.wpx.push(st[1][b + 1] - st[1][b]); set.skip.push(!!(st[6] && st[6][b])); set.rails.push(st[4] ? st[4][b] : null); const d = st[5] && st[5][b]; set.doors.push(d || null);
+    set.rails = []; set.doors = []; set.doorMask = []; set.wpx = []; set.skip = []; F.strips.forEach((st) => st[1].slice(0, -1).forEach((_, b) => { set.wpx.push(st[1][b + 1] - st[1][b]); set.skip.push(+((st[6] && st[6][b]) || 0)); set.rails.push(st[4] ? st[4][b] : null); const d = st[5] && st[5][b]; set.doors.push(d || null);
       if (!d) { set.doorMask.push(null); return; } const c = document.createElement('canvas'); c.width = 1024; c.height = 2048; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 2048); x.fillStyle = '#000';
       const ar = (st[1][b + 1] - st[1][b]) / 1536; d.forEach(([u0, u1, v0, v1, op]) => { if (op && op.arch) { const rx = (u1 - u0) * 512, ry = (u1 - u0) / 2 * ar * 2048; x.fillRect(u0 * 1024, v0 * 2048 + ry, (u1 - u0) * 1024, (v1 - v0) * 2048 - ry); x.beginPath(); x.ellipse((u0 + u1) * 512, v0 * 2048 + ry, rx, ry, 0, Math.PI, 0); x.fill(); } else x.fillRect(u0 * 1024 + 1.5, v0 * 2048 + 1.5, (u1 - u0) * 1024 - 3, (v1 - v0) * 2048 - 1.5); if (op && op.steps) { const vEnd = Math.min(op.flight ? op.flight[op.flight.length - 1] : v1, 0.928); x.fillRect(op.steps[0] * 1024, op.door * 2048, (op.steps[1] - op.steps[0]) * 1024, (vEnd - op.door) * 2048 + 2); } }); const t = new T.CanvasTexture(c); t.userData.keep = true; set.doorMask.push(t); }));
     F.strips.forEach(([, cuts, ru, nu]) => { const from = r0; r0 += cuts.length - 1; cuts.slice(0, -1).forEach(() => { set.relief.push(ru ? flat('#808080') : null); set.normal.push(nu ? flat('#8080ff') : null); });
@@ -799,9 +799,15 @@ class Component extends DCLogic {
     const topCol = new Int32Array(W); for (let x = 0; x < W; x++) { let y = 0; while (y < H && a[(y * W + x) * 4 + 3] === 0) y++; topCol[x] = y; }
     const med = (x0, x1) => { const v = Array.from(topCol.slice(x0, x1)).sort((p, q) => p - q); return v[v.length >> 1]; };
     const bw = 40, y0 = Math.round(H * 0.25), y1 = Math.round(H * 0.68); let best = 1e18, bx = Math.round(W * 0.06);
-    for (let x = Math.round(W * 0.06); x < Math.round(W * 0.94) - bw; x += 4) { let sc = 0; for (let y = y0; y < y1; y += 3) for (let xx = x; xx < x + bw; xx += 3) { const i = (y * W + xx) * 4, r = a[i], g = a[i + 1], b = a[i + 2]; if (a[i + 3] === 0) sc += 3; else if ((r + g + b) / 3 > 165 || (r > 180 && r - b > 40)) sc += 1; } if (sc < best) { best = sc; bx = x; } }
+    // The building's own wall colour: the most common colour on its upper floors (windows are smaller than the wall around them).
+    const hist = new Map(); for (let y = y0; y < y1; y += 3) for (let x = Math.round(W * 0.06); x < Math.round(W * 0.94); x += 3) { const i = (y * W + x) * 4; if (!a[i + 3]) continue; const key = (a[i] >> 4) << 8 | (a[i + 1] >> 4) << 4 | (a[i + 2] >> 4), e = hist.get(key) || [0, 0, 0, 0]; e[0]++; e[1] += a[i]; e[2] += a[i + 1]; e[3] += a[i + 2]; hist.set(key, e); }
+    let top = [0, 128, 112, 100]; hist.forEach((e) => { if (e[0] > top[0]) top = e; }); const wall = top[0] ? [top[1] / top[0], top[2] / top[0], top[3] / top[0]] : [128, 112, 100];
+    const off = (r, g, b) => Math.abs(r - wall[0]) + Math.abs(g - wall[1]) + Math.abs(b - wall[2]) > 90;
+    for (let x = Math.round(W * 0.06); x < Math.round(W * 0.94) - bw; x += 4) { let sc = 0; for (let y = y0; y < y1; y += 3) for (let xx = x; xx < x + bw; xx += 3) { const i = (y * W + xx) * 4; if (a[i + 3] === 0) sc += 3; else if (off(a[i], a[i + 1], a[i + 2])) sc += 1; } if (sc < best) { best = sc; bx = x; } }
     const c = set.side[k].image, x2 = c.getContext('2d'), band = x2.createImageData(bw, H), o = band.data;
     for (let xx = 0; xx < bw; xx++) { let fill = null; for (let y = H - 1; y >= 0; y--) { const i = (y * W + bx + xx) * 4, j = (y * bw + xx) * 4; if (a[i + 3] > 0) fill = [a[i], a[i + 1], a[i + 2]]; const f = a[i + 3] > 0 ? [a[i], a[i + 1], a[i + 2]] : fill || [20, 18, 16]; o[j] = f[0]; o[j + 1] = f[1]; o[j + 2] = f[2]; o[j + 3] = 255; } }
+    // A side wall has no windows: anything in the band that is not wall (glass, frames, people, pale trim) is painted over with the wall just above it.
+    for (let xx = 0; xx < bw; xx++) { let last = wall; for (let y = 0; y < H; y++) { const j = (y * bw + xx) * 4; if (y < topCol[bx + xx]) continue; if (off(o[j], o[j + 1], o[j + 2])) { o[j] = last[0]; o[j + 1] = last[1]; o[j + 2] = last[2]; } else last = [o[j], o[j + 1], o[j + 2]]; } }
     // Below the first floor the band would carry shopfront glass, so repeat a stretch of the plain upper wall down to the pavement.
     const gF = Math.round(H * 0.68), r0 = Math.round(H * 0.45), per = Math.round(H * 0.2); for (let y = gF; y < H; y++) { const sy = r0 + ((y - gF) % per); o.copyWithin(y * bw * 4, sy * bw * 4, (sy + 1) * bw * 4); }
     x2.putImageData(band, 0, 0); set.side[k].needsUpdate = true;
@@ -1019,7 +1025,7 @@ class Component extends DCLogic {
         // Lay out this side house by house at each painting's true width. Places sit on a shopfront house centred on their own spot;
         // the gaps between places are filled with the next houses in turn, nudged at most ~25% wider or narrower to fit exactly.
         const wOf = (k) => PF.wpx[k] / 1536 * FH, home = (k) => !!PF.rails[k], off = s > 0 ? 7 : 0; let n = 0;
-        const next0 = (shop) => { for (let t = 0; t < 2 * N; t++) { const k = (((n++) * 5 + off) % N + N) % N; if (PF.skip[k]) continue; if (!shop || !home(k)) return k; } return 0; };
+        const next0 = (shop) => { for (let t = 0; t < 2 * N; t++) { const k = (((n++) * 5 + off) % N + N) % N; const sk = PF.skip[k]; if (sk >= 1 || (sk && Math.floor(n / N) % 2)) continue; if (!shop || !home(k)) return k; } return 0; };
         // With neighbourhood stretches (West), the building comes from the stretch at that point of the street, taken in the stretch's own
         // order (separate turns for places and for fillers, so a terrace's houses follow one another). The far side starts halfway round.
         const ord = PF.order, oTot = ord ? ord.reduce((a, st) => a + st.length, 0) : 0, cnt = {}; let lastKey = null;
