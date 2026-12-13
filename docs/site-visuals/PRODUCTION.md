@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 126 credits.
+**Spent so far:** 128 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -321,3 +321,11 @@ The owner approved strip A and these three add 13 more buildings (4 + 4 + 5), gi
 - **D:** two arches (wine bar, closed); brewery with a tall chimney behind; narrow black house with a cocktail bar; corner pub; dark-grey warehouse with shuttered loading bays, unlit.
 - **Result:** diners are soft shadow shapes in all three, so no silhouette pass is needed. Still to fix in post: the home in B has painted railings and steps (replace with the basement-well fade, as on Central), and D has "COCKTAIL BAR" on a window (paint out). D's corner pub came out in brick rather than brown glazed tiles.
 - **Post (no credits, owner approved all three strips, 12 Dec 2026):** `prototypes/central-street/tools/clean_east.py` removes B's painted railing bars (filled sideways from the wall, so the sill and brick courses survive) and fades the wall into a dark basement well below the sill, paints out D's lettering, adds sky above D to bring it to 1536 px at the same pixel scale, and shifts every strip so the foot of the buildings sits at y = 1470 like Central's. Results: `prototypes/central-street/assets/fronts/east-a.png` to `east-d.png`.
+
+### Run 26: painted sky test, East (13 Dec 2026), 2 credits
+The owner chose a painted sky per zone, each with its own mood (Central: amber city glow and a crescent; North: clear, many stars, full moon; East: low clouds lit warm from below; South: an apricot band at the horizon; West: violet and lilac). East is the test.
+- **Reference:** `zones/east.webp` only (same hand and palette as the street's end painting).
+- **Files:** prompt `prompts/sky-east-a.txt`; image `skies/east-a.jpg` (21:9, 3168 × 1344).
+- **Job id:** d779cc45-ddcd-4173-b4a0-a52e57869b6c
+- **Result:** inky indigo sky with soft amber-lit clouds and a few stars, no moon, in the street's brushwork. The bottom fifth repeats the reference's road and pavements.
+- **Outcome:** not used. The owner chose to build the five zone skies in code instead (free, and they stay smooth as you walk); see `ZONE_SKIES` in `prototypes/central-street/journey-template.html`.
