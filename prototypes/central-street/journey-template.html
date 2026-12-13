@@ -186,6 +186,9 @@ const ZONES = ['Central', 'North', 'East', 'South', 'West'];
 const NB = {"Soho":[0,0],"Covent Garden":[0.7,0.2],"Chinatown":[0.2,0.2],"Embankment":[1,0.9],"Holborn":[1.4,-0.3],"Bloomsbury":[0.8,-0.8],"Clerkenwell":[2.6,-1.6],"Farringdon":[2.4,-1],"Smithfield":[2.8,-0.8],"the City":[4,-0.2],"Marylebone":[-1.6,-0.8],"Mayfair":[-1.2,0.4],"St James's":[-0.4,0.8],"Belgravia":[-1.6,2],"Pimlico":[-0.6,3],"Shoreditch":[4.8,-1.6],"Spitalfields":[5,-0.6],"Haggerston":[5,-3.2],"Hackney":[6,-4.4],"London Fields":[6.2,-3.6],"Dalston":[4.8,-4.4],"De Beauvoir":[4,-3.8],"De Beauvoir Town":[4,-3.8],"Shacklewell":[5.4,-5.4],"Clapton":[6.8,-5.6],"Lower Clapton":[7,-5],"Bethnal Green":[6.6,-1.8],"Forest Gate":[12,-3.5],"King's Cross":[1.2,-2.4],"Islington":[2.8,-3],"Canonbury":[3.4,-3.8],"Highbury":[3,-4.8],"Newington Green":[4,-5],"Crouch End":[1.2,-8],"Hampstead":[-2.4,-6.4],"Vale of Health":[-2.2,-7],"Kentish Town":[-0.2,-5],"East Marylebone":[-1,-1],"Borough":[3.6,1.4],"Vauxhall":[0.6,3.6],"Kennington":[2,3.8],"Walworth":[3.4,3.4],"Camberwell":[3.4,5],"Peckham":[5.4,5.4],"Brixton":[1.8,6.8],"Herne Hill":[2.8,8],"Clapham":[-0.6,7],"Putney":[-5.8,6.8],"Rotherhithe":[7,1.8],"Deptford":[8.6,3.8],"Bayswater":[-3.6,-0.6],"Notting Hill":[-4.8,-0.4],"Holland Park":[-5.6,0.6],"Kensington":[-4.2,1.4],"South Kensington":[-2.8,2.4],"Chelsea":[-2.4,3.6],"Earls Court":[-4.4,2.8],"Shepherd's Bush":[-6.8,0.4],"Maida Vale":[-3.6,-2.6],"Chiswick":[-9.8,3.4],"Richmond":[-13,8]};
 const THAMES = [[-14, 7.5], [-9, 4], [-6, 5.6], [-3.5, 4.3], [-1, 3.2], [0.4, 1.6], [1.2, 1], [2.5, 1.2], [4.5, 1], [6, 1.5], [7.2, 2.8], [8.8, 2.6], [9.5, 1.2], [11, 1.8], [15, 2.4]];
 const K = 14, ZS = 10, SP = 8;
+// Where the first place stands along the street (z, metres). The walk starts at ZS, so the first place is ZS - P0 = 16 m ahead:
+// about two buildings of fronts come before it (owner, 13 Dec 2026: at 6 m the first place was too close to the start and easy to miss).
+const P0 = -6;
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const ease3 = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 const inZone = (p, z) => p.z === z || p.z2 === z;
@@ -912,7 +915,7 @@ class Component extends DCLogic {
     [-1, 1].forEach((s) => {
       const base = s < 0 ? 4 : -4;
       for (let m = Math.ceil((zNear - base) / FW); base + m * FW > zFar; m--) {
-        const zc = base + m * FW, isShop = m <= 0 && m % 3 === 0 && list.some((p, i) => (i % 2 ? 1 : -1) === s && Math.abs(4 - i * SP - zc) < 0.1);
+        const zc = base + m * FW, isShop = m <= 0 && m % 3 === 0 && list.some((p, i) => (i % 2 ? 1 : -1) === s && Math.abs(P0 - i * SP - zc) < 0.1);
         const r = rng(((m + 400) * 2 + (s > 0 ? 1 : 0)) * 7919), chunk = s + ':' + Math.floor(m / 6);
         // Building-local coordinates: lx across the front (to the right as you face it), y up, lz out towards the street. W = plot width.
         const W = FW, wallX = s * 4.02, box = (key, lx0, lx1, y0, y1, lz0, lz1, col, unit) => put(key, chunk, wallX - s * lz0, wallX - s * lz1, y0, y1, zc + s * lx0, zc + s * lx1, col, unit);
@@ -986,7 +989,7 @@ class Component extends DCLogic {
     if (this.skyTex) { this.skyTex.dispose(); this.skyTex = null; }
     if (Fz) { const c = document.createElement('canvas'); c.width = 2; c.height = 256; const gx = c.getContext('2d'), gr = gx.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, Fz.sky[0]); gr.addColorStop(0.55, Fz.sky[1]); gr.addColorStop(1, Fz.sky[1]); gx.fillStyle = gr; gx.fillRect(0, 0, 2, 256); this.skyTex = new T.CanvasTexture(c); this.skyTex.colorSpace = T.SRGBColorSpace; this.streetScene.background = this.skyTex; this.streetScene.fog.color.set(Fz.fog); }
     else { this.streetScene.background = new T.Color(0x0a0e19); this.streetScene.fog.color.set(0x0a0e19); }
-    const zEnd = this.zEnd = 4 - (n - 1) * SP - 10, zFar = zEnd - 24, zNear = ZS + 50, len = zNear - zFar, zMid = (zNear + zFar) / 2;
+    const zEnd = this.zEnd = P0 - (n - 1) * SP - 10, zFar = zEnd - 24, zNear = ZS + 50, len = zNear - zFar, zMid = (zNear + zFar) / 2;
     const cob = this.cobble.clone(); cob.needsUpdate = true; cob.repeat.set(3, len / 3);
     if (PF) {
       // Painted streets: a solid, dry road with lit pavements and kerbs, so it reads as a street, not water.
@@ -1026,7 +1029,7 @@ class Component extends DCLogic {
       // Never let a lamp stand in front of a sign. Signs on one side hang every 2 × SP = 16 m (1.9 m past their shop's centre), so each lamp
       // stands exactly halfway between two signs on its side, 8 m from both. (A lamp only 2.6 m from a sign still covered its wall end when
       // seen from further along the street.) Seen from the road, a lamp 8 m before a sign could only touch the sign's wall end from about 90 m away.
-      const signZ = list.map((q, j) => [j % 2 ? 1 : -1, 4 - j * SP + 1.9]).filter(([ss]) => ss === s).map(([, zz]) => zz);
+      const signZ = list.map((q, j) => [j % 2 ? 1 : -1, P0 - j * SP + 1.9]).filter(([ss]) => ss === s).map(([, zz]) => zz);
       let z0 = signZ.length ? signZ[0] - SP : zNear - 10 + (s > 0 ? 7 : 0); while (z0 + 2 * SP <= zNear - 10) z0 += 2 * SP;
       for (let lz = z0; lz > zFar; lz -= 2 * SP) {
         this.lampPos.push([s * 3.55, 4.1, lz]);
@@ -1050,7 +1053,7 @@ class Component extends DCLogic {
         // the gaps between places are filled with the next houses in turn, nudged at most ~25% wider or narrower to fit exactly.
         const wOf = (k) => PF.wpx[k] / 1536 * FH, home = (k) => !!PF.rails[k], off = s > 0 ? 7 : 0; let n = 0;
         const next = (shop) => { for (let t = 0; t < 2 * N; t++) { const k = (((n++) * 5 + off) % N + N) % N; if (PF.skip[k]) continue; if (!shop || !home(k)) return k; } return 0; };
-        const shopZ = list.map((p, i) => ((i % 2 ? 1 : -1) === s ? 4 - i * SP : null)).filter((v) => v != null);
+        const shopZ = list.map((p, i) => ((i % 2 ? 1 : -1) === s ? P0 - i * SP : null)).filter((v) => v != null);
         const plots = [], fill = (top, bot) => { const G = top - bot; if (G < 0.5) return; let ks = [], sum = 0; while (sum < G) { const k = next(false); ks.push(k); sum += wOf(k); }
           if (ks.length > 1 && Math.abs(sum - wOf(ks[ks.length - 1]) - G) < Math.abs(sum - G)) { sum -= wOf(ks.pop()); n--; } const sc = G / sum; let z = top; ks.forEach((k) => { const w = wOf(k) * sc; plots.push({ k, zc: z - w / 2, w, shop: false }); z -= w; }); };
         const shops = shopZ.map((z) => { const k = next(true), w = wOf(k); return { k, zc: z, w, shop: true }; });
@@ -1080,7 +1083,7 @@ class Component extends DCLogic {
     }
     this.shops = []; this.wins = [];
     list.forEach((p, i) => {
-      const s = i % 2 ? 1 : -1, sz = 4 - i * SP, shop = new T.Group();
+      const s = i % 2 ? 1 : -1, sz = P0 - i * SP, shop = new T.Group();
       shop.position.set(s * 3.97, 0, sz); shop.rotation.y = s < 0 ? Math.PI / 2 : -Math.PI / 2; g.add(shop);
       const pm = PF && shopMats[sz.toFixed(2) + s];
       if (pm) {
