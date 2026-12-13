@@ -984,8 +984,8 @@ class Component extends DCLogic {
     for (let xx = 0; xx < bw; xx++) { let fill = null; for (let y = H - 1; y >= 0; y--) { const i = (y * W + bx + xx) * 4, j = (y * bw + xx) * 4; if (a[i + 3] > 0) fill = [a[i], a[i + 1], a[i + 2]]; const f = a[i + 3] > 0 ? [a[i], a[i + 1], a[i + 2]] : fill || [20, 18, 16]; o[j] = f[0]; o[j + 1] = f[1]; o[j + 2] = f[2]; o[j + 3] = 255; } }
     // A side wall has no windows: anything in the band that is not wall (glass, frames, people, pale trim) is painted over with the wall just above it.
     for (let xx = 0; xx < bw; xx++) { let last = wall; for (let y = 0; y < H; y++) { const j = (y * bw + xx) * 4; if (y < topCol[bx + xx]) continue; if (off(o[j], o[j + 1], o[j + 2])) { o[j] = last[0]; o[j + 1] = last[1]; o[j + 2] = last[2]; } else last = [o[j], o[j + 1], o[j + 2]]; } }
-    // Below the first floor the band would carry shopfront glass, so repeat a stretch of the plain upper wall down to the pavement.
-    const gF = Math.round(H * 0.68), r0 = Math.round(H * 0.45), per = Math.round(H * 0.2); for (let y = gF; y < H; y++) { const sy = r0 + ((y - gF) % per); o.copyWithin(y * bw * 4, sy * bw * 4, (sy + 1) * bw * 4); }
+    // Below the first floor (and the shop fascia) the band would carry shopfront glass, so repeat a stretch of the plain upper wall down to the pavement.
+    const gF = Math.round(H * 0.6), r0 = Math.round(H * 0.42), per = Math.round(H * 0.16); for (let y = gF; y < H; y++) { const sy = r0 + ((y - gF) % per); o.copyWithin(y * bw * 4, sy * bw * 4, (sy + 1) * bw * 4); }
     x2.putImageData(band, 0, 0); set.side[k].needsUpdate = true;
     set.top[k] = [med(2, Math.round(W * 0.1)), med(Math.round(W * 0.9), W - 2)].map((v) => v / H);
     set.wait[k].forEach((f) => f()); set.wait[k] = [];
@@ -1201,7 +1201,8 @@ class Component extends DCLogic {
         // Lay out this side house by house at each painting's true width. Places sit on a shopfront house centred on their own spot;
         // the gaps between places are filled with the next houses in turn, nudged at most ~25% wider or narrower to fit exactly.
         const wOf = (k) => PF.wpx[k] / 1536 * FH, home = (k) => !!PF.rails[k], off = s > 0 ? 7 : 0; let n = 0;
-        const next0 = (shop) => { for (let t = 0; t < 2 * N; t++) { const k = (((n++) * 5 + off) % N + N) % N; const sk = PF.skip[k]; if (sk >= 1 || (sk && Math.floor(n / N) % 2)) continue; if (!shop || !home(k)) return k; } return 0; };
+        const STEP = [5, 7, 11, 13].find((p) => N % p); // a step sharing no factor with N, so each side walks through every building (South has 30: step 5 kept each side to 6)
+        const next0 = (shop) => { for (let t = 0; t < 2 * N; t++) { const k = (((n++) * STEP + off) % N + N) % N; const sk = PF.skip[k]; if (sk >= 1 || (sk && Math.floor(n / N) % 2)) continue; if (!shop || !home(k)) return k; } return 0; };
         // With neighbourhood stretches (West), the building comes from the stretch at that point of the street, taken in the stretch's own
         // order (separate turns for places and for fillers, so a terrace's houses follow one another). The far side starts halfway round.
         const ord = PF.order, oTot = ord ? ord.reduce((a, st) => a + st.length, 0) : 0, cnt = {}; let lastKey = null;
