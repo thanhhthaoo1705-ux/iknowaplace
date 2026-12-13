@@ -1160,7 +1160,7 @@ class Component extends DCLogic {
       infoHint: ip ? 'Click the lit window to step up' : 'Scroll down the street', clock: s.clock,
       onScrub: (e) => { this.tt = clamp(Number(e.target.value) / 1000); },
       prev: () => this.goTo((s.active < 0 ? 0 : s.active) - 1), next: () => this.goTo(s.active < 0 ? 0 : s.active + 1),
-      onWheel: (e) => { if (s.stage === 'street' && s.sel == null) this.tt = clamp(this.tt + e.deltaY * 0.000102375 * this.facing()); },
+      onWheel: (e) => { if (s.stage === 'street' && s.sel == null) this.tt = clamp(this.tt + e.deltaY * 0.000061425 * this.facing()); },
       turnAround: () => { if (s.stage === 'street' && s.sel == null) this.yaw += Math.PI; },
       onDown: (e) => { point(e); this.dragging = true; this.dragMoved = false; this.dragY = e.clientY; this.dragX = e.clientX; this.dragT = this.tt; this.dragYaw = this.yaw; this.dragDir = this.facing(); },
       onMove: (e) => { point(e); this.pointerIn = true; if (this.dragging && s.stage === 'street' && s.sel == null) { const dy = this.dragY - e.clientY, dx = e.clientX - this.dragX; if (Math.abs(dy) > 6 || Math.abs(dx) > 6) this.dragMoved = true; if (this.dragMoved) { this.tt = clamp(this.dragT + dy * 0.0016 * this.dragDir); this.yaw = this.dragYaw + dx * 0.006; } } },
