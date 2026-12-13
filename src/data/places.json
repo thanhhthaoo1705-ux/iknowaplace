@@ -675,8 +675,8 @@
     "favourite": true
   },
   {
-    "id": "upstairs-at-hausu",
-    "name": "Upstairs at Hausu",
+    "id": "hausu",
+    "name": "Hausu",
     "source": "insider",
     "placeType": "cocktail-bar",
     "cuisineGroup": "Bar",
@@ -1671,8 +1671,8 @@
     "bookingLabel": "Book a table on their site"
   },
   {
-    "id": "josephine-bistro-chelsea",
-    "name": "Josephine Bistro Chelsea",
+    "id": "josephine-bouchon",
+    "name": "Josephine Bouchon",
     "source": "insider",
     "placeType": "restaurant",
     "cuisineGroup": "French",
