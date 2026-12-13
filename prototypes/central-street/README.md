@@ -51,6 +51,21 @@ The first load is heavy (four large paintings). The green line at the bottom is 
 
 Decisions and their reasons are in `docs/PRODUCT.md` (Design direction) and `docs/site-visuals/PRODUCTION.md` (every Higgsfield run and credit).
 
+## Recipe for a new zone street (learned on Central and East)
+
+How the code turns a painting into a street, and what that asks of the painting:
+
+- **Scale.** Every strip is 1536 px tall and is shown 11.9 m tall: 1 px ≈ 7.75 mm, the same across and up. Each building keeps its **true painted width**, so a 650 px house is about 5 m wide. East's houses run from 2.5 to 7.1 m (mostly 4–6 m). Ask for 4 buildings in a 16:9 strip (2752 px) and 5 in a 21:9 strip (3168 px). Fillers between places may be stretched or squeezed by up to about 25%.
+- **Foot line.** The clean-up script moves each strip so the foot of the buildings sits at **y = 1470** (measure it, `FOOT` in `clean_east.py`). The pavement below is cut off. A 21:9 strip gets sky added on top to reach 1536 px.
+- **Sky.** The page removes the sky by flood-filling from the top, using the colour at pixel (20, 20) with a tolerance of 54. So the sky must be one **plain, flat colour** with no moon, stars or clouds, and the roofs must contrast with it. Code paints the zone sky (`ZONE_SKIES`).
+- **Cuts.** Building edges are listed as x positions (`CUTS`), so the painting needs **straight vertical joins** between plots. Varied roof heights are good: the side walls (7 m deep, painted from a 40 px band of the house's own plainest wall) show where a neighbour is lower or set back.
+- **Places and fillers.** Places sit on shopfront houses, on alternate sides, 8 m apart along the street. Houses that aren't places are set back by 0–1.1 m. A home (`[[u0, u1]]` railings) or a closed shop (`[]`) **never carries a place**, so most buildings in a strip should have a lit shopfront.
+- **Lights.** Warm glowing panes (red > 205, green > 140) are found automatically. Ground-floor ones are always lit; upper ones are switched off at random (seeded). So paint most upper windows lit.
+- **Windows and doors in 3D.** Each opening is hand-marked as a box, then snapped to its painted frame and sill (`*_wins.py`) and rebuilt set back. Sashes go back 0.20 m, shop windows and doors 0.32 m, arches and loading bays 0.34 m. The reveals copy the wall about 25 cm outside the opening. What works best is **flat rectangular or arched openings with a clear frame and plain wall around them**. Bay and bow windows, balconies and dormers stay flat paint.
+- **Doors** less than 0.3 m above the pavement are taken down to it and given a floor copied from the painting. Painted steps, railings and basement wells needed post-repair (`clean_strips.py`, `unwell.py`, `clean_east.py`). Prompts now rule them out, and 3D railings are added in code where a home needs them.
+- **Diners** only as soft, featureless shadow shapes (asked for in the prompt, so no fix-up pass). No lettering anywhere (a stray word gets inpainted).
+- **Ends.** `end` is the zone's locked painting (`docs/site-visuals/zones/<zone>.webp`). `start` is the zone's start-of-street painting, which shares nothing with the end.
+
 ## Files
 
 | Path | What |
