@@ -949,8 +949,12 @@ class Component extends DCLogic {
       const img = new Image(); img.onload = () => {
         const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
         const d = g.getImageData(0, 0, W, H), a = d.data, sr = a[(20 * W + 20) * 4], sg = a[(20 * W + 20) * 4 + 1], sb = a[(20 * W + 20) * 4 + 2];
+        // The sky fill may not run far below each column's roofline (nor below 60% of the height): on dark fronts close to the night sky
+        // it would otherwise slip down the picture's edge and sideways into shopfronts and brick, cutting holes in them.
+        const sky = (i) => Math.abs(a[i] - sr) + Math.abs(a[i + 1] - sg) + Math.abs(a[i + 2] - sb) <= 54, lim = new Int32Array(W);
+        for (let x = 0; x < W; x++) { let y = 0; while (y < H && sky((y * W + x) * 4)) y++; lim[x] = Math.min(y + Math.round(H * 0.08), Math.round(H * 0.6)); }
         const seen = new Uint8Array(W * H), st = []; for (let x = 0; x < W; x++) st.push(x);
-        while (st.length) { const q = st.pop(); if (seen[q]) continue; seen[q] = 1; const i = q * 4; if (Math.abs(a[i] - sr) + Math.abs(a[i + 1] - sg) + Math.abs(a[i + 2] - sb) > 54) continue; a[i + 3] = 0; const x = q % W, y = (q / W) | 0; if (x > 0) st.push(q - 1); if (x < W - 1) st.push(q + 1); if (y < H - 1) st.push(q + W); if (y > 0) st.push(q - W); }
+        while (st.length) { const q = st.pop(); if (seen[q]) continue; seen[q] = 1; const i = q * 4; if (!sky(i) || ((q / W) | 0) >= lim[q % W]) continue; a[i + 3] = 0; const x = q % W, y = (q / W) | 0; if (x > 0) st.push(q - 1); if (x < W - 1) st.push(q + 1); if (y < H - 1) st.push(q + W); if (y > 0) st.push(q - W); }
         g.putImageData(d, 0, 0);
         cuts.slice(0, -1).forEach((x0, b) => {
           const pair = set.fronts[start + b], cc = pair[0].image, cg = cc.getContext('2d', { willReadFrequently: true });
