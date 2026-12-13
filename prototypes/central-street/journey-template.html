@@ -303,7 +303,7 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
     // buildings. Fillers go through a stretch in this order, so the terrace houses stand side by side. [strip, building].
     stretches: [
       // Notting Hill & Bayswater
-      [[0, 0], [0, 1], [0, 2], [8, 0], [8, 1], [8, 2], [8, 3], [1, 0], [1, 1], [3, 3], [6, 1], [0, 3]],
+      [[0, 0], [8, 1], [8, 2], [1, 0], [1, 1], [3, 3], [6, 1], [0, 3]],
       // Kensington, Holland Park & Earl's Court
       [[6, 0], [4, 1], [2, 0], [2, 1], [2, 2], [1, 2], [6, 3], [3, 2]],
       // Belgravia, Knightsbridge, Chelsea & Fulham
@@ -978,14 +978,16 @@ class Component extends DCLogic {
     // The building's own wall colour: the most common colour on its upper floors (windows are smaller than the wall around them).
     const hist = new Map(); for (let y = y0; y < y1; y += 3) for (let x = Math.round(W * 0.06); x < Math.round(W * 0.94); x += 3) { const i = (y * W + x) * 4; if (!a[i + 3]) continue; const key = (a[i] >> 4) << 8 | (a[i + 1] >> 4) << 4 | (a[i + 2] >> 4), e = hist.get(key) || [0, 0, 0, 0]; e[0]++; e[1] += a[i]; e[2] += a[i + 1]; e[3] += a[i + 2]; hist.set(key, e); }
     let top = [0, 128, 112, 100]; hist.forEach((e) => { if (e[0] > top[0]) top = e; }); const wall = top[0] ? [top[1] / top[0], top[2] / top[0], top[3] / top[0]] : [128, 112, 100];
-    const off = (r, g, b) => Math.abs(r - wall[0]) + Math.abs(g - wall[1]) + Math.abs(b - wall[2]) > 90;
-    for (let x = Math.round(W * 0.06); x < Math.round(W * 0.94) - bw; x += 4) { let sc = 0; for (let y = y0; y < y1; y += 3) for (let xx = x; xx < x + bw; xx += 3) { const i = (y * W + xx) * 4; if (a[i + 3] === 0) sc += 3; else if (off(a[i], a[i + 1], a[i + 2])) sc += 1; } if (sc < best) { best = sc; bx = x; } }
+    const thr = Math.min(90, Math.max(45, 0.3 * (wall[0] + wall[1] + wall[2]))), off = (r, g, b) => Math.abs(r - wall[0]) + Math.abs(g - wall[1]) + Math.abs(b - wall[2]) > thr;
+    // A side wall has no windows. Take the cleanest 40 x 96 px patch of plain wall on the upper floors (fewest pixels that are glass, frames,
+    // people, trim or sky), paint over what is left in it with its middle colour, and repeat it, mirrored every other time, down the whole wall.
+    const PH = 96; let by = Math.round(H * 0.2); bx = Math.round(W * 0.04);
+    for (let y = Math.round(H * 0.2); y < Math.round(H * 0.66) - PH; y += 8) for (let x = Math.round(W * 0.04); x < Math.round(W * 0.96) - bw; x += 6) { let sc = 0; for (let yy = y; yy < y + PH && sc < best; yy += 3) for (let xx = x; xx < x + bw; xx += 4) { const i = (yy * W + xx) * 4; if (a[i + 3] === 0) sc += 4; else if (off(a[i], a[i + 1], a[i + 2])) sc += 1; } if (sc < best) { best = sc; bx = x; by = y; } }
+    const P = []; for (let yy = 0; yy < PH; yy++) for (let xx = 0; xx < bw; xx++) { const i = ((by + yy) * W + bx + xx) * 4; P.push([a[i], a[i + 1], a[i + 2]]); }
+    const mid = [0, 1, 2].map((ch) => P.map((q) => q[ch]).sort((p, q) => p - q)[P.length >> 1]), t2 = Math.min(90, Math.max(45, 0.3 * (mid[0] + mid[1] + mid[2])));
+    P.forEach((q, n) => { if (Math.abs(q[0] - mid[0]) + Math.abs(q[1] - mid[1]) + Math.abs(q[2] - mid[2]) > t2) P[n] = mid; });
     const c = set.side[k].image, x2 = c.getContext('2d'), band = x2.createImageData(bw, H), o = band.data;
-    for (let xx = 0; xx < bw; xx++) { let fill = null; for (let y = H - 1; y >= 0; y--) { const i = (y * W + bx + xx) * 4, j = (y * bw + xx) * 4; if (a[i + 3] > 0) fill = [a[i], a[i + 1], a[i + 2]]; const f = a[i + 3] > 0 ? [a[i], a[i + 1], a[i + 2]] : fill || [20, 18, 16]; o[j] = f[0]; o[j + 1] = f[1]; o[j + 2] = f[2]; o[j + 3] = 255; } }
-    // A side wall has no windows: anything in the band that is not wall (glass, frames, people, pale trim) is painted over with the wall just above it.
-    for (let xx = 0; xx < bw; xx++) { let last = wall; for (let y = 0; y < H; y++) { const j = (y * bw + xx) * 4; if (y < topCol[bx + xx]) continue; if (off(o[j], o[j + 1], o[j + 2])) { o[j] = last[0]; o[j + 1] = last[1]; o[j + 2] = last[2]; } else last = [o[j], o[j + 1], o[j + 2]]; } }
-    // Below the first floor (and the shop fascia) the band would carry shopfront glass, so repeat a stretch of the plain upper wall down to the pavement.
-    const gF = Math.round(H * 0.6), r0 = Math.round(H * 0.42), per = Math.round(H * 0.16); for (let y = gF; y < H; y++) { const sy = r0 + ((y - gF) % per); o.copyWithin(y * bw * 4, sy * bw * 4, (sy + 1) * bw * 4); }
+    for (let y = 0; y < H; y++) { const yy = y % PH, r = ((y / PH) | 0) % 2 ? PH - 1 - yy : yy; for (let xx = 0; xx < bw; xx++) { const q = P[r * bw + xx], j = (y * bw + xx) * 4; o[j] = q[0]; o[j + 1] = q[1]; o[j + 2] = q[2]; o[j + 3] = 255; } }
     x2.putImageData(band, 0, 0); set.side[k].needsUpdate = true;
     set.top[k] = [med(2, Math.round(W * 0.1)), med(Math.round(W * 0.9), W - 2)].map((v) => v / H);
     set.wait[k].forEach((f) => f()); set.wait[k] = [];
