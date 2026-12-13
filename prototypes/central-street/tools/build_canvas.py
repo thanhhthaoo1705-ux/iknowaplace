@@ -44,6 +44,14 @@ BLOBS = {
     'assets/fronts/east-d.png': '/_blob/9dbce38b48b559fa14d27487af73c439',
     'assets/paintings/east-end.webp': '/_blob/1fa16bc989a573d65c064133d169fd5a',
     'assets/paintings/east-start.jpg': '/_blob/1190e58a93e60369b1ce2f40d6503761',
+    # North (uploaded 13 Dec 2026 as WebP copies of assets/fronts/north-*.png, quality 92)
+    'assets/fronts/north-a.png': '/_blob/29a9540434891648daf9c24610a31a52',
+    'assets/fronts/north-b.png': '/_blob/ad8c0ecc05def44b1fd11714fa7dc1e2',
+    'assets/fronts/north-b2.png': '/_blob/eb89bf917bf8b2d561fa46855a8ef1c4',
+    'assets/fronts/north-c.png': '/_blob/3abae22dd6a48bfc2e49b5ed350147ec',
+    'assets/fronts/north-d.png': '/_blob/7b766b3e20cd4ba817318558d07a566e',
+    'assets/paintings/north-end.webp': '/_blob/98f6b511f99115baf1f830618277e383',
+    'assets/paintings/north-start.jpg': '/_blob/2d09c7f6e25c0887736c4146a066e4f9',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():

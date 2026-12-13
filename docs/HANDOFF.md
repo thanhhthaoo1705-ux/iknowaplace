@@ -34,7 +34,7 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Fronts:** Runs 27–28 (10 credits): strips A, B, C, D and a redone B2 (`docs/site-visuals/fronts/painterly/north-*.jpg`). The owner chose to use all five; B's Dutch-gabled house is skipped because it nearly repeats Central's. Lined up by `tools/clean_north.py` (no repairs needed), wired as `FRONTS.North` with North's start (St Pancras clock tower) and end paintings and chalkboards.
 - **3D openings:** 164 windows, doors, shop entrances and arched doorways, hand-marked in `tools/north_wins.py` (writes `tools/north-wins.json`, injected as `NORTH_OPENINGS`).
 - **Lamps (all streets):** each lamp now stands halfway between two signs on its side. A lamp 2.6 m from a sign still covered it from further along the street.
-- **Not yet:** the owner's check by eye in the street, and the Journey canvas (North's five strips and paintings need uploading to the canvas first).
+- **Canvas:** North is on the Journey board (published 13 Dec 2026; its pictures uploaded and listed in `tools/build_canvas.py`). **Not yet:** the owner's check by eye.
 - **Found, not fixed:** in `src/data/ai-places.json`, 3 Gorges (East Marylebone, Fitzrovia) has `zone: "North"`, probably because the pipeline takes the zone from its borough (Camden). It should be Central; other AI places in boroughs that cross zones may have the same slip.
 - **Test renders:** the plain `--screenshot` mode hangs on this page; use a small DevTools-protocol script (navigate, wait 15 s, `Page.captureScreenshot`). Image tools for the clean-up scripts (numpy, OpenCV) are not installed system-wide: make a throwaway venv.
 
