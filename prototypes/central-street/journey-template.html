@@ -204,11 +204,10 @@ const SIGN_STYLES = {
 let SIGN_STYLE = 'square'; let BLOOM_T = 0.55; let SIGN_GOLD_TEST = null;
 // 'painted' = flat painted fronts; 'model' = the test street of real 3D buildings.
 let STREET_MODE = 'painted';
-// The ticker under the occasion and area screens: three takes on "the evening, in order"; one is picked at random on each visit.
+// The ticker under the occasion and area screens: each of the five occasions by name, in screen order, each with a candle joke. Two versions; one is picked at random on each visit.
 const TICKERS = [
-  ['Candles on', 'Phones face down', 'Corner table, naturally', 'Pretend to read the wine list', 'Lean in', 'Fire lit, coats forgotten', "Second bottle, it’s only Tuesday", 'Last orders, already?', '“Just one more”', 'Walk the long way home'],
-  ['Candles on', 'Arrive five minutes early', "Pretend you weren’t", 'Order what they’re having', 'The candle does the flattering', 'Share a starter, fight over the last bite', 'Two spoons, one pudding', 'Argue over the bill', 'Pencil in a second date'],
-  ['Candles on', 'Squeeze round a table for two', 'Coats on the back of the chair', '“Just the one, then”', 'Three stories nobody believes', 'Another round, obviously', 'Somebody cries (happily)', 'Last orders, already?', 'Group chat: “same time next week?”'],
+  ['Date nights in flattering light', 'Special occasions, candles already lit', 'Friends’ nights out, burning the candle at both ends', 'Family dinners where the candle outlasts the small talk', 'Just me, a table for one and a flame for company'],
+  ['Date nights where the spark is literal', 'Special occasions worth blowing out a candle for', 'Friends’ nights out, getting lit', 'Family dinners that almost hold a candle to Mum’s cooking', 'Just me, my own old flame'],
 ];
 const TICK = TICKERS[Math.floor(Math.random() * TICKERS.length)].join(' · ') + ' · ';
 const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [0, 590, 1311, 1990, 2752]], ['assets/fronts/old-central-strip-2.jpg', [0, 640, 1388, 2035, 2752]], ['assets/fronts/old-central-strip-3.jpg', [0, 600, 1317, 2021, 2752]], ['assets/fronts/old-central-strip-4.jpg', [0, 656, 1294, 1885, 2539, 3168]]], end: 'assets/paintings/central-end.webp', start: 'assets/paintings/central-start.jpg', sky: ['#172c4b', '#2c4766'], fog: '#22344b', road: 0xeceae6, roadGlow: 0x3a3e4a,

@@ -286,12 +286,11 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
   | East | Psst. You're facing the wrong way. | You've walked it all. Missed one? Turn around, they're still lit. |
   | South | Wrong way, love. The candles are behind you. | Every good night ends somewhere. Not yet, though. Turn back. |
   | West | Nothing down here but pastel houses. Turn around. | Kitchen's that way. All of them. |
-- **Ticker line (approved 13 Dec 2026):** the scrolling line under the occasion and neighbourhood screens follows one theme, "the evening, in order", told with a wink. There are three versions; one is picked at random on each visit:
-  1. *Date night:* Candles on · Phones face down · Corner table, naturally · Pretend to read the wine list · Lean in · Fire lit, coats forgotten · Second bottle, it's only Tuesday · Last orders, already? · "Just one more" · Walk the long way home.
-  2. *First date:* Candles on · Arrive five minutes early · Pretend you weren't · Order what they're having · The candle does the flattering · Share a starter, fight over the last bite · Two spoons, one pudding · Argue over the bill · Pencil in a second date.
-  3. *Friends:* Candles on · Squeeze round a table for two · Coats on the back of the chair · "Just the one, then" · Three stories nobody believes · Another round, obviously · Somebody cries (happily) · Last orders, already? · Group chat: "same time next week?"
+- **Ticker line (approved 13 Dec 2026, revised the same day):** the scrolling line under the occasion and neighbourhood screens names all five occasions, in the order they appear on screen, each with a candle joke. Two versions; one is picked at random on each visit:
+  1. Date nights in flattering light · Special occasions, candles already lit · Friends' nights out, burning the candle at both ends · Family dinners where the candle outlasts the small talk · Just me, a table for one and a flame for company
+  2. Date nights where the spark is literal · Special occasions worth blowing out a candle for · Friends' nights out, getting lit · Family dinners that almost hold a candle to Mum's cooking · Just me, my own old flame
 
-  The ticker never lists areas or place types (the screen above already asks for those) and makes no claims about any particular place.
+  It never lists areas or place types and makes no claims about any particular place. Earlier tries the same day (a night told in order; hints without the occasion names; jokes without a shared candle thread) were dropped.
 
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
