@@ -40,7 +40,7 @@ export function mergeReview(sheet: Cell[][], insiderIds: Set<string>, today: str
   const index = {} as Record<ReviewColumnKey, number>
   for (const column of REVIEW_COLUMNS) {
     index[column.key] = headers.indexOf(column.header)
-    if (index[column.key] === -1) result.errors.push({ row: 1, name: '', message: `Can't find the "${column.header}" column.` })
+    if (index[column.key] === -1 && !('optional' in column)) result.errors.push({ row: 1, name: '', message: `Can't find the "${column.header}" column.` })
   }
   if (result.errors.length) return result
 
