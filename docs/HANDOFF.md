@@ -4,7 +4,7 @@ Last updated: 13 Dec 2026. Read this first when picking the project up again, th
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Current focus (13 Dec 2026): the 3D street redesign. Next up: South's 3D windows and bays
+## Current focus (13 Dec 2026): the 3D street redesign. Next up: the owner walks South; then West
 
 The site is being redesigned as a 3D journey: occasion → zone map → dive → a walkable, steerable candlelit street per zone, in the B1 gouache storybook style. Steering along the street is the key feature. The owner's bar: the Higgsfield painting is "the only acceptable quality"; anything that looks like "a game in 2000" is out. Decisions are in `docs/PRODUCT.md` → Design direction; the visuals log and budget are in `docs/site-visuals/PRODUCTION.md`.
 
@@ -39,7 +39,7 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Found, not fixed:** in `src/data/ai-places.json`, 3 Gorges (East Marylebone, Fitzrovia) has `zone: "North"`, probably because the pipeline takes the zone from its borough (Camden). It should be Central; other AI places in boroughs that cross zones may have the same slip.
 - **Test renders:** the plain `--screenshot` mode hangs on this page; use `prototypes/central-street/tools/shot.mjs` (DevTools protocol; usage at its top). Image tools for the clean-up scripts (numpy, OpenCV) are not installed system-wide: make a throwaway venv.
 
-### South street: steps 1–7 done (13 Dec 2026), next is step 8 (start here)
+### Done: the South street (13 Dec 2026)
 - **Done:** prompts `prompts/front-south-painterly-a.txt` to `-d.txt` (+ `c3`); Runs 29–30 (12 credits, logged in PRODUCTION.md). Strip C was redone because its carriage arch had shopfronts squeezed into it; an edit of the old strip (C2) didn't work, a fresh generation (C3) did. Owner approved A, B, C3 and D.
 - **Owner's rules for South** (also in PRODUCT.md and memory): real buildings over variety (a type that truly stands in the zone may repeat another zone's, e.g. railway arches); a few **bay windows**, only on homes or closed shops (no sign beside a bay), and they must be **made 3D, not flat**.
 - **Cleaned:** `tools/clean_south.py` (foot lines A 1411, B 1425, C3 1356, D 1213; D's front step and grate painted out) → `assets/fronts/south-a.png` to `-d.png`.
@@ -47,8 +47,8 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Repeats fixed on every street (13 Dec):** the plot filler could put the same building twice side by side (3–7 times per street, Central, East and North included); a filler now never repeats its neighbour. `tools/check_repeats.mjs` counts them. The launcher prints the South link. No script errors; 30 shops built.
 - **Canvas:** South is on the Journey board (published 13 Dec 2026; pictures uploaded and listed in `tools/build_canvas.py`) for the owner to walk.
 - **Not yet checked by eye:** headless test renders (`tools/shot.mjs`) show **no painted fronts on any street** (North too), only signs, lamps and 3D boxes, so the owner should walk South in a real browser (`open-street.command`).
-- **Next, step 8, openings:** copy `tools/north_wins.py` to `south_wins.py`, mark boxes, check overlays, inject `SOUTH_OPENINGS`. Bays: B building 4, C building 5, D building 1. Plan agreed with the owner: cut the bay's painted front out of the wall and stand it about 0.6 m proud on a 3D box, with its two angled side panes stretched onto real angled glass sides, a small slate roof on top and the wall behind filled with brick. Show the owner the bays from the side before moving on.
-- **Then step 9:** canvas pictures, `build_canvas.py`, publish the Journey board, docs, commit.
+- **3D openings and bays (step 8):** 125 windows, doors and shop entrances, hand-marked in `tools/south_wins.py` (writes `tools/south-wins.json`, injected as `SOUTH_OPENINGS`); the Borough carriage arch is a deep tunnel (0.9 m). The three bays (B building 4, C building 5, D building 1) are real boxes built by `bayBox()` in `journey-template.html`: the painted front stands 0.55 m proud, the two angled sides carry the painted side panes, with a slate roof with hips, and an underside. Checked from both sides in a one-bay test page. Small flaw: the roof's top edge where it meets the wall is a little ragged.
+- **Step 9:** canvas rebuilt and republished; docs updated; committed. **Waiting on the owner** to walk South (bays from the side) before West.
 
 Then West the same way (West's identity: Notting Hill stucco and pastel terraces, Chelsea, Kensington mews, Hammersmith; violet sky).
 
