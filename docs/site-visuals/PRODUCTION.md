@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 138 credits.
+**Spent so far:** 150 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -349,3 +349,20 @@ The owner asked for B again, because its Dutch-gabled house nearly repeats the o
 - **B2:** yellow-brick King's Cross goods-yard building with arched windows over a navy wine bar front; Hampstead red-brick house with a red clay tile-hung gable and white casements, bottle-green front; yellow-brick coal-yard building with black cast-iron columns and a deep glazed entrance at street level (cocktail bar); Islington pale stucco house with a pilastered Georgian doorcase flush in the wall beside an oxblood restaurant front.
 - **Result:** clean, as in Run 27 (plain sky, no lettering, railings or steps, soft shadow diners). The goods yard has a shopfront this time, not the first B's full-height arches.
 - **Post (no credits, owner approved, 13 Dec 2026):** the owner chose to use all five strips (A, B, B2, C, D: 20 buildings), skipping B's Dutch-gabled house in the street. `prototypes/central-street/tools/clean_north.py` only lines the strips up (foot of the buildings at y = 1470; extra sky on D); nothing needed painting out. Strip D stops at the corner of its last building (x = 2908), so the side wall painted in perspective is not used. Results: `prototypes/central-street/assets/fronts/north-a.png` to `north-d.png` and `north-b2.png`.
+
+### Run 29: painterly building fronts A to D, South (13 Dec 2026), 4 × 2 = 8 credits
+South's 17 buildings, made the same way as North's (Run 27), each based on a real South London street or landmark. The owner's rules for South: a building type that really stands in South London may appear even if another zone has one (so railway arches are in), and a few first-floor **bay windows** are allowed, on homes and closed shops only (no sign next to them), to be built as real 3D boxes later rather than left as flat paint.
+- **Reference:** `zones/south.webp` only.
+- **Files:** prompts `prompts/front-south-painterly-a.txt` to `-d.txt`; images `fronts/painterly/south-a.jpg` to `-d.jpg` (A–C 16:9, D 21:9).
+- **Job ids:** 60e05f98-ec58-43d1-a244-2b6e6c7742de (A), 71f19a08-1562-4cc0-b3fb-e0c1a2c47649 (B), 7002682e-c673-4fb4-85a0-96d3b6d51060 (C), f7fd564a-cf6d-4ce2-a3b5-a34c60fd962e (D).
+- **A:** Brixton red-brick parade with a pointed stone-trimmed gable and a teal restaurant front (a sliver of another front at the left edge); green cast-iron and glass market arcade entrance with a glowing passage (wine bar); pale stone house with a plum cocktail bar front; Clapham pub in red brick and stone with arched windows, a balustraded parapet and a navy front.
+- **B:** red-brick Peckham factory with wide iron-framed windows and a restaurant across the ground floor; Rye Lane parade with a shaped gable and an ochre wine bar front; low gabled shop with a bottle-green front (came out dark, so it is used as a closed shop); Battersea gabled parade with a first-floor **bay** and a closed navy shop.
+- **C:** soot-dark Borough High Street building with a glowing carriage arch to an inn yard between two oxblood wine bar fronts; pale stone hop merchant's building with carved hops and an ochre restaurant front; yellow-brick Bermondsey Street warehouse with a stack of loading doors and a teal cocktail bar front; yellow-brick home with red arches and a first-floor **bay**.
+- **D:** gabled red-brick parade with a first-floor **bay** and a closed oxblood shop (a sliver at the left edge); two converted railway arches (teal and bottle green, both lit); brown-brick terraced home; red-brick Camberwell building with a plum restaurant front; pale stone house with a closed navy shop.
+- **Result:** plain flat navy sky, no lettering or railings, diners only as soft shadow shapes. To fix in post (no credits): C's inn-yard cobbles spill onto the pavement below the arch; D's terraced home has one small step and a pavement grate. Awaiting the owner's verdict.
+
+### Run 30: South strip C redone (13 Dec 2026), 2 × 2 = 4 credits
+The owner asked for C again: the two oxblood fronts squeezed against the carriage arch read as part of it (as if the arch were glazed), and the right-hand one was too narrow to be a shop.
+- **C2 (not used):** an edit of `south-c.jpg` (used as the reference) asking to change only that ground floor. Prompt `prompts/front-south-painterly-c2.txt`; image `fronts/painterly/south-c2.jpg`; job id 2b88a55c-52b2-4ff2-be51-698f6d83116b. The model kept the arch almost as it was (it only dropped the right-hand shop) and recoloured the hop building's front. Lesson: an edit of a whole strip keeps too much; a fresh generation with a clearer prompt works better.
+- **C3:** a fresh generation from `zones/south.webp`, with the first building's ground floor spelled out (one wide wine bar, a plain brick pier, then an open archway with no glass, doors or shopfront). Prompt `prompts/front-south-painterly-c3.txt`; image `fronts/painterly/south-c3.jpg`; job id 3b1866da-2c6d-4d4a-9bb6-34228b3db936.
+- **C3 result:** five fronts, not four: the soot-dark Borough building (wide oxblood wine bar, brick pier, glowing open carriage arch, unbroken pavement); the pale stone hop building with a frieze of carved hops and a dark restaurant front; the yellow-brick Bermondsey warehouse with its stack of loading doors and a navy cocktail bar front; an extra yellow-brick house with an ochre front with arched glazing (lit); and the yellow-brick house with the first-floor **bay** over a closed bottle-green shop. Clean: flat sky, no lettering, no steps.
