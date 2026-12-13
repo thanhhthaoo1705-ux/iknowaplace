@@ -4,7 +4,7 @@ Last updated: 13 Dec 2026. Read this first when picking the project up again, th
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Current focus (13 Dec 2026): the 3D street redesign. Next up: the West street (start here)
+## Current focus (13 Dec 2026): the 3D street redesign. All five zone streets are built (West done 13 Dec)
 
 The site is being redesigned as a 3D journey: occasion → zone map → dive → a walkable, steerable candlelit street per zone, in the B1 gouache storybook style. Steering along the street is the key feature. The owner's bar: the Higgsfield painting is "the only acceptable quality"; anything that looks like "a game in 2000" is out. Decisions are in `docs/PRODUCT.md` → Design direction; the visuals log and budget are in `docs/site-visuals/PRODUCTION.md`.
 
@@ -54,11 +54,15 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **South's sky (13 Dec):** teal going down to a rose-amber dusk horizon (`ZONE_SKIES.South`, and South's `sky`/`fog` in `FRONTS`), so it no longer matches East's and North's. West's sky must differ from all four.
 - **Step 9:** canvas rebuilt and republished; docs updated; committed. The owner walked South and asked for the fixes below.
 
-### West street: step 1 done, waiting for the owner's go-ahead on credits (start here)
-Build it the same way as South (steps above; recipe in `prototypes/central-street/README.md`). West's identity: Notting Hill stucco and pastel terraces, Chelsea, Kensington mews, Hammersmith; violet sky (`ZONE_SKIES.West`, already unlike the other four).
-- **Prompts written, nothing generated yet:** `docs/site-visuals/prompts/front-west-painterly-a.txt` to `-d.txt`, made from South's template. Reference: `zones/west.webp` only. A (16:9): Portobello Road pastel houses (pink, mint, lemon) and a cream Notting Hill corner pub. B (16:9): white stucco Westbourne Grove Italianate, a lilac Notting Hill home with a ground-floor bay, a brown-brick Kensington Church Street Georgian house, a red-brick King's Road building. C (16:9): three low pastel Kensington mews houses (restaurant, home with stable doors, wine bar) and a tall white stucco terrace house. D (21:9): Hammersmith riverside Georgian pub, Fulham Road red-brick parade, Earl's Court stucco home with a first-floor bay over a closed shop, powder-blue Notting Hill house, Shepherd's Bush pub.
-- **Next:** show the owner this list and ask before spending: 4 strips × 2 = 8 credits (150 → 158 of 200). Then clean (`tools/clean_west.py`), wire `FRONTS.West`, measure cuts on full-size crops, 3D openings and bays (`tools/west_wins.py`, bay flag `bay=F0:F1:YR:R0:R1:E0:E1:YE` measured on full-size crops, and clear the painted roof shadow like `clean_south.py`), its own grey cobbles in `ROADS` (a shade unlike the other four, not pale), canvas pictures and Journey board, docs, commit.
-- West's start painting is `starts/round-3/west.jpg` (white stucco terraces, Trellick Tower); its end is `zones/west.webp`.
+### Done: the West street (13 Dec 2026)
+- **Fronts:** Runs 31–34 (26 credits; logged in PRODUCTION.md): strips A–I plus the first E and F (J, K), 38 buildings. **Owner's rule:** drop a building only if it is culturally false, never for repeating; grand Belgravia/Holland Park/Chelsea houses are homes, places stand only where places really trade; homes come in matching terraces (H: Eaton Square, I: Notting Hill pastels). The first C, E, F, G were redone (Run 33) because they put restaurants in grand homes.
+- **Cleaned:** `tools/clean_west.py` (foot lines measured on full-size crops; steps under doors and porches painted out; Cheyne Walk's pavement railings removed and its wall rebuilt from its own windows and brick) → `assets/fronts/west-a.png` to `-k.png`.
+- **Wired:** `FRONTS.West` in `journey-template.html`, with a new `stretches` field: four neighbourhood stretches along the walk (Notting Hill & Bayswater → Kensington & Holland Park → Belgravia, Knightsbridge & Chelsea → Hammersmith, Shepherd's Bush & Richmond), both sides together, each as long as its number of buildings; fillers go through a stretch in order so terrace houses stand side by side. Other zones keep the old picker (`next0`). `tools/check_repeats.mjs` follows the stretches (`node tools/check_repeats.mjs journey-template.html West 38` prints West's layout). Corner pubs (E, J) start where their fronts begin. Cobbles: small rounded blue-grey mews setts (`ROADS.West`). Start/end paintings and chalkboards in.
+- **3D openings and bays:** 326 windows, doors and shop entrances hand-marked in `tools/west_wins.py` (writes `tools/west-wins.json` and injects `WEST_OPENINGS` into the template; then `python3 tools/rebuild.py`). Bays: the lilac home's ground-floor bay (B), the Earl's Court first-floor bay (D), and the terracotta Brompton Road oriel (F, 0.3 m deep because its painted dome stays on the wall). Cheyne Walk (G 3rd) has 3D railings.
+- **Canvas:** West is on the Journey board (published 13 Dec 2026; pictures uploaded and listed in `tools/build_canvas.py`).
+- **Not yet checked by eye:** the owner walking West in a real browser (bays' roof edges, the oriel against its dome, Cheyne Walk's rebuilt wall, terrace grouping).
+- **Test renders:** `tools/shot.mjs` does show painted fronts when the camera faces the buildings (e.g. `t=0.3&yaw=1.2`); looking straight down the street they do not appear.
+- **Shared files:** three sessions worked in `journey-template.html` on 13 Dec (West, the extra E/F/G strips for the other zones, and lamps left out inside railings); all committed together in c80c76f.
 
 ### Loose ends
 - 3 Gorges zone slip (see the North section above): fix in the data and check other AI places, when the owner agrees.
