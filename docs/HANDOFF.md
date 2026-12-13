@@ -4,7 +4,7 @@ Last updated: 13 Dec 2026. Read this first when picking the project up again, th
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Current focus (12 Dec 2026): the 3D street redesign
+## Current focus (13 Dec 2026): the 3D street redesign. Next up: the South street
 
 The site is being redesigned as a 3D journey: occasion → zone map → dive → a walkable, steerable candlelit street per zone, in the B1 gouache storybook style. Steering along the street is the key feature. The owner's bar: the Higgsfield painting is "the only acceptable quality"; anything that looks like "a game in 2000" is out. Decisions are in `docs/PRODUCT.md` → Design direction; the visuals log and budget are in `docs/site-visuals/PRODUCTION.md`.
 
@@ -15,7 +15,7 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Design canvas** (private): https://claude.ai/artifact/9CRgXgSGrpR915h7AS19wB, the "Journey" board. Update it with `python3 prototypes/central-street/tools/build_canvas.py <out>/Journey.dc.html`, then publish that file to the canvas as `project/Journey.dc.html`. New pictures must be uploaded to the canvas first and their `/_blob/` id added to the script.
 - Owner's rules learned on this street: nothing may stand in front of a sign; signs are the focal point (lamps stay dim); soft light, never "flash light"; no rain or puddles; diners only as soft silhouettes; real 3D detail (recessed windows, railings) rather than flat paint.
 
-### In progress: the East street (12 Dec 2026)
+### Done: the East street (12–13 Dec 2026)
 - **Done:** 4 painterly strips, 17 buildings (Runs 24–25, 8 credits), cleaned by `prototypes/central-street/tools/clean_east.py` and wired into the street as `FRONTS.East` in `journey-template.html`, with East's start/end paintings, sky colours and chalkboard lines. Open it with `?stage=street&f2=1&nb=East` (the launcher prints the link).
 - **Also done (13 Dec):** 137 recessed 3D windows, doors and arches for East, hand-marked in `tools/east_wins.py` (writes `tools/east-wins.json`). Every house on both streets now has solid painted side walls, so the buildings read as blocks with depth rather than flat cards. Doors at pavement level have a painted floor instead of a grey stone step.
 - **Not yet:** the owner's check by eye of East's chalkboard lettering, sky colours and doors on the canvas.
@@ -34,12 +34,29 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Fronts:** Runs 27–28 (10 credits): strips A, B, C, D and a redone B2 (`docs/site-visuals/fronts/painterly/north-*.jpg`). The owner chose to use all five; B's Dutch-gabled house is skipped because it nearly repeats Central's. Lined up by `tools/clean_north.py` (no repairs needed), wired as `FRONTS.North` with North's start (St Pancras clock tower) and end paintings and chalkboards.
 - **3D openings:** 164 windows, doors, shop entrances and arched doorways, hand-marked in `tools/north_wins.py` (writes `tools/north-wins.json`, injected as `NORTH_OPENINGS`).
 - **Lamps (all streets):** each lamp now stands halfway between two signs on its side. A lamp 2.6 m from a sign still covered it from further along the street.
-- **Canvas:** North is on the Journey board (published 13 Dec 2026; its pictures uploaded and listed in `tools/build_canvas.py`). **Not yet:** the owner's check by eye.
+- **Canvas:** North is on the Journey board (published 13 Dec 2026; its pictures uploaded and listed in `tools/build_canvas.py`). The owner walked it there.
+- **First place further in (all streets, owner, 13 Dec):** the first place stood 6 m from the start and was easy to miss; it is now 16 m in (`P0 = -6` in `journey-template.html`), with about two buildings before it.
 - **Found, not fixed:** in `src/data/ai-places.json`, 3 Gorges (East Marylebone, Fitzrovia) has `zone: "North"`, probably because the pipeline takes the zone from its borough (Camden). It should be Central; other AI places in boroughs that cross zones may have the same slip.
-- **Test renders:** the plain `--screenshot` mode hangs on this page; use a small DevTools-protocol script (navigate, wait 15 s, `Page.captureScreenshot`). Image tools for the clean-up scripts (numpy, OpenCV) are not installed system-wide: make a throwaway venv.
+- **Test renders:** the plain `--screenshot` mode hangs on this page; use `prototypes/central-street/tools/shot.mjs` (DevTools protocol; usage at its top). Image tools for the clean-up scripts (numpy, OpenCV) are not installed system-wide: make a throwaway venv.
 
-### Next: South and West
-South, West and Anywhere still use the old plain street (no painted fronts, no chalkboards except Anywhere's). Build them the North way: write the prompts from the recipe, check cost and get approval (138 of 200 credits used), clean, wire, mark openings.
+### Next: the South street (start here)
+Build it exactly as North was built. Steps, each with the owner's go-ahead where marked:
+1. **Prompts:** write `docs/site-visuals/prompts/front-south-painterly-a.txt` to `-d.txt` by copying North's and changing the buildings (A–C 16:9 with 4 buildings, D 21:9 with 5; 17 in all). Keep the recipe lines (straight joins, stepped roofs, flat framed windows in plain wall, most upper windows lit, doors at pavement level, no railings, steps, wells, trees, lettering).
+2. **South's identity** (from `zones/south.webp` and `prompts/zone-south-round-4.txt`; neighbourhoods Brixton, Peckham, Clapham, Bermondsey, Borough, Battersea): Victorian shop parades with ornate red brick and pale stone upper floors, decorative gables, painted shopfronts (green, ochre, plum, teal, navy, oxblood), Borough-style brick railway arches, a Brixton/Borough market-arcade front in iron and glass, a converted Peckham factory, a Victorian pub. Avoid repeating Central's or North's buildings (the owner asked for that on North: check side by side before showing).
+3. **Decision for the owner:** the South painting's look depends on first-floor **bay windows** and gables. Bays can't be recessed in 3D (they stay flat paint, as on Central), so ask whether to allow a few bays for character or keep fronts flat like North.
+4. **Cost and approval:** `higgsfield generate cost nano_banana_pro --prompt "…" --resolution 2k --aspect_ratio 16:9` (2 credits each, 8 for four strips → 146 of 200). Show the owner the reference (`zones/south.webp` only) and the building list, and get approval before generating. CLI: `~/.npm-global/bin/higgsfield generate create nano_banana_pro --prompt "$(cat …)" --image-references docs/site-visuals/zones/south.webp --resolution 2k --aspect_ratio 16:9 --wait`. Save as `docs/site-visuals/fronts/painterly/south-*.jpg` and log the run (Run 29) with job ids in `PRODUCTION.md`.
+5. **Owner checks the strips** (also against Central, East and North for repeats).
+6. **Clean:** copy `tools/clean_north.py` to `clean_south.py`; measure each strip's foot line (`FOOT`) and repair anything painted (`clean_east.py` has railing, well and lettering fixes).
+7. **Wire:** `FRONTS.South` in `journey-template.html` (cuts, `[]` for closed shops/homes, skip flags), start painting `docs/site-visuals/starts/round-3/south.jpg` → `assets/paintings/south-start.jpg`, end `zones/south.webp` → `south-end.webp`. Chalkboards (PRODUCT.md): start "Wrong way, love. The candles are behind you.", end "Every good night ends somewhere. Not yet, though. Turn back." The apricot sky is already in `ZONE_SKIES`.
+8. **Openings:** copy `tools/north_wins.py` to `south_wins.py`, mark boxes on gridded close-ups, check the overlays (`CHECK_DIR`), inject `SOUTH_OPENINGS`.
+9. **Check:** `python3 tools/rebuild.py`, render with `tools/shot.mjs`, look for signs covered by anything; then upload the pictures to the canvas, add their ids to `tools/build_canvas.py`, rebuild and publish the Journey board; update README, PRODUCTION.md and this file; commit.
+
+Then West the same way (West's identity: Notting Hill stucco and pastel terraces, Chelsea, Kensington mews, Hammersmith; violet sky).
+
+### Loose ends
+- 3 Gorges zone slip (see the North section above): fix in the data and check other AI places, when the owner agrees.
+- Uncommitted on purpose: `package.json`/`package-lock.json` (three.js and ThreeUI from a 9 Dec experiment; ThreeUI is temporary) and `docs/moodboard/`. Leave them alone unless the owner says otherwise.
+- Nothing from 13 Dec is pushed to GitHub yet.
 
 ### Still to do for v1 (from before the redesign)
 Deploy, launch-day Google settings, README and the other items below. Porting the 3D street into the site needs the owner's OK to add three.js as a dependency.
