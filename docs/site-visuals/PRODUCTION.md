@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 210 credits.
+**Spent so far:** 230 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -447,3 +447,15 @@ In the 3D street the backdrop hangs far down the road, so a small landmark reads
 Owner locked the Albert Hall round 2 start and asked for one more Big Ben: the whole spire in frame and round 1's thicker gouache brushwork.
 - **References:** `ends/anywhere/bigben-round-2.jpg` (composition) then `ends/anywhere/bigben-round-1.jpg` (brushwork). Prompt `prompts/end-anywhere-bigben-round-3.txt`; image `ends/anywhere/bigben-round-3.jpg`.
 - **Job id:** f4917dc0-349f-410c-878a-4ce992fb30fe. Whole spire in frame, round 1's brushwork, dark muted shopfronts, plain clock marks, dry road. The tower is about 70% of the picture's height (round 2: all of it) and the Eye shows as a half wheel behind the left-hand roofs.
+
+### Run 40: every zone's start and end redone with the landmark close up (13 Dec 2026), 10 × 2 = 20 credits
+The owner asked to apply the Anywhere lesson to all five zones: the landmark close and big, so it reads in the 3D street. Each painting was regenerated from its own current painting (owner: "use the current end and start as reference"), with the street shortened and the landmark just beyond its end. West's end had no landmark; it now ends at the Natural History Museum.
+- **Files:** prompts `prompts/{start,end}-<zone>-closeup.txt`; images `closeups/<zone>-<start|end>.jpg`; job ids in `closeups/jobs.txt`.
+
+| Zone | Start | End | Notes |
+|---|---|---|---|
+| Central | Seven Dials pillar | BT Tower | Pillar keeps its numbered clock faces |
+| North | St Pancras clock tower | King's Cross gasholders | Small hanging clocks added on the end |
+| East | Christ Church Spitalfields | The Gherkin | |
+| South | Lambeth Town Hall | The Shard | Start has traffic lights and a zebra crossing |
+| West | Trellick Tower | Natural History Museum | Museum tower tops touch the top edge |
