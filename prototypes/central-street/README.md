@@ -34,7 +34,7 @@ The first load is heavy (four large paintings). The green line at the bottom is 
 | `nowin` | `nowin=1` | turn off the recessed windows, to compare |
 | `gold` | `gold=a` | show every sign as an Insider's pick, to test the gold sign |
 | `bt` | `bt=0.55` | bloom threshold (how bright something must be to glow) |
-| `nb` | `nb=East` | which zone's street to open (`Central` is the default; `East` is the second painted street) |
+| `nb` | `nb=East` | which zone's street to open (`Central` is the default; `East` and `North` are also painted) |
 | `sign` | `sign=square` | sign style (`square` is the approved one; the others are rejected options kept for comparison) |
 
 ## What's in it
@@ -42,12 +42,13 @@ The first load is heavy (four large paintings). The green line at the bottom is 
 - **Building fronts:** four Higgsfield paintings (`assets/fronts/central-*.png`, 16 houses; one house is skipped by a flag). Each house is cut out at its true width and set along both sides of a 3D street, with small setbacks between houses.
 - **Solid buildings:** every painted house has side walls about 7 m deep, painted with a plain band of its own brickwork (picked automatically from the painting), so houses read as blocks where a neighbour is lower or set back.
 - **3D detail on the paintings:** recessed doors with stone steps, 76 recessed windows (12 cm deep, positions in `tools/wins.json`), iron railings standing out from the wall round a dark basement well.
-- **Street:** York stone pavement, pale cobbled road, dim iron lamp posts (always kept clear of the signs), warm light pools, fog, depth of field, bloom, grain and a colour grade.
+- **Street:** York stone pavement, pale cobbled road, dim iron lamp posts (each halfway between two signs on its side, so none stands in front of a sign), warm light pools, fog, depth of field, bloom, grain and a colour grade.
 - **Sky:** a small crescent moon low over the far end and dim, gently twinkling stars (still with reduced motion). They follow the camera, so they read as infinitely far away.
 - **Street-end chalkboards:** an A-frame chalkboard in the road at each end ("Wrong way, love…" / "End of the line. Mind the gap, then turn around."). Lines for the other zones are in `docs/PRODUCT.md`.
 - **Signs:** a landscape dark board on an iron bracket, the name in upright white lettering on up to three lines, lit by a small brass sign-light. Insider's picks get a gilded board, a warmer glow and an oxblood silk ribbon ("Insider's pick", written vertically) hanging from the arm. Stepping up to a place frames its whole sign.
 - **Start and end paintings:** `assets/paintings/` close each end of the street.
 - **East street** (`nb=East`): four painterly strips (`assets/fronts/east-*.png`, 17 buildings: weavers' houses, railway arches, warehouses, a former chapel, pubs), cleaned and aligned by `tools/clean_east.py`. The home in strip B has 3D railings; the closed arch, the closed warehouse and the closed shop under the flats never carry a sign. Its 137 windows, doors, shop entrances, railway arches and loading bays are recessed in 3D (positions in `tools/east-wins.json`, measured by `tools/east_wins.py`). Its chalkboards read "Psst. You're facing the wrong way." and "You've walked it all. Missed one? Turn around, they're still lit."
+- **North street** (`nb=North`): five painterly strips (`assets/fronts/north-*.png`, 20 buildings, 19 used: Georgian and early-Victorian terraces with painted timber shopfronts, two King's Cross goods-yard fronts, a coal-yard front on cast-iron columns, a tile-hung Hampstead gable, a fanlit Georgian door), lined up by `tools/clean_north.py`. Strip B's Dutch-gabled house is skipped (it nearly repeats Central's); strip D stops at its corner building's front. The two closed shops in D never carry a sign. Its 164 openings are recessed in 3D (`tools/north-wins.json`, measured by `tools/north_wins.py`). The sky has a full moon; the chalkboards read "Wrong way, darling. The candles are up the hill." and "That's the top of the hill. It's all downhill from here, in the best way."
 
 Decisions and their reasons are in `docs/PRODUCT.md` (Design direction) and `docs/site-visuals/PRODUCTION.md` (every Higgsfield run and credit).
 
@@ -83,6 +84,8 @@ How the code turns a painting into a street, and what that asks of the painting:
 - `detect.py` and `snap.py`: find and measure the windows. `detect.py` was an automatic attempt that caught about a third. `snap.py` takes hand-marked boxes and snaps each edge to the painted frame. Its output is `wins.json`.
 - `clean_east.py`: cleans the East strips (railings in B, lettering in D) and shifts each strip so its pavement line matches Central's. Needs numpy, opencv-python-headless and pillow.
 - `east_wins.py`: measures East's openings from hand-marked boxes, snapping each to its painted frame; writes `east-wins.json`. An `in=X0:X1:Y0` flag marks the entrance door inside a big opening (the railway arches), set a further 0.4 m back.
+- `clean_north.py`: lines up the five North strips (foot of the buildings at y = 1470, extra sky on the 21:9 strip D). The North strips needed no repairs.
+- `north_wins.py`: measures North's openings the same way as `east_wins.py`; writes `north-wins.json`.
 - `sync_places.py`: refreshes the street's place list (`const PLACES=` in `index.html`) from `src/data/places.json` and `src/data/ai-places.json`. Run it whenever the site's data changes, then rebuild the canvas.
 - `rebuild.py`: rebuild `index.html` from `journey-template.html`.
 

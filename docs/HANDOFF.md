@@ -19,7 +19,7 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Done:** 4 painterly strips, 17 buildings (Runs 24–25, 8 credits), cleaned by `prototypes/central-street/tools/clean_east.py` and wired into the street as `FRONTS.East` in `journey-template.html`, with East's start/end paintings, sky colours and chalkboard lines. Open it with `?stage=street&f2=1&nb=East` (the launcher prints the link).
 - **Also done (13 Dec):** 137 recessed 3D windows, doors and arches for East, hand-marked in `tools/east_wins.py` (writes `tools/east-wins.json`). Every house on both streets now has solid painted side walls, so the buildings read as blocks with depth rather than flat cards. Doors at pavement level have a painted floor instead of a grey stone step.
 - **Not yet:** the owner's check by eye of East's chalkboard lettering, sky colours and doors on the canvas.
-- **Budget:** 128 of 200 Higgsfield credits used. Nano Banana Pro costs 2 credits per 2K image. Check the cost before every run, show references and get approval before any run that uses them, and log each run in PRODUCTION.md.
+- **Budget:** 138 of 200 Higgsfield credits used (after North, 13 Dec). Nano Banana Pro costs 2 credits per 2K image. Check the cost before every run, show references and get approval before any run that uses them, and log each run in PRODUCTION.md.
 
 ### Done on 13 Dec 2026 (prototype, on the canvas; details in PRODUCT.md → Design direction)
 - **East doors and windows:** deeper recesses with brick reveals, arch soffits, a closed kick plane under doors (no blue gaps), and doors inside red-brick arches set back behind the glass (`in=X0:X1:Y0` flag in `tools/east_wins.py`).
@@ -29,8 +29,17 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Zone skies in code** (`ZONE_SKIES`): Central crescent, North full moon, East low warm clouds, South apricot, West violet. Dithered to avoid banding. The Higgsfield sky test (Run 26) was not used.
 - **Ticker:** two candle versions, picked at random. **Chalkboards** 25% smaller; a sixth set for "Anywhere in London" (design-only; users see five zones).
 
-### Next: the North street
-North, South, West and Anywhere still use the old plain street (no painted fronts, no chalkboards except Anywhere's). Their chalkboard lines and skies are already decided in PRODUCT.md. Build North the way East was built: painted strips (Higgsfield, check cost and get approval first; 128 of 200 credits used), clean them, wire `FRONTS.North`, then mark 3D windows and doors. Test renders: serve the folder on `127.0.0.1:8765` and open `index.html?stage=street&f2=1&nb=North&w=8000&t=0.1&yaw=0` in headless Chrome; allow about 14 s before capturing.
+### Done on 13 Dec 2026: the North street (prototype)
+- **Recipe:** how a painting becomes a street (scale, foot line, flat sky, cuts, places, lights, openings) is written down in `prototypes/central-street/README.md` → "Recipe for a new zone street". Follow it for South and West.
+- **Fronts:** Runs 27–28 (10 credits): strips A, B, C, D and a redone B2 (`docs/site-visuals/fronts/painterly/north-*.jpg`). The owner chose to use all five; B's Dutch-gabled house is skipped because it nearly repeats Central's. Lined up by `tools/clean_north.py` (no repairs needed), wired as `FRONTS.North` with North's start (St Pancras clock tower) and end paintings and chalkboards.
+- **3D openings:** 164 windows, doors, shop entrances and arched doorways, hand-marked in `tools/north_wins.py` (writes `tools/north-wins.json`, injected as `NORTH_OPENINGS`).
+- **Lamps (all streets):** each lamp now stands halfway between two signs on its side. A lamp 2.6 m from a sign still covered it from further along the street.
+- **Not yet:** the owner's check by eye in the street, and the Journey canvas (North's five strips and paintings need uploading to the canvas first).
+- **Found, not fixed:** in `src/data/ai-places.json`, 3 Gorges (East Marylebone, Fitzrovia) has `zone: "North"`, probably because the pipeline takes the zone from its borough (Camden). It should be Central; other AI places in boroughs that cross zones may have the same slip.
+- **Test renders:** the plain `--screenshot` mode hangs on this page; use a small DevTools-protocol script (navigate, wait 15 s, `Page.captureScreenshot`). Image tools for the clean-up scripts (numpy, OpenCV) are not installed system-wide: make a throwaway venv.
+
+### Next: South and West
+South, West and Anywhere still use the old plain street (no painted fronts, no chalkboards except Anywhere's). Build them the North way: write the prompts from the recipe, check cost and get approval (138 of 200 credits used), clean, wire, mark openings.
 
 ### Still to do for v1 (from before the redesign)
 Deploy, launch-day Google settings, README and the other items below. Porting the 3D street into the site needs the owner's OK to add three.js as a dependency.
