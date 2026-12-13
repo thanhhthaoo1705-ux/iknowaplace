@@ -286,11 +286,17 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
   | East | Psst. You're facing the wrong way. | You've walked it all. Missed one? Turn around, they're still lit. |
   | South | Wrong way, love. The candles are behind you. | Every good night ends somewhere. Not yet, though. Turn back. |
   | West | Nothing down here but pastel houses. Turn around. | Kitchen's that way. All of them. |
+  | Anywhere in London (added 13 Dec 2026) | Wrong way. The whole city is behind you. | That's London, more or less. Missed one? Turn around. |
+
+  Anywhere in London counts as a sixth set for design purposes only; users still see five zones.
 - **Ticker line (approved 13 Dec 2026, revised the same day):** the scrolling line under the occasion and neighbourhood screens names all five occasions, in the order they appear on screen, each with a candle joke. Two versions; one is picked at random on each visit:
   1. Date nights in flattering light · Special occasions, candles already lit · Friends' nights out, burning the candle at both ends · Family dinners where the candle outlasts the small talk · Just me, a table for one and a flame for company
   2. Date nights where the spark is literal · Special occasions worth blowing out a candle for · Friends' nights out, getting lit · Family dinners that almost hold a candle to Mum's cooking · Just me, my own old flame
 
   It never lists areas or place types and makes no claims about any particular place. Earlier tries the same day (a night told in order; hints without the occasion names; jokes without a shared candle thread) were dropped.
+- **Street hover panel (approved 13 Dec 2026):** hovering a lit window shows "Lights on at" / the place name / "Wine bar in London Fields · ££" (type in neighbourhood · price band) / "Click the lit window to step up". Chosen over a teaser line, an occasion-led eyebrow and a name-only panel. When no window is pointed at, the panel shows only its orange hint line.
+- **Place page colours (approved 13 Dec 2026):** Insider's picks carry the street sign's colours on the place page: a small oxblood ribbon tag (#7A1E26, gold edges, "Insider's pick ♥" in gold italic Bodoni) and the name in pale gold (#E9CF95). Other places keep an off-white name; AI-recommended places carry a quiet blue-grey line under the buttons, "Found and described with AI" (sentence case), and the rest have no label. Every non-pick page starts with the name. Colour roles: gold and oxblood mean Insider's pick only; orange (#FF5A36) is for actions only.
+- **Zone skies (approved 13 Dec 2026):** each zone's street has its own night sky, painted in code (no image files, no Higgsfield credits): Central is navy with an amber West End glow and a crescent moon; North is clear and silvery, with a full moon and the most stars; East has low clouds lit from below by warm streetlight and no moon; South has an apricot afterglow on the horizon; West is violet with a thin moon. A painted Higgsfield sky was tested for East (Run 26) and not used.
 
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.

@@ -1,6 +1,6 @@
 # iknowaplace — handoff
 
-Last updated: 12 Dec 2026 (night). Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
+Last updated: 13 Dec 2026. Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
@@ -19,7 +19,18 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Done:** 4 painterly strips, 17 buildings (Runs 24–25, 8 credits), cleaned by `prototypes/central-street/tools/clean_east.py` and wired into the street as `FRONTS.East` in `journey-template.html`, with East's start/end paintings, sky colours and chalkboard lines. Open it with `?stage=street&f2=1&nb=East` (the launcher prints the link).
 - **Also done (13 Dec):** 137 recessed 3D windows, doors and arches for East, hand-marked in `tools/east_wins.py` (writes `tools/east-wins.json`). Every house on both streets now has solid painted side walls, so the buildings read as blocks with depth rather than flat cards. Doors at pavement level have a painted floor instead of a grey stone step.
 - **Not yet:** the owner's check by eye of East's chalkboard lettering, sky colours and doors on the canvas.
-- **Budget:** 126 of 200 Higgsfield credits used. Nano Banana Pro costs 2 credits per 2K image. Check the cost before every run, show references and get approval before any run that uses them, and log each run in PRODUCTION.md.
+- **Budget:** 128 of 200 Higgsfield credits used. Nano Banana Pro costs 2 credits per 2K image. Check the cost before every run, show references and get approval before any run that uses them, and log each run in PRODUCTION.md.
+
+### Done on 13 Dec 2026 (prototype, on the canvas; details in PRODUCT.md → Design direction)
+- **East doors and windows:** deeper recesses with brick reveals, arch soffits, a closed kick plane under doors (no blue gaps), and doors inside red-brick arches set back behind the glass (`in=X0:X1:Y0` flag in `tools/east_wins.py`).
+- **Hover panel:** "Lights on at" / name / "Type in Neighbourhood · £" / "Click the lit window to step up"; only the orange hint line when no window is pointed at.
+- **Place page:** Insider's picks get an oxblood ribbon and a gold name; AI places get an italic "Found and described with AI" under the buttons; clicking outside the panel returns to the street.
+- **Places:** `tools/sync_places.py` refreshes the prototype's PLACES list from `src/data/places.json` + `ai-places.json` (180 places).
+- **Zone skies in code** (`ZONE_SKIES`): Central crescent, North full moon, East low warm clouds, South apricot, West violet. Dithered to avoid banding. The Higgsfield sky test (Run 26) was not used.
+- **Ticker:** two candle versions, picked at random. **Chalkboards** 25% smaller; a sixth set for "Anywhere in London" (design-only; users see five zones).
+
+### Next: the North street
+North, South, West and Anywhere still use the old plain street (no painted fronts, no chalkboards except Anywhere's). Their chalkboard lines and skies are already decided in PRODUCT.md. Build North the way East was built: painted strips (Higgsfield, check cost and get approval first; 128 of 200 credits used), clean them, wire `FRONTS.North`, then mark 3D windows and doors. Test renders: serve the folder on `127.0.0.1:8765` and open `index.html?stage=street&f2=1&nb=North&w=8000&t=0.1&yaw=0` in headless Chrome; allow about 14 s before capturing.
 
 ### Still to do for v1 (from before the redesign)
 Deploy, launch-day Google settings, README and the other items below. Porting the 3D street into the site needs the owner's OK to add three.js as a dependency.
