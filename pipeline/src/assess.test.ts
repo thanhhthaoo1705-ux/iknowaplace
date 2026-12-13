@@ -150,7 +150,7 @@ describe('checkAnswer: character (the owner\'s taste)', () => {
   it('keeps a pass when the room has enough character', () => {
     const a = checkAnswer({ ...goodAnswer, character: { score: 4, reason: 'Victorian decor kept intact.' } }, SITE)
     expect(a.verdict).toBe('pass')
-    expect(a.character).toEqual({ score: 4, reason: 'Victorian decor kept intact.' })
+    expect(a.character).toEqual({ score: 4, reason: 'Victorian decor kept intact.', seen: true })
   })
 
   it('turns a pass with too little character into a weak unsure', () => {
@@ -158,6 +158,11 @@ describe('checkAnswer: character (the owner\'s taste)', () => {
     expect(a.verdict).toBe('unsure')
     expect(a.confidence).toBeLessThanOrEqual(0.5)
     expect(a.warnings.join(' ')).toMatch(/Character 3\/5/)
+  })
+
+  it("doesn't mark down a pass when the AI couldn't see the room", () => {
+    const a = checkAnswer({ ...goodAnswer, character: { seen: false, score: 2, reason: 'Only logos.' } }, SITE)
+    expect(a.verdict).toBe('pass')
   })
 
   it('keeps scores between 1 and 5', () => {

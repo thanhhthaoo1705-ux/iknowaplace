@@ -8,6 +8,8 @@
 //   npm run pipeline:qualify -- --no-photos   (text only: don't show the AI the venue's photos)
 //   npm run pipeline:qualify -- --reviewed --run taste-v2
 //        (every place the owner has kept or rejected, for the taste test: see taste.ts)
+//   npm run pipeline:qualify -- --favourites --run taste-v2
+//        (the owner's Insider's picks, from the answer key: every one should reach the sheet)
 //
 // Needs GEMINI_API_KEY in .env. Answers are saved in pipeline/cache/assessments/, and places
 // already assessed are skipped, so a run can be stopped and restarted.
@@ -20,7 +22,7 @@ import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer } from './a
 import { AI_PAUSE_MS, ANSWER_KEY_FILE, CACHE_DIR, GEMINI_MODEL, MAX_EVIDENCE_CHARS, PROMPT_FILE, ROOT } from './config.ts'
 import { assessmentDir, assessmentFile, type SavedAssessment } from './assessments.ts'
 import { evidenceFile, type Evidence } from './gather.ts'
-import { readDecisions } from './taste.ts'
+import { readDecisions, readFavourites } from './taste.ts'
 
 /** Thrown when the free tier's daily allowance for the model is used up: no point retrying. */
 export class DailyLimitError extends Error {}
@@ -36,6 +38,10 @@ const usePhotos = !args.includes('--no-photos')
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function targets(): Promise<Target[]> {
+  if (args.includes('--favourites')) {
+    if (runArg < 0) throw new Error('--favourites needs its own --run name')
+    return (await readFavourites()).map((k) => ({ key: k.key, name: k.name, neighbourhood: k.neighbourhood }))
+  }
   if (args.includes('--reviewed')) {
     if (runArg < 0) throw new Error('--reviewed needs its own --run name, so the original answers are kept')
     return (await readDecisions()).map((d) => ({ key: d.key, name: d.name, neighbourhood: d.neighbourhood }))

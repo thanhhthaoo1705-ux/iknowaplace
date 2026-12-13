@@ -2,6 +2,7 @@
 //
 //   npm run pipeline:qualify -- --reviewed --run taste-v2   (re-asks the AI about every place
 //                                                           the owner has decided on)
+//   npm run pipeline:qualify -- --favourites --run taste-v2 (the owner's Insider's picks)
 //   npm run pipeline:taste -- --run taste-v2                (compares that run with the
 //                                                           original answers, run "candidates")
 //
@@ -12,8 +13,10 @@ import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { basename, resolve } from 'node:path'
 import readXlsxFile from 'read-excel-file/node'
+import type { Place } from '../../src/data/types.ts'
 import type { Assessment } from './assess.ts'
 import { assessmentFile, type SavedAssessment } from './assessments.ts'
+import { ANSWER_KEY_FILE, PLACES_FILE } from './config.ts'
 import { needsReview, REPORTS_DIR, REVIEW_COLUMNS, reviewFiles, type ReviewColumnKey } from './review.ts'
 
 type Cell = string | number | boolean | Date | null
@@ -44,6 +47,14 @@ export async function readDecisions(): Promise<Decided[]> {
     if (review) all.push(...decidedRows(review.data as Cell[][], basename(file)))
   }
   return all
+}
+
+/** The owner's Insider's picks that are in the answer key, keyed as in the answer-key runs. */
+export async function readFavourites(): Promise<{ key: string; name: string; neighbourhood?: string }[]> {
+  const places: Place[] = JSON.parse(await readFile(PLACES_FILE, 'utf8'))
+  const favourites = new Set(places.filter((p) => p.favourite).map((p) => p.id))
+  const key: { id: string; name: string; neighbourhood?: string }[] = JSON.parse(await readFile(ANSWER_KEY_FILE, 'utf8'))
+  return key.filter((k) => favourites.has(k.id)).map((k) => ({ key: `key-${k.id}`, name: k.name, neighbourhood: k.neighbourhood }))
 }
 
 export type TasteScore = {
@@ -92,7 +103,22 @@ export function scoreTaste(decided: Decided[], answers: Map<string, Assessment>)
 
 const pct = (n: number) => `${Math.round(n * 100)}%`
 
-export function renderTaste(run: string, before: TasteScore, after: TasteScore, date: string): string {
+export type FavouritesScore = { assessed: number; shown: number; hidden: string[] }
+
+/** How many of the owner's favourites this run would put in the review sheet. */
+export function scoreFavourites(favourites: { key: string; name: string }[], answers: Map<string, Assessment>): FavouritesScore {
+  const s: FavouritesScore = { assessed: 0, shown: 0, hidden: [] }
+  for (const f of favourites) {
+    const a = answers.get(f.key)
+    if (!a) continue
+    s.assessed++
+    if (needsReview(a)) s.shown++
+    else s.hidden.push(`${f.name} (${a.verdict}, character ${a.character?.score ?? '?'}${a.character?.seen === false ? ', room not seen' : ''}: ${a.character?.reason ?? ''})`)
+  }
+  return s
+}
+
+export function renderTaste(run: string, before: TasteScore, after: TasteScore, date: string, favs?: FavouritesScore): string {
   const row = (label: string, f: (s: TasteScore) => string) => `| ${label} | ${f(before)} | ${f(after)} |`
   return `# Taste test: \`${run}\` (${date})
 
@@ -111,7 +137,11 @@ ${row('Owner\'s rejects still shown', (s) => `${s.rejectedShown} of ${s.rejected
 **Precision** is how much of the sheet is worth the owner's time. **Recall** is how many of
 the places the owner wanted still reach the sheet.
 
-## Kept by the owner, now hidden (${after.missed.length})
+${favs?.assessed ? `## The owner's favourites
+
+${favs.shown} of ${favs.assessed} Insider's picks (with readable websites) would reach the review sheet.
+${favs.hidden.length ? `\nHidden:\n\n${favs.hidden.map((h) => `- ${h}`).join('\n')}\n` : ''}
+` : ''}## Kept by the owner, now hidden (${after.missed.length})
 
 ${after.missed.length ? after.missed.map((n) => `- ${n}`).join('\n') : 'None.'}
 
@@ -121,7 +151,7 @@ ${after.stillShown.length ? after.stillShown.map((n) => `- ${n}`).join('\n') : '
 `
 }
 
-async function answersFor(run: string, decided: Decided[]): Promise<Map<string, Assessment>> {
+async function answersFor(run: string, decided: { key: string }[]): Promise<Map<string, Assessment>> {
   const answers = new Map<string, Assessment>()
   for (const d of decided) {
     const file = assessmentFile(run, d.key)
@@ -140,7 +170,9 @@ async function main() {
   // Compare like with like: only places answered in both runs.
   const both = decided.filter((d) => after.has(d.key) && original.has(d.key))
   const date = new Date().toISOString().slice(0, 10)
-  const report = renderTaste(run, scoreTaste(both, original), scoreTaste(both, after), date)
+  const favourites = await readFavourites()
+  const favs = scoreFavourites(favourites, await answersFor(run, favourites))
+  const report = renderTaste(run, scoreTaste(both, original), scoreTaste(both, after), date, favs)
   const file = resolve(REPORTS_DIR, `taste-${run}.md`)
   await writeFile(file, report)
   console.log(report)
