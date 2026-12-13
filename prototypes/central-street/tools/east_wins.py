@@ -6,7 +6,8 @@ does for Central) and stop at the top of a painted sill. Output: tools/east-wins
 [strip, building, u0, u1, v0, v1, options] with u across the building and v down the 1536 px strip.
 
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway (a railway arch, a loading bay).
-Extra flags: nb = no sill search, ns = keep the box as marked (no snapping), deep = set further back.
+Extra flags: nb = no sill search, ns = keep the box as marked (no snapping), deep = set further back,
+in=X0:X1:Y0 = the entrance door inside a big opening (left, right, top in strip px), set a further 0.4 m back.
 Needs numpy and opencv-python-headless. Run from prototypes/central-street:  python tools/east_wins.py  (set CHECK_DIR to also save overlays of every box)
 """
 from pathlib import Path
@@ -27,7 +28,7 @@ R = {
   (58, 1168, 140, 1440, 'd ns'), (290, 1180, 358, 1440, 'd ns'),
   (185, 1172, 255, 1380, 'w nb'), (378, 1172, 512, 1380, 'w nb'),
   # two railway arches, glazed right back
-  (624, 972, 994, 1440, 'da ns deep'), (1054, 974, 1394, 1440, 'da ns deep'),
+  (624, 972, 994, 1440, 'da ns deep in=728:853:1225'), (1054, 974, 1394, 1440, 'da ns deep in=1165:1288:1225'),
   # warehouse: three bays of windows, the loading doors up the middle, the restaurant front
   (1545, 378, 1675, 525, 'w'), (1925, 378, 2053, 525, 'w'),
   (1545, 620, 1675, 800, 'w'), (1925, 620, 2053, 800, 'w'),
@@ -80,7 +81,7 @@ R = {
  ],
  'd': [
   # lit arch and closed arch
-  (97, 855, 502, 1450, 'da ns deep'), (600, 855, 1000, 1450, 'da ns deep'),
+  (97, 855, 502, 1450, 'da ns deep in=238:365:1132'), (600, 855, 1000, 1450, 'da ns deep in=768:858:1135'),
   # brewery
   (1150, 710, 1197, 840, 'wa'), (1270, 708, 1342, 840, 'wa'), (1418, 712, 1465, 840, 'wa'),
   (1150, 925, 1198, 1080, 'w'), (1270, 925, 1345, 1080, 'w'), (1418, 927, 1465, 1080, 'w'),
@@ -130,9 +131,14 @@ for k, rows in R.items():
         cx = (X0 + X1) / 2; b = max(i for i in range(len(cuts) - 1) if cuts[i] <= cx); w = cuts[b + 1] - cuts[b]
         u0, u1 = max(0.005, (X0 - cuts[b]) / w), min(0.995, (X1 - cuts[b]) / w)
         op = {}
-        if kind in ('w', 'wa'): op = {'win': 1, 'depth': 0.12}
+        # Depths read at walking distance: shop windows and doors are set well back (as real shopfronts are), upper sashes a little less.
+        if kind in ('w', 'wa'): op = {'win': 1, 'depth': 0.32 if 'nb' in fl else 0.2}
         elif 'deep' in fl: op = {'depth': 0.34}
+        else: op = {'depth': 0.32}
         if kind in ('wa', 'da'): op['arch'] = 1
+        for f_ in fl:
+            if f_.startswith('in='):  # the entrance door inside a big opening, set further back: in=X0:X1:Y0 in strip px
+                a, c, y = (int(n) for n in f_[3:].split(':')); op['inner'] = [round((a - cuts[b]) / w, 4), round((c - cuts[b]) / w, 4), round(y / H, 4)]
         out.append([SI[k], b, round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4)] + ([op] if op else []))
         col = (0, 255, 0) if kind.startswith('w') else (0, 128, 255)
         cv2.rectangle(ov, (int(X0), int(Y0)), (int(X1), int(Y1)), col, 4)
