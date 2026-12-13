@@ -93,10 +93,12 @@ input[type=range]{accent-color:#FF5A36}
 
 <sc-if value="{{isStreet}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 3.5vw 26px">
-<div class="rise" style="max-width:520px;min-height:150px">
+<div class="rise" style="max-width:520px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end">
+<sc-if value="{{infoFull}}" hint-placeholder-val="{{ true }}">
 <div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C9D3E3">{{infoEyebrow}}</div>
 <div style="font-family:'Bodoni Moda',serif;font-size:clamp(34px,3.6vw,56px);line-height:1.02;margin:8px 0 10px;text-shadow:0 2px 24px rgba(0,0,0,.6)">{{infoName}}</div>
 <div style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C9D3E3">{{infoMeta}}</div>
+</sc-if>
 <div style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FF5A36;margin-top:8px">{{infoHint}}</div>
 </div>
 <div style="position:absolute;left:50%;bottom:30px;transform:translateX(-50%);max-width:90vw;text-align:center;pointer-events:none;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8C96AB">Scroll to walk · point left or right to look around · click a lit window</div>
@@ -1161,9 +1163,11 @@ class Component extends DCLogic {
       clearFilter: () => this.setState({ fd: NOF, fmsg: '' }),
       applyFilter: () => { const l = this.areaPlaces(s.area, fd); if (!l.length) { this.setState({ fmsg: 'Nothing candlelit matches all of that. Try removing a filter.' }); return; } this.setState({ fa: fd, filter: false, sel: null, hover: null, active: -1 }); this.relight(l); },
       backToMap: () => this.toMap(),
-      infoEyebrow: ip ? (s.hover != null ? 'In the window' : 'Where you are') : 'Walk on',
+      // Only a pointed-at window shows the place; otherwise the panel keeps just its orange hint.
+      infoFull: s.hover != null && !!ip,
+      infoEyebrow: ip ? (s.hover != null ? 'Lights on at' : 'Where you are') : 'Walk on',
       infoName: ip ? ip.n : 'Candlelit tonight',
-      infoMeta: ip ? ip.nb + ' · ' + ip.t + ' · ' + ip.p : 'Candles lit · ' + occ[1].toLowerCase(),
+      infoMeta: ip ? ip.t + ' in ' + ip.nb + ' · ' + ip.p : 'Candles lit · ' + occ[1].toLowerCase(),
       infoHint: ip ? 'Click the lit window to step up' : 'Scroll down the street', clock: s.clock,
       onScrub: (e) => { this.tt = clamp(Number(e.target.value) / 1000); },
       prev: () => this.goTo((s.active < 0 ? 0 : s.active) - 1), next: () => this.goTo(s.active < 0 ? 0 : s.active + 1),
