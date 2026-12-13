@@ -85,6 +85,7 @@ How the code turns a painting into a street, and what that asks of the painting:
 - `clean_east.py`: cleans the East strips (railings in B, lettering in D) and shifts each strip so its pavement line matches Central's. Needs numpy, opencv-python-headless and pillow.
 - `east_wins.py`: measures East's openings from hand-marked boxes, snapping each to its painted frame; writes `east-wins.json`. An `in=X0:X1:Y0` flag marks the entrance door inside a big opening (the railway arches), set a further 0.4 m back.
 - `clean_north.py`: lines up the five North strips (foot of the buildings at y = 1470, extra sky on the 21:9 strip D). The North strips needed no repairs.
+- `clean_south.py`: lines up the four South strips (Runs 29–30; strip C is the redone C3) and repairs strip D, where a terraced home had a front step and a pavement grate: the step becomes plinth stone, the door is carried down to the pavement, and the grate is filled.
 - `north_wins.py`: measures North's openings the same way as `east_wins.py`; writes `north-wins.json`.
 - `sync_places.py`: refreshes the street's place list (`const PLACES=` in `index.html`) from `src/data/places.json` and `src/data/ai-places.json`. Run it whenever the site's data changes, then rebuild the canvas.
 - `rebuild.py`: rebuild `index.html` from `journey-template.html`.
