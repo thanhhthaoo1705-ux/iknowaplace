@@ -115,9 +115,9 @@ const ROADS = {
   Central: { stone: ['#7e8084', '#76787d', '#85878a', '#7a7c81', '#808082'], joint: '#3e3f43', w: 0.17, d: 0.1, jitter: 0.08, round: 0.22, glow: 0x8c8c8c, seed: 11 },
   // Spitalfields and Shoreditch yards: big, worn, charcoal granite setts, uneven after a century of carts.
   East: { stone: ['#4c4e52', '#45474c', '#525458', '#4a4b50', '#4f5053'], joint: '#222326', w: 0.27, d: 0.15, jitter: 0.24, round: 0.3, glow: 0x8c8c8c, seed: 23 },
-  // King's Cross goods yard and Hampstead mews: warm-grey granite setts with a pair of smooth granite wheel tracks for the carts.
-  North: { stone: ['#79756f', '#716d68', '#7f7b75', '#75716c', '#7b7772'], joint: '#3d3a36', w: 0.22, d: 0.12, jitter: 0.1, round: 0.26, glow: 0x8c8c8c, seed: 37,
-    tracks: { x: [-0.78, 0.78], w: 0.36, slab: 1.3, stone: ['#8a8781', '#84817b', '#8f8c86'] } },
+  // King's Cross (Coal Drops Yard), Camden and Islington mews: chunky, nearly square warm-grey granite setts in straight courses.
+  // (Wheel tracks were tried and dropped, 13 Dec 2026: not what a London street looks like.)
+  North: { stone: ['#79756f', '#716d68', '#7f7b75', '#75716c', '#7b7772'], joint: '#3d3a36', w: 0.16, d: 0.14, jitter: 0.1, round: 0.24, glow: 0x8c8c8c, seed: 37 },
   // Borough and Bermondsey lanes: dark grey granite setts falling to a sunken gutter of long stones down the middle.
   South: { stone: ['#63605c', '#5c5955', '#696663', '#605d5a', '#66635f'], joint: '#302e2b', w: 0.22, d: 0.12, jitter: 0.12, round: 0.26, glow: 0x8c8c8c, seed: 53,
     gutter: { w: 0.46, stone: ['#4e4c49', '#484644', '#53514e'] } } };
@@ -251,9 +251,8 @@ class Component extends DCLogic {
         const gr = b.createRadialGradient(X + w / 2, y + h / 2, 0, X + w / 2, y + h / 2, Math.max(w, h) * 0.62); gr.addColorStop(0, '#fff'); gr.addColorStop(0.7, '#bbb'); gr.addColorStop(1, '#555');
         b.fillStyle = gr; b.beginPath(); b.roundRect(X, y, w, h, rr); b.fill(); } };
     const J = 3, sw = R.w * PX, sd = (H / Math.round(L / R.d));
-    // Bands along the road kept clear of setts: the wheel tracks or the gutter.
-    const bands = []; if (R.tracks) R.tracks.x.forEach((x) => bands.push([W / 2 + (x - R.tracks.w / 2) * PX, W / 2 + (x + R.tracks.w / 2) * PX]));
-    if (R.gutter) bands.push([W / 2 - R.gutter.w / 2 * PX, W / 2 + R.gutter.w / 2 * PX]);
+    // A band down the road kept clear of setts: South's gutter.
+    const bands = []; if (R.gutter) bands.push([W / 2 - R.gutter.w / 2 * PX, W / 2 + R.gutter.w / 2 * PX]);
     const free = (x0, x1) => { let segs = [[x0, x1]]; bands.forEach(([a, c]) => { segs = segs.flatMap(([p, q]) => (q <= a || p >= c ? [[p, q]] : [[p, a], [c, q]].filter(([m, n]) => n - m > 4))); }); return segs; };
     for (let y = 0; y < H - 1; y += sd) {
       // each course starts at a random offset so the joints never line up between courses
@@ -261,8 +260,6 @@ class Component extends DCLogic {
       while (x < W) { const w = sw * (1 + (rnd() - 0.5) * 2 * R.jitter), h = sd * (1 + (rnd() - 0.5) * R.jitter * 0.6);
         free(x + J / 2, x + w - J / 2).forEach(([p, q]) => stone(p, y + J / 2 + (sd - h) / 2, q - p, Math.min(h, sd) - J, R.stone, R.round)); x += w; }
     }
-    if (R.tracks) bands.slice(0, 2).forEach(([a, c]) => { const sl = R.tracks.slab * PX, n = Math.max(1, Math.round(H / sl)), ls = H / n, off = rnd() * ls;
-      for (let k = -1; k <= n; k++) { const y = off + k * ls; stone(a + J / 2, y + J / 2, c - a - J, ls - J, R.tracks.stone, 0.08); } });
     if (R.gutter) { const [a, c] = bands[bands.length - 1], lanes = 3, lw = (c - a) / lanes;
       for (let i = 0; i < lanes; i++) { const off = rnd() * 60; for (let y = off - 60; y < H; y += 0.3 * PX) stone(a + i * lw + J / 2, y + J / 2, lw - J, 0.3 * PX - J, R.gutter.stone, 0.2); }
       // the gutter dips to its middle: darker and lower there
