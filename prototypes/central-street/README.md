@@ -87,6 +87,7 @@ How the code turns a painting into a street, and what that asks of the painting:
 - `clean_north.py`: lines up the five North strips (foot of the buildings at y = 1470, extra sky on the 21:9 strip D). The North strips needed no repairs.
 - `clean_south.py`: lines up the four South strips (Runs 29–30; strip C is the redone C3) and repairs strip D, where a terraced home had a front step and a pavement grate: the step becomes plinth stone, the door is carried down to the pavement, and the grate is filled.
 - `north_wins.py`: measures North's openings the same way as `east_wins.py`; writes `north-wins.json`.
+- `check_repeats.mjs`: simulates how each street fills its plots and counts places where the same building stands twice side by side (13 Dec 2026: 3–7 per street before the fix, none after).
 - `sync_places.py`: refreshes the street's place list (`const PLACES=` in `index.html`) from `src/data/places.json` and `src/data/ai-places.json`. Run it whenever the site's data changes, then rebuild the canvas.
 - `rebuild.py`: rebuild `index.html` from `journey-template.html`.
 
