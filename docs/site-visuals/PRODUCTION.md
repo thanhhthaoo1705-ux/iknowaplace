@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 128 credits.
+**Spent so far:** 136 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -329,3 +329,14 @@ The owner chose a painted sky per zone, each with its own mood (Central: amber c
 - **Job id:** d779cc45-ddcd-4173-b4a0-a52e57869b6c
 - **Result:** inky indigo sky with soft amber-lit clouds and a few stars, no moon, in the street's brushwork. The bottom fifth repeats the reference's road and pavements.
 - **Outcome:** not used. The owner chose to build the five zone skies in code instead (free, and they stay smooth as you walk); see `ZONE_SKIES` in `prototypes/central-street/journey-template.html`.
+
+### Run 27: painterly building fronts A to D, North (13 Dec 2026), 4 × 2 = 8 credits
+North's 17 buildings, made the same way as East's (Runs 24–25). The prompts also follow the street recipe in `prototypes/central-street/README.md`: straight joins and stepped roofs between plots, flat framed windows in plain wall, most upper windows lit, doors at pavement level, and no bow or bay windows.
+- **Reference:** `zones/north.webp` only.
+- **Files:** prompts `prompts/front-north-painterly-a.txt` to `-d.txt`; images `fronts/painterly/north-a.jpg` to `-d.jpg` (A–C 16:9, D 21:9).
+- **Job ids:** 2a5c95b8-25f8-4f5f-8245-e23e0aab7ed6 (A), 516d9910-4aaa-42d9-b641-102cbeda94e9 (B), 4f1d97f6-db0f-4711-86da-7786f3d45188 (C), 692a4a2c-6d34-4d39-ae07-0aa11b9bd47f (D).
+- **A:** Upper Street brick house with a navy wine bar front (and a narrow pale stucco ground floor at its left); oxblood restaurant front under a lower brick house; cream stucco pub with pilasters and a bottle-green front; brick house with an ochre cocktail bar front.
+- **B:** long yellow-brick King's Cross goods-yard building with four tall arched windows and a door in the last arch; pale stucco Camden house with a teal front; red-brick Hampstead house with a curved Dutch gable and an oxblood front; brick house with a bottle-green front.
+- **C:** Stoke Newington parade with banded brick and a navy front; grey stucco Georgian house with a fanlit front door and a small ochre shop; red-brick Highbury corner pub with stone quoins and a dark green front; tall brown-brick Newington Green house with an oxblood front.
+- **D:** sage stucco Camden house with a teal front; red-brick building with four arched ground-floor windows (a glowing cocktail bar); narrow brick house with a dark closed shop; brick pub with an oxblood front; yellow-brick corner building with flats and a closed, dark shop.
+- **Result:** plain flat navy sky, no lettering, railings, steps or wells, and diners only as soft shadow shapes, so no fix pass is needed. To handle in post (no credits): D's corner building also shows its side receding in perspective (cut it off at the corner); D's arched building has three small painted grilles in its plinth (left as paint). Awaiting the owner's verdict.
