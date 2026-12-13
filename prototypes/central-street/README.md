@@ -34,17 +34,20 @@ The first load is heavy (four large paintings). The green line at the bottom is 
 | `nowin` | `nowin=1` | turn off the recessed windows, to compare |
 | `gold` | `gold=a` | show every sign as an Insider's pick, to test the gold sign |
 | `bt` | `bt=0.55` | bloom threshold (how bright something must be to glow) |
+| `nb` | `nb=East` | which zone's street to open (`Central` is the default; `East` is the second painted street) |
 | `sign` | `sign=square` | sign style (`square` is the approved one; the others are rejected options kept for comparison) |
 
 ## What's in it
 
 - **Building fronts:** four Higgsfield paintings (`assets/fronts/central-*.png`, 16 houses; one house is skipped by a flag). Each house is cut out at its true width and set along both sides of a 3D street, with small setbacks between houses.
+- **Solid buildings:** every painted house has side walls about 7 m deep, painted with a plain band of its own brickwork (picked automatically from the painting), so houses read as blocks where a neighbour is lower or set back.
 - **3D detail on the paintings:** recessed doors with stone steps, 76 recessed windows (12 cm deep, positions in `tools/wins.json`), iron railings standing out from the wall round a dark basement well.
 - **Street:** York stone pavement, pale cobbled road, dim iron lamp posts (always kept clear of the signs), warm light pools, fog, depth of field, bloom, grain and a colour grade.
 - **Sky:** a small crescent moon low over the far end and dim, gently twinkling stars (still with reduced motion). They follow the camera, so they read as infinitely far away.
 - **Street-end chalkboards:** an A-frame chalkboard in the road at each end ("Wrong way, love…" / "End of the line. Mind the gap, then turn around."). Lines for the other zones are in `docs/PRODUCT.md`.
 - **Signs:** a landscape dark board on an iron bracket, the name in upright white lettering on up to three lines, lit by a small brass sign-light. Insider's picks get a gilded board, a warmer glow and an oxblood silk ribbon ("Insider's pick", written vertically) hanging from the arm. Stepping up to a place frames its whole sign.
 - **Start and end paintings:** `assets/paintings/` close each end of the street.
+- **East street** (`nb=East`): four painterly strips (`assets/fronts/east-*.png`, 17 buildings: weavers' houses, railway arches, warehouses, a former chapel, pubs), cleaned and aligned by `tools/clean_east.py`. The home in strip B has 3D railings; the closed arch, the closed warehouse and the closed shop under the flats never carry a sign. Its 137 windows, doors, shop entrances, railway arches and loading bays are recessed in 3D (positions in `tools/east-wins.json`, measured by `tools/east_wins.py`). Its chalkboards read "Psst. You're facing the wrong way." and "You've walked it all. Missed one? Turn around, they're still lit."
 
 Decisions and their reasons are in `docs/PRODUCT.md` (Design direction) and `docs/site-visuals/PRODUCTION.md` (every Higgsfield run and credit).
 
@@ -63,6 +66,8 @@ Decisions and their reasons are in `docs/PRODUCT.md` (Design direction) and `doc
 - `clean_strips.py`: first clean-up of the raw fronts (painted railings faded out, one shop's lettering removed, one strip shifted).
 - `unwell.py`: later repair. It put the original painting back under three houses' windows, where the first clean-up had smeared them, with only the painted railing bars removed.
 - `detect.py` and `snap.py`: find and measure the windows. `detect.py` was an automatic attempt that caught about a third. `snap.py` takes hand-marked boxes and snaps each edge to the painted frame. Its output is `wins.json`.
+- `clean_east.py`: cleans the East strips (railings in B, lettering in D) and shifts each strip so its pavement line matches Central's. Needs numpy, opencv-python-headless and pillow.
+- `east_wins.py`: measures East's openings from hand-marked boxes, snapping each to its painted frame; writes `east-wins.json`.
 - `rebuild.py`: rebuild `index.html` from `journey-template.html`.
 
 The clean-up scripts read the original files from the working folder they ran in (`hf/fronts2/`), which isn't kept here. Only their results are kept.

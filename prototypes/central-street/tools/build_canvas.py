@@ -1,0 +1,55 @@
+"""Build the design canvas's Journey artboard (Journey.dc.html) from the repo street source.
+Bakes in the new painted fronts and the 76 recessed windows that the test page only adds with ?f2=1,
+and points every picture at its uploaded canvas asset (the /_blob/ ids below were uploaded to the canvas on 12 Dec 2026;
+a new or changed picture must be uploaded to the canvas first and its id added here).
+Run:  python3 tools/build_canvas.py /path/to/Journey.dc.html"""
+from pathlib import Path
+
+src = Path(__file__).resolve().parent.parent
+import sys
+out = Path(sys.argv[1] if len(sys.argv) > 1 else 'Journey.dc.html')  # where to write the artboard; publish it as project/Journey.dc.html
+
+t = (src / 'journey-template.html').read_text().split('\n')
+line = next(l for l in (src / 'index.html').read_text().split('\n') if l.startswith("if(q.get('street'))"))
+
+f2 = "if(q.get('f2')) "
+a = line.index(f2) + len(f2)
+strips = line[a:line.index("; if(q.get('sign'))", a)]
+w = "if(q.get('f2') && !q.get('nowin')) "
+wins = line[line.index(w) + len(w):]
+assert strips.startswith('FRONTS.Central.strips=[') and wins.startswith('{ const WINS=')
+
+fi = next(i for i, l in enumerate(t) if l.startswith('const FRONTS = '))
+fi = next(i for i in range(fi, len(t)) if t[i].rstrip().endswith('};'))  # FRONTS may span several lines: insert after its end
+t.insert(fi + 1, '// The repaired painted fronts and their recessed windows (positions from tools/wins.json).')
+t.insert(fi + 2, strips + ';')
+t.insert(fi + 3, wins)
+places = next(l for l in (src / 'index.html').read_text().split('\n') if l.startswith('const PLACES='))
+di = next(i for i, l in enumerate(t) if 'data-dc-script' in l)
+if not any(l.startswith('const PLACES=') for l in t):
+    t.insert(di + 1, places)
+s = '\n'.join(t)
+
+BLOBS = {
+    'assets/fronts/central-a6.png': '/_blob/e60f54fe2705ad170d8afeb37c2c2397',
+    'assets/fronts/central-b6.png': '/_blob/da84774a67a2855e88d2184f409ef2de',
+    'assets/fronts/central-c6.png': '/_blob/7f083b2450a3f5609c71325697922569',
+    'assets/fronts/central-d5.png': '/_blob/a9c67ed14e7d7d700fef4269662d8721',
+    'assets/paintings/central-end.webp': '/_blob/d9dabe138a9ffc9fb037fa87986b9e1c',
+    'assets/paintings/central-start.jpg': '/_blob/a9e7850aef60cf980a9f3135bb41498f',
+    # East (uploaded 12 Dec 2026 as WebP copies of assets/fronts/east-*.png, quality 92)
+    'assets/fronts/east-a.png': '/_blob/b36768b213ec398839ad09a6de6ace18',
+    'assets/fronts/east-b.png': '/_blob/36a626d38c1be78d80d1d0ed2bf4af25',
+    'assets/fronts/east-c.png': '/_blob/80b05a3e47a119daf3730c31dec3ac6f',
+    'assets/fronts/east-d.png': '/_blob/9dbce38b48b559fa14d27487af73c439',
+    'assets/paintings/east-end.webp': '/_blob/1fa16bc989a573d65c064133d169fd5a',
+    'assets/paintings/east-start.jpg': '/_blob/1190e58a93e60369b1ce2f40d6503761',
+}
+s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
+for k, v in BLOBS.items():
+    s = s.replace("'" + k + "'", "'" + v + "'")
+left = sorted(set(p for p in s.split("'") if p.startswith('assets/')))
+print('paths left unconverted (unused by the current street):', left)
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(s)
+print('wrote', out, len(s))
