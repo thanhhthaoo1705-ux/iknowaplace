@@ -79,6 +79,8 @@ async function ask(ai: GoogleGenAI, instructions: string, message: string, photo
           systemInstruction: instructions,
           responseMimeType: 'application/json',
           responseJsonSchema: ANSWER_SCHEMA,
+          // Give up on an answer that never comes (one hung for hours in round 3); it's then retried like a busy reply.
+          abortSignal: AbortSignal.timeout(90_000),
         },
       })
       return { json: JSON.parse(response.text ?? '{}') as unknown, tokens: response.usageMetadata?.totalTokenCount }
@@ -87,7 +89,7 @@ async function ask(ai: GoogleGenAI, instructions: string, message: string, photo
       if (status === 429 && /PerDay/i.test(String((error as Error).message))) {
         throw new DailyLimitError(`The free tier's daily limit for ${GEMINI_MODEL} is used up. It resets at midnight Pacific time; run again then.`)
       }
-      last = status ? `HTTP ${status}` : error instanceof SyntaxError ? 'unreadable answer' : String(error)
+      last = status ? `HTTP ${status}` : error instanceof SyntaxError ? 'unreadable answer' : (error as Error).name === 'TimeoutError' || (error as Error).name === 'AbortError' ? 'no answer after 90s' : String(error)
       if (status && ![429, 500, 503].includes(status)) break // e.g. a bad key: retrying won't help
     }
   }
