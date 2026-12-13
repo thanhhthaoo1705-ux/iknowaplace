@@ -50,7 +50,7 @@ const TICK = TICKERS[Math.floor(Math.random() * TICKERS.length)].join(' · ') + 
 // Each zone's sky (approved 13 Dec 2026): top, mid and horizon colours (painted streets use their fog colour at the horizon), the horizon glow
 // [colour, strength], clouds { n, body colour, underside colour, height band as a share of the way from zenith to horizon, opacity }, the moon and a star density.
 const ZONE_SKIES = {
-  Central: { top: '#0b1430', mid: '#172c4b', hor: '#22344b', glow: ['#e0a060', 0.3], clouds: { n: 5, col: '#2a3550', lit: '#8a6a50', y: [0.55, 0.85], o: 0.3 }, moon: 'crescent', stars: 0.8 },
+  Central: { top: '#0b1430', mid: '#172c4b', hor: '#22344b', glow: ['#e0a060', 0.3], clouds: { n: 5, col: '#2a3550', lit: '#8a6a50', y: [0.55, 0.85], o: 0.3 }, moon: 'full', stars: 0.8 },
   North: { top: '#070f28', mid: '#122548', hor: '#223d66', glow: ['#9fb4d8', 0.1], clouds: { n: 4, col: '#33456a', lit: '#c8d0e8', y: [0.45, 0.8], o: 0.22 }, moon: 'full', stars: 1.6 },
   East: { top: '#0b0f24', mid: '#1a2040', hor: '#1d3048', glow: ['#e09a5a', 0.24], clouds: { n: 13, col: '#232845', lit: '#c78a55', y: [0.62, 0.95], o: 0.55 }, moon: null, stars: 0.4 },
   // South: late dusk over the river, a deep teal sky going down to a rose-amber horizon (owner, 13 Dec 2026: unlike any other zone's sky).
