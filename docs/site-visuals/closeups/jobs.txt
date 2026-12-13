@@ -1,0 +1,10 @@
+central end 1ae26491-394c-4bae-a4f9-791d37525c84
+central start aee03d2a-fada-46e0-96ea-16a58758103a
+north end acc34701-4b79-4a98-b773-e8335d666ca2
+north start 8b10e76d-750e-45ec-bf97-e68967879d29
+east end 87afab61-5e32-4cc7-82c9-1d38d4eaff4b
+east start ac4bf1ea-4d95-461e-b780-11a55ff0861b
+south end dc75e271-5178-4a6c-82a3-a0504b08be23
+south start 0ce2a3cb-b109-4467-b9ee-92a739a91a92
+west end b040f891-ee4d-418f-b380-e1173f15c445
+west start 4d2275ed-508d-4402-8739-35ef6f1a9bdb

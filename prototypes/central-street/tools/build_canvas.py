@@ -89,6 +89,13 @@ BLOBS = {
     # Anywhere in London (Runs 38-39, uploaded 13 Dec 2026): Big Ben end, Royal Albert Hall start
     'assets/paintings/anywhere-end.jpg': '/_blob/4fe7f9148f0f1a35a4954e75d0e2c2e7',
     'assets/paintings/anywhere-start.jpg': '/_blob/e1784c7ee9fa1afcf480538baa432397',
+    # Close-up start and end paintings (Run 40, uploaded 13 Dec 2026)
+    'assets/paintings/north-end-close.jpg': '/_blob/a3739f982035c23a83bb2a8bc8f02cf0',
+    'assets/paintings/north-start-close.jpg': '/_blob/864f26097d4537fdd92c3f08328203d3',
+    'assets/paintings/east-end-close.jpg': '/_blob/7e514ba2eccde874514044e06f0d3883',
+    'assets/paintings/east-start-close.jpg': '/_blob/f5550d84f3d74e8754ceaf6e70055088',
+    'assets/paintings/south-end-close.jpg': '/_blob/93d670549c26b8def9da9dbf7ffa98cf',
+    'assets/paintings/south-start-close.jpg': '/_blob/d8050c43e0051c76521b9c31b602abcc',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():
