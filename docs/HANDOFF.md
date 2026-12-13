@@ -4,7 +4,25 @@ Last updated: 13 Dec 2026. Read this first when picking the project up again, th
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Current focus (13 Dec 2026): the 3D street redesign. All five zone streets are built (West done 13 Dec)
+## Current focus (13 Dec 2026): the 3D street redesign. All five zone streets are built (West done 13 Dec). Next: the "Anywhere in London" street
+
+### Next: the "Anywhere in London" street (start here in a new chat)
+**What happens today:** picking *Anywhere in London* in the Where step (`zoneItems` in `journey-template.html`, `area = { kind: 'all' }`) builds a street with **no painted fronts**. In `buildStreet`, `zn` is only set for a zone, or when every place in the list is in one zone, so `PF` is null. It falls back to the old modelled test street (`mTextures`, the "game in 2000" look the owner rejected) under **Central's sky** (`ZONE_SKIES[zn] || ZONE_SKIES.Central`, now a full moon). The Anywhere chalkboards (`ANYWHERE_CHALK`) are already in.
+**What it needs:** a painted street like the five zones. The places on it come from all zones (`zonePlaces` returns everything for the occasion).
+**Open choices for the owner (ask before building, one at a time; see memory "Lock decisions stepwise"):**
+1. **Fronts:** (a) mix the existing zone fronts, e.g. each place stands in its own zone's buildings, or the street runs in five zone stretches like West's `stretches`. No new pictures, no credits. Or (b) new "all of London" strips (Higgsfield, about 2 credits per strip; get the cost and an OK first and log every run in `docs/site-visuals/PRODUCTION.md`).
+2. **Sky:** its own sky in `ZONE_SKIES` (e.g. `ZONE_SKIES.London`), or keep Central's.
+3. **Road, start and end paintings:** reuse a zone's, or new ones.
+**Budget:** Higgsfield 200 of 300 credits spent (`PRODUCTION.md`). Hard stop at 300.
+**How the zone streets are wired (to reuse):** `FRONTS[zone]` (strips, cuts, rails, openings and skip flags; West also has `stretches`), `loadFronts`, the pickers `next0`/`next` in `buildStreet`, `*_OPENINGS` blocks (3D windows, doors and bays), `ROADS[zone]`, `ZONE_SKIES[zone]` and the start/end paintings. Edit `journey-template.html`, then run `python3 tools/rebuild.py`. Check layouts with `node tools/check_repeats.mjs journey-template.html <Zone> <n>`. Republish the canvas with `python3 tools/build_canvas.py <out>`, then `publish_files` to `project/Journey.dc.html` on artifact `42618054-40be-4b7d-8bea-9d3bbf8ffc16`. **Always** `get_artifact` first and build from the repo, because other sessions publish too.
+
+### Done late on 13 Dec 2026 (all zones, committed and pushed)
+- **Side walls** (`sideBand`): each side wall repeats the cleanest patch of the building's own plain wall (mirrored, with glass and trim painted over), so no windows or diners show on side walls.
+- **Lamps** are left out next to 3D bays and oriels (`bays` list beside `rk`), as well as inside front-area railings.
+- **Sky removal** (`loadFronts`): the night-sky fill stops 8% below each column's roofline and never goes below 60% of the height. Before, it cut holes in dark fronts (West D and B, East G, North E).
+- **West start:** only the blue and lemon pair of Notting Hill homes is used; 10 bright fronts along the street (owner's choice).
+- **Central** has a full moon.
+- Test renders: copy `tools/shot.mjs` with its own `--remote-debugging-port` when another session is rendering (9333 clashes). Serve the folder on 8765 first.
 
 The site is being redesigned as a 3D journey: occasion → zone map → dive → a walkable, steerable candlelit street per zone, in the B1 gouache storybook style. Steering along the street is the key feature. The owner's bar: the Higgsfield painting is "the only acceptable quality"; anything that looks like "a game in 2000" is out. Decisions are in `docs/PRODUCT.md` → Design direction; the visuals log and budget are in `docs/site-visuals/PRODUCTION.md`.
 
@@ -67,7 +85,7 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 ### Loose ends
 - 3 Gorges zone slip (see the North section above): fix in the data and check other AI places, when the owner agrees.
 - Uncommitted on purpose: `package.json`/`package-lock.json` (three.js and ThreeUI from a 9 Dec experiment; ThreeUI is temporary) and `docs/moodboard/`. Leave them alone unless the owner says otherwise.
-- Nothing from 13 Dec is pushed to GitHub yet.
+- Everything from 13 Dec is committed and pushed (last: 2e34890). Several sessions edit `journey-template.html` at once, so stage only your own lines.
 
 ### Still to do for v1 (from before the redesign)
 Deploy, launch-day Google settings, README and the other items below. Porting the 3D street into the site needs the owner's OK to add three.js as a dependency.
