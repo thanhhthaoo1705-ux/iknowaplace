@@ -2,14 +2,14 @@
 
 Visuals for the 3D city and zone streets of the redesign, made with Higgsfield through its CLI.
 
-**Budget:** 200 credits (owner raised it from 100 on 10 Dec 2026, for 17 buildings per zone). Hard stop at 200.
+**Budget:** 300 credits (owner raised it from 200 on 13 Dec 2026, for three more strips on Central, East, North and South; earlier raised from 100 on 10 Dec 2026). Hard stop at 300.
 **Rules:**
 - Nano Banana Pro for images (2K, 16:9).
 - Kling 4.0 Flash or Kling 4.0 for video, and ask before each clip.
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 150 credits.
+**Spent so far:** 200 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -366,3 +366,60 @@ The owner asked for C again: the two oxblood fronts squeezed against the carriag
 - **C2 (not used):** an edit of `south-c.jpg` (used as the reference) asking to change only that ground floor. Prompt `prompts/front-south-painterly-c2.txt`; image `fronts/painterly/south-c2.jpg`; job id 2b88a55c-52b2-4ff2-be51-698f6d83116b. The model kept the arch almost as it was (it only dropped the right-hand shop) and recoloured the hop building's front. Lesson: an edit of a whole strip keeps too much; a fresh generation with a clearer prompt works better.
 - **C3:** a fresh generation from `zones/south.webp`, with the first building's ground floor spelled out (one wide wine bar, a plain brick pier, then an open archway with no glass, doors or shopfront). Prompt `prompts/front-south-painterly-c3.txt`; image `fronts/painterly/south-c3.jpg`; job id 3b1866da-2c6d-4d4a-9bb6-34228b3db936.
 - **C3 result:** five fronts, not four: the soot-dark Borough building (wide oxblood wine bar, brick pier, glowing open carriage arch, unbroken pavement); the pale stone hop building with a frieze of carved hops and a dark restaurant front; the yellow-brick Bermondsey warehouse with its stack of loading doors and a navy cocktail bar front; an extra yellow-brick house with an ochre front with arched glazing (lit); and the yellow-brick house with the first-floor **bay** over a closed bottle-green shop. Clean: flat sky, no lettering, no steps.
+
+### Run 31: painterly building fronts A to E, West (13 Dec 2026), 5 × 2 = 10 credits
+West's buildings, made the same way as South's (Run 29), each based on a real West London street. The owner asked for a fifth strip (E: Chelsea, Holland Park, Richmond), as on North. Two bay windows, both on a home or over a closed shop, to be built in 3D later.
+- **Reference:** `zones/west.webp` only.
+- **Files:** prompts `prompts/front-west-painterly-a.txt` to `-e.txt`; images `fronts/painterly/west-a.jpg` to `-e.jpg` (A, B, C, E 16:9; D 21:9).
+- **Job ids:** 4a66a72e-4fe7-4c05-9db4-6dc1afab6e8f (A), 5936b895-15b7-40a7-a709-26adee2f3e6d (B), 9c8d72a8-30c0-434d-9a7a-9eafd5bcb9d6 (C), 413c7cf0-ec87-4315-a9bd-375579f0ad7e (D), f04c6474-704d-4578-9736-a9813ed36dd3 (E).
+- **A:** pink Portobello house (navy restaurant), mint house (bottle-green wine bar), lemon house (teal cocktail bar), cream Notting Hill corner pub with a heavy cornice and quoins (oxblood front).
+- **B:** white stucco Westbourne Grove Italianate with a balustraded parapet (plum restaurant); lilac Notting Hill home with a ground-floor **bay**; brown-brick Georgian house (ochre wine bar); red-brick King's Road building with terracotta panels (navy cocktail bar).
+- **C:** cream mews house (teal restaurant), pale blue mews home with timber stable doors, sage mews house (bottle-green wine bar), tall white stucco terrace house (ochre restaurant).
+- **D:** white-trimmed red-brick Hammersmith pub (bottle green), Fulham Road parade with a balustrade (plum cocktail bar), white stucco Earl's Court house with a first-floor **bay** over a closed navy shop, powder-blue house (teal restaurant), brown-brick and stucco Shepherd's Bush pub (oxblood).
+- **E:** red-brick Chelsea corner pub with a curved Dutch gable (bottle green, its corner side shows), white stucco Holland Park building (navy restaurant), peach Chelsea house (teal cocktail bar), brown-brick Richmond Georgian house (plum wine bar).
+- **Result:** plain flat navy sky, no railings, diners only as soft shadow shapes. To fix in post (no credits): C has "WINE BAR" lettered on the sage house's fascia; B's lilac home has a small step under its door.
+
+### Run 32: West strips F and G, West's grand buildings (13 Dec 2026), 2 × 2 = 4 credits
+The owner asked for two more strips covering West's most iconic grand buildings, Belgravia included (Belgravia is Central + West). Real building types only, no named businesses (no Harrods or Bibendum).
+- **Reference:** `zones/west.webp` only. **Files:** prompts `prompts/front-west-painterly-f.txt`, `-g.txt`; images `fronts/painterly/west-f.jpg`, `-g.jpg` (16:9).
+- **Job ids:** b5e7c050-7565-4fd1-af58-43beb0c73990 (F), 3b3367c9-21bc-4349-b681-7520f4b490e1 (G).
+- **F:** cream Eaton Square house with a Doric colonnade over a navy restaurant and a balustraded balcony; red terracotta Knightsbridge building with a copper-domed turret and a corner oriel (plum cocktail bar); white Chester Square home with a columned porch and balconies; cream Motcomb Street building with arched windows and two fronts (ochre, bottle green); a sliver of oxblood at the right edge.
+- **G:** white Holland Park villa (bottle-green wine bar, porch); red-brick Queen Anne mansion block with a shaped gable and an oriel (ochre restaurant); brown-brick Cheyne Walk home with an iron balcony and shutters; white Lancaster Gate building with Corinthian columns (oxblood restaurant), cut off at the right edge.
+- **Problems:** G has lettering on three fascias ("WINE BAR", "RESTAURANT" twice), street-level railings in front of the Cheyne Walk house, and steps under two doors. F has a small step under the Chester Square door. Awaiting the owner's verdict.
+
+### Run 33: West strips C, E, F, G redone for accuracy (13 Dec 2026), 4 × 2 = 8 credits
+The owner pointed out that Belgravia's grand houses are homes, not restaurants, and asked to redo every flagged strip (cap 12 credits; 4 kept back). New rule for West: **grand houses appear as homes; places go only where places really trade** (shopping streets, hotels, mews pubs). Prompts also now ask for blank fascias, no bay or oriel windows, and nothing on the pavement.
+- **Reference:** `zones/west.webp` only. **Files:** prompts `prompts/front-west-painterly-c2.txt`, `-e2`, `-f2`, `-g2`; images `fronts/painterly/west-c2.jpg` etc. (16:9).
+- **Job ids:** 7407b29b-321a-475e-9eab-901b89e5990c (C2), 3b529df3-87cb-4968-aa5d-b50d8828701e (E2), 2e1da7aa-a110-46ae-86ac-86badfa5c1c6 (F2), 967204eb-4788-4157-86d6-8a824314827d (G2).
+- **C2:** cream mews home with stable doors, pale blue mews pub (bottle green), sage mews home with carriage doors; the white Old Brompton Road building runs off the top and right edges (no roofline), so it can't be used.
+- **E2:** red-brick King's Road corner pub (bottle green, no gable), white Holland Park Avenue building (navy restaurant), peach King's Road building (teal cocktail bar), brown-brick Richmond Georgian (plum wine bar). Clean.
+- **F2:** cream Eaton Square home with a Doric porch, terracotta Brompton Road building with a copper dome (still has its corner oriel; plum cocktail bar), cream Elizabeth Street building (navy restaurant), cream Motcomb Street building (bottle-green wine bar). Small step under the Eaton Square door.
+- **G2:** cream Holland Park villa home with a porch, white Lancaster Gate hotel with Corinthian columns (oxblood restaurant), brown-brick Cheyne Walk home with a first-floor iron balcony, red-brick Kensington High Street building (ochre restaurant). The Cheyne Walk house still has short basement railings at street level and steps under two doors.
+- No lettering on any of the four.
+
+### Run 34: West terraces of homes (13 Dec 2026), 2 × 2 = 4 credits (the last of the 12 the owner set for Runs 33–34)
+The owner noticed no two homes stood side by side, while Belgravia's (and Notting Hill's) homes come in matching terraces. Two strips of homes only, no shopfronts.
+- **Reference:** `zones/west.webp` only. **Files:** prompts `prompts/front-west-painterly-h.txt`, `-i.txt`; images `fronts/painterly/west-h.jpg`, `-i.jpg` (16:9).
+- **Job ids:** 687fe222-15f5-452c-b150-edfb081e232d (H), 8efccb5d-8330-44d4-819a-591dfdb3b66d (I).
+- **H:** an Eaton Square terrace of matching cream stucco homes: Doric porches with black doors, a continuous balustraded first-floor balcony, pedimented windows, one shared cornice and balustraded parapet. The right-hand house is cut at the frame edge.
+- **I:** a Notting Hill terrace of four pastel homes (pink, powder blue, lemon, mint) with paired columned porches, coloured doors and a shared cornice.
+- **To fix in post:** low steps under the porches on both strips.
+
+### Run 35: three more Central strips E, F, G (13 Dec 2026), 3 × 2 = 6 credits
+The owner raised the budget to 300 and asked for three more strips (12 more buildings) on Central, East, North and South, so each building repeats less along the street; Central first as a check. West's lessons applied: places only where places really trade, homes in matching terraces, nothing on the pavement, no bays or oriels.
+- **Reference:** `zones/central.webp` only. **Files:** prompts `prompts/front-central-painterly-e.txt`, `-f`, `-g`; images `fronts/painterly/central-e.jpg`, `-f`, `-g` (16:9).
+- **Job ids:** 1231ecf9-5257-4c7a-9053-a58ff9d72836 (E), e0c6267e-befa-4c9a-a13e-672281f1efac (F), 4f08047c-e7ad-425c-9a63-79dd8be4d628 (G).
+- **E, Covent Garden:** yellow-brick Neal Street warehouse (navy restaurant); dark-brick Floral Street house (teal wine bar); red-brick Maiden Lane building (oxblood restaurant); grey-painted Monmouth Street house (bottle-green cocktail bar).
+- **F, Marylebone and Fitzrovia:** red-brick and terracotta mansion block (plum restaurant); brown-brick Charlotte Street house (bottle-green restaurant); red-brick Fitzrovia pub with a carved dark timber front; cream Marylebone Lane house (ochre wine bar).
+- **G, homes:** a matching Bloomsbury terrace of four brown-brick Georgian townhouses with fanlit doors in stone doorcases, flush with the pavement.
+- No lettering, steps or railings on any of the three.
+
+### Run 36: three more strips each for East, North and South (13 Dec 2026), 9 × 2 = 18 credits
+Same brief as Run 35, after the owner saw Central's.
+- **References:** each zone's own painting only (`zones/east.webp`, `zones/north.webp`, `zones/south.webp`). **Files:** prompts `prompts/front-<zone>-painterly-e.txt`, `-f`, `-g`; images `fronts/painterly/<zone>-e.jpg`, `-f`, `-g` (16:9).
+- **Job ids:** East 6a6649e5-ad2d-4433-8996-3699a7049b0e (E), 94bc8aff-695a-446b-9948-aa32e06e11b2 (F), 9e5a5201-6d40-4f17-af7d-8b1654f3dbb5 (G); North f843cbd6-70f2-49cc-983b-edf395619d6d (E), 8d9ad581-1d01-4054-b926-75d51a86167d (F), cd871554-c26e-4be7-a48a-ddf1d2e25507 (G); South b50ec248-a39d-4d5d-b87d-7e615889d518 (E), 01f6c02c-2a99-4277-b02a-1ff35dd45a2d (F), 99d26bc3-6b6f-49ff-9fc2-a300bd795f83 (G).
+- **East E:** four Columbia Road shop houses (navy, bottle green, ochre, plum, all lit). **F:** red-brick printing works (teal), dark Redchurch Street house (black front), Hoxton Square house (oxblood), yellow-brick Broadway Market building (bottle green). **G:** a terrace of yellow-brick workers' cottages with navy, oxblood, green and black doors.
+- **North E:** cream stucco Primrose Hill building (teal), Camden Passage house (plum), red-brick Highgate house (oxblood), Flask Walk building (bottle green). **F:** Kentish Town pub with arched windows (navy), canal warehouse with loading doors (ochre), pale stone former bank (teal), Exmouth Market building (plum). **G:** a Barnsbury terrace with white stucco ground floors and yellow brick above, black doors.
+- **South E:** brown-brick Bermondsey Street house (teal front, unlit), red-brick leather warehouse with arched windows (navy), stucco-trimmed Borough building (bottle green), yellow-brick Southwark building (ochre, unlit). **F:** white-painted Clapham house (ochre, unlit), gabled red-brick Peckham building (plum), brown-brick Greenwich house (navy, unlit), stucco-trimmed Camberwell pub (oxblood). **G:** a terrace of red-brick Brixton houses with ground-floor bays under slate roofs; low front-garden walls with piers stand at the pavement.
+- Four South fronts came back unlit; they can serve as closed shops (never places). No lettering on any of the nine.
+

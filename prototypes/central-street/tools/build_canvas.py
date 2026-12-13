@@ -58,6 +58,19 @@ BLOBS = {
     'assets/fronts/south-c.png': '/_blob/808c7bc0bcfbe4ce50e95bf63296f7dc',
     'assets/fronts/south-d.png': '/_blob/c8a2811f797951b56ef1f61cc58920a1',
     'assets/paintings/south-end.webp': '/_blob/977845dc2718859a2ca18b98d2355b9b',
+    # the twelve extra strips (Runs 35-36)
+    'assets/fronts/central-e.png': '/_blob/88c9cb0fce012932ebc552cee150e7ae',
+    'assets/fronts/central-f.png': '/_blob/47e528334d4745bdbfb9fc059be270a4',
+    'assets/fronts/central-g.png': '/_blob/9d5bf96bd1d37ac81a88ad3f2e11dc87',
+    'assets/fronts/east-e.png': '/_blob/b52b99cfc57f9fcd89227239e175d7aa',
+    'assets/fronts/east-f.png': '/_blob/2c04bc986ad1a1ebc547db607d7722bc',
+    'assets/fronts/east-g.png': '/_blob/72da28ed04683f4942750881f676ea08',
+    'assets/fronts/north-e.png': '/_blob/2f94c6f3a83e33c3338c9aad957fe5de',
+    'assets/fronts/north-f.png': '/_blob/9fd3cf3ba6696e90ecdcd805366bd786',
+    'assets/fronts/north-g.png': '/_blob/297350f3baf84efcc8f77e5caada91e1',
+    'assets/fronts/south-e.png': '/_blob/462a8bc62fa51bce7a552c182b8b6db3',
+    'assets/fronts/south-f.png': '/_blob/7d0117f53b5d19565566a4a7cf032e2e',
+    'assets/fronts/south-g.png': '/_blob/1355b6d17455abd9bf52378e55881704',
     'assets/paintings/south-start.jpg': '/_blob/c2c3c45041cd23a79c798995687cbaf0',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
