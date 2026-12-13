@@ -1084,7 +1084,9 @@ class Component extends DCLogic {
         this.cyaw += (this.yaw - this.cyaw) * (this.reduce ? 1 : Math.min(1, dt * 5)); const yw = this.cyaw - this.cmx * 0.12;
         let tx = 0, tz = zA + (zB - zA) * this.t, pitch = this.cmy > 0 ? this.cmy * 0.8 : this.cmy * 0.5, lx = -Math.sin(yw) * 10, ly = 1.65 + Math.tan(pitch) * 10, lz = tz - Math.cos(yw) * 10;
         // Stepped up to a place: stand back across the road and aim a little high, so the lit front and its whole sign (about 3.5-4.3 m up) are in view.
-        if (S) { tx = -S.side * 0.5; tz = S.z + 6.2; lx = S.side * 4; ly = 2.75; lz = S.z + 0.9; }
+        // The view keeps the way you were walking (fd), so walking back to the start it steps straight up too, without turning round (owner, 13 Dec 2026).
+        // It is mirrored about m, halfway between the place and its sign (which hangs 1.9 m on), so both directions frame the sign and the front alike.
+        if (S) { const fd = this.facing(), m = S.z + 0.95; tx = -S.side * 0.5; tz = m + 5.25 * fd; lx = S.side * 4; ly = 2.75; lz = m - 0.05 * fd; }
         cam.position.x += (tx - cam.position.x) * e4; if (this.skyGroup) { this.skyGroup.position.copy(cam.position); if (!this.reduce) this.stars.forEach((m, i) => { m.opacity = m.userData.o * (0.75 + 0.25 * Math.sin(time * (0.7 + i * 0.37) + i * 2.1)); }); } cam.position.z += (tz - cam.position.z) * e4; cam.position.y = 1.65 + (this.reduce ? 0 : Math.sin(cam.position.z * 1.2) * 0.02);
         const e8 = this.reduce ? 1 : Math.min(1, dt * 8); this.look.x += (lx - this.look.x) * e8; this.look.y += (ly - this.look.y) * e8; this.look.z += (lz - this.look.z) * e8;
       }
