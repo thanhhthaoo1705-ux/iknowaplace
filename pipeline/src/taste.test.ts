@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Assessment } from './assess.ts'
 import { needsReview } from './review.ts'
-import { decidedRows, scoreTaste, type Decided } from './taste.ts'
+import { decidedRows, scoreFavourites, scoreTaste, type Decided } from './taste.ts'
 
 const answer = (verdict: Assessment['verdict'], confidence: number, score?: number): Assessment => ({
   verdict,
@@ -9,7 +9,7 @@ const answer = (verdict: Assessment['verdict'], confidence: number, score?: numb
   evidence: [],
   photoEvidence: [],
   warnings: [],
-  ...(score !== undefined && { character: { score, reason: '' } }),
+  ...(score !== undefined && { character: { score, reason: '', seen: true } }),
 })
 
 describe('needsReview', () => {
@@ -19,6 +19,10 @@ describe('needsReview', () => {
     expect(needsReview(answer('unsure', 0.7, 3))).toBe(false)
     expect(needsReview(answer('unsure', 0.5, 5))).toBe(false)
     expect(needsReview(answer('fail', 0.9, 5))).toBe(false)
+  })
+
+  it('shows unsures whose room the AI could not see, at any confidence', () => {
+    expect(needsReview({ ...answer('unsure', 0.4), character: { score: 2, reason: '', seen: false } })).toBe(true)
   })
 
   it('still shows confident unsures from before the character score', () => {
@@ -65,5 +69,22 @@ describe('scoreTaste', () => {
     expect(s.recall).toBe(0.5)
     expect(s.missed).toEqual(['Kept & hidden'])
     expect(s.stillShown).toEqual(['Rejected & shown'])
+  })
+})
+
+describe('scoreFavourites', () => {
+  it('counts favourites that would reach the sheet and names the hidden ones', () => {
+    const favs = [
+      { key: 'k1', name: 'Shown' },
+      { key: 'k2', name: 'Hidden' },
+      { key: 'k3', name: 'Not assessed' },
+    ]
+    const answers = new Map([
+      ['k1', answer('pass', 0.9, 5)],
+      ['k2', answer('unsure', 0.7, 3)],
+    ])
+    const s = scoreFavourites(favs, answers)
+    expect(s).toMatchObject({ assessed: 2, shown: 1 })
+    expect(s.hidden[0]).toMatch(/^Hidden \(unsure, character 3/)
   })
 })

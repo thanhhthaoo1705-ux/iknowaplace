@@ -102,14 +102,17 @@ export type Candidate = {
 export type Item = { candidate: Candidate; key: string; assessment: Assessment; evidence: Evidence }
 
 /**
- * Whether an AI answer goes in the owner's review sheet: every pass, and every confident
- * "unsure" whose room has enough character (answers from before the character score count).
+ * Whether an AI answer goes in the owner's review sheet: every pass; every "unsure" whose
+ * room the AI couldn't see (the owner can check photos elsewhere); and every confident
+ * "unsure" whose room has enough character. Only rooms the AI saw and found generic, and
+ * clear fails, are left out. Answers from before the character score use the old rule.
  */
-export const needsReview = (a: Assessment) =>
-  a.verdict === 'pass' ||
-  (a.verdict === 'unsure' &&
-    a.confidence >= REVIEW_RULES.unsureCutOff &&
-    (a.character === undefined || a.character.score >= MIN_CHARACTER_FOR_PASS))
+export const needsReview = (a: Assessment) => {
+  if (a.verdict === 'pass') return true
+  if (a.verdict !== 'unsure') return false
+  if (a.character && !a.character.seen) return true
+  return a.confidence >= REVIEW_RULES.unsureCutOff && (a.character === undefined || a.character.score >= MIN_CHARACTER_FOR_PASS)
+}
 
 /** A small seeded random-number generator, so the same run always picks the same spot checks. */
 function seeded(seed: string) {

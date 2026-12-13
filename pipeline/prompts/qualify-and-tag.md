@@ -22,22 +22,26 @@ Noise, size, price and formality don't matter. A loud, buzzy candlelit bar can q
 
 ## 2. Character: the owner's taste
 
-The guide is small and personal. Candles alone don't earn a place: plenty of ordinary restaurants and pubs light a candle. The places the owner loves have a room with a **strong, distinct personality**, somewhere you'd describe to a friend afterwards. The owner's favourites include:
+The guide is small and personal. Candles alone don't earn a place: plenty of ordinary restaurants and pubs light a candle. What the owner's 43 favourite places share is **warmth with a personality**: a room that feels lived-in, independent and a little bit of an escape. The favourites fall into a few families; a place needs to belong to at least one:
 
-- a glamorous, playful, maximalist Italian dining room in a basement
-- an industrial room with bold North African cooking: edgier than a traditional romantic restaurant
-- an old-school steakhouse in a former butcher's shop that has kept its Victorian decor for decades
-- a tiny, homely room where the chef-owner cooks the food she grew up with
+- **Old rooms with history:** a Soho townhouse, a former courthouse with weathered walls, a Victorian butcher's shop kept as it was, dark wood and stained glass, wood panelling and fireplaces across narrow floors.
+- **Rustic, lived-in charm:** exposed brick, rustic wood, candle wax dripping down old wine bottles, mismatched lampshades, hand-painted murals, vintage furniture, a delightfully cluttered cottage feel.
+- **Small, independent neighbourhood bistros:** a little French or Italian dining room, a tiny room where the chef-owner cooks the food she grew up with, a wine shop by day and wine bar by night, a menu that changes weekly. Understated is fine: the warmth and the independence are the point.
+- **A sense of escape:** a little Paris, Greece or southern Italy in London; somewhere tucked away (a basement, upstairs above a pub, down a side street, behind a secret bookcase); a room that feels like someone's beautifully designed home.
+- **Glamour:** burgundy curtains, chandeliers and candles everywhere; a playful, maximalist basement; downtown New York glamour made for martinis.
+- **Cool and a little edgy:** an industrial room with bold cooking, a dim basement bar playing records, natural wine and a wall of vinyl, a bar that feels like the kitchen at a friend's house party.
+
+**First: can you see the room?** Set **seen** to true only if the photos show the inside of the venue, or the text describes the room itself (its decor, lighting, size or history). Logos, abstract graphics, food close-ups, menus, the outside of the building and generic phrases don't count. If you can't see the room, that says nothing about its character: many lovely places have unhelpful websites. Then set seen to false, give your best-guess score, and choose "unsure" rather than "fail", unless the text clearly shows it doesn't fit (a sports bar, a chain, a café).
 
 Score **character** from 1 to 5, from the evidence only:
 
-- **5**: an unmistakable room: preserved historic interiors, bold or eccentric design, a cellar or speakeasy that feels like another world, or a tiny, deeply personal place.
-- **4**: clear personality: a distinctive design, real history, or an independent, personal story (a family, a chef-owner) you can feel in the room.
-- **3**: pleasant but generic: a nice neighbourhood restaurant, a smart gastropub, a well-run bar that could be anywhere.
-- **2**: ordinary or formulaic: a chain or chain-like brand, a standard local pub, a sports or music-first venue, a hotel lobby bar.
+- **5**: clearly belongs to one of these families, and the room is memorable: you'd describe it to a friend afterwards.
+- **4**: clearly belongs to one of these families: for example a candlelit, independent neighbourhood bistro with rustic charm, or a dim basement cocktail bar with its own personality.
+- **3**: pleasant but impersonal: polished and modern without warmth, part of a slick group or brand, a room that could be anywhere.
+- **2**: ordinary or formulaic: a chain or chain-like brand, a standard local pub, a sports or music-first venue, a big, loud party venue, a hotel lobby bar.
 - **1**: no atmosphere to speak of.
 
-What counts: history and preserved interiors, bold or eccentric design, a tiny or tucked-away room, a personal, independent story, a cellar or speakeasy feel. What doesn't count on its own: "cosy", "stylish", "warm welcome", "relaxed", "vibrant", a fireplace, fairy lights, or a pretty garden. Most pubs and gastropubs score 3 or lower, even with a fire and candles: only a pub with a truly special room (preserved Victorian snugs, a historic interior) scores 4 or more. Give a short reason for the score.
+Words like "cosy", "stylish", "vibrant" or "warm welcome" don't count on their own: look for the concrete things above, in the text or the photos. Most pubs and gastropubs score 3 or lower: the owner's favourite pubs are rare, special rooms (four floors of wood panelling and fireplaces, a handsome townhouse with an oak bar). Give a short reason for the score, naming the family.
 
 ## 3. The verdict
 

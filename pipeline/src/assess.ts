@@ -24,8 +24,11 @@ export const MIN_CHARACTER_FOR_PASS = 4
 export type Assessment = {
   verdict: Verdict
   confidence: number
-  /** How distinct the room's personality is, 1–5 (see the prompt, section 2). */
-  character?: { score: number; reason: string }
+  /**
+   * How distinct the room's personality is, 1–5 (see the prompt, section 2). `seen` is false
+   * when the website doesn't show or describe the room, so the score is only a guess.
+   */
+  character?: { score: number; reason: string; seen: boolean }
   /** Quotes that really appear in the website text (made-up quotes are dropped). */
   evidence: string[]
   /** What the AI saw in the venue's own photos, e.g. "photo 2: candles on every table". */
@@ -102,8 +105,12 @@ export const ANSWER_SCHEMA = {
     // First, so the AI weighs the room's character before it decides the verdict.
     character: {
       type: 'object',
-      properties: { score: { type: 'integer', minimum: 1, maximum: 5 }, reason: { type: 'string' } },
-      required: ['score', 'reason'],
+      properties: {
+        seen: { type: 'boolean' },
+        score: { type: 'integer', minimum: 1, maximum: 5 },
+        reason: { type: 'string' },
+      },
+      required: ['seen', 'score', 'reason'],
     },
     verdict: { type: 'string', enum: ['pass', 'fail', 'unsure'] },
     confidence: { type: 'number' },
@@ -182,11 +189,11 @@ export function checkAnswer(raw: unknown, websiteText: string, photoCount = 0): 
   const char = (r.character && typeof r.character === 'object' ? r.character : {}) as Record<string, unknown>
   const character =
     typeof char.score === 'number' && Number.isFinite(char.score)
-      ? { score: Math.min(5, Math.max(1, Math.round(char.score))), reason: str(char.reason) }
+      ? { score: Math.min(5, Math.max(1, Math.round(char.score))), reason: str(char.reason), seen: char.seen !== false }
       : undefined
-  // The owner's taste is a hard rule: a "pass" without enough character drops to a weak
-  // "unsure", below the review sheet's cut-off, so it doesn't fill the sheet.
-  if (verdict === 'pass' && character && character.score < MIN_CHARACTER_FOR_PASS) {
+  // The owner's taste is a hard rule: a "pass" for a room the AI saw and found lacking in
+  // character drops to a weak "unsure", so it doesn't fill the review sheet.
+  if (verdict === 'pass' && character?.seen && character.score < MIN_CHARACTER_FOR_PASS) {
     warnings.push(`Character ${character.score}/5 is below the ${MIN_CHARACTER_FOR_PASS} a pass needs, so treated as unsure.`)
     verdict = 'unsure'
     confidence = Math.min(confidence, 0.5)
