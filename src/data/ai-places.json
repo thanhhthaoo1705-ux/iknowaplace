@@ -881,8 +881,8 @@
     "lastChecked": "2026-12-12"
   },
   {
-    "id": "crudough",
-    "name": "Crudough",
+    "id": "crudough-archway",
+    "name": "Crudough Archway",
     "source": "ai",
     "placeType": "restaurant",
     "cuisineGroup": "Italian & pizza",
@@ -1154,8 +1154,8 @@
     "lastChecked": "2026-12-12"
   },
   {
-    "id": "bubala",
-    "name": "Bubala",
+    "id": "bubala-kings-cross",
+    "name": "Bubala King's Cross",
     "source": "ai",
     "placeType": "restaurant",
     "cuisineGroup": "Greek & Middle Eastern",
@@ -1303,8 +1303,8 @@
     "lastChecked": "2026-12-12"
   },
   {
-    "id": "amrutha",
-    "name": "Amrutha",
+    "id": "amrutha-honor-oak",
+    "name": "Amrutha Honor Oak",
     "source": "ai",
     "placeType": "restaurant",
     "cuisineGroup": "Modern & global",
@@ -1327,8 +1327,8 @@
     "lastChecked": "2026-12-12"
   },
   {
-    "id": "peoples-wine",
-    "name": "People's Wine",
+    "id": "peoples-wine-dalston",
+    "name": "People's Wine Dalston",
     "source": "ai",
     "placeType": "wine-bar",
     "cuisineGroup": "Bar",

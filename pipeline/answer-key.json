@@ -1032,8 +1032,8 @@
     "note": "Step behind the velvet curtain into a world of Italian-American glamour and extravagant interiors. A fun choice when subtle romance isn't quite what you're after."
   },
   {
-    "id": "passione-vino",
-    "name": "Passione Vino",
+    "id": "passione-vino-shoreditch",
+    "name": "Passione Vino Shoreditch",
     "passesRule": true,
     "neighbourhood": "Shoreditch",
     "zone": "East",
@@ -2046,5 +2046,300 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.rowleys.co.uk",
     "note": "An old-school St James's steakhouse, in a former butcher's shop that has kept its Victorian decor since 1976."
+  },
+  {
+    "id": "noble-rot-soho",
+    "name": "Noble Rot Soho",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://noblerot.co.uk/",
+    "note": "The Soho outpost of the much-loved wine bar, with the same devotion to a good bottle. One for a long, unhurried dinner with someone who cares what's in their glass."
+  },
+  {
+    "id": "noble-rot-mayfair",
+    "name": "Noble Rot Mayfair",
+    "passesRule": true,
+    "neighbourhood": "Mayfair",
+    "zone": "Central",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://noblerot.co.uk/",
+    "note": "Noble Rot's sibling in Shepherd Market, one of Mayfair's quietest corners. Wine first, conversation a close second."
+  },
+  {
+    "id": "humble-grape-fleet-street",
+    "name": "Humble Grape Fleet Street",
+    "passesRule": true,
+    "neighbourhood": "the City",
+    "zone": "Central",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/fleet-street",
+    "note": "Soaring stone ceilings and sandstone arches by Sir Christopher Wren, down a quiet passage off Fleet Street. A hideaway that feels a world away from the City."
+  },
+  {
+    "id": "humble-grape-liverpool-street",
+    "name": "Humble Grape Liverpool Street",
+    "passesRule": true,
+    "neighbourhood": "the City",
+    "zone": "Central",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/liverpool-street",
+    "note": "A side-alley escape from the Bishopsgate bustle, pouring bottles from independent winemakers. Easy to find, and very hard to leave."
+  },
+  {
+    "id": "humble-grape-canary-wharf",
+    "name": "Humble Grape Canary Wharf",
+    "passesRule": true,
+    "neighbourhood": "Canary Wharf",
+    "zone": "East",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/canary-wharf",
+    "note": "Down by the water at Middle Dock, where the glass towers fade into the background. Lovely for a sunset date."
+  },
+  {
+    "id": "humble-grape-smithfield",
+    "name": "Humble Grape Smithfield",
+    "passesRule": true,
+    "neighbourhood": "Smithfield",
+    "zone": "Central",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/smithfield",
+    "note": "Rustic and warm, with wooden wine crates, right beside Smithfield Market. It feels a world away from the streets outside."
+  },
+  {
+    "id": "humble-grape-islington",
+    "name": "Humble Grape Islington",
+    "passesRule": true,
+    "neighbourhood": "Islington",
+    "zone": "North",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/islington",
+    "note": "A cosy neighbourhood wine bar just off Upper Street, made for sharing plates and taking your time over dinner."
+  },
+  {
+    "id": "humble-grape-battersea",
+    "name": "Humble Grape Battersea",
+    "passesRule": true,
+    "neighbourhood": "Battersea",
+    "zone": "South",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/battersea",
+    "note": "A calm neighbourhood wine bar on Battersea Rise, a stone's throw from Clapham Common. Settle in with a bottle from an independent winemaker."
+  },
+  {
+    "id": "bubala-spitalfields",
+    "name": "Bubala Spitalfields",
+    "passesRule": true,
+    "neighbourhood": "Spitalfields",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://bubala.co.uk/restaurant/spitalfields/",
+    "note": "The Spitalfields home of the much-loved Middle Eastern sharing-plates spot. Best for a lively evening of sharing everything on the table."
+  },
+  {
+    "id": "bubala-soho",
+    "name": "Bubala Soho",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://bubala.co.uk/restaurant/soho/",
+    "note": "The Soho home of the much-loved Middle Eastern sharing-plates spot. Best for a lively evening of sharing everything on the table."
+  },
+  {
+    "id": "bubala-covent-garden",
+    "name": "Bubala Covent Garden",
+    "passesRule": true,
+    "neighbourhood": "Covent Garden",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://bubala.co.uk/restaurant/covent-garden/",
+    "note": "The Covent Garden home of the much-loved Middle Eastern sharing-plates spot, just off Garrick Street. Best for a lively evening of sharing everything on the table."
+  },
+  {
+    "id": "wc-bloomsbury",
+    "name": "WC Bloomsbury",
+    "passesRule": true,
+    "neighbourhood": "Bloomsbury",
+    "zone": "Central",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.wcbars.co.uk/",
+    "note": "Another former Victorian public toilet turned candlelit wine bar, tucked off Lamb's Conduit Street."
+  },
+  {
+    "id": "vivat-bacchus-london-bridge",
+    "name": "Vivat Bacchus London Bridge",
+    "passesRule": true,
+    "neighbourhood": "London Bridge",
+    "zone": "South",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.vivatbacchus.co.uk/london-bridge",
+    "note": "Warm South African hospitality and a serious Cape wine list, a short walk from Borough Market."
+  },
+  {
+    "id": "passione-vino-exmouth-market",
+    "name": "Passione Vino Exmouth Market",
+    "passesRule": true,
+    "neighbourhood": "Clerkenwell",
+    "zone": "Central",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.passionevino.co.uk/",
+    "note": "The Exmouth Market sibling of the eccentric Italian wine bar, where the staff love steering you towards something new."
+  },
+  {
+    "id": "my-neighbours-the-dumplings-victoria-park",
+    "name": "My Neighbours the Dumplings Victoria Park",
+    "passesRule": true,
+    "neighbourhood": "Victoria Park",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Chinese",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://myneighboursthedumplings.com/",
+    "note": "The Victoria Park sister of the Clapton dumpling favourite, for a relaxed, colourful evening over handmade dumplings."
+  },
+  {
+    "id": "crudough-angel",
+    "name": "Crudough Angel",
+    "passesRule": true,
+    "neighbourhood": "Islington",
+    "zone": "North",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://crudough.com/angel/",
+    "note": "Crudough's second home, near Angel: sourdough pizza and craft beer for an easygoing date."
+  },
+  {
+    "id": "amrutha-earlsfield",
+    "name": "Amrutha Earlsfield",
+    "passesRule": true,
+    "neighbourhood": "Earlsfield",
+    "zone": "South",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.amrutha.co.uk/",
+    "note": "A heartfelt neighbourhood spot built for sharing, meant to feel like dinner at Mum's. Bring your own bottle."
+  },
+  {
+    "id": "peoples-wine-roman-road",
+    "name": "People's Wine Roman Road",
+    "passesRule": true,
+    "neighbourhood": "Bow",
+    "zone": "East",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://peopleswine.co.uk/",
+    "note": "An independent wine shop and bar on Roman Road, pouring organic and biodynamic bottles from small French producers."
   }
 ]
