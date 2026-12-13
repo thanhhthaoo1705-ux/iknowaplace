@@ -20,7 +20,7 @@
     "bookingLabel": "Book a table on their site",
     "favourite": true,
     "aiConfidence": 1,
-    "aiEvidence": "“a candlelit dining room under painted murals”\r\n“reserve our intimate private dining room for candlelit gatherings of up to 26 guests”\r\n“a warm, familial room”\nphoto 1: intimate white-tablecloth dining room with dark wood panelling and a large mural\r\nphoto 2: warm yellow lighting, dark wood details and candlelit tables\r\nphoto 5: cosy dining room filled with diners under soft pendant and wall lighting",
+    "aiEvidence": "“a candlelit dining room under painted murals”\n“reserve our intimate private dining room for candlelit gatherings of up to 26 guests”\n“a warm, familial room”\nphoto 1: intimate white-tablecloth dining room with dark wood panelling and a large mural\nphoto 2: warm yellow lighting, dark wood details and candlelit tables\nphoto 5: cosy dining room filled with diners under soft pendant and wall lighting",
     "osmId": "node/12633147077",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -68,7 +68,7 @@
     "websiteUrl": "https://www.equalpartslondon.com/",
     "bookingLabel": "Visit website",
     "aiConfidence": 1,
-    "aiEvidence": "“Mon - Thur: 4pm - 12am”\r\n“Fri: 4pm - 1am”\nphoto 1: dark and moody room lit by warm wall lights, table candles and small lamps along the bar\r\nphoto 5: low lit bar interior with dark shadows and warm amber highlights on glassware",
+    "aiEvidence": "“Mon - Thur: 4pm - 12am”\n“Fri: 4pm - 1am”\nphoto 1: dark and moody room lit by warm wall lights, table candles and small lamps along the bar\nphoto 5: low lit bar interior with dark shadows and warm amber highlights on glassware",
     "osmId": "way/1018603663",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -92,7 +92,7 @@
     "websiteUrl": "https://www.happinessforgets.com/",
     "bookingLabel": "Visit website",
     "aiConfidence": 1,
-    "aiEvidence": "“Hip speakeasy bar in a tiny low-lit basement”\r\n“In the basement, 8-9 Hoxton Square, London, N1 6NU”\nphoto 1: a dark wooden bar counter lined with small glowing tea lights\r\nphoto 2: a line of intimate small tables with tea lights along a dark red banquette\r\nphoto 3: a cosy basement corner with low lighting, leather booths and tea lights",
+    "aiEvidence": "“Hip speakeasy bar in a tiny low-lit basement”\n“In the basement, 8-9 Hoxton Square, London, N1 6NU”\nphoto 1: a dark wooden bar counter lined with small glowing tea lights\nphoto 2: a line of intimate small tables with tea lights along a dark red banquette\nphoto 3: a cosy basement corner with low lighting, leather booths and tea lights",
     "osmId": "node/14404517076",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -116,7 +116,7 @@
     "websiteUrl": "http://highwaterlondon.com/",
     "bookingLabel": "Visit website",
     "aiConfidence": 1,
-    "aiEvidence": "“High Water is a neighbourhood cocktail bar with a serious drinks list and none of the fuss. Expect considered classics, low-lit rooms and a welcome that keeps people coming back”\r\n“High Water has long established itself as a charming, sophisticated cocktail bar.”\nphoto 1: intimate wooden bar with candles placed in rows along the counter and warm bottle-shelf lighting\r\nphoto 2: dark moody room featuring a long leather banquette and small candlelit tables\r\nphoto 3: warm, low-lit interior with exposed brickwork and flickering table candles\r\nphoto 4: cosy lounge space illuminated solely by small table candles and soft wall lighting",
+    "aiEvidence": "“High Water is a neighbourhood cocktail bar with a serious drinks list and none of the fuss. Expect considered classics, low-lit rooms and a welcome that keeps people coming back”\n“High Water has long established itself as a charming, sophisticated cocktail bar.”\nphoto 1: intimate wooden bar with candles placed in rows along the counter and warm bottle-shelf lighting\nphoto 2: dark moody room featuring a long leather banquette and small candlelit tables\nphoto 3: warm, low-lit interior with exposed brickwork and flickering table candles\nphoto 4: cosy lounge space illuminated solely by small table candles and soft wall lighting",
     "osmId": "node/658951692",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -139,7 +139,7 @@
     "websiteUrl": "https://www.invinoveritas-e9.co.uk/",
     "bookingLabel": "Visit website",
     "aiConfidence": 0.95,
-    "aiEvidence": "“Explore global wines, craft beers and cocktails in a relaxed, wood-accented space at In Vino Veritas.”\nphoto 3: small wooden tables lit by glowing candles with red leather banquette seating in the background\r\nphoto 4: exposed brick walls, warm wall lamps, and tables with lit pillar candles\r\nphoto 5: dark wooden furniture, vintage decor, Chesterfield sofa, and candles on tables",
+    "aiEvidence": "“Explore global wines, craft beers and cocktails in a relaxed, wood-accented space at In Vino Veritas.”\nphoto 3: small wooden tables lit by glowing candles with red leather banquette seating in the background\nphoto 4: exposed brick walls, warm wall lamps, and tables with lit pillar candles\nphoto 5: dark wooden furniture, vintage decor, Chesterfield sofa, and candles on tables",
     "osmId": "way/848656875",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -163,7 +163,7 @@
     "bookingUrl": "https://www.sevenrooms.com/explore/mapmaison/reservations/create/search/",
     "bookingLabel": "Book a table on their site",
     "aiConfidence": 0.95,
-    "aiEvidence": "“Low lamps, rare pours and serious cocktails after dark.”\r\n“Rich wooden cabinets, exposed brick, tiles and rose accents: a small room built around a big collection.”\nphoto 1: moody bar interior lit by hanging lantern fixtures and warm under-shelf lighting on liquor displays\r\nphoto 3: intimate booth seating with deep red buttoned-tufted velvet banquettes\r\nphoto 5: dark and atmospheric whisky library with warm pendant lamps",
+    "aiEvidence": "“Low lamps, rare pours and serious cocktails after dark.”\n“Rich wooden cabinets, exposed brick, tiles and rose accents: a small room built around a big collection.”\nphoto 1: moody bar interior lit by hanging lantern fixtures and warm under-shelf lighting on liquor displays\nphoto 3: intimate booth seating with deep red buttoned-tufted velvet banquettes\nphoto 5: dark and atmospheric whisky library with warm pendant lamps",
     "osmId": "way/262265768",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -189,7 +189,7 @@
     "bookingUrl": "https://www.sevenrooms.com/explore/thegorehotel/reservations/create/search/?venues=thegorehotel,thepelhamhotel,thefranklinhotel",
     "bookingLabel": "Book a table on their site",
     "aiConfidence": 0.9,
-    "aiEvidence": "“On Sundays, savour a relaxing day and settle in to the cosy surroundings to indulge in the iconic British tradition of Sunday Lunch.”\nphoto 1: dark walls, glittering chandelier, and warm lamps on tables creating an intimate evening glow\r\nphoto 2: identical to photo 1, showing dark moody interiors and soft table lighting",
+    "aiEvidence": "“On Sundays, savour a relaxing day and settle in to the cosy surroundings to indulge in the iconic British tradition of Sunday Lunch.”\nphoto 1: dark walls, glittering chandelier, and warm lamps on tables creating an intimate evening glow\nphoto 2: identical to photo 1, showing dark moody interiors and soft table lighting",
     "osmId": "node/6050608742",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -212,7 +212,7 @@
     "websiteUrl": "https://28churchrow.com/",
     "bookingLabel": "Visit website",
     "aiConfidence": 0.9,
-    "aiEvidence": "“Tucked away in a Hampstead townhouse cellar, 28 Church Row blends rustic charm with bold Mediterranean flavours”\r\n“28 Church Row, set in the cellar of a Georgian townhouse in Hampstead, offers a warm, intimate setting with rustic charm and a relaxed atmosphere.”\nphoto 1: exterior of a historic brick townhouse with warm lighting\r\nphoto 5: moody dark background with a cocktail being poured in warm light",
+    "aiEvidence": "“Tucked away in a Hampstead townhouse cellar, 28 Church Row blends rustic charm with bold Mediterranean flavours”\n“28 Church Row, set in the cellar of a Georgian townhouse in Hampstead, offers a warm, intimate setting with rustic charm and a relaxed atmosphere.”\nphoto 1: exterior of a historic brick townhouse with warm lighting\nphoto 5: moody dark background with a cocktail being poured in warm light",
     "osmId": "node/9311504917",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -237,7 +237,7 @@
     "websiteUrl": "https://3gorges.co.uk/",
     "bookingLabel": "Visit website",
     "aiConfidence": 0.9,
-    "aiEvidence": "“3 Gorges is a contemporary Cantonese and Hubei restaurant in Fitzrovia, London. Experience refined dim sum, signature Tapas & a luxury menu.”\r\n“If you’re joining us for a casual lunch, a romantic dinner, or a grand celebration, our setting provides the perfect backdrop to unforgettable experiences.”\nphoto 1: dark and moody background with low warm lighting focused on the dining table\r\nphoto 3: dark interior with deep shadows and moody atmosphere around the tables",
+    "aiEvidence": "“3 Gorges is a contemporary Cantonese and Hubei restaurant in Fitzrovia, London. Experience refined dim sum, signature Tapas & a luxury menu.”\n“If you’re joining us for a casual lunch, a romantic dinner, or a grand celebration, our setting provides the perfect backdrop to unforgettable experiences.”\nphoto 1: dark and moody background with low warm lighting focused on the dining table\nphoto 3: dark interior with deep shadows and moody atmosphere around the tables",
     "osmId": "node/3224663477",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -261,7 +261,7 @@
     "bookingUrl": "https://www.sevenrooms.com/reservations/baresteban",
     "bookingLabel": "Book a table on their site",
     "aiConfidence": 0.9,
-    "aiEvidence": "“Bar Esteban was opened in march 2013 by record producer and sherry aficionado Stephen Lironi, executive chef Pablo Rodriguez and general manager Naroa Ortega.”\nphoto 1: long zinc bar counter illuminated by hanging pendant lamps, warm tones\r\nphoto 3: interior dining space with exposed brick walls, wooden floors and yellow chairs under soft lighting\r\nphoto 4: cosy evening atmosphere at the bar with patrons enjoying drinks under low warm pendant lighting\r\nphoto 5: view along the bar counter with hanging glass racks and warm overhead lighting",
+    "aiEvidence": "“Bar Esteban was opened in march 2013 by record producer and sherry aficionado Stephen Lironi, executive chef Pablo Rodriguez and general manager Naroa Ortega.”\nphoto 1: long zinc bar counter illuminated by hanging pendant lamps, warm tones\nphoto 3: interior dining space with exposed brick walls, wooden floors and yellow chairs under soft lighting\nphoto 4: cosy evening atmosphere at the bar with patrons enjoying drinks under low warm pendant lighting\nphoto 5: view along the bar counter with hanging glass racks and warm overhead lighting",
     "osmId": "node/9863745961",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -285,7 +285,7 @@
     "bookingUrl": "https://www.sevenrooms.com/explore/barrioja/reservations/create/search/?date=2025-03-11&halo=30&start_time=17%3A00",
     "bookingLabel": "Book a table on their site",
     "aiConfidence": 0.9,
-    "aiEvidence": "“showcase, in an intimate space, the exciting variety and quality of the wines”\r\n“The bar itself is small yet full of character”\nphoto 1: a dark, cosy room illuminated by small table candles and warm overhead lights\r\nphoto 2: a dim, atmospheric wine bar with exposed brick, wooden tables and glowing wall lamps",
+    "aiEvidence": "“showcase, in an intimate space, the exciting variety and quality of the wines”\n“The bar itself is small yet full of character”\nphoto 1: a dark, cosy room illuminated by small table candles and warm overhead lights\nphoto 2: a dim, atmospheric wine bar with exposed brick, wooden tables and glowing wall lamps",
     "osmId": "node/12992760626",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -310,7 +310,7 @@
     "bookingLabel": "Book a table on their site",
     "favourite": true,
     "aiConfidence": 0.9,
-    "aiEvidence": "“Lo-Fi Bar, Hi-Fi Intentions ✓ Hidden Basement Bar Under Narrow Way, Hackney Central”\r\n“Behind This Wall is a relaxed basement bar with a warm, vintage sound-system.”",
+    "aiEvidence": "“Lo-Fi Bar, Hi-Fi Intentions ✓ Hidden Basement Bar Under Narrow Way, Hackney Central”\n“Behind This Wall is a relaxed basement bar with a warm, vintage sound-system.”",
     "osmId": "node/8832359649",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -335,7 +335,7 @@
     "websiteUrl": "https://www.bandhbuildings.com/",
     "bookingLabel": "Visit website",
     "aiConfidence": 0.9,
-    "aiEvidence": "“Festive cocktails and canapés by the fire in the Bar, candlelit dinner in the Greenhouse and Garden Room”\r\n“Light and airy in the daytime or illuminated with beautiful hanging lamps in the evening”\nphoto 1: bright airy greenhouse space filled with plants and floral armchairs\r\nphoto 3: candlelit table setting in the evening with wine glasses and carafes",
+    "aiEvidence": "“Festive cocktails and canapés by the fire in the Bar, candlelit dinner in the Greenhouse and Garden Room”\n“Light and airy in the daytime or illuminated with beautiful hanging lamps in the evening”\nphoto 1: bright airy greenhouse space filled with plants and floral armchairs\nphoto 3: candlelit table setting in the evening with wine glasses and carafes",
     "osmId": "way/99813923",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -384,14 +384,14 @@
     "websiteUrl": "https://www.sallyclarke.com/restaurant/",
     "bookingLabel": "Visit website",
     "aiConfidence": 0.9,
-    "aiEvidence": "photo 2: long dining table illuminated by numerous small candles and soft wall lamps\r\nphoto 3: intimate dining room setup with candles and warm lighting\r\nphoto 4: softly lit private dining table near a wine display with candles",
+    "aiEvidence": "photo 2: long dining table illuminated by numerous small candles and soft wall lamps\nphoto 3: intimate dining room setup with candles and warm lighting\nphoto 4: softly lit private dining table near a wine display with candles",
     "osmId": "node/7545818776",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
   },
   {
-    "id": "corrochios-cantina-restaurant",
-    "name": "Corrochio's Cantina Restaurant",
+    "id": "corrochios-cantina",
+    "name": "Corrochio's Cantina",
     "source": "ai",
     "placeType": "cocktail-bar",
     "cuisineGroup": "Bar",
@@ -409,7 +409,7 @@
     "bookingUrl": "https://www.sevenrooms.com/explore/corrochiosrestaurant/reservations/create/search/",
     "bookingLabel": "Book a table on their site",
     "aiConfidence": 0.9,
-    "aiEvidence": "“Step downstairs to find us, we’re just below the restaurant and right next to CINCO. This late night bar is where the vibes stay loose and the night keeps going.”\r\n“Our DJs bring the bangers from 7pm until 2am, every Friday and Saturday. Expect classic Mexican bar snacks, strong drinks, and the kind of buzz that pulls you back in every weekend.”\nphoto 2: low, warm lighting with small tea light candles on the tables and a dark, moody subterranean bar feel\r\nphoto 5: cozy red banquette seating lit by warm table candles and glowing wall sconces",
+    "aiEvidence": "“Step downstairs to find us, we’re just below the restaurant and right next to CINCO. This late night bar is where the vibes stay loose and the night keeps going.”\n“Our DJs bring the bangers from 7pm until 2am, every Friday and Saturday. Expect classic Mexican bar snacks, strong drinks, and the kind of buzz that pulls you back in every weekend.”\nphoto 2: low, warm lighting with small tea light candles on the tables and a dark, moody subterranean bar feel\nphoto 5: cozy red banquette seating lit by warm table candles and glowing wall sconces",
     "osmId": "node/5581349921",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -457,7 +457,7 @@
     "websiteUrl": "https://www.e-z-8.com/",
     "bookingLabel": "Visit website",
     "aiConfidence": 0.9,
-    "aiEvidence": "“Easy 8 – neighbourhood dive bar serving cocktails, beer & LA style tacos on Mare Street since 2023.”\nphoto 2: dark room with red lighting and a small candle on a red table\r\nphoto 3: dark room lit by red and warm ambient light with beer bottles on the bar\r\nphoto 5: small table with red checked tablecloth lit by warm low light",
+    "aiEvidence": "“Easy 8 – neighbourhood dive bar serving cocktails, beer & LA style tacos on Mare Street since 2023.”\nphoto 2: dark room with red lighting and a small candle on a red table\nphoto 3: dark room lit by red and warm ambient light with beer bottles on the bar\nphoto 5: small table with red checked tablecloth lit by warm low light",
     "osmId": "way/587954409",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -487,8 +487,8 @@
     "lastChecked": "2026-11-28"
   },
   {
-    "id": "keystone-crescent-club-london",
-    "name": "Keystone Crescent Club London",
+    "id": "keystone-crescent",
+    "name": "Keystone Crescent",
     "source": "ai",
     "placeType": "cocktail-bar",
     "cuisineGroup": "Bar",
@@ -504,7 +504,7 @@
     "websiteUrl": "https://www.capitalalist.com/keystone-crescent-club-london/",
     "bookingLabel": "Visit website",
     "aiConfidence": 0.9,
-    "aiEvidence": "“subterranean members-only lounge bar below the streets of King’s Cross”\r\n“warmly lit interior furnished with winged arm chairs by the fire and crushed velvet curtains”\nphoto 1: a dimly lit lounge with dark leather banquettes, moody lighting and warm hanging lamps",
+    "aiEvidence": "“subterranean members-only lounge bar below the streets of King’s Cross”\n“warmly lit interior furnished with winged arm chairs by the fire and crushed velvet curtains”\nphoto 1: a dimly lit lounge with dark leather banquettes, moody lighting and warm hanging lamps",
     "osmId": "node/3247084424",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -528,7 +528,7 @@
     "websiteUrl": "http://www.aphroditerestaurant.co.uk/",
     "bookingLabel": "Visit website",
     "aiConfidence": 0.85,
-    "aiEvidence": "“Generations of families and friends have gathered around its tables, celebrating special occasions, sharing stories and creating lasting memories.”\nphoto 1: intimate tavern exterior with warm lighting and tightly spaced tables\r\nphoto 3: cosy restaurant interior with low, warm lighting and traditional decor",
+    "aiEvidence": "“Generations of families and friends have gathered around its tables, celebrating special occasions, sharing stories and creating lasting memories.”\nphoto 1: intimate tavern exterior with warm lighting and tightly spaced tables\nphoto 3: cosy restaurant interior with low, warm lighting and traditional decor",
     "osmId": "node/582761970",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -553,7 +553,7 @@
     "bookingLabel": "Visit website",
     "favourite": true,
     "aiConfidence": 0.85,
-    "aiEvidence": "“Celebrating Vietnamese home style cooking in South London. Authentic family sharing dishes.”\nphoto 1: warm, softly lit room with rich wood panelling, blue banquette seating, and a glowing table lamp\r\nphoto 5: dimly lit dining space with warm reddish tones, wooden walls, and soft pendant lights",
+    "aiEvidence": "“Celebrating Vietnamese home style cooking in South London. Authentic family sharing dishes.”\nphoto 1: warm, softly lit room with rich wood panelling, blue banquette seating, and a glowing table lamp\nphoto 5: dimly lit dining space with warm reddish tones, wooden walls, and soft pendant lights",
     "osmId": "node/2252257467",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -580,7 +580,7 @@
     "bookingLabel": "Book a table on their site",
     "favourite": true,
     "aiConfidence": 0.8,
-    "aiEvidence": "“The space reflects this philosophy—warm, unfussy, and welcoming—whether you are visiting for a casual meal or a special occasion.”\r\n“Set in a cosy, sunlit corner of Kentish Town, the bistro offers an intimate, welcoming vibe”\nphoto 2: warm lighting reflecting off a mirror and backlit wine bottles on a shelf\r\nphoto 5: small candles on white tablecloths and warm accent lighting along the wall",
+    "aiEvidence": "“The space reflects this philosophy—warm, unfussy, and welcoming—whether you are visiting for a casual meal or a special occasion.”\n“Set in a cosy, sunlit corner of Kentish Town, the bistro offers an intimate, welcoming vibe”\nphoto 2: warm lighting reflecting off a mirror and backlit wine bottles on a shelf\nphoto 5: small candles on white tablecloths and warm accent lighting along the wall",
     "osmId": "way/856859700",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -629,7 +629,7 @@
     "bookingUrl": "https://www.sevenrooms.com/explore/cadet/reservations/create/search/",
     "bookingLabel": "Book a table on their site",
     "aiConfidence": 0.6,
-    "aiEvidence": "“Cadet is a bistro and wine bar from wine importers Beattie and Roberts and charcutier George Jephson.”\nphoto 1: a single slim taper candle on the wooden table next to a wine cooler, with warm wall lighting overhead\r\nphoto 5: a close-up table setting lit by soft, warm indoor light",
+    "aiEvidence": "“Cadet is a bistro and wine bar from wine importers Beattie and Roberts and charcutier George Jephson.”\nphoto 1: a single slim taper candle on the wooden table next to a wine cooler, with warm wall lighting overhead\nphoto 5: a close-up table setting lit by soft, warm indoor light",
     "osmId": "way/474840743",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -652,7 +652,7 @@
     "websiteUrl": "https://www.duke.london/",
     "bookingLabel": "Visit website",
     "aiConfidence": 0.6,
-    "aiEvidence": "photo 3: dark interior with warm pendant lamps and red leather banquettes\r\nphoto 4: a single cocktail on a dark wooden table lit by a warm spotlight",
+    "aiEvidence": "photo 3: dark interior with warm pendant lamps and red leather banquettes\nphoto 4: a single cocktail on a dark wooden table lit by a warm spotlight",
     "osmId": "node/858431027",
     "addedOn": "2026-11-28",
     "lastChecked": "2026-11-28"
@@ -709,8 +709,8 @@
     "lastChecked": "2026-12-12"
   },
   {
-    "id": "brouhaha-bar",
-    "name": "Brouhaha Bar",
+    "id": "brouhaha",
+    "name": "Brouhaha",
     "source": "ai",
     "placeType": "cocktail-bar",
     "cuisineGroup": "Bar",
@@ -1129,8 +1129,8 @@
     "lastChecked": "2026-12-12"
   },
   {
-    "id": "brook-and-badger",
-    "name": "Brook & Badger",
+    "id": "the-brook-and-badger",
+    "name": "The Brook & Badger",
     "source": "ai",
     "placeType": "pub",
     "cuisineGroup": "British & Irish",
