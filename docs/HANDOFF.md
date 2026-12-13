@@ -4,7 +4,7 @@ Last updated: 13 Dec 2026. Read this first when picking the project up again, th
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Current focus (13 Dec 2026): the 3D street redesign. Next up: the owner walks South; then West
+## Current focus (13 Dec 2026): the 3D street redesign. Next up: the West street (start here)
 
 The site is being redesigned as a 3D journey: occasion → zone map → dive → a walkable, steerable candlelit street per zone, in the B1 gouache storybook style. Steering along the street is the key feature. The owner's bar: the Higgsfield painting is "the only acceptable quality"; anything that looks like "a game in 2000" is out. Decisions are in `docs/PRODUCT.md` → Design direction; the visuals log and budget are in `docs/site-visuals/PRODUCTION.md`.
 
@@ -52,9 +52,13 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Scroll walking slowed by another 40% (owner, 13 Dec):** the wheel step in `onWheel` is now `0.000061425` (was `0.000102375`); dragging is unchanged.
 - **Step-up keeps your direction (owner, 13 Dec):** clicking a sign while walking back to the start steps straight up to it without turning round first; the view is mirrored about the point between the place and its sign.
 - **South's sky (13 Dec):** teal going down to a rose-amber dusk horizon (`ZONE_SKIES.South`, and South's `sky`/`fog` in `FRONTS`), so it no longer matches East's and North's. West's sky must differ from all four.
-- **Step 9:** canvas rebuilt and republished; docs updated; committed. **Waiting on the owner** to walk South (bays from the side) before West.
+- **Step 9:** canvas rebuilt and republished; docs updated; committed. The owner walked South and asked for the fixes below.
 
-Then West the same way (West's identity: Notting Hill stucco and pastel terraces, Chelsea, Kensington mews, Hammersmith; violet sky).
+### West street: step 1 done, waiting for the owner's go-ahead on credits (start here)
+Build it the same way as South (steps above; recipe in `prototypes/central-street/README.md`). West's identity: Notting Hill stucco and pastel terraces, Chelsea, Kensington mews, Hammersmith; violet sky (`ZONE_SKIES.West`, already unlike the other four).
+- **Prompts written, nothing generated yet:** `docs/site-visuals/prompts/front-west-painterly-a.txt` to `-d.txt`, made from South's template. Reference: `zones/west.webp` only. A (16:9): Portobello Road pastel houses (pink, mint, lemon) and a cream Notting Hill corner pub. B (16:9): white stucco Westbourne Grove Italianate, a lilac Notting Hill home with a ground-floor bay, a brown-brick Kensington Church Street Georgian house, a red-brick King's Road building. C (16:9): three low pastel Kensington mews houses (restaurant, home with stable doors, wine bar) and a tall white stucco terrace house. D (21:9): Hammersmith riverside Georgian pub, Fulham Road red-brick parade, Earl's Court stucco home with a first-floor bay over a closed shop, powder-blue Notting Hill house, Shepherd's Bush pub.
+- **Next:** show the owner this list and ask before spending: 4 strips × 2 = 8 credits (150 → 158 of 200). Then clean (`tools/clean_west.py`), wire `FRONTS.West`, measure cuts on full-size crops, 3D openings and bays (`tools/west_wins.py`, bay flag `bay=F0:F1:YR:R0:R1:E0:E1:YE` measured on full-size crops, and clear the painted roof shadow like `clean_south.py`), its own grey cobbles in `ROADS` (a shade unlike the other four, not pale), canvas pictures and Journey board, docs, commit.
+- West's start painting is `starts/round-3/west.jpg` (white stucco terraces, Trellick Tower); its end is `zones/west.webp`.
 
 ### Loose ends
 - 3 Gorges zone slip (see the North section above): fix in the data and check other AI places, when the owner agrees.
