@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 136 credits.
+**Spent so far:** 138 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -340,3 +340,11 @@ North's 17 buildings, made the same way as East's (Runs 24–25). The prompts al
 - **C:** Stoke Newington parade with banded brick and a navy front; grey stucco Georgian house with a fanlit front door and a small ochre shop; red-brick Highbury corner pub with stone quoins and a dark green front; tall brown-brick Newington Green house with an oxblood front.
 - **D:** sage stucco Camden house with a teal front; red-brick building with four arched ground-floor windows (a glowing cocktail bar); narrow brick house with a dark closed shop; brick pub with an oxblood front; yellow-brick corner building with flats and a closed, dark shop.
 - **Result:** plain flat navy sky, no lettering, railings, steps or wells, and diners only as soft shadow shapes, so no fix pass is needed. To handle in post (no credits): D's corner building also shows its side receding in perspective (cut it off at the corner); D's arched building has three small painted grilles in its plinth (left as paint). Awaiting the owner's verdict.
+
+### Run 28: North strip B redone (13 Dec 2026), 2 credits
+The owner asked for B again, because its Dutch-gabled house nearly repeats the one in Central's strip B. The goods yard stays, and three more clearly North fronts replace the rest.
+- **Reference:** `zones/north.webp` only.
+- **Files:** prompt `prompts/front-north-painterly-b2.txt`; image `fronts/painterly/north-b2.jpg`.
+- **Job id:** 1ca732ac-d928-4745-b51e-5fb55b87af93
+- **B2:** yellow-brick King's Cross goods-yard building with arched windows over a navy wine bar front; Hampstead red-brick house with a red clay tile-hung gable and white casements, bottle-green front; yellow-brick coal-yard building with black cast-iron columns and a deep glazed entrance at street level (cocktail bar); Islington pale stucco house with a pilastered Georgian doorcase flush in the wall beside an oxblood restaurant front.
+- **Result:** clean, as in Run 27 (plain sky, no lettering, railings or steps, soft shadow diners). The goods yard has a shopfront this time, not the first B's full-height arches.
