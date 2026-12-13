@@ -1064,8 +1064,8 @@
     "bookingLabel": "Visit website"
   },
   {
-    "id": "passione-vino",
-    "name": "Passione Vino",
+    "id": "passione-vino-shoreditch",
+    "name": "Passione Vino Shoreditch",
     "source": "insider",
     "placeType": "wine-bar",
     "cuisineGroup": "Bar",
@@ -2106,5 +2106,336 @@
     "websiteUrl": "https://www.rowleys.co.uk",
     "bookingLabel": "Visit website",
     "favourite": true
+  },
+  {
+    "id": "noble-rot-soho",
+    "name": "Noble Rot Soho",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "Central",
+    "neighbourhood": "Soho",
+    "shortDescription": "The Soho outpost of the much-loved wine bar, with the same devotion to a good bottle. One for a long, unhurried dinner with someone who cares what's in their glass.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://noblerot.co.uk/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "noble-rot-mayfair",
+    "name": "Noble Rot Mayfair",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "Central",
+    "neighbourhood": "Mayfair",
+    "shortDescription": "Noble Rot's sibling in Shepherd Market, one of Mayfair's quietest corners. Wine first, conversation a close second.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://noblerot.co.uk/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "humble-grape-fleet-street",
+    "name": "Humble Grape Fleet Street",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "Central",
+    "neighbourhood": "the City",
+    "shortDescription": "Soaring stone ceilings and sandstone arches by Sir Christopher Wren, down a quiet passage off Fleet Street. A hideaway that feels a world away from the City.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/fleet-street",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "humble-grape-liverpool-street",
+    "name": "Humble Grape Liverpool Street",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "Central",
+    "neighbourhood": "the City",
+    "shortDescription": "A side-alley escape from the Bishopsgate bustle, pouring bottles from independent winemakers. Easy to find, and very hard to leave.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/liverpool-street",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "humble-grape-canary-wharf",
+    "name": "Humble Grape Canary Wharf",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "East",
+    "neighbourhood": "Canary Wharf",
+    "shortDescription": "Down by the water at Middle Dock, where the glass towers fade into the background. Lovely for a sunset date.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/canary-wharf",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "humble-grape-smithfield",
+    "name": "Humble Grape Smithfield",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "Central",
+    "neighbourhood": "Smithfield",
+    "shortDescription": "Rustic and warm, with wooden wine crates, right beside Smithfield Market. It feels a world away from the streets outside.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/smithfield",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "humble-grape-islington",
+    "name": "Humble Grape Islington",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "North",
+    "neighbourhood": "Islington",
+    "shortDescription": "A cosy neighbourhood wine bar just off Upper Street, made for sharing plates and taking your time over dinner.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/islington",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "humble-grape-battersea",
+    "name": "Humble Grape Battersea",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "South",
+    "neighbourhood": "Battersea",
+    "shortDescription": "A calm neighbourhood wine bar on Battersea Rise, a stone's throw from Clapham Common. Settle in with a bottle from an independent winemaker.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.humblegrape.co.uk/battersea",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "bubala-spitalfields",
+    "name": "Bubala Spitalfields",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "cuisineLabel": "Middle Eastern",
+    "zone": "East",
+    "neighbourhood": "Spitalfields",
+    "shortDescription": "The Spitalfields home of the much-loved Middle Eastern sharing-plates spot. Best for a lively evening of sharing everything on the table.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://bubala.co.uk/restaurant/spitalfields/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "bubala-soho",
+    "name": "Bubala Soho",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "cuisineLabel": "Middle Eastern",
+    "zone": "Central",
+    "neighbourhood": "Soho",
+    "shortDescription": "The Soho home of the much-loved Middle Eastern sharing-plates spot. Best for a lively evening of sharing everything on the table.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://bubala.co.uk/restaurant/soho/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "bubala-covent-garden",
+    "name": "Bubala Covent Garden",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "cuisineLabel": "Middle Eastern",
+    "zone": "Central",
+    "neighbourhood": "Covent Garden",
+    "shortDescription": "The Covent Garden home of the much-loved Middle Eastern sharing-plates spot, just off Garrick Street. Best for a lively evening of sharing everything on the table.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://bubala.co.uk/restaurant/covent-garden/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "wc-bloomsbury",
+    "name": "WC Bloomsbury",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "Central",
+    "neighbourhood": "Bloomsbury",
+    "shortDescription": "Another former Victorian public toilet turned candlelit wine bar, tucked off Lamb's Conduit Street.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.wcbars.co.uk/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "vivat-bacchus-london-bridge",
+    "name": "Vivat Bacchus London Bridge",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "South",
+    "neighbourhood": "London Bridge",
+    "shortDescription": "Warm South African hospitality and a serious Cape wine list, a short walk from Borough Market.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.vivatbacchus.co.uk/london-bridge",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "passione-vino-exmouth-market",
+    "name": "Passione Vino Exmouth Market",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "Central",
+    "neighbourhood": "Clerkenwell",
+    "shortDescription": "The Exmouth Market sibling of the eccentric Italian wine bar, where the staff love steering you towards something new.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.passionevino.co.uk/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "my-neighbours-the-dumplings-victoria-park",
+    "name": "My Neighbours the Dumplings Victoria Park",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Chinese",
+    "cuisineLabel": "Dumplings",
+    "zone": "East",
+    "neighbourhood": "Victoria Park",
+    "shortDescription": "The Victoria Park sister of the Clapton dumpling favourite, for a relaxed, colourful evening over handmade dumplings.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://myneighboursthedumplings.com/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "crudough-angel",
+    "name": "Crudough Angel",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "cuisineLabel": "Sourdough pizza",
+    "zone": "North",
+    "neighbourhood": "Islington",
+    "shortDescription": "Crudough's second home, near Angel: sourdough pizza and craft beer for an easygoing date.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://crudough.com/angel/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "amrutha-earlsfield",
+    "name": "Amrutha Earlsfield",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "cuisineLabel": "Vegan",
+    "zone": "South",
+    "neighbourhood": "Earlsfield",
+    "shortDescription": "A heartfelt neighbourhood spot built for sharing, meant to feel like dinner at Mum's. Bring your own bottle.",
+    "occasions": [
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.amrutha.co.uk/",
+    "bookingLabel": "Visit website"
+  },
+  {
+    "id": "peoples-wine-roman-road",
+    "name": "People's Wine Roman Road",
+    "source": "insider",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Wine bar",
+    "zone": "East",
+    "neighbourhood": "Bow",
+    "shortDescription": "An independent wine shop and bar on Roman Road, pouring organic and biodynamic bottles from small French producers.",
+    "occasions": [
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://peopleswine.co.uk/",
+    "bookingLabel": "Visit website"
   }
 ]
