@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 200 credits.
+**Spent so far:** 210 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -423,3 +423,27 @@ Same brief as Run 35, after the owner saw Central's.
 - **South E:** brown-brick Bermondsey Street house (teal front, unlit), red-brick leather warehouse with arched windows (navy), stucco-trimmed Borough building (bottle green), yellow-brick Southwark building (ochre, unlit). **F:** white-painted Clapham house (ochre, unlit), gabled red-brick Peckham building (plum), brown-brick Greenwich house (navy, unlit), stucco-trimmed Camberwell pub (oxblood). **G:** a terrace of red-brick Brixton houses with ground-floor bays under slate roofs; low front-garden walls with piers stand at the pavement.
 - Four South fronts came back unlit; they can serve as closed shops (never places). No lettering on any of the nine.
 
+
+### Run 37: Anywhere in London end and start paintings (13 Dec 2026), 2 × 2 = 4 credits
+The Anywhere street runs West → South → East → North → Central, so you walk across London towards Big Ben (owner's choice). Two new paintings, both with the Anywhere sky (deep navy, faint orange city glow).
+- **Reference:** only `refs/window-silhouettes.png` (the Run 16 approach: style without a street to copy).
+- **Files:** prompts `prompts/end-anywhere-bigben-round-1.txt` and `prompts/start-anywhere-west-round-1.txt`; images in `ends/anywhere/` and `starts/anywhere/`.
+
+| Painting | Landmark | Job id | Notes |
+|---|---|---|---|
+| End | Elizabeth Tower (Big Ben) over a Georgian Westminster street | 0f01079a-eb71-4a29-948f-a337caa46a33 | Good. Clock numerals and one lettered fascia to paint out. Owner then asked to add the London Eye |
+| Start | Royal Albert Hall at the end of a South Kensington street of red-brick mansion blocks | f4ef4a54-474b-4f66-92b0-eb866a0f6fa4 | Good. Road looks wet: dry it in clean-up (no rain or puddles) |
+
+### Run 38: Anywhere ends redone with the landmark close up (13 Dec 2026), 2 × 2 = 4 credits
+In the 3D street the backdrop hangs far down the road, so a small landmark reads as tiny. The owner asked for Big Ben and the Royal Albert Hall to be bigger, and for the London Eye beside Big Ben. Each prompt now puts the landmark just beyond the end of a short street, filling most of the picture. Reference: only `refs/window-silhouettes.png`.
+- **Files:** `prompts/end-anywhere-bigben-round-2.txt`, `prompts/start-anywhere-west-round-2.txt`; images `ends/anywhere/bigben-round-2.jpg`, `starts/anywhere/west-albert-hall-round-2.jpg`.
+
+| Painting | Job id | Notes |
+|---|---|---|
+| End: Big Ben close up, London Eye to its left across the river | 49c8c631-08cb-4b39-8398-640fa75361fd | Tower fills the height (tip of the spire cropped); Eye true to the view from Great George Street. Roman numerals and coloured shopfronts slipped in. Flatter, more poster-like brushwork than round 1 |
+| Start: Royal Albert Hall close up at the end of a red-brick street | fe59e65e-2466-4deb-ab6f-84d0270972a0 | Hall fills most of the frame; dry cobbles. Slightly cleaner brushwork than the zone paintings |
+
+### Run 39: Big Ben end, round 3 (13 Dec 2026), 2 credits
+Owner locked the Albert Hall round 2 start and asked for one more Big Ben: the whole spire in frame and round 1's thicker gouache brushwork.
+- **References:** `ends/anywhere/bigben-round-2.jpg` (composition) then `ends/anywhere/bigben-round-1.jpg` (brushwork). Prompt `prompts/end-anywhere-bigben-round-3.txt`; image `ends/anywhere/bigben-round-3.jpg`.
+- **Job id:** f4917dc0-349f-410c-878a-4ce992fb30fe. Whole spire in frame, round 1's brushwork, dark muted shopfronts, plain clock marks, dry road. The tower is about 70% of the picture's height (round 2: all of it) and the Eye shows as a half wheel behind the left-hand roofs.

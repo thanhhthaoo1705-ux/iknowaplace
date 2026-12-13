@@ -86,6 +86,9 @@ BLOBS = {
     'assets/fronts/west-k.png': '/_blob/e99cb1b02969f1a811c707120fcab74e',
     'assets/paintings/west-end.webp': '/_blob/1b231ac6f7444c6eb85d1e1556d277a1',
     'assets/paintings/west-start.jpg': '/_blob/a6ebca8d65589dd029be7b81069d532e',
+    # Anywhere in London (Runs 38-39, uploaded 13 Dec 2026): Big Ben end, Royal Albert Hall start
+    'assets/paintings/anywhere-end.jpg': '/_blob/4fe7f9148f0f1a35a4954e75d0e2c2e7',
+    'assets/paintings/anywhere-start.jpg': '/_blob/e1784c7ee9fa1afcf480538baa432397',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():
