@@ -14,17 +14,17 @@ from pathlib import Path
 import json, os, numpy as np, cv2
 
 HERE = Path(__file__).resolve().parent.parent
-CUTS = {'a': [0, 875, 1358, 2142, 2752], 'b': [0, 1080, 1717, 2292, 2752], 'b2': [0, 885, 1435, 2065, 2752],
+CUTS = {'a': [262, 875, 1358, 2142, 2752], 'b': [0, 1080, 1717, 2292, 2752], 'b2': [0, 885, 1435, 2065, 2752],
         'c': [0, 742, 1413, 2187, 2752], 'd': [0, 738, 1405, 1825, 2467, 2908]}
 SI = {'a': 0, 'b': 1, 'b2': 2, 'c': 3, 'd': 4}
 H = 1536
 
 R = {
  'a': [
-  # Upper Street house: two floors of sashes, the stucco ground-floor window, the navy wine bar's door and window
-  (65, 315, 185, 535, 'w'), (375, 310, 497, 538, 'w'), (630, 310, 752, 538, 'w'),
-  (70, 665, 185, 935, 'w'), (375, 665, 500, 940, 'w'), (630, 665, 752, 940, 'w'),
-  (62, 1085, 195, 1345, 'w'), (352, 1160, 463, 1460, 'd ns'), (515, 1070, 812, 1340, 'w nb'),
+  # Upper Street house (from x = 262: its narrow stucco wing on the left, with no door, is left out): two floors of sashes, the navy wine bar's door and window
+  (375, 310, 497, 538, 'w'), (630, 310, 752, 538, 'w'),
+  (375, 665, 500, 940, 'w'), (630, 665, 752, 940, 'w'),
+  (352, 1160, 463, 1460, 'd ns'), (515, 1070, 812, 1340, 'w nb'),
   # lower brick house over the oxblood restaurant
   (962, 530, 1060, 680, 'w'), (1178, 530, 1277, 680, 'w'),
   (960, 785, 1060, 1005, 'w'), (1176, 785, 1278, 1005, 'w'),
