@@ -11,5 +11,6 @@ if ! lsof -i :$PORT >/dev/null 2>&1; then
 fi
 open "http://127.0.0.1:$PORT/index.html?stage=street&f2=1"
 echo "Street open at http://127.0.0.1:$PORT — click the street, then use the arrow keys."
+echo "East street: http://127.0.0.1:$PORT/index.html?stage=street&f2=1&nb=East"
 echo "Press Ctrl+C or close this window to stop."
 wait

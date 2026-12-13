@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 118 credits.
+**Spent so far:** 126 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -302,3 +302,22 @@ The owner asked for a contemporary sign that fits every zone street.
 - **Job id:** a3d43bf4-90aa-4562-b671-db456ed0e51a
 - **Designs (8 came back):** matt steel blade, halo-lit black disc, frosted acrylic pill, brushed brass, smoked glass with a light-line edge, perforated green steel, green and cream colour-block, opal lightbox.
 - **Result:** none chosen. The owner then picked a square dark board with a pale frame on an iron wall bracket, with white lettering. It is built in 3D in code (no credits); Insider's picks get a gold version.
+
+### Run 24: painterly building-front test, East (12 Dec 2026), 2 credits
+The first East strip, made the way Run 20 made Central's. Diners were asked for as soft, featureless shadow shapes from the start (to avoid a Run 22-style fix pass), and railings, steps, basement wells, string lights and murals were ruled out so nothing needs painting out.
+- **Reference:** `zones/east.webp` only.
+- **Files:** the prompt is `prompts/front-east-painterly-a.txt` and the image is `fronts/painterly/east-a.jpg`.
+- **Job id:** b40ee02b-dd76-4a0f-9a50-929d2e3f6d4b
+- **Buildings (left to right):** Spitalfields Georgian weavers' house with shutters and a wine bar; two converted railway arches under a low brick viaduct (one plot); four-storey brick warehouse with a loading-door stack and hoist beam, restaurant below; yellow stock-brick Hackney building with an oxblood pub front.
+- **Result:** no lettering, murals, railings or people in the street; diners are soft dark shapes; straight pavement along the bottom. The arches read clearly as East. The weavers' house has dormers rather than a long row of attic weavers' windows. The thin post at the far left is a drainpipe. Awaiting the owner's verdict.
+
+### Run 25: painterly building fronts B, C and D, East (12 Dec 2026), 6 credits
+The owner approved strip A and these three add 13 more buildings (4 + 4 + 5), giving East 17. Same recipe as Run 24; strip D is 21:9 to fit five.
+- **Reference:** `zones/east.webp` only.
+- **Files:** prompts `prompts/front-east-painterly-b.txt`, `-c.txt`, `-d.txt`; images `fronts/painterly/east-b.jpg`, `-c.jpg`, `-d.jpg`.
+- **Job ids:** 3c96db8e-4ac3-4739-a31a-b7b5129ddefc (B), 664efaee-34a3-4652-9d35-247f7f7cce11 (C), d61f8099-3e19-4b82-998f-c3d73565a5ea (D).
+- **B:** green bow-front cocktail bar; polychrome-brick workshop and restaurant; cast-iron showroom restaurant on two floors; brick terraced home.
+- **C:** Dalston parade wine bar; former chapel restaurant with pediment; low cocktail bar; banded model dwellings with a closed shop (a sliver of a fifth front at the right edge).
+- **D:** two arches (wine bar, closed); brewery with a tall chimney behind; narrow black house with a cocktail bar; corner pub; dark-grey warehouse with shuttered loading bays, unlit.
+- **Result:** diners are soft shadow shapes in all three, so no silhouette pass is needed. Still to fix in post: the home in B has painted railings and steps (replace with the basement-well fade, as on Central), and D has "COCKTAIL BAR" on a window (paint out). D's corner pub came out in brick rather than brown glazed tiles.
+- **Post (no credits, owner approved all three strips, 12 Dec 2026):** `prototypes/central-street/tools/clean_east.py` removes B's painted railing bars (filled sideways from the wall, so the sill and brick courses survive) and fades the wall into a dark basement well below the sill, paints out D's lettering, adds sky above D to bring it to 1536 px at the same pixel scale, and shifts every strip so the foot of the buildings sits at y = 1470 like Central's. Results: `prototypes/central-street/assets/fronts/east-a.png` to `east-d.png`.

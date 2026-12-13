@@ -1,10 +1,31 @@
 # iknowaplace — handoff
 
-Last updated: 29 Nov 2026 (evening). Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
+Last updated: 12 Dec 2026 (night). Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Next up (in this order)
+## Current focus (12 Dec 2026): the 3D street redesign
+
+The site is being redesigned as a 3D journey: occasion → zone map → dive → a walkable, steerable candlelit street per zone, in the B1 gouache storybook style. Steering along the street is the key feature. The owner's bar: the Higgsfield painting is "the only acceptable quality"; anything that looks like "a game in 2000" is out. Decisions are in `docs/PRODUCT.md` → Design direction; the visuals log and budget are in `docs/site-visuals/PRODUCTION.md`.
+
+### Done: the Central street (prototype, committed and pushed)
+- `prototypes/central-street/` (read its README). Double-click `open-street.command` to walk it (never open `index.html` as a file: the paintings won't load).
+- Edit `journey-template.html`, then `python3 tools/rebuild.py` to refresh `index.html`.
+- 16 painted houses (4 Higgsfield strips, repaired in post), 76 recessed 3D windows, 3D doors and railings, landscape hanging signs with a brass sign-light (gold board + vertical "Insider's pick" ribbon for Insider's picks), dim lamps kept clear of the signs, pale cobbles, chalkboards at both ends, crescent moon and stars, slow scroll walking, step-up view that frames the whole sign.
+- **Design canvas** (private): https://claude.ai/artifact/9CRgXgSGrpR915h7AS19wB, the "Journey" board. Update it with `python3 prototypes/central-street/tools/build_canvas.py <out>/Journey.dc.html`, then publish that file to the canvas as `project/Journey.dc.html`. New pictures must be uploaded to the canvas first and their `/_blob/` id added to the script.
+- Owner's rules learned on this street: nothing may stand in front of a sign; signs are the focal point (lamps stay dim); soft light, never "flash light"; no rain or puddles; diners only as soft silhouettes; real 3D detail (recessed windows, railings) rather than flat paint.
+
+### In progress: the East street (12 Dec 2026)
+- **Done:** 4 painterly strips, 17 buildings (Runs 24–25, 8 credits), cleaned by `prototypes/central-street/tools/clean_east.py` and wired into the street as `FRONTS.East` in `journey-template.html`, with East's start/end paintings, sky colours and chalkboard lines. Open it with `?stage=street&f2=1&nb=East` (the launcher prints the link).
+- **Also done (13 Dec):** 137 recessed 3D windows, doors and arches for East, hand-marked in `tools/east_wins.py` (writes `tools/east-wins.json`). Every house on both streets now has solid painted side walls, so the buildings read as blocks with depth rather than flat cards. Doors at pavement level have a painted floor instead of a grey stone step.
+- **Not yet:** the owner's check by eye of East's chalkboard lettering, sky colours and doors on the canvas.
+- **Budget:** 126 of 200 Higgsfield credits used. Nano Banana Pro costs 2 credits per 2K image. Check the cost before every run, show references and get approval before any run that uses them, and log each run in PRODUCTION.md.
+
+### Still to do for v1 (from before the redesign)
+Deploy, launch-day Google settings, README and the other items below. Porting the 3D street into the site needs the owner's OK to add three.js as a dependency.
+
+## Earlier plan (29 Nov; items 1–2 done)
+
 
 ### 1. Favourites ("Insider's pick") — done 29 Nov
 - Labels: "Insider's pick" (owner's favourites, wins over AI), "AI-recommended", or none. **37 favourites** (33 hand-chosen, 4 AI-found), marked in the last column of both sheets. Results mix them with pattern A (★ ★ · · ★ · · ★). Jiaonest was added as a new Insider pick. See Labels and Listing rules in `docs/PRODUCT.md`.
