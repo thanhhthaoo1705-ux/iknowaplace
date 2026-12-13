@@ -286,6 +286,12 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
   | East | Psst. You're facing the wrong way. | You've walked it all. Missed one? Turn around, they're still lit. |
   | South | Wrong way, love. The candles are behind you. | Every good night ends somewhere. Not yet, though. Turn back. |
   | West | Nothing down here but pastel houses. Turn around. | Kitchen's that way. All of them. |
+- **Ticker line (approved 13 Dec 2026):** the scrolling line under the occasion and neighbourhood screens follows one theme, "the evening, in order", told with a wink. There are three versions; one is picked at random on each visit:
+  1. *Date night:* Candles on · Phones face down · Corner table, naturally · Pretend to read the wine list · Lean in · Fire lit, coats forgotten · Second bottle, it's only Tuesday · Last orders, already? · "Just one more" · Walk the long way home.
+  2. *First date:* Candles on · Arrive five minutes early · Pretend you weren't · Order what they're having · The candle does the flattering · Share a starter, fight over the last bite · Two spoons, one pudding · Argue over the bill · Pencil in a second date.
+  3. *Friends:* Candles on · Squeeze round a table for two · Coats on the back of the chair · "Just the one, then" · Three stories nobody believes · Another round, obviously · Somebody cries (happily) · Last orders, already? · Group chat: "same time next week?"
+
+  The ticker never lists areas or place types (the screen above already asks for those) and makes no claims about any particular place.
 
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
