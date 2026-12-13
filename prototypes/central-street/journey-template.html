@@ -220,6 +220,17 @@ const TICKERS = [
   ['Date nights where the spark is literal', 'Special occasions worth blowing out a candle for', 'Friends’ nights out, getting lit', 'Family dinners that almost hold a candle to Mum’s cooking', 'Just me, my own old flame'],
 ];
 const TICK = TICKERS[Math.floor(Math.random() * TICKERS.length)].join(' · ') + ' · ';
+// Each zone's sky (approved 13 Dec 2026): top, mid and horizon colours (painted streets use their fog colour at the horizon), the horizon glow
+// [colour, strength], clouds { n, body colour, underside colour, height band as a share of the way from zenith to horizon, opacity }, the moon and a star density.
+const ZONE_SKIES = {
+  Central: { top: '#0b1430', mid: '#172c4b', hor: '#22344b', glow: ['#e0a060', 0.3], clouds: { n: 5, col: '#2a3550', lit: '#8a6a50', y: [0.55, 0.85], o: 0.3 }, moon: 'crescent', stars: 0.8 },
+  North: { top: '#070f28', mid: '#122548', hor: '#223d66', glow: ['#9fb4d8', 0.1], clouds: { n: 4, col: '#33456a', lit: '#c8d0e8', y: [0.45, 0.8], o: 0.22 }, moon: 'full', stars: 1.6 },
+  East: { top: '#0b0f24', mid: '#1a2040', hor: '#1d3048', glow: ['#e09a5a', 0.24], clouds: { n: 13, col: '#232845', lit: '#c78a55', y: [0.62, 0.95], o: 0.55 }, moon: null, stars: 0.4 },
+  South: { top: '#0e1a3a', mid: '#2a3d66', hor: '#b98262', glow: ['#f0b080', 0.38], clouds: { n: 3, col: '#3a4468', lit: '#e8b088', y: [0.6, 0.85], o: 0.25 }, moon: null, stars: 0.6 },
+  West: { top: '#140f30', mid: '#2c2552', hor: '#5e5288', glow: ['#c9a8d8', 0.2], clouds: { n: 7, col: '#4a4070', lit: '#d8c8e8', y: [0.5, 0.85], o: 0.35 }, moon: 'thin', stars: 0.9 },
+};
+// Chalkboards for "Anywhere in London" (the sixth set: the five zones plus the whole city).
+const ANYWHERE_CHALK = { start: ['Wrong way.', '', 'The whole city', 'is behind you.'], end: ["That's London,", 'more or less.', 'Missed one?', 'Turn around.'] };
 const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [0, 590, 1311, 1990, 2752]], ['assets/fronts/old-central-strip-2.jpg', [0, 640, 1388, 2035, 2752]], ['assets/fronts/old-central-strip-3.jpg', [0, 600, 1317, 2021, 2752]], ['assets/fronts/old-central-strip-4.jpg', [0, 656, 1294, 1885, 2539, 3168]]], end: 'assets/paintings/central-end.webp', start: 'assets/paintings/central-start.jpg', sky: ['#172c4b', '#2c4766'], fog: '#22344b', road: 0xeceae6, roadGlow: 0x3a3e4a,
   chalk: { start: ['Wrong way, love.', '', 'The good tables', 'are behind you.'], end: ['End of the line.', '', 'Mind the gap,', 'then turn around.'] } },
   // East: Shoreditch, Hackney, Dalston and Spitalfields. Four painterly strips (17 buildings), cleaned by tools/clean_east.py.
@@ -632,16 +643,49 @@ class Component extends DCLogic {
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(C / 2 + C * 0.17, C / 2 - C * 0.08, C * 0.33, 0, Math.PI * 2); g.fill(); g.globalCompositeOperation = 'source-over';
     const mt = new T.CanvasTexture(c); mt.colorSpace = T.SRGBColorSpace; mt.userData.keep = true;
     const dir = new T.Vector3(0.07, 0.3, -1).normalize().multiplyScalar(R);
-    const moon = new T.Sprite(new T.SpriteMaterial({ map: mt, color: 0xd8ccae, transparent: true, fog: false, depthWrite: false })); moon.scale.set(15.4, 15.4, 1); moon.position.copy(dir); grp.add(moon);
-    const halo = new T.Sprite(new T.SpriteMaterial({ map: this.dot, color: 0x9fa6c4, transparent: true, opacity: 0.09, fog: false, depthWrite: false, blending: T.AdditiveBlending })); halo.scale.set(66.5, 66.5, 1); halo.position.copy(dir).multiplyScalar(1.01); grp.add(halo);
+    const moon = new T.Sprite(new T.SpriteMaterial({ map: mt, color: 0xd8ccae, transparent: true, fog: false, depthWrite: false })); moon.scale.set(15.4, 15.4, 1); moon.position.copy(dir); grp.add(moon); this.moonSprite = moon; this.moonDir = dir;
+    const halo = new T.Sprite(new T.SpriteMaterial({ map: this.dot, color: 0x9fa6c4, transparent: true, opacity: 0.09, fog: false, depthWrite: false, blending: T.AdditiveBlending })); halo.scale.set(66.5, 66.5, 1); halo.position.copy(dir).multiplyScalar(1.01); grp.add(halo); this.moonHalo = halo;
     // Stars on the upper half of a dome, in three sets that twinkle out of step.
     let r = 29; const rnd = () => ((r = (r * 1664525 + 1013904223) >>> 0) / 4294967296); this.stars = [];
     // Most stars sit in the band of sky the street frames (ahead and behind), the rest across the dome.
     [[260, 1.6, 0.5], [110, 2.2, 0.65], [26, 3, 0.8]].forEach(([n, size, o]) => {
       const pos = []; for (let i = 0; i < n; i++) { const band = rnd() < 0.75, az = band ? (rnd() < 0.5 ? 0 : Math.PI) + (rnd() - 0.5) * 0.7 : rnd() * Math.PI * 2, el = band ? 0.21 + rnd() * 0.7 : 0.21 + Math.pow(rnd(), 0.7) * 1.25; pos.push(Math.cos(el) * Math.sin(az) * R * 0.98, Math.sin(el) * R * 0.98, -Math.cos(el) * Math.cos(az) * R * 0.98); }
       const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
-      const m = new T.PointsMaterial({ color: 0xe8e4f4, size, sizeAttenuation: false, transparent: true, opacity: o, fog: false, depthWrite: false }); m.userData.o = o; this.stars.push(m); grp.add(new T.Points(geo, m));
+      const m = new T.PointsMaterial({ color: 0xe8e4f4, size, sizeAttenuation: false, transparent: true, opacity: o, fog: false, depthWrite: false }); m.userData.o = o; m.userData.o0 = o; this.stars.push(m); grp.add(new T.Points(geo, m));
     });
+  }
+  // Each zone has its own sky, painted in code on a dome that follows the camera (behind everything, so the buildings, moon and stars sit in front):
+  // a three-colour gradient, a glow along the horizon, soft clouds lit from below, its own moon and a star density. All stay dimmer than the signs.
+  zoneSky(T, zn, Fz) {
+    const L = ZONE_SKIES[zn] || ZONE_SKIES.Central, W = 2048, H = 1024, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const hor = Fz ? Fz.fog : L.hor, yH = H / 2;
+    // Sky gradient from the zenith (top) to the horizon (middle); below the horizon, the horizon colour.
+    const gr = g.createLinearGradient(0, 0, 0, yH); gr.addColorStop(0, L.top); gr.addColorStop(0.55, L.mid); gr.addColorStop(1, hor); g.fillStyle = gr; g.fillRect(0, 0, W, yH); g.fillStyle = hor; g.fillRect(0, yH, W, H - yH);
+    // Horizon glow: the city's light (or the last of the dusk) rising off the skyline.
+    const gl = g.createLinearGradient(0, yH * 0.5, 0, yH); gl.addColorStop(0, 'rgba(0,0,0,0)'); gl.addColorStop(1, L.glow[0]); g.globalAlpha = L.glow[1]; g.fillStyle = gl; g.fillRect(0, yH * 0.5, W, yH * 0.5); g.globalAlpha = 1;
+    // Clouds: soft dark bodies with a warmer (or silver) underside, drawn twice across the seam so the dome wraps without a join.
+    let r = 7 + (zn || "").length * 13; const rnd = () => ((r = (r * 1664525 + 1013904223) >>> 0) / 4294967296), C = L.clouds;
+    const blob = (x, y, rx, ry, col, a) => { [x - W, x, x + W].forEach((xx) => { const rg = g.createRadialGradient(xx, y, 0, xx, y, rx); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalAlpha = a; g.translate(xx, y); g.scale(1, ry / rx); g.translate(-xx, -y); g.fillStyle = rg; g.beginPath(); g.arc(xx, y, rx, 0, Math.PI * 2); g.fill(); g.restore(); }); };
+    for (let i = 0; i < C.n; i++) { const x = rnd() * W, y = yH * (C.y[0] + rnd() * (C.y[1] - C.y[0])), rx = 90 + rnd() * 220, ry = rx * (0.12 + rnd() * 0.12) * (H / 512);
+      for (let k = 0; k < 4; k++) { const dx = (rnd() - 0.5) * rx * 1.2, dy = (rnd() - 0.5) * ry * 0.8; blob(x + dx, y + dy, rx * (0.5 + rnd() * 0.5), ry, C.col, C.o); blob(x + dx, y + dy + ry * 0.45, rx * (0.4 + rnd() * 0.4), ry * 0.5, C.lit, C.o * 0.7); } }
+    // Grain: a dark gradient stretched over the whole sky shows its 8-bit colour steps as horizontal bands; a faint random dither hides them.
+    const im = g.getImageData(0, 0, W, H), px = im.data; for (let i = 0; i < px.length; i += 4) { const d = (Math.random() + Math.random() - 1) * 2.2; px[i] += d; px[i + 1] += d; px[i + 2] += d; } g.putImageData(im, 0, 0);
+    if (this.skyDome) { this.skyDome.material.map.dispose(); this.skyDome.material.dispose(); this.skyGroup.remove(this.skyDome); }
+    const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.wrapS = T.RepeatWrapping; tx.userData.keep = true;
+    const dome = this.skyDome = new T.Mesh(new T.SphereGeometry(370, 48, 24), new T.MeshBasicMaterial({ map: tx, side: T.BackSide, fog: false, depthWrite: false, depthTest: false }));
+    dome.renderOrder = -10; dome.rotation.y = L.turn || 0; this.skyGroup.add(dome); this.streetScene.background = new T.Color(hor);
+    // Moon: crescent, thin crescent, full, or none; stars thinned or thickened per zone.
+    const m = this.moonSprite, h = this.moonHalo; m.visible = h.visible = !!L.moon;
+    if (L.moon) { m.material.map = this.moonTex(T, L.moon); m.material.needsUpdate = true; const s = L.moon === 'full' ? 12 : 15.4; m.scale.set(s, s, 1); h.material.opacity = L.moon === 'full' ? 0.16 : 0.09; }
+    this.stars.forEach((sm) => { sm.userData.o = Math.min(1, sm.userData.o0 * L.stars); sm.opacity = sm.userData.o; });
+  }
+  moonTex(T, phase) {
+    this.moonTexs = this.moonTexs || {}; if (this.moonTexs[phase]) return this.moonTexs[phase];
+    const C = 256, c = document.createElement('canvas'); c.width = C; c.height = C; const g = c.getContext('2d');
+    g.fillStyle = '#F4E7C6'; g.beginPath(); g.arc(C / 2, C / 2, C * 0.36, 0, Math.PI * 2); g.fill();
+    if (phase === 'full') { g.fillStyle = 'rgba(150,140,120,.22)'; [[0.42, 0.42, 0.09], [0.58, 0.47, 0.07], [0.5, 0.6, 0.06], [0.38, 0.58, 0.05]].forEach(([x, y, rr]) => { g.beginPath(); g.arc(C * x, C * y, C * rr, 0, Math.PI * 2); g.fill(); }); }
+    else { const off = phase === 'thin' ? 0.24 : 0.17; g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(C / 2 + C * off, C / 2 - C * 0.08, C * 0.34, 0, Math.PI * 2); g.fill(); g.globalCompositeOperation = 'source-over'; }
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.userData.keep = true; return (this.moonTexs[phase] = t);
   }
   // Pavement A-frame chalkboard: two wooden-framed slate panels leaning together, hand-lettered in chalk. ry = which way it faces.
   chalkTex(T, lines) {
@@ -666,7 +710,7 @@ class Component extends DCLogic {
     return t;
   }
   chalkBoard(T, g, x, z, ry, lines) {
-    const grp = new T.Group(); grp.position.set(x, 0, z); grp.rotation.y = ry; grp.scale.setScalar(1.35); g.add(grp);
+    const grp = new T.Group(); grp.position.set(x, 0, z); grp.rotation.y = ry; grp.scale.setScalar(1.0125); g.add(grp); // 25% smaller than before (was 1.35)
     const wood = new T.MeshStandardMaterial({ color: 0x4a3322, roughness: 0.75 }), tex = this.chalkTex(T, lines);
     const slate = new T.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32, roughness: 0.95 });
     const PW = 0.66, PH = 0.95, lean = 0.2;
@@ -924,6 +968,7 @@ class Component extends DCLogic {
     this.paintMats = null; this.modelMode = false; this.poolMats = []; this.lampGlow = []; const Fz = PF ? FRONTS[zn] : null; this.streetScene.fog.density = PF ? 0.021 : 0.028;
     // Painted streets take their sky, fog and road colours from the zone's end painting, so the 3D street and the painting read as one place.
     if (!this.skyGroup) this.nightSky(T);
+    this.zoneSky(T, zn, Fz);
     if (this.skyTex) { this.skyTex.dispose(); this.skyTex = null; }
     if (Fz) { const c = document.createElement('canvas'); c.width = 2; c.height = 256; const gx = c.getContext('2d'), gr = gx.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, Fz.sky[0]); gr.addColorStop(0.55, Fz.sky[1]); gr.addColorStop(1, Fz.sky[1]); gx.fillStyle = gr; gx.fillRect(0, 0, 2, 256); this.skyTex = new T.CanvasTexture(c); this.skyTex.colorSpace = T.SRGBColorSpace; this.streetScene.background = this.skyTex; this.streetScene.fog.color.set(Fz.fog); }
     else { this.streetScene.background = new T.Color(0x0a0e19); this.streetScene.fog.color.set(0x0a0e19); }
@@ -949,6 +994,7 @@ class Component extends DCLogic {
     const wet = new T.Mesh(new T.PlaneGeometry(8, len), new T.MeshStandardMaterial({ map: cob, transparent: true, opacity: 0.6, roughness: 0.3, metalness: 0.2 })); wet.rotation.x = -Math.PI / 2; wet.position.set(0, 0.01, zMid); g.add(wet);
     const stone = new T.MeshStandardMaterial({ color: 0x1d2029, roughness: 0.7 });
     [-1, 1].forEach((s) => { const pv = new T.Mesh(new T.BoxGeometry(1.4, 0.16, len), stone); pv.position.set(s * 3.3, 0.08, zMid); g.add(pv); });
+    if (ar && ar.kind === 'all') { this.chalkBoard(T, g, 0, zEnd + 4, 0, ANYWHERE_CHALK.end); this.chalkBoard(T, g, 0, ZS + 4, Math.PI, ANYWHERE_CHALK.start); }
     }
     this.brick.repeat.set(2, 3);
     const walls = [0xffffff, 0xd9c4bc, 0xb4bcd6].map((c) => new T.MeshStandardMaterial({ map: this.brick, color: c, roughness: 0.95 }));
