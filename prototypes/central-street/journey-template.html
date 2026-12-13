@@ -229,7 +229,8 @@ const ZONE_SKIES = {
   Central: { top: '#0b1430', mid: '#172c4b', hor: '#22344b', glow: ['#e0a060', 0.3], clouds: { n: 5, col: '#2a3550', lit: '#8a6a50', y: [0.55, 0.85], o: 0.3 }, moon: 'crescent', stars: 0.8 },
   North: { top: '#070f28', mid: '#122548', hor: '#223d66', glow: ['#9fb4d8', 0.1], clouds: { n: 4, col: '#33456a', lit: '#c8d0e8', y: [0.45, 0.8], o: 0.22 }, moon: 'full', stars: 1.6 },
   East: { top: '#0b0f24', mid: '#1a2040', hor: '#1d3048', glow: ['#e09a5a', 0.24], clouds: { n: 13, col: '#232845', lit: '#c78a55', y: [0.62, 0.95], o: 0.55 }, moon: null, stars: 0.4 },
-  South: { top: '#0e1a3a', mid: '#2a3d66', hor: '#b98262', glow: ['#f0b080', 0.38], clouds: { n: 3, col: '#3a4468', lit: '#e8b088', y: [0.6, 0.85], o: 0.25 }, moon: null, stars: 0.6 },
+  // South: late dusk over the river, a deep teal sky going down to a rose-amber horizon (owner, 13 Dec 2026: unlike any other zone's sky).
+  South: { top: '#061c26', mid: '#14404c', hor: '#8a5560', glow: ['#f0a070', 0.5], clouds: { n: 6, col: '#2a3a48', lit: '#f0a888', y: [0.55, 0.85], o: 0.4 }, moon: null, stars: 0.5 },
   West: { top: '#140f30', mid: '#2c2552', hor: '#5e5288', glow: ['#c9a8d8', 0.2], clouds: { n: 7, col: '#4a4070', lit: '#d8c8e8', y: [0.5, 0.85], o: 0.35 }, moon: 'thin', stars: 0.9 },
 };
 // Chalkboards for "Anywhere in London" (the sixth set: the five zones plus the whole city).
@@ -266,7 +267,7 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
     ['assets/fronts/south-b.png', [0, 903, 1444, 2019, 2713], null, null, [null, null, [], []]],
     ['assets/fronts/south-c.png', [0, 983, 1415, 1870, 2308, 2752], null, null, [null, null, null, null, []]],
     ['assets/fronts/south-d.png', [59, 596, 1752, 2238, 2878, 3168], null, null, [[], null, [], null, []]]],
-    end: 'assets/paintings/south-end.webp', start: 'assets/paintings/south-start.jpg', sky: ['#13243e', '#25405f'], fog: '#1d3048',
+    end: 'assets/paintings/south-end.webp', start: 'assets/paintings/south-start.jpg', sky: ['#0a2630', '#3a4656'], fog: '#4a3846',
     chalk: { start: ['Wrong way, love.', '', 'The candles are', 'behind you.'], end: ['Every good night', 'ends somewhere.', 'Not yet, though.', 'Turn back.'] } } };
 // East openings (windows, doors, shop entrances, railway arches), measured by tools/east_wins.py: [strip, building, u0, u1, v0, v1, options].
 // Each is cut out of the painted wall and rebuilt set back in 3D, like Central's.
@@ -285,16 +286,17 @@ const rng = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(
 // stone = the setts' colours, joint = the gaps, jitter = how uneven they are, round = how worn their corners are,
 // glow = the road's night glow (it lights the stone's own colours), seed = the same pattern on every visit.
 const ROADS = {
-  // Soho and Covent Garden lanes: small silver-grey granite setts in tight, straight courses.
-  Central: { stone: ['#9a9ca3', '#8a8d95', '#a5a5a9', '#92959e', '#8f8c8f'], joint: '#55575e', w: 0.17, d: 0.1, jitter: 0.08, round: 0.22, glow: 0x8e9098, seed: 11 },
-  // Spitalfields and Shoreditch yards: big, worn, blue-black Guernsey granite setts, uneven after a century of carts.
-  East: { stone: ['#545a68', '#4a5060', '#5f6573', '#50566a', '#585a62'], joint: '#2c2f38', w: 0.27, d: 0.15, jitter: 0.24, round: 0.3, glow: 0x8c90a0, seed: 23 },
-  // King's Cross goods yard and Hampstead mews: pinkish granite setts with a pair of smooth granite wheel tracks for the carts.
-  North: { stone: ['#a59290', '#96847f', '#ae9c97', '#9d8b88', '#a39894'], joint: '#5e5250', w: 0.22, d: 0.12, jitter: 0.1, round: 0.26, glow: 0x9a9094, seed: 37,
-    tracks: { x: [-0.78, 0.78], w: 0.36, slab: 1.3, stone: ['#b3aca4', '#a69f97', '#bab2a8'] } },
-  // Borough and Bermondsey lanes: warm brown granite setts falling to a sunken gutter of long stones down the middle.
-  South: { stone: ['#957f69', '#87735f', '#a08a73', '#8d7a6a', '#9a8772'], joint: '#4c4136', w: 0.22, d: 0.12, jitter: 0.12, round: 0.26, glow: 0x9a9088, seed: 53,
-    gutter: { w: 0.46, stone: ['#76716b', '#6c6862', '#807a72'] } } };
+  // All greys, a different shade per zone and none of them pale (owner, 13 Dec 2026).
+  // Soho and Covent Garden lanes: small mid-grey granite setts in tight, straight courses.
+  Central: { stone: ['#7e8084', '#76787d', '#85878a', '#7a7c81', '#808082'], joint: '#3e3f43', w: 0.17, d: 0.1, jitter: 0.08, round: 0.22, glow: 0x8c8c8c, seed: 11 },
+  // Spitalfields and Shoreditch yards: big, worn, charcoal granite setts, uneven after a century of carts.
+  East: { stone: ['#4c4e52', '#45474c', '#525458', '#4a4b50', '#4f5053'], joint: '#222326', w: 0.27, d: 0.15, jitter: 0.24, round: 0.3, glow: 0x8c8c8c, seed: 23 },
+  // King's Cross goods yard and Hampstead mews: warm-grey granite setts with a pair of smooth granite wheel tracks for the carts.
+  North: { stone: ['#79756f', '#716d68', '#7f7b75', '#75716c', '#7b7772'], joint: '#3d3a36', w: 0.22, d: 0.12, jitter: 0.1, round: 0.26, glow: 0x8c8c8c, seed: 37,
+    tracks: { x: [-0.78, 0.78], w: 0.36, slab: 1.3, stone: ['#8a8781', '#84817b', '#8f8c86'] } },
+  // Borough and Bermondsey lanes: dark grey granite setts falling to a sunken gutter of long stones down the middle.
+  South: { stone: ['#63605c', '#5c5955', '#696663', '#605d5a', '#66635f'], joint: '#302e2b', w: 0.22, d: 0.12, jitter: 0.12, round: 0.26, glow: 0x8c8c8c, seed: 53,
+    gutter: { w: 0.46, stone: ['#4e4c49', '#484644', '#53514e'] } } };
 const ZC = { Central: [0.6, 0], North: [1.4, -5], East: [5.6, -3], South: [3, 5.4], West: [-5, 1.6] };
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
