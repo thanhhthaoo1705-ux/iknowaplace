@@ -82,14 +82,14 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
     end: 'assets/paintings/north-end.webp', start: 'assets/paintings/north-start.jpg', sky: ['#13243e', '#25405f'], fog: '#1d3048', road: 0xeceae6, roadGlow: 0x3a3e4a,
     chalk: { start: ['Wrong way,', 'darling.', 'The candles are', 'up the hill.'], end: ["That's the top", 'of the hill.', "It's all downhill", 'from here, in', 'the best way.'] } },
   // South: Brixton, Peckham, Clapham, Bermondsey, Borough and Battersea. Four painterly strips (Runs 29–30; C is the redone C3), lined up by
-  // tools/clean_south.py. Strips A and D start a little way in (x = 305 and 48), leaving out slivers of other buildings at their left edges,
-  // and B stops at x = 2540 for the same reason. D's railway arches are split at their middle pier into two buildings, one bar each.
+  // tools/clean_south.py. Strips A and D start a little way in (x = 326 and 59), leaving out slivers of other buildings at their left edges,
+  // and B stops at x = 2713 for the same reason. D's two railway arches are one building, as on East.
   // The three bay-window houses (B 4th, C 5th, D 1st) are closed shops or homes ([]), so no sign ever hangs beside a bay.
   South: { strips: [
-    ['assets/fronts/south-a.png', [305, 900, 1420, 1925, 2752]],
-    ['assets/fronts/south-b.png', [0, 845, 1352, 1890, 2540], null, null, [null, null, [], []]],
-    ['assets/fronts/south-c.png', [0, 920, 1325, 1750, 2160, 2752], null, null, [null, null, null, null, []]],
-    ['assets/fronts/south-d.png', [48, 485, 955, 1425, 1820, 2340, 3168], null, null, [[], null, null, [], null, []]]],
+    ['assets/fronts/south-a.png', [326, 961, 1517, 2057, 2752]],
+    ['assets/fronts/south-b.png', [0, 903, 1444, 2019, 2713], null, null, [null, null, [], []]],
+    ['assets/fronts/south-c.png', [0, 983, 1415, 1870, 2308, 2752], null, null, [null, null, null, null, []]],
+    ['assets/fronts/south-d.png', [59, 596, 1752, 2238, 2878, 3168], null, null, [[], null, [], null, []]]],
     end: 'assets/paintings/south-end.webp', start: 'assets/paintings/south-start.jpg', sky: ['#13243e', '#25405f'], fog: '#1d3048', road: 0xeceae6, roadGlow: 0x3a3e4a,
     chalk: { start: ['Wrong way, love.', '', 'The candles are', 'behind you.'], end: ['Every good night', 'ends somewhere.', 'Not yet, though.', 'Turn back.'] } } };
 // East openings (windows, doors, shop entrances, railway arches), measured by tools/east_wins.py: [strip, building, u0, u1, v0, v1, options].
@@ -889,10 +889,12 @@ class Component extends DCLogic {
         const wOf = (k) => PF.wpx[k] / 1536 * FH, home = (k) => !!PF.rails[k], off = s > 0 ? 7 : 0; let n = 0;
         const next = (shop) => { for (let t = 0; t < 2 * N; t++) { const k = (((n++) * 5 + off) % N + N) % N; if (PF.skip[k]) continue; if (!shop || !home(k)) return k; } return 0; };
         const shopZ = list.map((p, i) => ((i % 2 ? 1 : -1) === s ? P0 - i * SP : null)).filter((v) => v != null);
-        const plots = [], fill = (top, bot) => { const G = top - bot; if (G < 0.5) return; let ks = [], sum = 0; while (sum < G) { const k = next(false); ks.push(k); sum += wOf(k); }
+        const plots = [], fill = (top, bot, after = -1) => { const G = top - bot; if (G < 0.5) return; let ks = [], sum = 0; while (sum < G) {
+          // A filler never repeats the house just before it or the place house right after it (two copies side by side read as one split house).
+          const prev = ks.length ? ks[ks.length - 1] : plots.length ? plots[plots.length - 1].k : -1; let k = next(false); for (let t = 0; t < 3 && (k === prev || k === after); t++) k = next(false); ks.push(k); sum += wOf(k); }
           if (ks.length > 1 && Math.abs(sum - wOf(ks[ks.length - 1]) - G) < Math.abs(sum - G)) { sum -= wOf(ks.pop()); n--; } const sc = G / sum; let z = top; ks.forEach((k) => { const w = wOf(k) * sc; plots.push({ k, zc: z - w / 2, w, shop: false }); z -= w; }); };
         const shops = shopZ.map((z) => { const k = next(true), w = wOf(k); return { k, zc: z, w, shop: true }; });
-        let top = zNear; shops.forEach((sp) => { fill(top, sp.zc + sp.w / 2); plots.push(sp); top = sp.zc - sp.w / 2; }); fill(top, zFar - 6);
+        let top = zNear; shops.forEach((sp) => { fill(top, sp.zc + sp.w / 2, sp.k); plots.push(sp); top = sp.zc - sp.w / 2; }); fill(top, zFar - 6);
         plots.sort((p1, p2) => p2.zc - p1.zc);
         const geos = {}, geoW = (w) => geos[w.toFixed(3)] || (geos[w.toFixed(3)] = new T.PlaneGeometry(w, FH));
         plots.forEach((P, idx) => { P.o = setback(idx, s, P.shop); });
