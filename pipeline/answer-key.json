@@ -657,8 +657,8 @@
     "note": "Not listed separately on Google (it shares Brunswick House's listing), so no photos or hours of the bar itself. Removed: quality over quantity."
   },
   {
-    "id": "upstairs-at-hausu",
-    "name": "Upstairs at Hausu",
+    "id": "hausu",
+    "name": "Hausu",
     "passesRule": true,
     "neighbourhood": "Peckham",
     "zone": "South",
@@ -1632,8 +1632,8 @@
     "note": "Japanese Wagyu, seafood and indulgent sharing plates in a polished Notting Hill setting. One for when dinner itself is the celebration."
   },
   {
-    "id": "josephine-bistro-chelsea",
-    "name": "Josephine Bistro Chelsea",
+    "id": "josephine-bouchon",
+    "name": "Josephine Bouchon",
     "passesRule": true,
     "neighbourhood": "Chelsea",
     "zone": "West",
