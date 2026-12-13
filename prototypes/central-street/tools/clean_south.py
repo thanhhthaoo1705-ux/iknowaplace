@@ -9,6 +9,11 @@ pavement grate under its window, against the rule that doors stand at pavement l
 house's own pale stone plinth, the door is carried down to the foot line (its bottom rail repeated), and the grate is
 filled with plinth stone.
 
+The three bay-window roofs (B, C, D) were painted with a stepped grey shadow on the brick beside their sloping hips.
+The 3D bay roof covers the painted slate but not that shadow, which showed as ragged teeth around the roof (owner,
+13 Dec 2026). clear_halo paints it back to brick: on each row, the grey just outside the hip line is replaced with the
+brick next to it on the same row, so the courses carry on.
+
 The slivers of other buildings at the edges of strips A and D are left in the image: the street's CUTS skip them.
 
 Needs numpy and opencv-python-headless. Run from prototypes/central-street:  python tools/clean_south.py
@@ -40,6 +45,32 @@ def repair_d(img):
     return img
 
 
+# Bay roofs in the placed strip: the painted roof's outline, as in tools/south_wins.py's bay= flags (top row yR, R0..R1 wide;
+# eave row yE, E0..E1 wide), and the row where the bay's box starts below it (yBox).
+BAYS = {'b': (711, 2357, 2460, 789, 2240, 2585, 798), 'c': (770, 2480, 2573, 843, 2385, 2683, 845), 'd': (765, 282, 370, 846, 173, 482, 846)}
+
+
+def clear_halo(img, yR, r0, r1, yE, e0, e1, yBox, reach=56, soft=3):
+    """Paint the grey shadow outside a bay roof's hips back to brick (img is BGR, already placed)."""
+    img = img.copy()
+    b, g, r = (img[..., i].astype(int) for i in range(3))
+    grey = (b >= r - 14) & (np.maximum(np.maximum(b, g), r) < 175)  # slate-grey shadow, not warm brick or pale mortar
+    for y in range(yR - 4, max(yE, yBox) + 9):
+        t = min(max((y - yR) / (yE - yR), 0.0), 1.0)
+        for side, edge in ((-1, round(r0 + (e0 - r0) * t)), (1, round(r1 + (e1 - r1) * t))):
+            xs = [x for x in range(edge - reach, edge) if grey[y, x]] if side < 0 else [x for x in range(edge, edge + reach) if grey[y, x]]
+            if not xs:
+                continue
+            # `soft` more pixels past the last grey one: the blended edge between shadow and brick
+            if side < 0:
+                a, e = min(xs) - soft, edge          # replace [a, edge) with the brick just left of a
+                img[y, a:e] = img[y, a - (e - a):a]
+            else:
+                a, e = edge, max(xs) + 1 + soft      # replace [edge, e) with the brick just right of e
+                img[y, a:e] = img[y, e:e + (e - a)]
+    return img
+
+
 def place(img, foot):
     """Return a 1536 px tall strip whose building foot sits at BASE: sky added on top, road trimmed off the bottom."""
     shift = BASE - foot
@@ -59,5 +90,8 @@ for s, (name, foot) in STRIPS.items():
     img = cv2.imread(str(SRC / name))
     if s == 'd':
         img = repair_d(img)
-    cv2.imwrite(str(OUT / f'south-{s}.png'), place(img, foot))
+    img = place(img, foot)
+    if s in BAYS:
+        img = clear_halo(img, *BAYS[s])
+    cv2.imwrite(str(OUT / f'south-{s}.png'), img)
     print(s, 'ok')

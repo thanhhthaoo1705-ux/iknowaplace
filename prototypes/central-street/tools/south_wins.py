@@ -8,7 +8,8 @@ opening: [strip, building, u0, u1, v0, v1, options].
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway, bay = a bay window built as a real box.
 Flags: nb = no sill search, ns = keep the box as marked (no snapping), deep = set further back, tunnel = a carriage arch (0.9 m deep),
 in=X0:X1:Y0 = the entrance door inside a big opening, set a further 0.4 m back,
-bay=F0:F1:YR:R0:R1 = the bay's front face (F0..F1, where its angled sides turn), and its painted roof (top at YR, R0..R1 wide there).
+bay=F0:F1:YR:R0:R1:E0:E1:YE = the bay's front face (F0..F1, where its angled sides turn) and the outline of its painted roof: top row YR,
+R0..R1 wide there; eave row YE, E0..E1 wide there (measured on full-size crops, 13 Dec 2026: the 3D roof is shaped and textured from it).
 A bay's box is X0..X1 at the wall, from its eave (Y0) to the underside of its base (Y1); it stands BAY_OUT metres proud of the wall.
 Left flat on purpose: dormers, and the segmental fanlights over D's railway arches (only their shopfronts below are recessed).
 Needs numpy and opencv-python-headless. Run from prototypes/central-street:  python tools/south_wins.py  (set CHECK_DIR to also save overlays)
@@ -60,7 +61,7 @@ R = {
   (2349, 290, 2397, 402, 'wa'),
   (2101, 518, 2181, 690, 'w'), (2364, 518, 2441, 690, 'w'),
   (2104, 838, 2181, 1030, 'w'),
-  (2261, 798, 2571, 1045, 'bay ns bay=2354:2507:712:2337:2501'),
+  (2261, 798, 2571, 1045, 'bay ns bay=2354:2507:711:2357:2460:2240:2585:789'),
   (2057, 1225, 2147, 1450, 'd ns'), (2199, 1190, 2304, 1400, 'w nb'), (2324, 1235, 2429, 1455, 'd ns'), (2449, 1190, 2649, 1400, 'w nb'),
  ],
  'c': [
@@ -82,13 +83,13 @@ R = {
   (1900, 1260, 1980, 1460, 'd ns'), (2012, 1205, 2260, 1392, 'w nb'),
   # yellow-brick house with the bay, over a closed green shop
   (2400, 595, 2478, 745, 'w'), (2578, 595, 2658, 745, 'w'),
-  (2400, 845, 2666, 1112, 'bay ns bay=2466:2608:768:2453:2633'),
+  (2400, 845, 2666, 1112, 'bay ns bay=2466:2608:770:2480:2573:2385:2683:843'),
   (2353, 1250, 2438, 1455, 'd ns'), (2463, 1200, 2728, 1395, 'w nb'),
  ],
  'd': [
   # gabled parade with the bay, over a closed oxblood shop
   (229, 608, 299, 742, 'w'), (351, 608, 421, 742, 'w'),
-  (189, 840, 467, 1095, 'bay ns bay=274:381:765:284:404'),
+  (189, 840, 467, 1095, 'bay ns bay=274:381:765:282:370:173:482:846'),
   (119, 1200, 269, 1390, 'w nb'), (284, 1200, 379, 1455, 'd ns'), (389, 1200, 534, 1390, 'w nb'),
   # Brixton railway arches: each shopfront below its fanlight, with its double door set further back
   (661, 1198, 1121, 1455, 'd ns deep in=828:954:1248'), (1221, 1198, 1676, 1455, 'd ns deep in=1386:1508:1250'),
@@ -145,8 +146,9 @@ for k, rows in R.items():
         if kind in ('wa', 'da'): op['arch'] = 1
         for f_ in fl:
             if f_.startswith('bay='):  # bay front face F0:F1 and its painted roof YR, R0:R1, in strip px
-                f0, f1, yr, r0, r1 = (int(n) for n in f_[4:].split(':'))
-                op['bay'] = [round((f0 - cuts[b]) / w, 4), round((f1 - cuts[b]) / w, 4), round(yr / H, 4), round((r0 - cuts[b]) / w, 4), round((r1 - cuts[b]) / w, 4)]
+                f0, f1, yr, r0, r1, e0, e1, ye = (int(n) for n in f_[4:].split(':'))
+                U = lambda x: round((x - cuts[b]) / w, 4)
+                op['bay'] = [U(f0), U(f1), round(yr / H, 4), U(r0), U(r1), U(e0), U(e1), round(ye / H, 4)]
             if f_.startswith('in='):  # the entrance door inside a big opening, set further back: in=X0:X1:Y0 in strip px
                 a, c, y = (int(n) for n in f_[3:].split(':')); op['inner'] = [round((a - cuts[b]) / w, 4), round((c - cuts[b]) / w, 4), round(y / H, 4)]
         out.append([SI[k], b, round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4)] + ([op] if op else []))

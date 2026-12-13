@@ -54,9 +54,9 @@ BLOBS = {
     'assets/paintings/north-start.jpg': '/_blob/2d09c7f6e25c0887736c4146a066e4f9',
     # South (uploaded 13 Dec 2026 as WebP copies of assets/fronts/south-*.png, quality 92)
     'assets/fronts/south-a.png': '/_blob/8063020a6b69ca9bee1ec4f611ad9796',
-    'assets/fronts/south-b.png': '/_blob/14955ff8d80c9b96c5338ef918209db8',
-    'assets/fronts/south-c.png': '/_blob/71dcd161b935ea2d7c3f3713e36acfff',
-    'assets/fronts/south-d.png': '/_blob/1c0a436565817653101984fc62e790e2',
+    'assets/fronts/south-b.png': '/_blob/17503962bc29a5f28df9ebe634b2e8b4',
+    'assets/fronts/south-c.png': '/_blob/808c7bc0bcfbe4ce50e95bf63296f7dc',
+    'assets/fronts/south-d.png': '/_blob/c8a2811f797951b56ef1f61cc58920a1',
     'assets/paintings/south-end.webp': '/_blob/977845dc2718859a2ca18b98d2355b9b',
     'assets/paintings/south-start.jpg': '/_blob/c2c3c45041cd23a79c798995687cbaf0',
 }
