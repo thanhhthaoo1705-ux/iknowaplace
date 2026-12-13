@@ -49,6 +49,7 @@ SHEETS = {
         "Occasion ": "Occasion",
         "Price band": "Price",
         "Insider's pick?": "YesNo",
+        "Your character score": "Score",
     }),
 }
 

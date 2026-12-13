@@ -61,6 +61,8 @@ export type Decision = (typeof DECISIONS)[number]
 export const REVIEW_COLUMNS = [
   { key: 'decision', header: 'Your decision *', list: 'Decision', width: 18 },
   { key: 'favourite', header: "Insider's pick? (your favourite)", list: 'YesNo', width: 14 },
+  // Added in round 3: older sheets don't have these, so the merge doesn't require them.
+  { key: 'yourScore', header: 'Your character score (1–5)', list: 'Score', width: 12, optional: true },
   { key: 'spotCheck', header: 'Spot check?', width: 12 },
   { key: 'name', header: 'Name *', width: 26 },
   { key: 'neighbourhood', header: 'Neighbourhood *', width: 18 },
@@ -81,6 +83,7 @@ export const REVIEW_COLUMNS = [
   { key: 'note', header: "Your note (why it's on the list) *", width: 50, wide: true },
   { key: 'verdict', header: 'AI verdict', width: 10 },
   { key: 'confidence', header: 'AI confidence', width: 10 },
+  { key: 'aiCharacter', header: 'AI character score (1–5) and why', width: 40, wide: true, optional: true },
   { key: 'quotes', header: 'Quotes from their website', width: 50, wide: true },
   { key: 'photoNotes', header: 'What the AI saw in their photos', width: 50, wide: true },
   { key: 'reasons', header: "AI's reasons for the tags", width: 50, wide: true },
@@ -174,7 +177,11 @@ export function toReviewRow(item: Item, spotCheck = false): ReviewRow {
     // A "fail" description says why it doesn't fit, so it isn't offered as the site's line.
     note: a.verdict === 'fail' ? '' : (a.shortDescription ?? ''),
     favourite: '',
+    yourScore: '',
     verdict: a.verdict,
+    aiCharacter: a.character
+      ? `${a.character.score}${a.character.seen ? '' : ' (room not seen: a guess)'}: ${a.character.reason}`
+      : '',
     confidence: a.confidence.toFixed(2),
     quotes: a.evidence.map((q) => `“${q}”`).join('\n'),
     photoNotes: a.photoEvidence.join('\n'),
@@ -244,7 +251,7 @@ async function main() {
 
   const { review, spot, leftOut } = selectForReview(items)
   const rows = [...review.map((i) => toReviewRow(i)), ...spot.map((i) => toReviewRow(i, true))]
-  const lists = { Decision: DECISIONS, Zone: ZONES, PlaceType: PLACE_TYPES, CuisineGroup: CUISINE_GROUPS, Occasion: OCCASIONS, Price: PRICE_BANDS, YesNo: ['yes', 'no'] }
+  const lists = { Decision: DECISIONS, Zone: ZONES, PlaceType: PLACE_TYPES, CuisineGroup: CUISINE_GROUPS, Occasion: OCCASIONS, Price: PRICE_BANDS, YesNo: ['yes', 'no'], Score: [1, 2, 3, 4, 5] }
   await writeFile(REVIEW_ROWS_FILE, JSON.stringify({ columns: REVIEW_COLUMNS, lists, rows }, null, 2))
 
   const python = spawnSync('python3', [resolve(ROOT, 'pipeline/scripts/make-review.py'), REVIEW_ROWS_FILE, sheet], {

@@ -32,6 +32,9 @@ HOW_TO = [
     "   - keep but fix tags: it belongs; change the tag cells (they have dropdowns) before merging.",
     "   - reject: it doesn't pass the rule, or isn't the vibe.",
     "   - leave it blank if you haven't decided: it's skipped and can be merged later.",
+    "   Optional: 'Your character score' (1-5): how much personality the room has, in your eyes.",
+    "   5 = unmistakable, 4 = clear personality, 3 = pleasant but could be anywhere, 2 = ordinary, 1 = none.",
+    "   It's compared with the AI's score (grey column) to tune the AI to your taste.",
     "3. Check the 'why it's on the list' line: it's shown on the site. Rewrite it in your words if you like.",
     "4. A 'Suggested booking page' is the venue's own page: check it's really for booking a table,",
     "   then copy it into 'Booking link'. Only 'Booking link' is used on the site.",
@@ -62,7 +65,7 @@ def main(rows_file: str, out_file: str) -> None:
     ws.row_dimensions[1].height = 45
     ws.freeze_panes = "D2"  # keep decision, spot check and name visible while scrolling
 
-    ai_columns = {"verdict", "confidence", "quotes", "photoNotes", "reasons", "warnings", "key"}
+    ai_columns = {"verdict", "confidence", "aiCharacter", "quotes", "photoNotes", "reasons", "warnings", "key"}
     for r, row in enumerate(rows, start=2):
         for c, col in enumerate(columns, start=1):
             value = row[col["key"]]
@@ -77,7 +80,7 @@ def main(rows_file: str, out_file: str) -> None:
                 cell.font = Font(color="0563C1", underline="single")
             if row["spotCheck"]:
                 cell.fill = SPOT_FILL
-            elif col["key"] == "decision":
+            elif col["key"] in ("decision", "yourScore"):
                 cell.fill = DECISION_FILL
 
     # The locked lists live on their own tab; dropdowns point at them.
