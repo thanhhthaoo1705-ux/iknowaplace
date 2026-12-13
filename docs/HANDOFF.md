@@ -4,7 +4,7 @@ Last updated: 13 Dec 2026. Read this first when picking the project up again, th
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Current focus (13 Dec 2026): the 3D street redesign. Next up: the South street
+## Current focus (13 Dec 2026): the 3D street redesign. Next up: South's 3D windows and bays
 
 The site is being redesigned as a 3D journey: occasion → zone map → dive → a walkable, steerable candlelit street per zone, in the B1 gouache storybook style. Steering along the street is the key feature. The owner's bar: the Higgsfield painting is "the only acceptable quality"; anything that looks like "a game in 2000" is out. Decisions are in `docs/PRODUCT.md` → Design direction; the visuals log and budget are in `docs/site-visuals/PRODUCTION.md`.
 
@@ -19,7 +19,7 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Done:** 4 painterly strips, 17 buildings (Runs 24–25, 8 credits), cleaned by `prototypes/central-street/tools/clean_east.py` and wired into the street as `FRONTS.East` in `journey-template.html`, with East's start/end paintings, sky colours and chalkboard lines. Open it with `?stage=street&f2=1&nb=East` (the launcher prints the link).
 - **Also done (13 Dec):** 137 recessed 3D windows, doors and arches for East, hand-marked in `tools/east_wins.py` (writes `tools/east-wins.json`). Every house on both streets now has solid painted side walls, so the buildings read as blocks with depth rather than flat cards. Doors at pavement level have a painted floor instead of a grey stone step.
 - **Not yet:** the owner's check by eye of East's chalkboard lettering, sky colours and doors on the canvas.
-- **Budget:** 138 of 200 Higgsfield credits used (after North, 13 Dec). Nano Banana Pro costs 2 credits per 2K image. Check the cost before every run, show references and get approval before any run that uses them, and log each run in PRODUCTION.md.
+- **Budget:** 150 of 200 Higgsfield credits used (after South, 13 Dec). Nano Banana Pro costs 2 credits per 2K image. Check the cost before every run, show references and get approval before any run that uses them, and log each run in PRODUCTION.md.
 
 ### Done on 13 Dec 2026 (prototype, on the canvas; details in PRODUCT.md → Design direction)
 - **East doors and windows:** deeper recesses with brick reveals, arch soffits, a closed kick plane under doors (no blue gaps), and doors inside red-brick arches set back behind the glass (`in=X0:X1:Y0` flag in `tools/east_wins.py`).
@@ -39,17 +39,14 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 - **Found, not fixed:** in `src/data/ai-places.json`, 3 Gorges (East Marylebone, Fitzrovia) has `zone: "North"`, probably because the pipeline takes the zone from its borough (Camden). It should be Central; other AI places in boroughs that cross zones may have the same slip.
 - **Test renders:** the plain `--screenshot` mode hangs on this page; use `prototypes/central-street/tools/shot.mjs` (DevTools protocol; usage at its top). Image tools for the clean-up scripts (numpy, OpenCV) are not installed system-wide: make a throwaway venv.
 
-### Next: the South street (start here)
-Build it exactly as North was built. Steps, each with the owner's go-ahead where marked:
-1. **Prompts:** write `docs/site-visuals/prompts/front-south-painterly-a.txt` to `-d.txt` by copying North's and changing the buildings (A–C 16:9 with 4 buildings, D 21:9 with 5; 17 in all). Keep the recipe lines (straight joins, stepped roofs, flat framed windows in plain wall, most upper windows lit, doors at pavement level, no railings, steps, wells, trees, lettering).
-2. **South's identity** (from `zones/south.webp` and `prompts/zone-south-round-4.txt`; neighbourhoods Brixton, Peckham, Clapham, Bermondsey, Borough, Battersea): Victorian shop parades with ornate red brick and pale stone upper floors, decorative gables, painted shopfronts (green, ochre, plum, teal, navy, oxblood), Borough-style brick railway arches, a Brixton/Borough market-arcade front in iron and glass, a converted Peckham factory, a Victorian pub. Avoid repeating Central's or North's buildings (the owner asked for that on North: check side by side before showing).
-3. **Decision for the owner:** the South painting's look depends on first-floor **bay windows** and gables. Bays can't be recessed in 3D (they stay flat paint, as on Central), so ask whether to allow a few bays for character or keep fronts flat like North.
-4. **Cost and approval:** `higgsfield generate cost nano_banana_pro --prompt "…" --resolution 2k --aspect_ratio 16:9` (2 credits each, 8 for four strips → 146 of 200). Show the owner the reference (`zones/south.webp` only) and the building list, and get approval before generating. CLI: `~/.npm-global/bin/higgsfield generate create nano_banana_pro --prompt "$(cat …)" --image-references docs/site-visuals/zones/south.webp --resolution 2k --aspect_ratio 16:9 --wait`. Save as `docs/site-visuals/fronts/painterly/south-*.jpg` and log the run (Run 29) with job ids in `PRODUCTION.md`.
-5. **Owner checks the strips** (also against Central, East and North for repeats).
-6. **Clean:** copy `tools/clean_north.py` to `clean_south.py`; measure each strip's foot line (`FOOT`) and repair anything painted (`clean_east.py` has railing, well and lettering fixes).
-7. **Wire:** `FRONTS.South` in `journey-template.html` (cuts, `[]` for closed shops/homes, skip flags), start painting `docs/site-visuals/starts/round-3/south.jpg` → `assets/paintings/south-start.jpg`, end `zones/south.webp` → `south-end.webp`. Chalkboards (PRODUCT.md): start "Wrong way, love. The candles are behind you.", end "Every good night ends somewhere. Not yet, though. Turn back." The apricot sky is already in `ZONE_SKIES`.
-8. **Openings:** copy `tools/north_wins.py` to `south_wins.py`, mark boxes on gridded close-ups, check the overlays (`CHECK_DIR`), inject `SOUTH_OPENINGS`.
-9. **Check:** `python3 tools/rebuild.py`, render with `tools/shot.mjs`, look for signs covered by anything; then upload the pictures to the canvas, add their ids to `tools/build_canvas.py`, rebuild and publish the Journey board; update README, PRODUCTION.md and this file; commit.
+### South street: steps 1–7 done (13 Dec 2026), next is step 8 (start here)
+- **Done:** prompts `prompts/front-south-painterly-a.txt` to `-d.txt` (+ `c3`); Runs 29–30 (12 credits, logged in PRODUCTION.md). Strip C was redone because its carriage arch had shopfronts squeezed into it; an edit of the old strip (C2) didn't work, a fresh generation (C3) did. Owner approved A, B, C3 and D.
+- **Owner's rules for South** (also in PRODUCT.md and memory): real buildings over variety (a type that truly stands in the zone may repeat another zone's, e.g. railway arches); a few **bay windows**, only on homes or closed shops (no sign beside a bay), and they must be **made 3D, not flat**.
+- **Cleaned:** `tools/clean_south.py` (foot lines A 1411, B 1425, C3 1356, D 1213; D's front step and grate painted out) → `assets/fronts/south-a.png` to `-d.png`.
+- **Wired:** `FRONTS.South` in `journey-template.html` (19 buildings; A starts at x 305, D at 48, B stops at 2540 to skip edge slivers; D's two railway arches split into two buildings), start and end paintings, chalkboards. The launcher prints the South link. No script errors; 30 shops built.
+- **Not yet checked by eye:** headless test renders (`tools/shot.mjs`) show **no painted fronts on any street** (North too), only signs, lamps and 3D boxes, so the owner should walk South in a real browser (`open-street.command`).
+- **Next, step 8, openings:** copy `tools/north_wins.py` to `south_wins.py`, mark boxes, check overlays, inject `SOUTH_OPENINGS`. Bays: B building 4, C building 5, D building 1. Plan agreed with the owner: cut the bay's painted front out of the wall and stand it about 0.6 m proud on a 3D box, with its two angled side panes stretched onto real angled glass sides, a small slate roof on top and the wall behind filled with brick. Show the owner the bays from the side before moving on.
+- **Then step 9:** canvas pictures, `build_canvas.py`, publish the Journey board, docs, commit.
 
 Then West the same way (West's identity: Notting Hill stucco and pastel terraces, Chelsea, Kensington mews, Hammersmith; violet sky).
 
