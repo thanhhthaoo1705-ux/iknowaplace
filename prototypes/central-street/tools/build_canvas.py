@@ -72,6 +72,20 @@ BLOBS = {
     'assets/fronts/south-f.png': '/_blob/7d0117f53b5d19565566a4a7cf032e2e',
     'assets/fronts/south-g.png': '/_blob/1355b6d17455abd9bf52378e55881704',
     'assets/paintings/south-start.jpg': '/_blob/c2c3c45041cd23a79c798995687cbaf0',
+    # West (uploaded 13 Dec 2026 as WebP copies of assets/fronts/west-*.png, quality 92)
+    'assets/fronts/west-a.png': '/_blob/c73c34da9ec0f9b35f8705a9afa46dba',
+    'assets/fronts/west-b.png': '/_blob/967879e6d22e1d097cd7f3454d51b2c3',
+    'assets/fronts/west-c.png': '/_blob/b241a69f8b4a69dcaf64d7a594537c77',
+    'assets/fronts/west-d.png': '/_blob/daa6931c91a859c65eb6409c47c1d119',
+    'assets/fronts/west-e.png': '/_blob/7d5a72a437ba4318c3496c537d8c2811',
+    'assets/fronts/west-f.png': '/_blob/328c2b1edd25843e0c7a6fa13be3fbc0',
+    'assets/fronts/west-g.png': '/_blob/9e756823c39c80ca566f3f8dae340676',
+    'assets/fronts/west-h.png': '/_blob/b5db335e5988fd20ea1b0d827302a329',
+    'assets/fronts/west-i.png': '/_blob/a7cd0077bd2a7aa49d48bcfb5dcda85a',
+    'assets/fronts/west-j.png': '/_blob/c3cca22a09a34bd06f2b7330508ee8d3',
+    'assets/fronts/west-k.png': '/_blob/e99cb1b02969f1a811c707120fcab74e',
+    'assets/paintings/west-end.webp': '/_blob/1b231ac6f7444c6eb85d1e1556d277a1',
+    'assets/paintings/west-start.jpg': '/_blob/a6ebca8d65589dd029be7b81069d532e',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():
