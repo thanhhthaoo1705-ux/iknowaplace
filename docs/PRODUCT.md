@@ -285,7 +285,7 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
   | North | Wrong way, darling. The candles are up the hill. | That's the top of the hill. It's all downhill from here, in the best way. |
   | East | Psst. You're facing the wrong way. | You've walked it all. Missed one? Turn around, they're still lit. |
   | South | Wrong way, love. The candles are behind you. | Every good night ends somewhere. Not yet, though. Turn back. |
-  | West | Nothing down here but pastel houses. Turn around. | Kitchen's that way. All of them. |
+  | West | Nothing down here but pastel houses. Turn around. | Kitchen's the other way. All of them. |
   | Anywhere in London (added 13 Dec 2026) | Wrong way. The whole city is behind you. | That's London, more or less. Missed one? Turn around. |
 
   Anywhere in London counts as a sixth set for design purposes only; users still see five zones.
