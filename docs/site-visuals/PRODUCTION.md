@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 238 credits.
+**Spent so far:** 264 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -469,3 +469,34 @@ Owner on Run 40: the BT Tower's proportions were wrong (too thick); choose other
 | Central start | St Paul's Cathedral dome | Fills the end of the lane |
 | West end | Hammersmith Bridge | Green and gold pylons, river beyond; a hanging clock with numerals |
 | West start | Albert Memorial | Gilded figure under the canopy, park trees around it |
+
+### Run 42: West start and end on real streets; South start in South's sky (14 Dec 2026), 3 × 2 = 6 credits
+Owner on Run 41: the Albert Memorial stands in a park, not on a street; a street running straight into the river (Hammersmith Bridge) makes no sense. New picks stand on streets: the Brompton Oratory (West start, Brompton Road) and St Mary Abbots (West end, Kensington High Street). The owner also asked for South's close-up start to take South's own sky (teal to rose-amber dusk, waxing moon) instead of its bright blue. Prompts `prompts/start-west-closeup-3.txt`, `end-west-closeup-3.txt`, `start-south-closeup-2.txt`; images `closeups/<zone>-<start|end>-3.jpg`; job ids in `closeups/jobs-3.txt`.
+
+| Painting | Landmark | Notes |
+|---|---|---|
+| West start | Brompton Oratory | On the street, a little right of centre |
+| West end | St Mary Abbots spire | Centred at the end of the street |
+| South start | Lambeth Town Hall | Same scene, now under South's teal-to-rose dusk with a crescent moon |
+
+### Run 43: Central end, a building in front of the BT Tower (14 Dec 2026), 2 credits
+Owner: put a building in front of the tower. An edit of `assets/paintings/central-end-close.jpg` (Run 41): a red-brick and stone Fitzrovia building now closes the far end of the street and the tower rises above its roof, as seen from Fitzrovia's side streets. Prompt `prompts/end-central-closeup-3.txt`; image `closeups/central-end-4.jpg`; job 8caf5bf4-b6bb-4973-a4ef-764b63d33837.
+
+### Run 44: Central end, a shorter building in front of the BT Tower (14 Dec 2026), 2 credits
+Owner on Run 43: the building should be shorter so more of the tower shows. Same edit from `central-end-close.jpg` (Run 41), now with a low building: nearly the whole tower rises above its roof. Prompt `prompts/end-central-closeup-4.txt`; image `closeups/central-end-5.jpg`; job 56381bad-5d11-4493-9a19-a61fdda9225c.
+
+The owner chose Run 44 (`central-end-5.jpg`) as the Central end.
+
+### Run 45: seven paintings with a key-colour sky (14 Dec 2026), 7 × 2 = 14 credits
+Owner: the painted skies of South's start and end didn't match South's street sky; check the rest too. A check found the same problem in West (both), East (both) and North's start. Cutting the painted sky out with code failed (a flood fill from the top leaked into the buildings), so, as the owner asked, these were regenerated: each is an edit of its current painting with the whole sky as flat pure green (#00FF00). `prototypes/central-street/tools/key_sky.py` turns the green into transparency, with despill along the edge, and writes `assets/paintings/<zone>-<start|end>-close-key.webp`. In the street the zone's own 3D sky (moon, stars, glow) now shows behind each landmark. West's start was also asked to centre the Oratory. Prompts `prompts/key-<zone>-<start|end>.txt`; raw images `closeups/key-<zone>-<start|end>.webp`; job ids in `closeups/jobs-key.txt`.
+
+| Painting | Result |
+|---|---|
+| South start, South end | Clean green sky; Lambeth Town Hall, the Shard |
+| West start | Clean; the Oratory is still right of centre |
+| West end | Clean; St Mary Abbots |
+| East start, East end | Clean; Christ Church Spitalfields, the Gherkin |
+| North start | Clean; St Pancras clock tower |
+
+### Run 46: West end, Albert Bridge (14 Dec 2026), 2 credits
+Owner: didn't like St Mary Abbots as West's end; asked whether the bridge idea could work. It can if the street runs onto the bridge rather than into the water: Oakley Street, Chelsea, really leads straight onto Albert Bridge. An edit of `closeups/key-west-end.webp` (green key sky kept): the road carries on across the deck between the two pastel towers, the cables strung with small warm lights. Prompt `prompts/key-west-end-albert-bridge.txt`; raw image `closeups/key-west-end-albert.webp`; keyed `assets/paintings/west-end-albert-key.webp`; job df7f0c56-b5e7-4292-b3e3-4da4424376ce. Centred, clean key.
