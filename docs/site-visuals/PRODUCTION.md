@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 264 credits.
+**Spent so far:** 266 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -500,3 +500,6 @@ Owner: the painted skies of South's start and end didn't match South's street sk
 
 ### Run 46: West end, Albert Bridge (14 Dec 2026), 2 credits
 Owner: didn't like St Mary Abbots as West's end; asked whether the bridge idea could work. It can if the street runs onto the bridge rather than into the water: Oakley Street, Chelsea, really leads straight onto Albert Bridge. An edit of `closeups/key-west-end.webp` (green key sky kept): the road carries on across the deck between the two pastel towers, the cables strung with small warm lights. Prompt `prompts/key-west-end-albert-bridge.txt`; raw image `closeups/key-west-end-albert.webp`; keyed `assets/paintings/west-end-albert-key.webp`; job df7f0c56-b5e7-4292-b3e3-4da4424376ce. Centred, clean key.
+
+### Run 47: West end, the Natural History Museum (14 Dec 2026), 2 credits
+Owner: change the Albert Bridge to the Natural History Museum. The Run 40 attempt wasn't recognisable, so the prompt spells out its real look (twin spired towers, the layered round-arched entrance, honey-buff and blue-grey terracotta bands) and puts it across Cromwell Road, close and centred at the end of the street. An edit of `closeups/key-west-end.webp` (green key sky kept). Prompt `prompts/key-west-end-nhm.txt`; raw image `closeups/key-west-end-nhm.webp`; keyed `assets/paintings/west-end-nhm-key.webp`; job d0e9f13f-6fe4-4195-8a18-77b076625061. Recognisable, centred, clean key.
