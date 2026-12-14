@@ -240,7 +240,7 @@ const ZONE_SKIES = {
 // the paintings' vanishing point (0.75 of the way down), and less dimmed than before, so the landmark reads big from along the street.
 const BIG_BACKDROP = { k: 1.5, vp: 0.75, tint: 0xbcc3d4, fade: 0.15 };
 const ANYWHERE_CHALK = { start: ['Wrong way.', '', 'The whole city', 'is behind you.'], end: ["That's London,", 'more or less.', 'Missed one?', 'Turn around.'] };
-const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [0, 590, 1311, 1990, 2752]], ['assets/fronts/old-central-strip-2.jpg', [0, 640, 1388, 2035, 2752]], ['assets/fronts/old-central-strip-3.jpg', [0, 600, 1317, 2021, 2752]], ['assets/fronts/old-central-strip-4.jpg', [0, 656, 1294, 1885, 2539, 3168]]], end: 'assets/paintings/central-end-close.jpg', start: 'assets/paintings/central-start-close.jpg', backdrop: BIG_BACKDROP, sky: ['#172c4b', '#2c4766'], fog: '#22344b',
+const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [0, 590, 1311, 1990, 2752]], ['assets/fronts/old-central-strip-2.jpg', [0, 640, 1388, 2035, 2752]], ['assets/fronts/old-central-strip-3.jpg', [0, 600, 1317, 2021, 2752]], ['assets/fronts/old-central-strip-4.jpg', [0, 656, 1294, 1885, 2539, 3168]]], end: 'assets/paintings/central-end-close-key.webp', start: 'assets/paintings/central-start-close-key.webp', backdrop: BIG_BACKDROP, sky: ['#172c4b', '#2c4766'], fog: '#22344b',
   chalk: { start: ['Wrong way, love.', '', 'The good tables', 'are behind you.'], end: ['End of the line.', '', 'Mind the gap,', 'then turn around.'] } },
   // East: Shoreditch, Hackney, Dalston and Spitalfields. Four painterly strips (17 buildings), cleaned by tools/clean_east.py.
   // Strip entry: [image, cut x positions, relief, normal, railings per building, doors per building]. An empty railings list [] marks a
@@ -269,7 +269,7 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
     ['assets/fronts/north-e.png', [32, 842, 1373, 2002, 2752]],
     ['assets/fronts/north-f.png', [20, 791, 1410, 2094, 2752]],
     ['assets/fronts/north-g.png', [0, 711, 1385, 2076, 2752], null, null, [[], [], [], []]]],
-    end: 'assets/paintings/north-end-close.jpg', start: 'assets/paintings/north-start-close-key.webp', backdrop: BIG_BACKDROP, sky: ['#13243e', '#25405f'], fog: '#1d3048',
+    end: 'assets/paintings/north-end-close-key.webp', start: 'assets/paintings/north-start-close-key.webp', backdrop: BIG_BACKDROP, sky: ['#13243e', '#25405f'], fog: '#1d3048',
     chalk: { start: ['Wrong way,', 'darling.', 'The candles are', 'up the hill.'], end: ["That's the top", 'of the hill.', "It's all downhill", 'from here, in', 'the best way.'] } },
   // South: Brixton, Peckham, Clapham, Bermondsey, Borough and Battersea. Four painterly strips (Runs 29–30; C is the redone C3), lined up by
   // tools/clean_south.py. Strips A and D start a little way in (x = 326 and 59), leaving out slivers of other buildings at their left edges,
