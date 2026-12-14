@@ -36,6 +36,7 @@ input[type=range]{accent-color:#FF5A36}
 <!-- The zone map (owner, 14 Dec 2026): a painting of London at night from above with twinkling stars and the five zone labels; built in mapSetup(). -->
 <div ref="{{mapRef}}" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#0a0e19"></div>
 <div ref="{{fadeRef}}" aria-hidden="true" style="position:absolute;inset:0;background:#05070d;opacity:0;pointer-events:none"></div>
+<div ref="{{irisRef}}" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;visibility:hidden"></div><!-- camera-lens close/open when Anywhere uncovers more (owner, 14 Dec) -->
 
 <div class="hud" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between">
 <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 3.5vw 0">
@@ -1695,15 +1696,27 @@ class Component extends DCLogic {
     } };
   }
   setFade(v) { if (this.fadeEl) this.fadeEl.style.opacity = String(v); }
-  // Uncover the next batch of Anywhere places: a short dip to dark, the street rebuilt longer, the walker kept at the same spot and heading.
+  // Camera lens over the street: o = 1 open (hidden), 0 shut (all dark). A soft-edged circle of view with a dark ring around it.
+  setIris(o) {
+    const el = this.irisEl; if (!el) return;
+    if (o >= 1) { el.style.visibility = 'hidden'; return; }
+    const r = 80 * o; el.style.visibility = 'visible';
+    el.style.background = `radial-gradient(circle at 50% 50%, rgba(5,7,13,0) ${r.toFixed(2)}vmax, rgba(5,7,13,.55) ${(r + 4 * o).toFixed(2)}vmax, #05070d ${(r + 9 * o + 0.01).toFixed(2)}vmax)`;
+  }
+  // Uncover the next batch of Anywhere places (owner, 14 Dec 2026): the view shuts like a camera lens, the longer street is built
+  // behind the dark, then the lens opens again on the same spot and heading, so the rebuild never shows as a freeze.
   uncover() {
     if (this.anim || !this.anyFull || this.anyShown >= this.anyFull.length) return;
-    const zc = ZS + (this.zEnd + 8 - ZS) * this.t;
-    this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.3, update: (k) => this.setFade(k * 0.85), done: () => {
+    const zc = ZS + (this.zEnd + 8 - ZS) * this.t, r = this.reduce, inC = (k) => k * k * k, outC = (k) => 1 - Math.pow(1 - k, 3);
+    this.setState({ atEnd: false });
+    const open = () => { this.anim = { t: 0, dur: r ? 0.01 : 0.75, update: (k) => this.setIris(outC(k)), done: () => this.setIris(1) }; };
+    const build = () => {
       this.anyShown = Math.min(this.anyFull.length, this.anyShown + this.anyBatch); this.buildStreet(this.anyFull, true);
-      this.t = this.tt = clamp((zc - ZS) / (this.zEnd + 8 - ZS)); this.setState({ atEnd: false });
-      this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.6, update: (k) => this.setFade(0.85 * (1 - k)), done: () => this.setFade(0) };
-    } };
+      this.t = this.tt = clamp((zc - ZS) / (this.zEnd + 8 - ZS));
+      this.anim = { t: 0, dur: r ? 0.01 : 0.2, update: () => {}, done: open }; // a few dark frames while the new fronts reach the GPU
+    };
+    // Shut, then hold dark long enough for a fully black frame to be painted before the heavy rebuild starts.
+    this.anim = { t: 0, dur: r ? 0.01 : 0.45, update: (k) => this.setIris(1 - inC(k)), done: () => { this.setIris(0); this.anim = { t: 0, dur: 0.06, update: () => {}, done: build }; } };
   }
   dive(area) {
     if (!this.renderer || this.anim) return;
@@ -1802,7 +1815,7 @@ class Component extends DCLogic {
     const point = (e) => { const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; if (this.ndc) this.ndc.set(x * 2 - 1, -(y * 2 - 1)); this.mx = x - 0.5; this.my = 0.5 - y; };
     const open = (i) => { if (i != null && i >= 0) this.setState({ sel: i }); };
     return {
-      canvasRef: (el) => { this.canvas = el; }, rangeRef: (el) => { this.rangeEl = el; }, fadeRef: (el) => { this.fadeEl = el; }, mapRef: (el) => this.mapSetup(el), panelRef: (el) => { this.panelEl = el; },
+      canvasRef: (el) => { this.canvas = el; }, rangeRef: (el) => { this.rangeEl = el; }, fadeRef: (el) => { this.fadeEl = el; }, irisRef: (el) => { this.irisEl = el; }, mapRef: (el) => this.mapSetup(el), panelRef: (el) => { this.panelEl = el; },
       sceneLabel: s.stage === 'street' ? 'A candlelit street in ' + this.areaTitle(s.area) + ', with a lit window for each place.' : 'London at night, seen from above.',
       isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showMore: s.stage === 'street' && s.sel == null && !!s.atEnd && !!this.anyFull && this.anyShown < this.anyFull.length, showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
       count3: String(s.count).padStart(3, '0'), ready: s.count >= 100, enter: () => this.setState({ stage: 'occ' }),
