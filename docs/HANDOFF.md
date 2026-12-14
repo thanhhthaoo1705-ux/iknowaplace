@@ -8,7 +8,13 @@ Last updated: 14 Dec 2026. Read this first when picking the project up again, th
 
 ### Done on 14 Dec 2026 (all committed; canvas published)
 - **Start/end paintings:** all 12 (5 zones + Anywhere) are close-ups with a key-colour sky removed by `prototypes/central-street/tools/key_sky.py`, so each street's own 3D sky shows behind the landmark (owner: "close enough is not ok"). West: Brompton Oratory start (slid to centre, `startShift`), Hammersmith Bridge end at 80% (`endScale`, keyed with `--lo 45` because the bridge is painted green). Central end: BT Tower behind a low building.
-- **Higgsfield:** 278 of **450** credits used (owner raised the cap from 300). Runs 37–50 in `docs/site-visuals/PRODUCTION.md`.
+- **Higgsfield:** 300 of **450** credits used (owner raised the cap from 300). Runs 37–56 in `docs/site-visuals/PRODUCTION.md` (51–56: the zone map).
+- **New zone map:** the 3D city is gone from the question steps. `mapSetup`/`mapFrame`/`mapGlints` in `journey-template.html` show the M8b painting (`assets/map/london-night.webp`, London at night from above) under the HUD. Positions on the picture are in `MAP`, the two views in `VIEWS`.
+  - **"What's the occasion?":** the view, zoomed to 1.6, flies west → east and back at a steady pace (`VIEWS.occ.glide`, 27 s each way, slows only to turn; `mapX`/`mapVel`/`mapDir`), never reaching the picture's edges. Still when motion is reduced.
+  - **Stars** twinkle in the sky above the skyline; **city lights** (one per 9×9 px cell of a small copy of the picture, its brightest warm pixel) twinkle as bright points with a faint halo. Owner sped the twinkle up three times on 14 Dec (now ~3× the first pace); speeds are in `mapSetup` (stars) and `mapGlints` (lights).
+  - **"Where to?":** a closer still view, five zone labels (italic name, coral neighbourhoods) kept clear of the question panel, coral underline and glow on hover; Anywhere glows wide over Westminster. Choosing zooms in and fades into the street.
+  - The test page has a map layer (`#m`) and a stand-in panel (`#pnl`) for the label checks.
+- **Copy (owner):** the first question is "What's the *occasion?*". No copy may say "tonight" or "today" (people browse for other days and go in the daytime): the empty-detail heading is "Candlelit London", the hours label "Opening hours". Remember this when porting to the site.
 - **West end chalkboard:** "Kitchen's / the other way. / All of them."
 - **Side walls** match their fronts: the ground floor takes the shopfront colour up to the fascia, and side walls show the painting's rows at the front's scale.
 - **Basement area:** North's arched red-brick restaurant (strip D, building 2) has a railed lightwell (`'area'` railings, shown even when it hosts a place). That building is reused 3× more in North, 3× Central, 2× East, 2× South (`reuseArched`, at start-up).
@@ -17,7 +23,7 @@ Last updated: 14 Dec 2026. Read this first when picking the project up again, th
 - Test page (`index.html`) exposes the app as `window.c` for scripted checks.
 
 ### Open / next
-- **New zone map (14 Dec):** the 3D city is gone from the question steps; `mapSetup`/`mapFrame` in `journey-template.html` show the M8b painting (`assets/map/london-night.webp`) with twinkling stars, five zone labels kept clear of the panel, a hover glow, and a zoom-in dive (Anywhere: Westminster). Positions on the picture are in `MAP`, the two views in `VIEWS`. The test page has a map layer and a stand-in panel. Owner to test on the canvas.
+- **Zone map:** owner is testing on the canvas; likely more tuning of twinkle speed/brightness and glide speed. Not yet seen by the owner: the dive into a zone from the new map, and "Where to?" with the real panel (headless tests use a stand-in).
 - **Twins kept apart (owner, 14 Dec, later):** both sides of a street used to walk one building sequence, the far side a few houses behind, so a building's twin stood across the street or a plot or two along (South first, then every zone). Now each pick is the least-used building with no twin within 30 m on either side (`nextMix`/`nextStretch` in `journey-template.html`; West keeps its stretch order and borrows from the next stretch when one runs short). Measured on the test page (`window.c.streetPlots`): closest twins now 23 m (West) to 29 m apart in every zone and Anywhere. Canvas republished. `tools/check_repeats.mjs` copies the old layout and no longer runs (`BIG_BACKDROP`); measure from `window.c.streetPlots` instead.
 - **Later on 14 Dec:** the Uncover button sits mid-screen where the end chalkboard stands, with no count of places under it (owner: counts are our own data, never shown to users). The site's results page still shows "N places" (`src/screens/Results.tsx`): owner asked whether to remove it, not yet answered.
 - **Bays in 3D (owner, 14 Dec):** curved bays are real bows (`bowBox` in `journey-template.html`, `op.bow = [f0, f1]`). Central's openings live in `index.html`'s test tail (`WINS`), which `build_canvas.py` bakes in: Central D's Art Deco stack and bowed shopfront, A's and C's oriels. East B's pub bay is a separate `EAST_OPENINGS.push` line. North has no bays. Checked in headless renders; canvas published.
@@ -25,7 +31,7 @@ Last updated: 14 Dec 2026. Read this first when picking the project up again, th
 - Not yet seen in a street render: the Hammersmith Bridge end, the Anywhere start, the new side walls and the basement area.
 - Possible: check every zone's buildings for other basement windows that need an area.
 - Owner is considering a **laptop-only** version for the portfolio. Recommendation given: laptop-first with a designed phone screen (short walk video + the list of places). Not decided; if chosen, update `CLAUDE.md` and `docs/PRODUCT.md` (they currently require mobile).
-- Everything up to 584c95d is pushed to GitHub (14 Dec). Plan agreed in chat: tweak the look in the canvas until about 20 Dec, then port the journey into the site on a private preview link and tweak there.
+- Everything up to 4d3573e is pushed to GitHub (14 Dec). Plan agreed in chat: tweak the look in the canvas until about 20 Dec, then port the journey into the site on a private preview link and tweak there.
 
 
 ### Done: the "Anywhere in London" street (13 Dec 2026, on the canvas)
@@ -156,6 +162,7 @@ The layout and journey stay; the **look** changes: typography, colours, textures
 - Removed: Gremio de Brixton (closed), The Black Duke (no Google listing of its own; quality over quantity), Dalloway Terrace, The Ivy Chelsea Garden and The Churchill Arms (not candlelit).
 
 ## Gotchas
+- **Parallel sessions:** other Claude sessions edit `journey-template.html`/`index.html` at the same time. Commit only your own change: if the tree holds someone else's uncommitted edits, apply yours in a clean `git worktree add <dir> HEAD`, rebuild there, then `git hash-object -w` + `git update-index --cacheinfo` and commit; build the canvas from that worktree too. Before publishing the canvas, `get_artifact`: if its version moved, another session published (check its work is committed, or diff the live file).
 - **Excel:** check for a `~$…xlsx` lock file before editing a spreadsheet; if it exists, the file is open, so stop. Back up first, to `data/backups/2026-MM-DD-….xlsx` (git-ignored by name pattern). If Excel's save seems not to land, the edits may live only in auto-recovery: ask the owner to "Save As" before closing.
 - **gcloud** needs `CLOUDSDK_PYTHON=/opt/homebrew/bin/python3.14` (macOS's Python 3.9 is too old) and `PATH=/opt/homebrew/bin:$PATH`. Big quota cuts need `--allow-high-percentage-quota-decrease`.
 - **Gemini free tier:** 500 requests a day for flash-lite; the qualify script stops cleanly at the daily limit.
