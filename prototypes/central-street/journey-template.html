@@ -106,7 +106,6 @@ input[type=range]{accent-color:#FF5A36}
 <div style="position:absolute;left:50%;top:56%;transform:translate(-50%,-50%)"><!-- centred where the end chalkboard stands (owner, 14 Dec); outer div places, inner div animates -->
 <div class="rise" style="display:flex;flex-direction:column;align-items:center;gap:10px">
 <button onClick="{{uncover}}" style="min-height:54px;padding:0 32px;border-radius:999px;border:1px solid #FF5A36;background:rgba(10,14,25,.62);backdrop-filter:blur(6px);color:#FF5A36;font-size:15px;font-weight:700;letter-spacing:.06em;cursor:pointer">Uncover more candlelit places</button>
-<div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#C9D3E3">{{moreNote}}</div>
 </div>
 </div>
 </sc-if>
@@ -1481,7 +1480,7 @@ class Component extends DCLogic {
     return {
       canvasRef: (el) => { this.canvas = el; }, rangeRef: (el) => { this.rangeEl = el; }, fadeRef: (el) => { this.fadeEl = el; },
       sceneLabel: s.stage === 'street' ? 'A candlelit street in ' + this.areaTitle(s.area) + ', with a lit window for each place.' : 'A miniature London at night, lit by candles.',
-      isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showMore: s.stage === 'street' && s.sel == null && !!s.atEnd && !!this.anyFull && this.anyShown < this.anyFull.length, moreNote: this.anyFull ? Math.min(this.anyBatch, this.anyFull.length - this.anyShown) + ' more across London' : '', showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
+      isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showMore: s.stage === 'street' && s.sel == null && !!s.atEnd && !!this.anyFull && this.anyShown < this.anyFull.length, showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
       count3: String(s.count).padStart(3, '0'), ready: s.count >= 100, enter: () => this.setState({ stage: 'occ' }),
       stepLabel: steps[s.stage], savedCount: s.saved.length,
       occItems: OCCS.map(([id, label, hint], i) => ({ num: '0' + (i + 1), label, hint, pick: () => this.setState({ occ: id, stage: 'area', hoverArea: null }) })),
