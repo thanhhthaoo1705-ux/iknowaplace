@@ -33,6 +33,8 @@ input[type=range]{accent-color:#FF5A36}
 </helmet>
 <div tabindex="0" onKeyDown="{{onKey}}" aria-label="iknowaplace. Choose an occasion, then a neighbourhood, then walk its street." style="position:relative;height:100vh;min-height:680px;overflow:hidden;background:#0a0e19;color:#F3F1EC;font-family:'Hanken Grotesk',system-ui,sans-serif;outline:none">
 <canvas ref="{{canvasRef}}" onWheel="{{onWheel}}" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" role="img" aria-label="{{sceneLabel}}" style="position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab"></canvas>
+<!-- The zone map (owner, 14 Dec 2026): a painting of London at night from above with twinkling stars and the five zone labels; built in mapSetup(). -->
+<div ref="{{mapRef}}" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#0a0e19"></div>
 <div ref="{{fadeRef}}" aria-hidden="true" style="position:absolute;inset:0;background:#05070d;opacity:0;pointer-events:none"></div>
 
 <div class="hud" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between">
@@ -64,7 +66,7 @@ input[type=range]{accent-color:#FF5A36}
 
 <sc-if value="{{isArea}}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;display:flex;min-height:0;padding:18px 3.5vw 0">
-<div class="rise scroll" style="width:min(380px,100%);display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:calc(100vh - 170px);padding:18px 22px 22px;background:rgba(10,14,25,.78);backdrop-filter:blur(8px);border:1px solid rgba(201,211,227,.16)">
+<div ref="{{panelRef}}" class="rise scroll" style="width:min(380px,100%);display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:calc(100vh - 170px);padding:18px 22px 22px;background:rgba(10,14,25,.78);backdrop-filter:blur(8px);border:1px solid rgba(201,211,227,.16)">
 <button onClick="{{backToOcc}}" style="align-self:flex-start;background:none;border:0;padding:8px 0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C9D3E3">← {{occLabel}}</button>
 <h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:46px;line-height:1">Where <em>to?</em></h1>
 <sc-for list="{{zoneItems}}" as="z" hint-placeholder-count="6">
@@ -74,7 +76,7 @@ input[type=range]{accent-color:#FF5A36}
 </button>
 </sc-for>
 </div>
-<div style="flex:1;display:flex;align-items:flex-end;justify-content:flex-end;padding-bottom:70px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C9D3E3">Pick a part of town · click its candle to dive in</div>
+<div style="flex:1;display:flex;align-items:flex-end;justify-content:flex-end;padding-bottom:70px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C9D3E3">Pick a part of town to dive in</div>
 </div>
 </sc-if>
 
@@ -191,7 +193,6 @@ input[type=range]{accent-color:#FF5A36}
 const OCCS = [['date-night', 'Date night', 'First date or fiftieth'], ['special-occasion', 'Special occasion', 'Anniversaries, birthdays, the big ones'], ['friends-night-out', 'Friends’ night out', 'A catch-up for two or a table of friends'], ['family', 'Family', 'Dinner with a parent, or the whole family'], ['just-me', 'Just me', 'A table, or a bar seat, for one']];
 const ZONES = ['Central', 'North', 'East', 'South', 'West'];
 const NB = {"Soho":[0,0],"Covent Garden":[0.7,0.2],"Chinatown":[0.2,0.2],"Embankment":[1,0.9],"Holborn":[1.4,-0.3],"Bloomsbury":[0.8,-0.8],"Clerkenwell":[2.6,-1.6],"Farringdon":[2.4,-1],"Smithfield":[2.8,-0.8],"the City":[4,-0.2],"Marylebone":[-1.6,-0.8],"Mayfair":[-1.2,0.4],"St James's":[-0.4,0.8],"Belgravia":[-1.6,2],"Pimlico":[-0.6,3],"Shoreditch":[4.8,-1.6],"Spitalfields":[5,-0.6],"Haggerston":[5,-3.2],"Hackney":[6,-4.4],"London Fields":[6.2,-3.6],"Dalston":[4.8,-4.4],"De Beauvoir":[4,-3.8],"De Beauvoir Town":[4,-3.8],"Shacklewell":[5.4,-5.4],"Clapton":[6.8,-5.6],"Lower Clapton":[7,-5],"Bethnal Green":[6.6,-1.8],"Forest Gate":[12,-3.5],"King's Cross":[1.2,-2.4],"Islington":[2.8,-3],"Canonbury":[3.4,-3.8],"Highbury":[3,-4.8],"Newington Green":[4,-5],"Crouch End":[1.2,-8],"Hampstead":[-2.4,-6.4],"Vale of Health":[-2.2,-7],"Kentish Town":[-0.2,-5],"East Marylebone":[-1,-1],"Borough":[3.6,1.4],"Vauxhall":[0.6,3.6],"Kennington":[2,3.8],"Walworth":[3.4,3.4],"Camberwell":[3.4,5],"Peckham":[5.4,5.4],"Brixton":[1.8,6.8],"Herne Hill":[2.8,8],"Clapham":[-0.6,7],"Putney":[-5.8,6.8],"Rotherhithe":[7,1.8],"Deptford":[8.6,3.8],"Bayswater":[-3.6,-0.6],"Notting Hill":[-4.8,-0.4],"Holland Park":[-5.6,0.6],"Kensington":[-4.2,1.4],"South Kensington":[-2.8,2.4],"Chelsea":[-2.4,3.6],"Earls Court":[-4.4,2.8],"Shepherd's Bush":[-6.8,0.4],"Maida Vale":[-3.6,-2.6],"Chiswick":[-9.8,3.4],"Richmond":[-13,8]};
-const THAMES = [[-14, 7.5], [-9, 4], [-6, 5.6], [-3.5, 4.3], [-1, 3.2], [0.4, 1.6], [1.2, 1], [2.5, 1.2], [4.5, 1], [6, 1.5], [7.2, 2.8], [8.8, 2.6], [9.5, 1.2], [11, 1.8], [15, 2.4]];
 const K = 14, ZS = 10, SP = 8;
 // Where the first place stands along the street (z, metres). The walk starts at ZS, so the first place is ZS - P0 = 16 m ahead:
 // about two buildings of fronts come before it (owner, 13 Dec 2026: at 6 m the first place was too close to the start and easy to miss).
@@ -382,7 +383,13 @@ const ROADS = {
     gutter: { w: 0.46, stone: ['#4e4c49', '#484644', '#53514e'] } },
   // Kensington and Chelsea mews: small, well-rounded cool blue-grey granite setts.
   West: { stone: ['#6b7079', '#646972', '#727780', '#686d76', '#6f747c'], joint: '#33363c', w: 0.14, d: 0.11, jitter: 0.1, round: 0.34, glow: 0x8c8c8c, seed: 71 } };
-const ZC = { Central: [0.6, 0], North: [1.4, -5], East: [5.6, -3], South: [3, 5.4], West: [-5, 1.6] };
+// The zone map picture and where things sit on it, as shares of its width and height (measured on docs/site-visuals/map/m8b.png).
+const MAP = { src: 'assets/map/london-night.webp', w: 2752, h: 1536, horizon: 0.175,
+  zones: { Central: [0.456, 0.506], North: [0.481, 0.406], East: [0.631, 0.456], South: [0.55, 0.678], West: [0.30, 0.556] },
+  anywhere: [0.49, 0.585] }; // Westminster, at the river's bend: the Anywhere street walks towards Big Ben (owner, 14 Dec 2026)
+// The map's two views: zoom (1 = the picture just covers the screen), the picture point to aim at, and where on screen it goes.
+// "Where to?" puts the city in the right two-thirds, clear of the question panel on the left.
+const VIEWS = { occ: { z: 1, p: [0.5, 0.5], at: [0.5, 0.5] }, area: { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] } };
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
 const NOF = { nb: null, price: null, types: [], cuisines: [] };
@@ -391,8 +398,8 @@ class Component extends DCLogic {
   constructor(p) {
     super(p);
     this.state = { stage: 'occ', count: 100, occ: 'date-night', area: null, hoverArea: null, active: -1, clock: '18:00', hover: null, sel: null, saved: ['Andrew Edmunds'], noGL: false, filter: false, fa: NOF, fd: NOF, fmsg: '' };
-    this.t = 0; this.tt = 0; this.yaw = 0; this.cyaw = 0; this.mx = 0; this.my = 0; this.cmx = 0; this.cmy = 0; this.lightUp = 0; this.cityLight = 0.15; this.ang = 0.6;
-    this.shops = []; this.wins = []; this.hits = []; this.markers = {};
+    this.t = 0; this.tt = 0; this.yaw = 0; this.cyaw = 0; this.mx = 0; this.my = 0; this.cmx = 0; this.cmy = 0; this.lightUp = 0;
+    this.shops = []; this.wins = []; this.mapTags = {};
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
   forOcc(occ) { return PLACES.filter((p) => p.o.includes(occ)); }
@@ -414,7 +421,7 @@ class Component extends DCLogic {
     this.boot();
   }
   componentWillUnmount() { clearInterval(this.timer); cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); if (this.renderer) this.renderer.dispose(); }
-  componentDidUpdate(pp, ps) { if (ps && this.city && ps.occ !== this.state.occ) this.buildMarkers(); }
+  componentDidUpdate(pp, ps) { if (ps && ps.occ !== this.state.occ) this.mapLabels(); }
   async boot() {
     const T = window.THREE;
     if (!T || !this.canvas) { this.tries = (this.tries || 0) + 1; if (this.tries < 60) setTimeout(() => this.boot(), 100); else this.setState({ noGL: true }); return; }
@@ -443,54 +450,82 @@ class Component extends DCLogic {
     this.fills = [-1, 1].map((q) => { const d = new T.DirectionalLight(0x7d8fc4, 0); d.position.set(q * 10, 9, -6); this.streetScene.add(d); this.streetScene.add(d.target); return d; });
     this.lampL = []; for (let i = 0; i < 4; i++) { const l = new T.PointLight(0xffc27e, 0, 12, 1.4); this.streetScene.add(l); this.lampL.push(l); }
     this.pool = []; for (let i = 0; i < 6; i++) { const l = new T.PointLight(0xff8f50, 0, 14, 1.3); this.streetScene.add(l); this.pool.push(l); }
-    this.buildCity(T); this.buildMarkers();
     this.resize(); this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this.canvas.parentElement);
     const loop = () => { this.raf = requestAnimationFrame(loop); this.frame(T); }; loop();
   }
   resize() { const el = this.canvas.parentElement, w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; this.renderer.setSize(w, h, false); this.composer.setSize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); }
   dotTex(T) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,220,170,.8)'); gr.addColorStop(1, 'rgba(255,160,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); }
-  riverDist(x, z) { let best = 1e9; for (let i = 0; i < THAMES.length - 1; i++) { const a = THAMES[i], b = THAMES[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))), px = a[0] + dx * t - x, pz = a[1] + dz * t - z; best = Math.min(best, Math.hypot(px, pz)); } return best; }
-  buildCity(T) {
-    const sc = this.city;
-    const ground = new T.Mesh(new T.PlaneGeometry(1200, 900), new T.MeshStandardMaterial({ color: 0x0b0f1b, roughness: 1 })); ground.rotation.x = -Math.PI / 2; sc.add(ground);
-    const curve = new T.CatmullRomCurve3(THAMES.map((p) => new T.Vector3(p[0] * K, 0.3, p[1] * K))), pts = curve.getPoints(200), pos = [], idx = [];
-    pts.forEach((p, i) => { const q = pts[Math.min(i + 1, pts.length - 1)], r0 = pts[Math.max(i - 1, 0)], dx = q.x - r0.x, dz = q.z - r0.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l * 3.2, nz = dx / l * 3.2; pos.push(p.x + nx, 0.3, p.z + nz, p.x - nx, 0.3, p.z - nz); if (i) { const a = i * 2; idx.push(a - 2, a - 1, a, a - 1, a + 1, a); } });
-    const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals();
-    sc.add(new T.Mesh(rg, new T.MeshStandardMaterial({ color: 0x0f1d3d, emissive: 0x0c1a3a, emissiveIntensity: 0.9, roughness: 0.2, metalness: 0.7, side: T.DoubleSide })));
-    const box = new T.BoxGeometry(1, 1, 1), mat = new T.MeshStandardMaterial({ color: 0x141a2b, roughness: 0.85 });
-    const cells = []; for (let x = -15; x <= 15; x += 0.42) for (let z = -10; z <= 10; z += 0.42) { if (this.riverDist(x, z) < 0.45 || Math.random() < 0.18) continue; cells.push([x, z]); }
-    const inst = new T.InstancedMesh(box, mat, cells.length), m = new T.Matrix4(), lightPos = [], lightCol = [], col = new T.Color();
-    cells.forEach(([x, z], i) => {
-      const d = Math.hypot(x, z * 1.2), h = (0.6 + Math.random() * 2.2) * (d < 3 ? 2.2 : d < 7 ? 1.4 : 1), w = 0.3 * K * (0.6 + Math.random() * 0.3), dd = 0.3 * K * (0.6 + Math.random() * 0.3);
-      m.makeScale(w, h * 3, dd); m.setPosition(x * K, h * 1.5, z * K); inst.setMatrixAt(i, m);
-      const n = Math.random() < 1 / (1 + d * 0.25) ? 3 : 1;
-      for (let j = 0; j < n; j++) { lightPos.push(x * K + (Math.random() - 0.5) * w, Math.random() * h * 3 + 0.5, z * K + (Math.random() - 0.5) * dd); col.setHSL(0.07 + Math.random() * 0.04, 0.9, 0.55 + Math.random() * 0.25); lightCol.push(col.r, col.g, col.b); }
-    });
-    sc.add(inst);
-    const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(lightPos, 3)); lg.setAttribute('color', new T.Float32BufferAttribute(lightCol, 3));
-    this.cityPts = new T.PointsMaterial({ size: 2.4, map: this.dot, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0.15 });
-    sc.add(new T.Points(lg, this.cityPts));
+  // ---- The zone map (owner, 14 Dec 2026) ----
+  // A painting of London at night from above (docs/site-visuals Run 56, "M8b"), shown as a picture under the HUD, not in 3D.
+  // "Who's it for tonight?" shows the whole city; "Where to?" glides in closer and shows the five zone labels;
+  // choosing a zone (or Anywhere) zooms into it and fades into the street. Tiny stars twinkle in the sky above the skyline.
+  mapSetup(el) {
+    this.mapEl = el; if (!el || el.firstChild) return;
+    const img = this.mapImg = new Image(); img.src = MAP.src; img.alt = ''; img.draggable = false;
+    img.style.cssText = 'position:absolute;left:0;top:0;width:' + MAP.w + 'px;height:' + MAP.h + 'px;max-width:none;transform-origin:0 0;will-change:transform;user-select:none';
+    const glow = this.mapGlow = document.createElement('div'); // soft coral light under the zone you point at
+    glow.style.cssText = 'position:absolute;left:0;top:0;width:360px;height:220px;margin:-110px 0 0 -180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,90,.34),rgba(255,110,70,.12) 55%,rgba(255,110,70,0));mix-blend-mode:screen;opacity:0;transition:opacity .35s;pointer-events:none';
+    const sky = this.starCv = document.createElement('canvas'); sky.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+    const box = this.mapLabelsEl = document.createElement('div'); box.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+    el.append(img, glow, sky, box);
+    // Stars live on the picture (shares of its width and height), above the horizon, thinning towards the mist.
+    this.stars = Array.from({ length: 120 }, () => { const v = Math.pow(Math.random(), 1.6) * 0.92; return { x: Math.random(), y: v * MAP.horizon, r: 0.5 + Math.random() * 0.8, base: 0.25 + Math.random() * 0.45, speed: 0.6 + Math.random() * 1.6, ph: Math.random() * 6.283, fade: 1 - v, warm: Math.random() < 0.2 }; });
+    const v0 = VIEWS.occ; this.mapV = { z: v0.z, p: v0.p.slice(), at: v0.at.slice() };
+    this.mapLabels();
   }
-  labelTex(T, name, sub) {
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 200; const g = c.getContext('2d'); g.textAlign = 'center';
-    g.font = 'italic 500 92px "Bodoni Moda", serif'; g.fillStyle = '#F3F1EC'; g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 18; g.fillText(name, 512, 100);
-    g.font = '700 24px "Hanken Grotesk", sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '6px'; g.fillStyle = '#FF8a66'; g.fillText(sub.toUpperCase(), 512, 160);
-    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
-  }
-  buildMarkers() {
-    const T = window.THREE; if (!this.city) return;
-    if (this.markerGroup) { this.city.remove(this.markerGroup); this.markerGroup.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== this.dot) o.material.map.dispose(); o.material.dispose(); } }); }
-    const g = this.markerGroup = new T.Group(); this.city.add(g); this.markers = {}; this.hits = [];
-    ZONES.filter((zn) => this.zonePlaces({ kind: 'zone', name: zn }).length).forEach((n) => {
-      const [x, z] = ZC[n], X = x * K, Z = z * K;
-      const beamMat = new T.MeshBasicMaterial({ color: 0xff7a4a, transparent: true, opacity: 0.55, blending: T.AdditiveBlending, depthWrite: false });
-      const beam = new T.Mesh(new T.CylinderGeometry(0.7, 2.4, 60, 16, 1, true), beamMat); beam.position.set(X, 30, Z); g.add(beam);
-      const glowMat = new T.SpriteMaterial({ map: this.dot, color: 0xffb27a, transparent: true, depthWrite: false, blending: T.AdditiveBlending });
-      const glow = new T.Sprite(glowMat); glow.position.set(X, 2, Z); glow.scale.set(40, 40, 1); g.add(glow);
-      const label = new T.Sprite(new T.SpriteMaterial({ map: this.labelTex(T, n, this.teaser(n)), transparent: true, depthWrite: false })); label.position.set(X, 72, Z); label.scale.set(72, 14, 1); g.add(label);
-      const hit = new T.Mesh(new T.CylinderGeometry(22, 22, 90, 8), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); hit.position.set(X, 40, Z); hit.userData.name = n; g.add(hit); this.hits.push(hit);
-      this.markers[n] = { beamMat, glow, label };
+  // One label per zone that has places for the chosen occasion: the zone in italic serif, its neighbourhoods in small coral capitals.
+  mapLabels() {
+    const box = this.mapLabelsEl; if (!box) return; box.textContent = ''; this.mapTags = {};
+    ZONES.filter((zn) => this.zonePlaces({ kind: 'zone', name: zn }).length).forEach((zn) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'maptag';
+      b.style.cssText = 'position:absolute;left:0;top:0;transform:translate(-50%,-50%);background:none;border:0;padding:6px 10px;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer;color:#F3F1EC;opacity:0;transition:opacity .5s';
+      const name = document.createElement('span'), sub = document.createElement('span');
+      name.style.cssText = "display:inline-block;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(24px,2.3vw,36px);line-height:1.1;border-bottom:2px solid transparent;transition:border-color .2s;text-shadow:0 2px 16px rgba(5,7,13,.95),0 0 4px rgba(5,7,13,.8)";
+      sub.style.cssText = "display:block;margin-top:6px;font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#FF8A66;text-shadow:0 1px 10px rgba(5,7,13,.95),0 0 3px rgba(5,7,13,.9)";
+      name.textContent = zn; sub.textContent = this.teaser(zn); b.append(name, sub);
+      b.setAttribute('aria-label', ZTITLE[zn] + ', ' + sub.textContent);
+      b.onmouseenter = b.onfocus = () => this.setState({ hoverArea: zn }); b.onmouseleave = b.onblur = () => this.setState({ hoverArea: null });
+      b.onclick = () => this.dive({ kind: 'zone', name: zn });
+      box.appendChild(b); this.mapTags[zn] = b;
     });
+  }
+  mapFrame(dt, time) {
+    const el = this.mapEl, img = this.mapImg; if (!el || !img) return;
+    const on = this.scene !== 'street'; el.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
+    const s = this.state, W = el.clientWidth, H = el.clientHeight, v = this.mapV; if (!W || !H) return;
+    this.cmx += (this.mx - this.cmx) * Math.min(1, dt * 3); this.cmy += (this.my - this.cmy) * Math.min(1, dt * 3);
+    if (!this.mapDive) { // glide towards this step's view
+      const tg = VIEWS[s.stage === 'area' ? 'area' : 'occ'], e = this.reduce ? 1 : Math.min(1, dt * 1.5);
+      v.z += (tg.z - v.z) * e; for (let i = 0; i < 2; i++) { v.p[i] += (tg.p[i] - v.p[i]) * e; v.at[i] += (tg.at[i] - v.at[i]) * e; }
+    }
+    // Zoom 1 = the picture just covers the screen. A little drift with the pointer gives the view some life.
+    const z = Math.max(W / MAP.w, H / MAP.h) * v.z, drift = this.reduce || this.mapDive ? 0 : 1;
+    let ox = v.at[0] * W - v.p[0] * MAP.w * z - this.cmx * 16 * drift, oy = v.at[1] * H - v.p[1] * MAP.h * z - this.cmy * 9 * drift;
+    ox = Math.min(0, Math.max(W - MAP.w * z, ox)); oy = Math.min(0, Math.max(H - MAP.h * z, oy)); // never show past the picture's edges
+    img.style.transform = 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px) scale(' + z.toFixed(4) + ')';
+    const at = (q) => [ox + q[0] * MAP.w * z, oy + q[1] * MAP.h * z];
+    // Stars: each breathes at its own pace (a slow sway times a quicker flicker); still when motion is reduced.
+    const cv = this.starCv, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const fadeOut = this.mapDive ? Math.max(0, 1 - this.mapDiveK * 2) : 1;
+    this.stars.forEach((st) => {
+      const [x, y] = at([st.x, st.y]); if (x < -4 || x > W + 4 || y < -4 || y > H + 4) return;
+      const tw = this.reduce ? 1 : 0.55 + 0.45 * Math.sin(time * st.speed + st.ph) * Math.sin(time * st.speed * 2.3 + st.ph * 1.7), a = Math.max(0, st.base * tw * st.fade * fadeOut);
+      g.fillStyle = st.warm ? 'rgba(255,226,190,' + a + ')' : 'rgba(226,232,255,' + a + ')'; g.beginPath(); g.arc(x, y, st.r, 0, 6.283); g.fill();
+    });
+    // Labels: only on "Where to?", kept clear of the question panel and inside the screen.
+    const showTags = s.stage === 'area' && !this.mapDive, er = el.getBoundingClientRect(), pr = this.panelEl && this.panelEl.isConnected ? this.panelEl.getBoundingClientRect() : null;
+    const left = pr && pr.width ? pr.right - er.left + 28 : 24;
+    Object.keys(this.mapTags || {}).forEach((zn) => {
+      const b = this.mapTags[zn], [x, y] = at(MAP.zones[zn]), half = b.offsetWidth / 2, hot = s.hoverArea === zn;
+      const X = Math.min(W - half - 16, Math.max(left + half, x));
+      b.style.left = X.toFixed(1) + 'px'; b.style.top = y.toFixed(1) + 'px'; b.style.opacity = showTags ? '1' : '0'; b.style.pointerEvents = showTags ? 'auto' : 'none';
+      b.firstChild.style.borderBottomColor = hot ? '#FF5A36' : 'transparent';
+    });
+    // The glow: under the zone pointed at, or wider over Westminster for "Anywhere in London".
+    const hz = s.hoverArea, gp = hz === '*' ? MAP.anywhere : hz && MAP.zones[hz], gw = this.mapGlow;
+    if (gp && showTags) { const [x, y] = at(gp), k = hz === '*' ? 2.2 : 1; gw.style.left = x + 'px'; gw.style.top = y + 'px'; gw.style.transform = 'scale(' + k + ')'; gw.style.opacity = '1'; } else gw.style.opacity = '0';
   }
   teaser(zone) { const c = {}; this.zonePlaces({ kind: 'zone', name: zone }).forEach((p) => { if (p.z === zone) c[p.nb] = (c[p.nb] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 3).join(' · '); }
   tex(T, kind) {
@@ -1416,25 +1451,24 @@ class Component extends DCLogic {
   dive(area) {
     if (!this.renderer || this.anim) return;
     const T = window.THREE, cam = this.camera, list = this.areaPlaces(area, NOF);
-    let mx = 0, mz = 0;
-    if (area.kind === 'zone') { mx = ZC[area.name][0] * K; mz = ZC[area.name][1] * K; }
     this.setState({ stage: 'dive', area, sel: null, active: -1, hover: null, hoverArea: null, filter: false, fa: NOF, fd: NOF, fmsg: '' });
-    const p0 = cam.position.clone(), l0 = this.look.clone(), P = [p0, new T.Vector3(mx, 170, mz + 110), new T.Vector3(mx, 34, mz + 26), new T.Vector3(mx, 5, mz + 5)], tgt = new T.Vector3(mx, 0, mz);
-    const bez = (k) => { const u = 1 - k; return P[0].clone().multiplyScalar(u * u * u).add(P[1].clone().multiplyScalar(3 * u * u * k)).add(P[2].clone().multiplyScalar(3 * u * k * k)).add(P[3].clone().multiplyScalar(k * k * k)); };
-    this.anim = { t: 0, dur: this.reduce ? 0.01 : 2.2, update: (k) => { const e = ease3(k); cam.position.copy(bez(e)); this.look.lerpVectors(l0, tgt, Math.min(1, e * 1.4)); this.setFade(k > 0.78 ? (k - 0.78) / 0.22 : 0); },
+    // Zoom the map into the chosen zone (Anywhere: Westminster), then fade into its street.
+    const v = this.mapV, z0 = v.z, p0 = v.p.slice(), a0 = v.at.slice(), tg = area.kind === 'zone' ? MAP.zones[area.name] : MAP.anywhere;
+    this.mapDive = true; this.mapDiveK = 0;
+    this.anim = { t: 0, dur: this.reduce ? 0.01 : 2.2, update: (k) => { const e = ease3(k); this.mapDiveK = k; v.z = z0 * Math.pow(7 / z0, e); for (let n = 0; n < 2; n++) { v.p[n] = p0[n] + (tg[n] - p0[n]) * Math.min(1, e * 1.3); v.at[n] = a0[n] + ([0.5, 0.55][n] - a0[n]) * e; } this.setFade(k > 0.72 ? (k - 0.72) / 0.28 : 0); },
       done: () => {
-        this.buildStreet(list); this.scene = 'street'; this.rp.scene = this.streetScene; this.lightUp = 0; this.t = this.tt = 0; this.yaw = this.cyaw = 0;
+        this.mapDive = false; this.buildStreet(list); this.scene = 'street'; this.rp.scene = this.streetScene; this.lightUp = 0; this.t = this.tt = 0; this.yaw = this.cyaw = 0;
         const a0 = new T.Vector3(0, 44, ZS + 46), a1 = new T.Vector3(0, 1.65, ZS), b0 = new T.Vector3(0, 0, ZS - 26), b1 = new T.Vector3(0, 1.75, ZS - 10);
         this.anim = { t: 0, dur: this.reduce ? 0.01 : 2.6, update: (k) => { const e = 1 - Math.pow(1 - k, 3); cam.position.lerpVectors(a0, a1, e); this.look.lerpVectors(b0, b1, e); this.setFade(Math.max(0, 1 - k * 3)); this.lightUp = k; },
           done: () => { this.setFade(0); this.setState({ stage: 'street' }); } };
       } };
   }
   toMap() {
-    if (this.anim) return; const T = window.THREE, cam = this.camera;
+    if (this.anim) return;
     this.setState({ sel: null, hover: null });
+    // Back to "Where to?": the map reappears zoomed into the street's zone and glides back out (mapFrame).
     this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.5, update: (k) => this.setFade(k), done: () => {
-      this.scene = 'city'; this.rp.scene = this.city; const a = this.state.area, n = a && a.kind === 'nb' && NB[a.name] ? NB[a.name] : [0, 0];
-      cam.position.set(n[0] * K, 30, n[1] * K + 30); this.look.set(n[0] * K, 0, n[1] * K); this.setState({ stage: 'area' });
+      this.scene = 'city'; this.rp.scene = this.city; this.setState({ stage: 'area' });
       this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.6, update: (k) => this.setFade(1 - k), done: () => this.setFade(0) };
     } };
   }
@@ -1443,21 +1477,8 @@ class Component extends DCLogic {
     const s = this.state, cam = this.camera, ease = this.reduce ? 1 : Math.min(1, dt * 1.6);
     if (this.anim) { const a = this.anim; a.t += dt; const k = Math.min(1, a.t / a.dur); a.update(k); if (k >= 1) { this.anim = null; a.done(); } }
     const streetOn = this.scene === 'street';
-    if (!streetOn) {
-      this.cityLight += ((s.stage === 'load' ? 0.35 : 1) - this.cityLight) * Math.min(1, dt * 0.8); this.cityPts.opacity = this.cityLight;
-      this.cmx += (this.mx - this.cmx) * Math.min(1, dt * 3); this.cmy += (this.my - this.cmy) * Math.min(1, dt * 3);
-      if (!this.anim) {
-        let px, py, pz, lx = 0, lz = 0;
-        if (s.stage === 'area') { px = 60 + this.cmx * 40; py = 210 - this.cmy * 20; pz = 230; lx = 40; lz = -10; }
-        else { if (!this.reduce) this.ang += dt * 0.035; const R = s.stage === 'load' ? 520 : 330, H = s.stage === 'load' ? 420 : 170; px = Math.sin(this.ang) * R - 60; py = H; pz = Math.cos(this.ang) * R; lx = -60; }
-        cam.position.x += (px - cam.position.x) * ease; cam.position.y += (py - cam.position.y) * ease; cam.position.z += (pz - cam.position.z) * ease;
-        this.look.x += (lx - this.look.x) * ease; this.look.y += (0 - this.look.y) * ease; this.look.z += (lz - this.look.z) * ease;
-      }
-      cam.lookAt(this.look);
-      const showM = s.stage === 'area' || s.stage === 'dive';
-      Object.keys(this.markers).forEach((n, i) => { const m = this.markers[n], on = s.hoverArea === n, f = this.reduce ? 1 : 0.85 + 0.15 * Math.sin(time * 3 + i); m.beamMat.opacity = showM ? (on ? 0.95 : 0.45 * f) : 0; m.glow.material.opacity = showM ? 1 : 0; m.label.material.opacity = showM ? 1 : 0; const sc = on ? 1.2 : 1; m.label.scale.set(72 * sc, 14 * sc, 1); });
-      if (s.stage === 'area' && this.pointerIn && !this.anim) { this.ray.setFromCamera(this.ndc, cam); const hit = this.ray.intersectObjects(this.hits, false)[0], h = hit ? hit.object.userData.name : null; if (h !== this.hoverMarker) { this.hoverMarker = h; this.canvas.style.cursor = h ? 'pointer' : 'grab'; this.setState({ hoverArea: h }); } }
-    } else {
+    this.mapFrame(dt, time);
+    if (streetOn) {
       if (!this.anim) {
         this.lightUp = Math.min(1, this.lightUp + dt / 2);
         this.t += (this.tt - this.t) * (this.reduce ? 1 : Math.min(1, dt * 3));
@@ -1499,7 +1520,7 @@ class Component extends DCLogic {
       if (this.rangeEl && document.activeElement !== this.rangeEl) this.rangeEl.value = String(Math.round(this.tt * 1000));
     }
     const fin = this.scene === 'street' && !this.reduce; this.dofPass.enabled = fin && !!this.paintMats; this.gradePass.enabled = this.scene === 'street'; this.gradePass.uniforms.time.value = time; this.gradePass.uniforms.amount.value = 1;
-    this.composer.render();
+    if (streetOn || this.anim) this.composer.render(); // on the map steps the picture covers the 3D canvas, so it needn't draw
   }
   renderVals() {
     const s = this.state, occ = OCCS.find((o) => o[0] === s.occ), forOcc = this.forOcc(s.occ);
@@ -1507,7 +1528,7 @@ class Component extends DCLogic {
     const sel = s.sel != null && list[s.sel] ? list[s.sel] : list[0] || PLACES[0], isSaved = s.saved.includes(sel.n);
     const zoneItems = [{ label: 'Anywhere in London', teaser: 'the whole city', key: null, pick: () => this.dive({ kind: 'all', name: 'London' }) }]
       .concat(ZONES.filter((z) => forOcc.some((p) => inZone(p, z))).map((z) => ({ label: ZTITLE[z], teaser: this.teaser(z), key: z, pick: () => this.dive({ kind: 'zone', name: z }) })))
-      .map((z) => Object.assign(z, { color: z.key && s.hoverArea === z.key ? '#FF5A36' : '#F3F1EC', hover: () => this.setState({ hoverArea: z.key }), unhover: () => this.setState({ hoverArea: null }) }));
+      .map((z) => Object.assign(z, { color: s.hoverArea === (z.key || '*') ? '#FF5A36' : '#F3F1EC', hover: () => this.setState({ hoverArea: z.key || '*' }), unhover: () => this.setState({ hoverArea: null }) }));
     const zp = this.zonePlaces(s.area), fd = s.fd;
     const chip = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? '#F3F1EC' : 'transparent', fg: on ? '#0a0e19' : '#F3F1EC', border: on ? '#F3F1EC' : 'rgba(201,211,227,.4)' });
     const setD = (patch) => this.setState({ fd: Object.assign({}, fd, patch), fmsg: '' });
@@ -1524,8 +1545,8 @@ class Component extends DCLogic {
     const point = (e) => { const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; if (this.ndc) this.ndc.set(x * 2 - 1, -(y * 2 - 1)); this.mx = x - 0.5; this.my = 0.5 - y; };
     const open = (i) => { if (i != null && i >= 0) this.setState({ sel: i }); };
     return {
-      canvasRef: (el) => { this.canvas = el; }, rangeRef: (el) => { this.rangeEl = el; }, fadeRef: (el) => { this.fadeEl = el; },
-      sceneLabel: s.stage === 'street' ? 'A candlelit street in ' + this.areaTitle(s.area) + ', with a lit window for each place.' : 'A miniature London at night, lit by candles.',
+      canvasRef: (el) => { this.canvas = el; }, rangeRef: (el) => { this.rangeEl = el; }, fadeRef: (el) => { this.fadeEl = el; }, mapRef: (el) => this.mapSetup(el), panelRef: (el) => { this.panelEl = el; },
+      sceneLabel: s.stage === 'street' ? 'A candlelit street in ' + this.areaTitle(s.area) + ', with a lit window for each place.' : 'London at night, seen from above.',
       isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showMore: s.stage === 'street' && s.sel == null && !!s.atEnd && !!this.anyFull && this.anyShown < this.anyFull.length, showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
       count3: String(s.count).padStart(3, '0'), ready: s.count >= 100, enter: () => this.setState({ stage: 'occ' }),
       stepLabel: steps[s.stage], savedCount: s.saved.length,
@@ -1555,8 +1576,7 @@ class Component extends DCLogic {
       onUp: (e) => {
         point(e); const moved = this.dragMoved; this.dragging = false; if (moved || !this.ray || this.anim) return;
         this.ray.setFromCamera(this.ndc, this.camera);
-        if (s.stage === 'area') { const hit = this.ray.intersectObjects(this.hits, false)[0]; if (hit) this.dive({ kind: 'zone', name: hit.object.userData.name }); }
-        else if (s.stage === 'street' && s.sel == null) { const hit = this.ray.intersectObjects(this.wins, false)[0]; if (hit) open(hit.object.userData.i); }
+        if (s.stage === 'street' && s.sel == null) { const hit = this.ray.intersectObjects(this.wins, false)[0]; if (hit) open(hit.object.userData.i); }
       },
       onLeave: () => { this.dragging = false; this.pointerIn = false; this.mx = 0; },
       onKey: (e) => {

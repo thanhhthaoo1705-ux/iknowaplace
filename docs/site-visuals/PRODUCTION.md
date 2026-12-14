@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 278 credits.
+**Spent so far:** 300 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -512,3 +512,36 @@ Owner: "close enough is not ok". Central's start (St Paul's) and end (BT Tower b
 
 ### Run 50: West end back to Hammersmith Bridge, with a key-colour sky (14 Dec 2026), 2 credits
 Owner: changed their mind; use the Hammersmith riverside bridge (Run 41, `closeups/west-end-2.jpg`) instead of the Natural History Museum, 20% smaller, with the sky redone to fit the street. That painting repainted with a flat green sky; keyed with `tools/key_sky.py --lo 45`, because the bridge's own sage-green paint reaches greenness ~34 and the default threshold made it partly see-through. Hung at 80% (`endScale: 0.8` in West's FRONTS, scaled about the horizon so the street still meets the bridge). Prompt `prompts/key-west-end-hammersmith.txt`; raw image `closeups/key-west-end-hammersmith.webp`; keyed `assets/paintings/west-end-hammersmith-key.webp`; job 66e9e6e1-6a0c-411c-8491-c4a4bd7a9bee.
+
+### Run 51: the zone map, two compositions (14 Dec 2026), 2 × 2 = 4 credits
+Owner: doesn't like the current map (dark 3D blocks with orange beams); wants a lit-up city look that fits the site, no candle symbols, five zones placed with the question panel on the left, and a place for the "Anywhere" dive. Text prompts only, no references. Nano Banana Pro, 2k, 16:9.
+- **M1:** gouache bird's-eye view from the south, looking north. Prompt `prompts/map-m1.txt`; image `map/m1.jpg`; job 028bd203-d892-4bac-9b1d-2902270d57cd.
+- **M2:** gouache painted map, nearly straight down. Prompt `prompts/map-m2.txt`; image `map/m2.jpg`; job abd9bf19-c186-4f3e-8bce-4a52ae3f6dde.
+Both painted area names on the map despite "no lettering" (naming the districts in the prompt invited labels). Lesson: describe places by landmarks and river shape, never by name. Both also centre the city instead of shifting it right; the site can shift it in code.
+
+### Run 52: the zone map, modern look (14 Dec 2026), 2 × 2 = 4 credits
+Owner: likes the site's modern look (question box, running line) and wants the map to feel like looking at the city at night from above. Same rules, no place names in the prompts.
+- **M3:** flat, straight down: thin amber streets on ink-navy, dark-blue Thames. Prompt `prompts/map-m3.txt`; image `map/m3.jpg`; job 53dd6910-90bc-48fe-9b4e-cefae4c3af41.
+- **M4:** the same look tilted towards a dark horizon, like flying in. Prompt `prompts/map-m4.txt`; image `map/m4.jpg`; job af3d3ca1-c862-4830-92c3-222c58a04fd5.
+No lettering on either; the Thames's shape is right (Westminster loop, Isle of Dogs).
+
+### Run 53: the zone map, fewer roads and even light (14 Dec 2026), 2 credits
+Owner on M4: too bright in the centre, labels hard to read, "less grids". Darkening and thinning the roads in code didn't hold up (the centre lost its streets), so a new image: only the main roads, even light with no bright centre, very dark ground. Two first attempts (jobs 9ba0a34f-e424-4603-84bc-4582e3e6009b and e50e04f6-5da9-44a3-9106-47c4599665f2) were blocked by Higgsfield's safety filter as a false alarm and refunded. Simpler wording passed. Prompt `prompts/map-m5.txt`; image `map/m5.jpg`; job d1d684af-93c0-473d-855a-6df022a6efd6. Mock-up behind the question box: `map/mock-m5.jpg`.
+
+### Run 54: the zone map, quieter roads (14 Dec 2026), 2 × 2 = 4 credits
+Owner on M5: some names are hard to read over the road lines; regenerate.
+- **M6:** the main roads only, very thin and dim, low contrast. Prompt `prompts/map-m6.txt`; image `map/m6.jpg`; job 2487a81d-ed9b-4de6-ac95-ed7d67565ca5. All five labels read clearly (`map/mock-m6.jpg`).
+- **M7:** no lines, only tiny points of light along the roads. Prompt `prompts/map-m7.txt`; image `map/m7.jpg`; job a4dd745b-b5d3-4639-9141-66efa236721f. The centre is dense, so Central's and West's labels clash with the lights (`map/mock-m7.jpg`).
+
+### Run 55: the zone map, three more directions (14 Dec 2026), 3 × 2 = 6 credits
+Owner: M6 is the best so far; explore other directions. Mock-ups behind the question box: `map/mock-m8.jpg`, `mock-m9.jpg`, `mock-m10.jpg`.
+- **M8, city under thin mist:** prompt `prompts/map-m8.txt`; image `map/m8.jpg`; job d9abca6c-bd40-4cf1-8517-594efa1cc2cd.
+- **M9, pools of light:** prompt `prompts/map-m9.txt`; image `map/m9.jpg`; job b54d47c8-9388-4cfe-b88f-b60354147e87.
+- **M10, gold-engraved map:** prompt `prompts/map-m10.txt`; image `map/m10.jpg`; job d69d9848-34ba-4fe8-af60-d385b5cbf8f6.
+
+### Run 56: M8 without the fake river (14 Dec 2026), 2 credits
+Owner chose M8 (mist) and asked for it again without the second river near the horizon, as an accurate view of London from above.
+- **M8b:** an edit of `map/m8.jpg` (reference: the owner's chosen M8) keeping its look, removing the second river and spelling out the Thames's true course, Hyde Park and Regent's Park. Prompt `prompts/map-m8-edit.txt`; image `map/m8b.png`; job 27ac6862-c4e3-463b-87e9-d6c57c58f75a. Mock-ups: `map/mock-m8b.jpg` (Where to?), `map/mock-m8b-occasion.jpg` (Who's it for tonight?).
+- A fresh text-only version (prompt `prompts/map-m11.txt`, job 580e029c-e46a-44a4-a22c-83224d120047) was blocked by Higgsfield's safety filter as a false alarm and refunded.
+
+**Chosen (14 Dec 2026):** M8b is the zone map, on both question screens, with twinkling stars drawn in code. Web copy: `prototypes/central-street/assets/map/london-night.webp`. Recorded in `docs/PRODUCT.md` (Design direction).
