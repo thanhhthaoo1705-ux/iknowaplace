@@ -174,7 +174,8 @@ WEST_OPENINGS.forEach(([si, b, ...r]) => { const st = FRONTS.West.strips[si]; wh
 // 7 more in the zones where a Victorian red-brick front is true to the area (Central/Clerkenwell 3, East/Shoreditch 2, South/Borough 2).
 // Each copy is a one-building strip with the same railings and openings. Added at start-up (reuseArched), after the test page swaps
 // Central's strips, so the copies are kept; Anywhere reuses Central's set, so it gets them too.
-const ARCHED_REUSE = { North: 3, Central: 3, East: 2, South: 2 };
+// At most 6 uses per street (owner, 14 Dec 2026): it was laid out 9–11 times per street; North keeps only the original, the others one copy.
+const ARCHED_REUSE = { North: 0, Central: 1, East: 1, South: 1 };
 const reuseArched = () => {
   if (reuseArched.done) return; reuseArched.done = true;
   const src = FRONTS.North.strips.find((st) => st[0] === 'assets/fronts/north-d.png'), b = 1, cut = [src[1][b], src[1][b + 1]];
