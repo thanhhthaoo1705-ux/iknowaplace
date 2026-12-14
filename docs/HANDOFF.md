@@ -23,7 +23,7 @@ Last updated: 14 Dec 2026. Read this first when picking the project up again, th
 - Not yet seen in a street render: the Hammersmith Bridge end, the Anywhere start, the new side walls and the basement area.
 - Possible: check every zone's buildings for other basement windows that need an area.
 - Owner is considering a **laptop-only** version for the portfolio. Recommendation given: laptop-first with a designed phone screen (short walk video + the list of places). Not decided; if chosen, update `CLAUDE.md` and `docs/PRODUCT.md` (they currently require mobile).
-- Commits are local, not pushed.
+- Everything up to 584c95d is pushed to GitHub (14 Dec). Plan agreed in chat: tweak the look in the canvas until about 20 Dec, then port the journey into the site on a private preview link and tweak there.
 
 
 ### Done: the "Anywhere in London" street (13 Dec 2026, on the canvas)
