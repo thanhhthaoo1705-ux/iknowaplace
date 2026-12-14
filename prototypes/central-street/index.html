@@ -216,7 +216,7 @@ const MAP = { src: 'assets/map/london-night.webp', w: 2752, h: 1536, horizon: 0.
   anywhere: [0.49, 0.585] }; // Westminster, at the river's bend: the Anywhere street walks towards Big Ben (owner, 14 Dec 2026)
 // The map's two views: zoom (1 = the picture just covers the screen), the picture point to aim at, and where on screen it goes.
 // "Where to?" puts the city in the right two-thirds, clear of the question panel on the left.
-// "Who's it for tonight?" flies slowly over the city from left to right (owner, 14 Dec 2026): glide = picture x from and to (kept short of the picture's edges), seconds each way; it flies back and forth.
+// "What's the occasion?" flies slowly over the city from left to right (owner, 14 Dec 2026): glide = picture x from and to (kept short of the picture's edges), seconds each way; it flies back and forth.
 const VIEWS = { occ: { z: 1.6, p: [0.5, 0.43], at: [0.5, 0.5], glide: [0.36, 0.64], secs: 27 }, area: { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] } };
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
@@ -285,7 +285,7 @@ class Component extends DCLogic {
   dotTex(T) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,220,170,.8)'); gr.addColorStop(1, 'rgba(255,160,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); }
   // ---- The zone map (owner, 14 Dec 2026) ----
   // A painting of London at night from above (docs/site-visuals Run 56, "M8b"), shown as a picture under the HUD, not in 3D.
-  // "Who's it for tonight?" shows the whole city; "Where to?" glides in closer and shows the five zone labels;
+  // "What's the occasion?" shows the whole city; "Where to?" glides in closer and shows the five zone labels;
   // choosing a zone (or Anywhere) zooms into it and fades into the street. Tiny stars twinkle in the sky above the skyline.
   mapSetup(el) {
     this.mapEl = el; if (!el || el.firstChild) return;
@@ -1456,7 +1456,7 @@ class Component extends DCLogic {
       // Only a pointed-at window shows the place; otherwise the panel keeps just its orange hint.
       infoFull: s.hover != null && !!ip,
       infoEyebrow: ip ? (s.hover != null ? 'Lights on at' : 'Where you are') : 'Walk on',
-      infoName: ip ? ip.n : 'Candlelit tonight',
+      infoName: ip ? ip.n : 'Candlelit London',
       infoMeta: ip ? ip.t + ' in ' + ip.nb + ' · ' + ip.p : 'Candles lit · ' + occ[1].toLowerCase(),
       infoHint: ip ? 'Click the lit window to step up' : 'Scroll down the street', clock: s.clock,
       onScrub: (e) => { this.tt = clamp(Number(e.target.value) / 1000); },
