@@ -366,6 +366,62 @@ const reuseArched = () => {
   const src = FRONTS.North.strips.find((st) => st[0] === 'assets/fronts/north-d.png'), b = 1, cut = [src[1][b], src[1][b + 1]];
   Object.entries(ARCHED_REUSE).forEach(([zn, n]) => { for (let i = 0; i < n; i++) FRONTS[zn].strips.push([src[0], cut, null, null, [src[4][b]], [src[5] && src[5][b] ? src[5][b] : null], [0]]); });
 };
+// Balconies, porticos and door lamps stand out in 3D (owner, 14 Dec 2026: "for building has balcony like this, apply 3d width like the
+// window bay"; "the small house lamp in the front door, apply width to that and make it 3d"). Measured by hand on gridded close-ups of the
+// paintings, in painting pixels (x across the strip, y down from the top; every painting is 1536 px high). Per building: [painting, x where
+// its cut starts, parts]. Parts (built by relief3d; nothing is cut out of the wall behind them):
+//   ['box', x0, x1, yTop, yBottom, depth]: a block standing out (a stone balustrade and its slab, a portico's entablature). Front = the painting.
+//   ['col', x0, x1, yTop, plinth x0, plinth x1, plinth top, portico depth]: a round column (the painted shaft) on a stone plinth, from the
+//     plinth up to the entablature; the painted column on the wall stays behind it as the pilaster a real portico has there.
+//   ['iron', x0, x1, yTop, ySlabTop, ySlabBottom, depth]: an iron balcony: a stone slab, the painted railing as its front, real iron bars on its sides.
+//   ['lamp', x0, x1, yTop, yBottom, yHang or 0]: a lantern (cap to finial), hung from the portico's soffit at yHang, or on a wall bracket.
+//   ['bulb', x0, x1, yTop, yBottom]: a round wall light.
+// The painted lamps are painted out of the wall (filled from the wall around them), so only the 3D lamp shows.
+// Roof balustrades are parapets on the roofline, not balconies, and stay painted.
+const RELIEF = [
+  ['west-f.png', 0, [['box', 0, 486, 957, 1048, 0.3], ['box', 486, 770, 931, 1007, 0.5], ['box', 480, 793, 1007, 1093, 0.5],
+    ['col', 491, 528, 1093, 475, 538, 1410, 0.5], ['col', 729, 769, 1093, 715, 780, 1410, 0.5], ['lamp', 618, 649, 1117, 1159, 1097]]],
+  ['west-g.png', 0, [['box', 110, 213, 980, 1020, 0.3], ['box', 347, 450, 980, 1020, 0.3], ['box', 0, 487, 1020, 1050, 0.3],
+    ['box', 517, 797, 955, 1003, 0.5], ['box', 487, 807, 1003, 1037, 0.55], ['box', 510, 800, 1037, 1093, 0.5],
+    ['col', 527, 557, 1093, 510, 567, 1413, 0.5], ['col', 760, 790, 1093, 747, 800, 1413, 0.5]]],
+  ['west-g.png', 1562, [['iron', 1575, 2150, 973, 1062, 1077, 0.35]]],
+  ['west-h.png', 0, [['box', 0, 451, 917, 1056, 0.3], ['box', 451, 714, 897, 995, 0.5], ['box', 444, 714, 995, 1067, 0.5],
+    ['col', 456, 489, 1067, 441, 502, 1392, 0.5], ['col', 675, 708, 1067, 664, 719, 1392, 0.5], ['lamp', 578, 609, 1090, 1131, 1067]]],
+  ['west-h.png', 714, [['box', 714, 1137, 917, 1056, 0.3], ['box', 1134, 1382, 897, 995, 0.5], ['box', 1130, 1382, 995, 1067, 0.5],
+    ['col', 1144, 1178, 1067, 1127, 1192, 1399, 0.5], ['col', 1361, 1395, 1067, 1351, 1400, 1399, 0.5], ['lamp', 1259, 1290, 1090, 1131, 1067]]],
+  ['west-h.png', 1382, [['box', 1382, 1807, 917, 1056, 0.3], ['box', 1811, 2054, 897, 995, 0.5], ['box', 1804, 2054, 995, 1067, 0.5],
+    ['col', 1821, 1855, 1067, 1808, 1873, 1399, 0.5], ['col', 2038, 2068, 1067, 2030, 2075, 1399, 0.5], ['lamp', 1925, 1956, 1090, 1131, 1067]]],
+  ['west-h.png', 2054, [['box', 2054, 2487, 917, 1056, 0.3], ['box', 2491, 2752, 897, 995, 0.5], ['box', 2487, 2752, 995, 1067, 0.5],
+    ['col', 2498, 2532, 1067, 2487, 2545, 1399, 0.5], ['col', 2715, 2748, 1067, 2705, 2752, 1399, 0.5]]],
+  ['west-k.png', 1463, [['box', 1463, 1703, 1069, 1130, 0.3], ['box', 1938, 2137, 1069, 1130, 0.3], ['box', 1718, 1938, 1051, 1130, 0.5],
+    ['box', 1716, 1943, 1130, 1183, 0.5], ['col', 1726, 1754, 1183, 1716, 1765, 1424, 0.5], ['col', 1905, 1933, 1183, 1898, 1945, 1424, 0.5],
+    ['lamp', 1810, 1836, 1188, 1226, 1181]]],
+  ['central-b6.png', 748, [['iron', 756, 1371, 896, 998, 1011, 0.35], ['lamp', 1148, 1177, 1103, 1177, 0]]],
+  ['central-d5.png', 662, [['box', 668, 900, 900, 966, 0.5], ['box', 662, 913, 966, 1047, 0.5], ['col', 675, 704, 1047, 662, 713, 1346, 0.5],
+    ['col', 868, 900, 1047, 855, 913, 1346, 0.5], ['box', 923, 1258, 917, 1002, 0.3]]],
+  ['east-a.png', 2130, [['lamp', 2303, 2329, 1172, 1212, 0], ['lamp', 2580, 2607, 1176, 1212, 0]]],
+  ['east-b.png', 1412, [['bulb', 1419, 1439, 1076, 1102], ['bulb', 2043, 2064, 1076, 1102]]],
+  ['east-b.png', 2125, [['bulb', 2314, 2332, 1163, 1182]]],
+];
+// Added to each matching building's openings at start-up (with reuseArched), after the test page swaps Central's strips, so the repaired
+// Central paintings get theirs; Anywhere reuses Central's strips. Each strip is visited once, as zones share strips.
+const addRelief = () => {
+  if (addRelief.done) return; addRelief.done = true; const seen = new Set();
+  Object.values(FRONTS).forEach((F) => F.strips.forEach((st) => {
+    if (seen.has(st)) return; seen.add(st);
+    RELIEF.forEach(([file, c0, parts]) => {
+      const b = st[1].indexOf(c0); if (!st[0].endsWith('/' + file) || b < 0 || b >= st[1].length - 1) return;
+      const x0 = st[1][b], W = st[1][b + 1] - x0, U = (x) => (x - x0) / W, V = (y) => y / 1536;
+      while (st.length < 6) st.push(null); if (!st[5]) st[5] = []; const list = (st[5][b] = st[5][b] || []);
+      parts.forEach(([kind, a, c, d, e, g, h, P]) => list.push(
+        kind === 'box' ? [U(a), U(c), V(d), V(e), { rel: 'box', P: g }]
+        : kind === 'col' ? [U(a), U(c), V(d), V(h), { rel: 'col', P, pl: [U(e), U(g)] }]
+        : kind === 'iron' ? [U(a), U(c), V(d), V(g), { rel: 'iron', P: h, vS: V(e) }]
+        : kind === 'lamp' ? [U(a), U(c), V(d), V(e), { rel: 'lamp', hang: g ? V(g) : 0 }]
+        : [U(a), U(c), V(d), V(e), { rel: 'bulb' }]));
+    });
+  }));
+};
 // Anywhere in London (owner, 13 Dec 2026): one design for the whole walk, Central's buildings and cobbles, towards Big Ben (which really
 // stands in Central London). Its own sky, chalkboards, start (the Royal Albert Hall) and end (Big Ben with the London Eye; Runs 37–39).
 // Built when the app starts (loadLondon), not here, so it uses Central's strips as they are then (the test page swaps in repaired ones).
@@ -452,7 +508,7 @@ class Component extends DCLogic {
     this.streetScene = new T.Scene(); this.streetScene.background = new T.Color(0x0a0e19); this.streetScene.fog = new T.FogExp2(0x0a0e19, 0.028);
     this.streetScene.add(this.hemi = new T.HemisphereLight(0x4a5c98, 0x0a0d16, 1.4));
     const moon = new T.DirectionalLight(0x8090c0, 0.9); moon.position.set(-5, 20, 10); this.streetScene.add(moon);
-    this.brick = this.tex(T, 'brick'); this.cobble = this.tex(T, 'cobble'); this.dot = this.dotTex(T); this.dot.userData.keep = true; this.signArt(); reuseArched(); ['London', ...Object.keys(FRONTS)].forEach((zn) => this.loadFronts(T, zn)); // London first, so its two paintings are asked for before the zone strips
+    this.brick = this.tex(T, 'brick'); this.cobble = this.tex(T, 'cobble'); this.dot = this.dotTex(T); this.dot.userData.keep = true; this.signArt(); reuseArched(); addRelief(); ['London', ...Object.keys(FRONTS)].forEach((zn) => this.loadFronts(T, zn)); // London first, so its two paintings are asked for before the zone strips
     this.rp = new T.RenderPass(this.city, this.camera);
     this.composer = new T.EffectComposer(r); this.composer.addPass(this.rp);
     this.composer.addPass(new T.UnrealBloomPass(new T.Vector2(512, 512), 0.8, 0.6, BLOOM_T)); this.composer.addPass(this.paintPass = this.makePaintPass(T));
@@ -702,6 +758,7 @@ class Component extends DCLogic {
     if (op && op.bow) return this.bowBox(T, f, [u0, u1, v0, v1, op], FW, FH, mat);
     if (op && op.porch) return this.porch(T, f, [u0, u1, v0, v1, op], FW, FH, mat, stone);
     if (op && op.box) return this.gardenBox(T, f, [u0, u1, v0, v1, op], FW, FH, mat);
+    if (op && op.rel) return this.relief3d(T, f, [u0, u1, v0, v1, op], FW, FH, mat);
     // A door less than a step above the pavement is taken down to it (its painted foot fills the gap) rather than given a lone stone step.
     op = op || {}; const D = op.depth || 0.16, x0 = (u0 - 0.5) * FW, x1 = (u1 - 0.5) * FW, yT = (0.5 - v0) * FH, yGround = 0.16 - f.position.y, yB0 = Math.max((0.5 - (op.door || v1)) * FH, yGround), yB = !op.win && !op.steps && yB0 - yGround < 0.3 ? yGround : yB0, w = x1 - x0, h = yT - yB, vB = 0.5 + yB / FH;
     const uvRect = (geo, a0, a1, b0, b1) => { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, a0 + (a1 - a0) * uv.getX(i), b0 + (b1 - b0) * uv.getY(i)); return geo; };
@@ -764,6 +821,71 @@ class Component extends DCLogic {
     pl(x1 - x0, h, u0, u1, V(yG), V(yT), 0.62).position.set((x0 + x1) / 2, cy, P);
     const top = pl(x1 - x0, P, u0, u1, V(yT) - e, V(yT) - e, 0.4); top.rotation.x = -Math.PI / 2; top.position.set((x0 + x1) / 2, yT, P / 2);
     /* sides copy a column a fifth of the way in (the painted edges are shadow lines) */ [[x0, u0 + (u1 - u0) * 0.2, -1], [x1, u1 - (u1 - u0) * 0.2, 1]].forEach(([x, u, sd]) => { const m = pl(P, h, u, u, V(yG), V(yT), 0.45); m.rotation.y = sd * Math.PI / 2; m.position.set(x, cy, P / 2); });
+  }
+  // Balconies, porticos and door lamps in 3D (RELIEF; owner, 14 Dec 2026). Children of the facade plane: x across, y up, +z towards the street.
+  relief3d(T, f, [u0, u1, v0, v1, op], FW, FH, mat) {
+    const X = (u) => (u - 0.5) * FW, Y = (v) => (0.5 - v) * FH, Vy = (y) => 0.5 + y / FH, pl = (...a) => this.paintPlane(T, f, mat, ...a), e = 0.003;
+    const x0 = X(u0), x1 = X(u1), w = x1 - x0, cx = (x0 + x1) / 2, yT = Y(v0), yB = Y(v1), yG = 0.16 - f.position.y, P = op.P || 0.3;
+    // A block from the wall out to D: its front is the painting; its top and underside copy the painting just inside those edges; each end
+    // copies the column of painting just inside it (the end pier of a balustrade, the end of a cornice), stretched back to the wall.
+    const box = (bx0, bx1, by0, by1, bu0, bu1, D) => {
+      const bw = bx1 - bx0, bh = by0 - by1, bcx = (bx0 + bx1) / 2, bcy = (by0 + by1) / 2, vt = Vy(by0), vb = Vy(by1), ins = Math.min(0.006, (bu1 - bu0) * 0.15);
+      pl(bw, bh, bu0, bu1, vb, vt, 0.6).position.set(bcx, bcy, D);
+      const top = pl(bw, D, bu0, bu1, vt - e, vt - e, 0.4); top.rotation.x = -Math.PI / 2; top.position.set(bcx, by0, D / 2);
+      const bot = pl(bw, D, bu0, bu1, vb + e, vb + e, 0.25); bot.rotation.x = Math.PI / 2; bot.position.set(bcx, by1, D / 2);
+      [[bx0, bu0 + ins, -1], [bx1, bu1 - ins, 1]].forEach(([x, u, sd]) => { const m = pl(D, bh, u, u, vb, vt, 0.45); m.rotation.y = sd * Math.PI / 2; m.position.set(x, bcy, D / 2); });
+    };
+    const iron = this._reliefIron || (this._reliefIron = new T.MeshStandardMaterial({ color: 0x141418, roughness: 0.5, metalness: 0.5 }));
+    const bar = (sx, sy, sz, px, py, pz) => { const m = new T.Mesh(new T.BoxGeometry(sx, sy, sz), iron); m.position.set(px, py, pz); f.add(m); return m; };
+    if (op.rel === 'box') return box(x0, x1, yT, yB, u0, u1, P);
+    if (op.rel === 'col') {
+      // The plinth is a block from the wall out to the portico's front; the shaft stands on its front half, from the plinth to the entablature.
+      const [p0, p1] = op.pl, px0 = X(p0), px1 = X(p1), yP = Y(v1), r = w / 2, zc = Math.max(r + 0.02, P - (px1 - px0) / 2);
+      box(px0, px1, yP, yG, p0, p1, P);
+      const geo = new T.CylinderGeometry(r, r, yT - yP, 20, 1, true), pos = geo.attributes.position, uv = geo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) uv.setXY(i, u0 + (pos.getX(i) + r) / (2 * r) * (u1 - u0), Vy(pos.getY(i) + (yT + yP) / 2)); // the painted shaft, seen straight on, wrapped round
+      const m = new T.Mesh(geo, mat(0.55)); m.position.set(cx, (yT + yP) / 2, zc); f.add(m); return;
+    }
+    if (op.rel === 'iron') {
+      // The stone slab; the painted railing as its front; real bars down each side back to the wall, with a top rail all round.
+      const yS = Y(op.vS); box(x0, x1, yS, yB, u0, u1, P);
+      const zF = P - 0.03; pl(w, yT - yS, u0, u1, Vy(yS), Vy(yT), 0.6).position.set(cx, (yT + yS) / 2, zF);
+      const hR = yT - yS; bar(w, 0.025, 0.03, cx, yT - 0.012, zF);
+      [x0 + 0.015, x1 - 0.015].forEach((x) => { bar(0.03, 0.025, zF, x, yT - 0.012, zF / 2); bar(0.03, 0.02, zF, x, yS + 0.04, zF / 2);
+        const n = Math.max(2, Math.round(zF / 0.1)); for (let i = 0; i <= n; i++) bar(0.014, hR, 0.014, x, yS + hR / 2, 0.01 + (zF - 0.02) * i / n); });
+      return;
+    }
+    if (op.rel === 'lamp') {
+      // A lantern: four-sided glowing body, iron cap and finial, a short foot. Hung on a rod from the portico's soffit, or held on a wall bracket.
+      const h = yT - yB, z0 = op.hang ? 0.25 : 0.2, glass = this._reliefGlass || (this._reliefGlass = new T.MeshBasicMaterial({ color: 0xffd9a8 }));
+      const hc = h * 0.22, hf = h * 0.16, hb = h - hc - hf, yb0 = yB + hf, yb1 = yb0 + hb, add = (geo, m, y, ry) => { const o = new T.Mesh(geo, m); o.position.set(cx, y, z0); o.rotation.y = ry || 0; f.add(o); return o; };
+      add(new T.CylinderGeometry(w * 0.42, w * 0.32, hb, 4), glass, (yb0 + yb1) / 2, Math.PI / 4);
+      add(new T.CylinderGeometry(w * 0.47, w * 0.47, h * 0.035, 4), iron, yb1, Math.PI / 4); add(new T.CylinderGeometry(w * 0.36, w * 0.36, h * 0.035, 4), iron, yb0, Math.PI / 4);
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { const p = new T.Mesh(new T.CylinderGeometry(w * 0.025, w * 0.025, hb, 4), iron); const rr = w * 0.37 / Math.SQRT2; p.position.set(cx + a * rr, (yb0 + yb1) / 2, z0 + b * rr); f.add(p); });
+      add(new T.ConeGeometry(w * 0.56, hc, 4), iron, yb1 + hc / 2, Math.PI / 4); add(new T.SphereGeometry(w * 0.09, 8, 6), iron, yb1 + hc + w * 0.05);
+      const foot = add(new T.ConeGeometry(w * 0.2, hf, 8), iron, yB + hf / 2); foot.rotation.x = Math.PI;
+      if (op.hang) { const yH = Y(op.hang), top = yb1 + hc; if (yH > top) add(new T.CylinderGeometry(0.008, 0.008, yH - top, 6), iron, (yH + top) / 2); }
+      else { bar(0.02, 0.02, z0, cx, yb1 + hc * 0.4, z0 / 2); bar(w * 0.5, w * 0.7, 0.015, cx, yb1 + hc * 0.4, 0.008); } // the arm and its wall plate
+      return;
+    }
+    // A round wall light: a glowing glass dome in an iron rim.
+    const glass = this._reliefGlass || (this._reliefGlass = new T.MeshBasicMaterial({ color: 0xffd9a8 })), cy = (yT + yB) / 2;
+    const dome = new T.Mesh(new T.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), glass); dome.rotation.x = Math.PI / 2; dome.scale.set(w / 2, 0.07, (yT - yB) / 2); dome.position.set(cx, cy, 0.01); f.add(dome);
+    const rim = new T.Mesh(new T.TorusGeometry(1, 0.08, 6, 20), iron); rim.scale.set(w / 2, (yT - yB) / 2, 1); rim.position.set(cx, cy, 0.012); f.add(rim);
+  }
+  // Fills a rectangle of an image (RGBA, W wide) from the pixels around it, ring by ring inwards: paints a painted object out of the wall.
+  fillHoles(o, W, H, x0, y0, x1, y1) {
+    x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W - 1, x1); y1 = Math.min(H - 1, y1); const w = x1 - x0 + 1, h = y1 - y0 + 1, hole = new Uint8Array(w * h).fill(1);
+    let left = w * h;
+    for (let pass = 0; left > 0 && pass < 400; pass++) {
+      const upd = [];
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const k = y * w + x; if (!hole[k]) continue; let n = 0, r = 0, g = 0, b = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < w && yy < h && hole[yy * w + xx]) continue;
+          const X = x0 + xx, Y = y0 + yy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const i = (Y * W + X) * 4; if (!o[i + 3]) continue; n++; r += o[i]; g += o[i + 1]; b += o[i + 2]; }
+        if (n) upd.push(k, r / n, g / n, b / n); }
+      if (!upd.length) break;
+      for (let j = 0; j < upd.length; j += 4) { const k = upd[j], i = ((y0 + ((k / w) | 0)) * W + x0 + (k % w)) * 4; o[i] = upd[j + 1]; o[i + 1] = upd[j + 2]; o[i + 2] = upd[j + 3]; hole[k] = 0; left--; }
+    }
   }
   // A bay window built as a real box standing op.depth metres out from the wall, all of it textured from the painting (South street, owner,
   // 13 Dec 2026: bays must not be flat). [u0, u1] is the box at the wall, v0 its eave, v1 the underside of its base; op.bay = [f0, f1, vR, r0, r1]:
@@ -1125,7 +1247,7 @@ class Component extends DCLogic {
     // Railings: [[u0, u1], ...] spans per building; [u0, u1, 'area'] is a basement lightwell, railed even when the building hosts a place. Doors: [u0, u1, v0, v1] as fractions of the building (left→right, top→bottom); they are cut out of the wall and rebuilt set back in 3D.
     set.rails = []; set.doors = []; set.doorMask = []; set.wpx = []; set.skip = []; set.ids = []; set.mix = F.mix !== false; /* every zone keeps twins apart (owner, 14 Dec 2026); mix: false turns it off */ F.strips.forEach((st) => st[1].slice(0, -1).forEach((_, b) => { set.wpx.push(st[1][b + 1] - st[1][b]); set.ids.push(st[0] + '@' + st[1][b]); /* same painting + cut = same building (the arched copies) */ set.skip.push(+((st[6] && st[6][b]) || 0)); set.rails.push(st[4] ? st[4][b] : null); const d = st[5] && st[5][b]; set.doors.push(d || null);
       if (!d) { set.doorMask.push(null); return; } const c = document.createElement('canvas'); c.width = 1024; c.height = 2048; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 2048); x.fillStyle = '#000';
-      const ar = (st[1][b + 1] - st[1][b]) / 1536; d.forEach(([u0, u1, v0, v1, op]) => { if (op && (op.box || op.glow)) return; /* garden boxes stand in front, and a glow entry only marks lit glass: nothing is cut */ if (op && op.arch) { const rx = (u1 - u0) * 512, ry = (u1 - u0) / 2 * ar * 2048; x.fillRect(u0 * 1024, v0 * 2048 + ry, (u1 - u0) * 1024, (v1 - v0) * 2048 - ry); x.beginPath(); x.ellipse((u0 + u1) * 512, v0 * 2048 + ry, rx, ry, 0, Math.PI, 0); x.fill(); } else x.fillRect(u0 * 1024 + 1.5, v0 * 2048 + 1.5, (u1 - u0) * 1024 - 3, (v1 - v0) * 2048 - 1.5); if (op && op.steps) { const vEnd = Math.min(op.flight ? op.flight[op.flight.length - 1] : v1, 0.928); x.fillRect(op.steps[0] * 1024, op.door * 2048, (op.steps[1] - op.steps[0]) * 1024, (vEnd - op.door) * 2048 + 2); } }); const t = new T.CanvasTexture(c); t.userData.keep = true; set.doorMask.push(t); }));
+      const ar = (st[1][b + 1] - st[1][b]) / 1536; d.forEach(([u0, u1, v0, v1, op]) => { if (op && (op.box || op.glow || op.rel)) return; /* garden boxes, balconies, porticos and lamps stand in front, and a glow entry only marks lit glass: nothing is cut */ if (op && op.arch) { const rx = (u1 - u0) * 512, ry = (u1 - u0) / 2 * ar * 2048; x.fillRect(u0 * 1024, v0 * 2048 + ry, (u1 - u0) * 1024, (v1 - v0) * 2048 - ry); x.beginPath(); x.ellipse((u0 + u1) * 512, v0 * 2048 + ry, rx, ry, 0, Math.PI, 0); x.fill(); } else x.fillRect(u0 * 1024 + 1.5, v0 * 2048 + 1.5, (u1 - u0) * 1024 - 3, (v1 - v0) * 2048 - 1.5); if (op && op.steps) { const vEnd = Math.min(op.flight ? op.flight[op.flight.length - 1] : v1, 0.928); x.fillRect(op.steps[0] * 1024, op.door * 2048, (op.steps[1] - op.steps[0]) * 1024, (vEnd - op.door) * 2048 + 2); } }); const t = new T.CanvasTexture(c); t.userData.keep = true; set.doorMask.push(t); }));
     F.strips.forEach(([, cuts, ru, nu]) => { const from = r0; r0 += cuts.length - 1; cuts.slice(0, -1).forEach(() => { set.relief.push(ru ? flat('#808080') : null); set.normal.push(nu ? flat('#8080ff') : null); });
       [[ru, set.relief], [nu, set.normal]].forEach(([u, arr]) => { if (!u) return; const im = new Image(); im.onload = () => cuts.slice(0, -1).forEach((x0, b) => { const t = arr[from + b], cv = t.image; cv.getContext('2d').drawImage(im, x0, 0, cuts[b + 1] - x0, im.height, 0, 0, cv.width, cv.height); t.needsUpdate = true; }); im.src = u; }); });
     set.end = new T.TextureLoader().load(F.end); set.end.colorSpace = T.SRGBColorSpace; set.end.userData.keep = true;
@@ -1153,10 +1275,13 @@ class Component extends DCLogic {
             ground: [0, ...wins.map(([, , v0, v1]) => ((v0 + v1) / 2 > 0.68 ? 1 : 0))], arch: [null, ...wins.map(([u0, u1, v0, , op]) => (op.ah ? [(u0 + u1) / 2 * BW, (u1 - u0) / 2 * BW, (v0 + op.ah) * BH, op.ah * BH] : op.arch ? [(u0 + u1) / 2 * BW, (u1 - u0) / 2 * BW, (v0 + (u1 - u0) / 2 * arW) * BH, (u1 - u0) / 2 * arW * BH] : null))] }
             : Object.assign(this.windowLabels(src.data, BW, BH), { mg: 3, arch: [] });
           this.sideBand(src.data, BW, BH, set, start + b);
+          // Painted door lamps are painted out of both light patterns (filled in from the wall around them): relief3d builds them in 3D.
+          const lamps = (set.doors[start + b] || []).filter((o) => o[4] && (o[4].rel === 'lamp' || o[4].rel === 'bulb')).map(([u0, u1, v0, v1]) => [Math.floor(u0 * BW) - 2, Math.floor(v0 * BH) - 2, Math.ceil(u1 * BW) + 2, Math.ceil(v1 * BH) + 2]);
           pair.forEach((t, v) => {
             const out = new ImageData(new Uint8ClampedArray(src.data), BW, BH), o = out.data, r = rng((si * 16 + b) * 2 + v + 7), off = new Uint8Array(lab.count + 1);
             const shut = false; for (let k = 1; k <= lab.count; k++) off[k] = lab.ground[k] ? shut : r() < 0.5;
             for (let k = 1; k <= lab.count; k++) { if (!off[k]) continue; const [x0, y0, x1, y1] = lab.box[k], g = lab.mg, A = lab.arch[k]; for (let y = Math.max(0, y0 - g); y <= Math.min(BH - 1, y1 + g); y++) for (let x = Math.max(0, x0 - g); x <= Math.min(BW - 1, x1 + g); x++) { const i = (y * BW + x) * 4; if (!o[i + 3]) continue; if (A && y < A[2] && ((x - A[0]) / A[1]) ** 2 + ((y - A[2]) / A[3]) ** 2 > 1) continue; const t = Math.max(0, Math.min(1, (o[i] - o[i + 2] - 48) / 40)) * Math.max(0, Math.min(1, (o[i] - 60) / 50)); if (t > 0) { const l = (o[i] + o[i + 1] + o[i + 2]) / 765; o[i] += (14 + l * 22 - o[i]) * t; o[i + 1] += (19 + l * 26 - o[i + 1]) * t; o[i + 2] += (34 + l * 34 - o[i + 2]) * t; } } }
+            lamps.forEach((rc) => this.fillHoles(o, BW, BH, ...rc));
             t.image.getContext('2d').putImageData(out, 0, 0); t.needsUpdate = true;
           });
         });
@@ -1470,7 +1595,7 @@ class Component extends DCLogic {
           this.groundPool(T, g, s * 3.25, z, 1.9, w * 0.85, isShop ? 0.55 : mat === this.paintMats[k][0] ? 0.4 : 0.22);
           const vv = mat.map === this.paintMats[k][1].map ? 1 : 0;
           if (PF.doors[k]) PF.doors[k].forEach((d) => { if (!(d[4] && d[4].glow)) this.doorway(T, f, d, w, FH, (em) => doorMat(k, vv, em), stoneMat); });
-          if (PF.doors[k]) PF.doors[k].forEach(([u0, u1, , , op]) => { if (!op || !(op.bay || op.bow || op.box)) return; const zu = (u) => (s < 0 ? z + w / 2 - u * w : z - w / 2 + u * w); if (op.box) { u0 = 0; u1 = 1; } /* a garden wall keeps lamps off the whole front, gateways included */ bays.push([s, Math.min(zu(u0), zu(u1)), Math.max(zu(u0), zu(u1)), op.box ? 0 : 4.02 + o - (op.depth || (op.bow ? 0.45 : 0.55))]); /* a garden wall drops every lamp in front of the house, set back or not */ });
+          if (PF.doors[k]) PF.doors[k].forEach(([u0, u1, , , op]) => { if (op && op.rel === 'col') { u0 = op.pl[0]; u1 = op.pl[1]; } /* a portico's columns keep lamps away, as a bay does */ if (!op || !(op.bay || op.bow || op.box || op.rel === 'col')) return; const zu = (u) => (s < 0 ? z + w / 2 - u * w : z - w / 2 + u * w); if (op.box) { u0 = 0; u1 = 1; } /* a garden wall keeps lamps off the whole front, gateways included */ bays.push([s, Math.min(zu(u0), zu(u1)), Math.max(zu(u0), zu(u1)), op.box ? 0 : 4.02 + o - (op.depth || op.P || (op.bow ? 0.45 : 0.55))]); /* a garden wall drops every lamp in front of the house, set back or not */ });
           if (PF.rails[k]) PF.rails[k].forEach(([u0, u1, kind]) => { if (isShop && kind !== 'area') return; /* 'area': a basement lightwell (basement windows at the foot), railed even when the building hosts a place */ const zz = (u) => (s < 0 ? z + w / 2 - u * w : z - w / 2 + u * w); this.railing(rk, s, 4.02 + o, zz(u0), zz(u1)); });
           // Side walls, front to back, on both sides of the house: they show above a lower neighbour and where houses stand at different depths,
           // so each house reads as a solid block. Sized once the painting has loaded (its edge heights come from the painting).
