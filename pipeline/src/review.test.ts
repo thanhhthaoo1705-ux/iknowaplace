@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Assessment } from './assess.ts'
 import { mergeReview, mergeReviews } from './merge.ts'
-import { REVIEW_COLUMNS, RUN_STATS_FILE, groupProblems, runStatsFile, selectForReview, sortReviewSheets, statsFileFor, toReviewRow, type Item, type ReviewRow } from './review.ts'
+import { REVIEW_COLUMNS, RUN_STATS_FILE, groupProblems, runStatsFile, selectForReview, sortReviewSheets, statsFileFor, thinSpotsFilled, toReviewRow, type Item, type ReviewRow } from './review.ts'
 import { renderRunReport, type RunStats } from './run-report.ts'
 
 const assessment = (overrides: Partial<Assessment> = {}): Assessment => ({
@@ -24,6 +24,22 @@ const item = (name: string, overrides: Partial<Assessment> = {}, booking?: Item[
   candidate: { osmId: `node/${name.length}${name.charCodeAt(0)}`, name, neighbourhood: 'Hackney', zone: 'East' },
   assessment: assessment(overrides),
   evidence: { version: 2, key: '', name, website: `https://${name.toLowerCase().replace(/\W/g, '')}.example/`, gatheredOn: '', pages: [], photos: [], booking },
+})
+
+describe('thin spots in the review sheet', () => {
+  const thin = [{ zone: 'East' as const, occasion: 'just-me' as const }]
+  const solo = item('Solo bar', { confidence: 0.6, occasions: { values: ['date-night', 'just-me'], confidence: 0.8, reason: '' } })
+  const plain = item('Strong pair', { confidence: 0.95 })
+
+  it('names the thin cells a place would fill', () => {
+    expect(thinSpotsFilled(solo, thin)).toEqual(['Just me in East'])
+    expect(thinSpotsFilled(plain, thin)).toEqual([])
+    expect(toReviewRow(solo, false, thin).thinSpot).toBe('Just me in East')
+  })
+
+  it('puts places that fill a thin spot first', () => {
+    expect(selectForReview([plain, solo], 0, 'review', thin).review.map((i) => i.candidate.name)).toEqual(['Solo bar', 'Strong pair'])
+  })
 })
 
 describe('selectForReview', () => {

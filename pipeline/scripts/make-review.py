@@ -25,7 +25,8 @@ AI_FONT = Font(color="595959")  # read-only AI context columns
 HOW_TO = [
     "iknowaplace — reviewing the AI's suggestions",
     "",
-    "Each row is a place the AI found. Strongest suggestions come first.",
+    "Each row is a place the AI found. Places that 'Fill a thin spot' come first (an occasion the site has few",
+    "of in that zone, e.g. Special occasion in South), then the strongest suggestions.",
     "1. Open the website link and look at the place (and its photos on Google if you like).",
     "2. Pick 'Your decision': keep / keep but fix tags / reject.",
     "   - keep: it belongs and the tags are right.",
@@ -65,7 +66,7 @@ def main(rows_file: str, out_file: str) -> None:
     ws.row_dimensions[1].height = 45
     ws.freeze_panes = "D2"  # keep decision, spot check and name visible while scrolling
 
-    ai_columns = {"verdict", "confidence", "aiCharacter", "quotes", "photoNotes", "reasons", "warnings", "key"}
+    ai_columns = {"thinSpot", "verdict", "confidence", "aiCharacter", "quotes", "photoNotes", "reasons", "warnings", "key"}
     for r, row in enumerate(rows, start=2):
         for c, col in enumerate(columns, start=1):
             value = row[col["key"]]

@@ -1,7 +1,8 @@
 // Choosing which candidates are worth reading: skip places we already have, then rank the
 // rest by how well they'd fill the site's gaps (see Question 4 in docs/PRODUCT.md).
 
-import type { Zone } from '../../src/data/vocabulary.ts'
+import { OCCASIONS, ZONES, type Occasion, type Zone } from '../../src/data/vocabulary.ts'
+import { THIN_SPOTS } from './config.ts'
 import { websiteKey, type OsmAmenity, type RawCandidate } from './osm.ts'
 
 export type Candidate = RawCandidate & {
@@ -52,31 +53,54 @@ export function removeDuplicates(candidates: Candidate[]): Candidate[] {
 export type SiteCounts = {
   zones: Record<Zone, number>
   neighbourhoods: Map<string, number>
+  /** Places per zone and occasion, e.g. cells.South['special-occasion']. */
+  cells: Record<Zone, Record<Occasion, number>>
 }
 
-export function countSite(places: { zone: Zone; alsoInZone?: Zone; neighbourhood: string }[]): SiteCounts {
+export function countSite(places: { zone: Zone; alsoInZone?: Zone; neighbourhood: string; occasions?: readonly Occasion[] }[]): SiteCounts {
   const zones: Record<Zone, number> = { Central: 0, North: 0, East: 0, South: 0, West: 0 }
+  const cells = Object.fromEntries(ZONES.map((z) => [z, Object.fromEntries(OCCASIONS.map((o) => [o, 0]))])) as SiteCounts['cells']
   const neighbourhoods = new Map<string, number>()
   for (const p of places) {
-    zones[p.zone]++
-    if (p.alsoInZone) zones[p.alsoInZone]++
+    for (const z of p.alsoInZone ? [p.zone, p.alsoInZone] : [p.zone]) {
+      zones[z]++
+      for (const o of p.occasions ?? []) cells[z][o]++
+    }
     neighbourhoods.set(p.neighbourhood, (neighbourhoods.get(p.neighbourhood) ?? 0) + 1)
   }
-  return { zones, neighbourhoods }
+  return { zones, neighbourhoods, cells }
+}
+
+/** How empty one zone's cell for an occasion is, from 0 (as full as the fullest zone) to 1 (empty). */
+export function cellGap(counts: SiteCounts, zone: Zone, occasion: Occasion): number {
+  const fullest = Math.max(...ZONES.map((z) => counts.cells[z][occasion]))
+  return fullest ? 1 - counts.cells[zone][occasion] / fullest : 0
+}
+
+/** The thin cells: an occasion in a zone with at most THIN_SPOTS.thinShare of the fullest zone's places for it. */
+export function thinSpots(counts: SiteCounts, share = THIN_SPOTS.thinShare): { zone: Zone; occasion: Occasion }[] {
+  return OCCASIONS.flatMap((occasion) => {
+    const fullest = Math.max(...ZONES.map((z) => counts.cells[z][occasion]))
+    return ZONES.filter((zone) => fullest > 0 && counts.cells[zone][occasion] <= fullest * share).map((zone) => ({ zone, occasion }))
+  })
 }
 
 /**
  * How useful a candidate would be, from 0 upwards:
- * - thin zones score higher (the busiest zone scores 0)
+ * - the occasion this kind of place most often adds (special occasion for restaurants, just me
+ *   for bars) scores higher where that zone's cell is thin (weighted most)
+ * - thin zones score higher overall (the busiest zone scores 0)
  * - neighbourhoods with 1–2 places get a bonus (one more could give them their own chip)
  * The mix of restaurants, bars and pubs is handled by the shortlist's quotas, not the score.
  */
-export function gapScore(c: Candidate, counts: SiteCounts): number {
+export function gapScore(c: Candidate, counts: SiteCounts, rules = THIN_SPOTS): number {
+  const zones = c.alsoInZone ? [c.zone, c.alsoInZone] : [c.zone]
   const busiest = Math.max(...Object.values(counts.zones), 1)
-  const zoneGap = 1 - Math.min(counts.zones[c.zone], counts.zones[c.alsoInZone ?? c.zone]) / busiest
+  const zoneGap = Math.max(...zones.map((z) => 1 - counts.zones[z] / busiest))
+  const occasionGap = Math.max(0, ...rules.focus[c.amenity].flatMap((o) => zones.map((z) => cellGap(counts, z, o))))
   const inNeighbourhood = counts.neighbourhoods.get(c.neighbourhood) ?? 0
   const chipBonus = inNeighbourhood >= 1 && inNeighbourhood <= 2 ? 0.3 : 0
-  return Math.round((zoneGap + chipBonus) * 100) / 100
+  return Math.round((zoneGap * rules.zoneWeight + occasionGap * rules.occasionWeight + chipBonus) * 100) / 100
 }
 
 export type ShortlistRules = {

@@ -16,9 +16,11 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { CUISINE_GROUPS, OCCASIONS, PLACE_TYPES, PRICE_BANDS, ZONES } from '../../src/data/vocabulary.ts'
+import { CUISINE_GROUPS, OCCASION_LABELS, OCCASIONS, PLACE_TYPES, PRICE_BANDS, ZONES, type Occasion, type Zone } from '../../src/data/vocabulary.ts'
 import { MIN_CHARACTER_FOR_PASS, type Assessment } from './assess.ts'
-import { CACHE_DIR, GEMINI_MODEL, ROOT } from './config.ts'
+import { AI_PLACES_FILE, CACHE_DIR, GEMINI_MODEL, PLACES_FILE, ROOT } from './config.ts'
+import { countSite, thinSpots } from './shortlist.ts'
+import type { Place } from '../../src/data/types.ts'
 import { evidenceFile, type Evidence } from './gather.ts'
 import { assessmentFile, type SavedAssessment } from './assessments.ts'
 import { renderRunReport, type LeftOut, type RunStats } from './run-report.ts'
@@ -64,6 +66,8 @@ export const REVIEW_COLUMNS = [
   // Added in round 3: older sheets don't have these, so the merge doesn't require them.
   { key: 'yourScore', header: 'Your character score (1–5)', list: 'Score', width: 12, optional: true },
   { key: 'spotCheck', header: 'Spot check?', width: 12 },
+  // Added in round 4: which of the site's thin occasion-and-zone cells this place would help fill.
+  { key: 'thinSpot', header: 'Fills a thin spot', width: 22, wide: true, optional: true },
   { key: 'name', header: 'Name *', width: 26 },
   { key: 'neighbourhood', header: 'Neighbourhood *', width: 18 },
   { key: 'zone', header: 'Zone *', list: 'Zone', width: 10 },
@@ -99,10 +103,22 @@ export type Candidate = {
   name: string
   neighbourhood: string
   zone: string
+  alsoInZone?: string
   website?: string
 }
 
 export type Item = { candidate: Candidate; key: string; assessment: Assessment; evidence: Evidence }
+
+export type ThinSpot = { zone: Zone; occasion: Occasion }
+
+/** The thin cells this place's suggested occasions would fill, e.g. "Special occasion in South". */
+export function thinSpotsFilled(item: Item, thin: ThinSpot[]): string[] {
+  const zones: string[] = [item.candidate.zone, item.candidate.alsoInZone].filter((z) => z !== undefined)
+  const occasions = item.assessment.occasions?.values ?? []
+  return thin
+    .filter((t) => zones.includes(t.zone) && occasions.includes(t.occasion))
+    .map((t) => `${OCCASION_LABELS[t.occasion]} in ${t.zone}`)
+}
 
 /**
  * Whether an AI answer goes in the owner's review sheet: every pass; every "unsure" whose
@@ -128,9 +144,14 @@ function seeded(seed: string) {
   }
 }
 
-/** Splits the AI's answers into places to review (passes first, then most character, then most confident), spot checks and the rest. */
-export function selectForReview(items: Item[], spotChecks = REVIEW_RULES.spotChecks, seed = 'review') {
+/**
+ * Splits the AI's answers into places to review, spot checks and the rest. Places to review come
+ * in this order: those filling a thin spot, then passes, then most character, then most confident.
+ */
+export function selectForReview(items: Item[], spotChecks = REVIEW_RULES.spotChecks, seed = 'review', thin: ThinSpot[] = []) {
+  const fills = (i: Item) => (thinSpotsFilled(i, thin).length ? 0 : 1)
   const order = (a: Item, b: Item) =>
+    fills(a) - fills(b) ||
     (a.assessment.verdict === 'pass' ? 0 : 1) - (b.assessment.verdict === 'pass' ? 0 : 1) ||
     (b.assessment.character?.score ?? 0) - (a.assessment.character?.score ?? 0) ||
     b.assessment.confidence - a.assessment.confidence ||
@@ -146,7 +167,7 @@ export function selectForReview(items: Item[], spotChecks = REVIEW_RULES.spotChe
 }
 
 /** One row of the review sheet, with the AI's suggestions filled in. */
-export function toReviewRow(item: Item, spotCheck = false): ReviewRow {
+export function toReviewRow(item: Item, spotCheck = false, thin: ThinSpot[] = []): ReviewRow {
   const a = item.assessment
   const occasions = a.occasions?.values ?? []
   const booking = item.evidence.booking
@@ -158,6 +179,7 @@ export function toReviewRow(item: Item, spotCheck = false): ReviewRow {
   return {
     decision: '',
     spotCheck: spotCheck ? 'spot check' : '',
+    thinSpot: thinSpotsFilled(item, thin).join('\n'),
     name: item.candidate.name,
     neighbourhood: item.candidate.neighbourhood,
     zone: item.candidate.zone,
@@ -249,8 +271,14 @@ async function main() {
     items.push({ candidate, key, assessment: saved.assessment, evidence })
   }
 
-  const { review, spot, leftOut } = selectForReview(items)
-  const rows = [...review.map((i) => toReviewRow(i)), ...spot.map((i) => toReviewRow(i, true))]
+  // The site's thin occasion-and-zone cells right now, so places that fill them are marked and come first.
+  const sitePlaces: Place[] = [
+    ...JSON.parse(await readFile(PLACES_FILE, 'utf8')),
+    ...(existsSync(AI_PLACES_FILE) ? JSON.parse(await readFile(AI_PLACES_FILE, 'utf8')) : []),
+  ]
+  const thin = thinSpots(countSite(sitePlaces))
+  const { review, spot, leftOut } = selectForReview(items, REVIEW_RULES.spotChecks, 'review', thin)
+  const rows = [...review.map((i) => toReviewRow(i, false, thin)), ...spot.map((i) => toReviewRow(i, true, thin))]
   const lists = { Decision: DECISIONS, Zone: ZONES, PlaceType: PLACE_TYPES, CuisineGroup: CUISINE_GROUPS, Occasion: OCCASIONS, Price: PRICE_BANDS, YesNo: ['yes', 'no'], Score: [1, 2, 3, 4, 5] }
   await writeFile(REVIEW_ROWS_FILE, JSON.stringify({ columns: REVIEW_COLUMNS, lists, rows }, null, 2))
 

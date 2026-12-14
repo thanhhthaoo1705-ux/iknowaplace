@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { distanceKm, nearestNeighbourhood, normaliseWebsite, toCandidate, websiteKey, type OsmElement } from './osm.ts'
 import { venuesQuery } from './overpass.ts'
-import { asKnown, countSite, gapScore, removeDuplicates, removeKnown, shortlist, type Candidate } from './shortlist.ts'
+import { asKnown, countSite, gapScore, removeDuplicates, removeKnown, shortlist, thinSpots, type Candidate } from './shortlist.ts'
 import { knownZones, shortBoroughName, zoneFor } from './zones.ts'
 
 const HACKNEY = 'London Borough of Hackney'
@@ -149,9 +149,39 @@ describe('gap scoring and shortlist', () => {
 
   it('scores thin zones and near-chip neighbourhoods higher', () => {
     expect(gapScore(candidate({ osmId: 'n/1', zone: 'Central', neighbourhood: 'Soho' }), counts)).toBe(0)
-    expect(gapScore(candidate({ osmId: 'n/2', zone: 'East' }), counts)).toBe(0.9)
-    expect(gapScore(candidate({ osmId: 'n/3', zone: 'East', amenity: 'pub' }), counts)).toBe(0.9)
-    expect(gapScore(candidate({ osmId: 'n/4', zone: 'East', neighbourhood: 'Hackney' }), counts)).toBe(1.2)
+    expect(gapScore(candidate({ osmId: 'n/2', zone: 'East' }), counts)).toBe(0.27)
+    expect(gapScore(candidate({ osmId: 'n/3', zone: 'East', amenity: 'pub' }), counts)).toBe(0.27)
+    expect(gapScore(candidate({ osmId: 'n/4', zone: 'East', neighbourhood: 'Hackney' }), counts)).toBe(0.57)
+  })
+
+  describe('thin occasion cells', () => {
+    // Central is full of everything; South has no special-occasion places; North has no just-me ones.
+    const site = countSite([
+      ...Array.from({ length: 6 }, () => ({ zone: 'Central' as const, neighbourhood: 'Soho', occasions: ['special-occasion', 'just-me'] as const })),
+      ...Array.from({ length: 6 }, () => ({ zone: 'South' as const, neighbourhood: 'Peckham', occasions: ['just-me'] as const })),
+      ...Array.from({ length: 6 }, () => ({ zone: 'North' as const, neighbourhood: 'Islington', occasions: ['special-occasion'] as const })),
+    ])
+
+    it('bets on special occasion for restaurants and just me for bars', () => {
+      const southRestaurant = gapScore(candidate({ osmId: 'n/1', zone: 'South', neighbourhood: 'Peckham' }), site)
+      const southBar = gapScore(candidate({ osmId: 'n/2', zone: 'South', neighbourhood: 'Peckham', amenity: 'bar' }), site)
+      const northBar = gapScore(candidate({ osmId: 'n/3', zone: 'North', neighbourhood: 'Islington', amenity: 'bar' }), site)
+      const centralRestaurant = gapScore(candidate({ osmId: 'n/4', zone: 'Central', neighbourhood: 'Soho' }), site)
+      expect(southRestaurant).toBe(0.7) // South has no special-occasion places
+      expect(southBar).toBe(0) // …but plenty of just-me ones, and the same number of places as Central
+      expect(northBar).toBe(0.7)
+      expect(centralRestaurant).toBe(0)
+    })
+
+    it('lists the cells with at most half of the fullest zone', () => {
+      expect(thinSpots(site)).toEqual(
+        expect.arrayContaining([
+          { zone: 'South', occasion: 'special-occasion' },
+          { zone: 'North', occasion: 'just-me' },
+        ]),
+      )
+      expect(thinSpots(site)).not.toContainEqual({ zone: 'Central', occasion: 'special-occasion' })
+    })
   })
 
   it('keeps the mix of types, even when one type scores better', () => {

@@ -1,5 +1,6 @@
 // Settings for the offline pipeline. Change these here, not inside the code.
 import { resolve } from 'node:path'
+import type { Occasion } from '../../src/data/vocabulary.ts'
 
 export const ROOT = resolve(import.meta.dirname, '../..')
 export const CACHE_DIR = resolve(ROOT, 'pipeline/cache')
@@ -23,6 +24,20 @@ export const SHORTLIST_RULES = {
   typeShares: { restaurant: 0.55, bar: 0.35, pub: 0.1 },
   maxZoneShare: 0.35,
   maxPerNeighbourhood: 8,
+}
+
+/**
+ * Aiming each round at the site's thin occasion-and-zone cells (14 Dec 2026). Occasions are only
+ * tagged after the AI reads a website, so discovery bets on the occasion each kind of place
+ * most often adds: special occasion from restaurants, just me from bars. A cell is "thin" when
+ * it has at most half the places the fullest zone has for that occasion
+ * (a borderline place counts in both its zones, as on the site).
+ */
+export const THIN_SPOTS = {
+  focus: { restaurant: ['special-occasion'], bar: ['just-me'], pub: [] } as Record<'restaurant' | 'bar' | 'pub', Occasion[]>,
+  zoneWeight: 0.3,
+  occasionWeight: 0.7,
+  thinShare: 0.5,
 }
 
 /** A venue further than this from any named neighbourhood gets its borough's name instead. */
