@@ -9,7 +9,9 @@ Despill: within a few pixels of the sky, any green left is pulled down to the re
 assets/paintings/<name>.webp (with alpha) and, with --sheet, a check sheet of all of them over bright magenta.
 
 Needs numpy and Pillow (use a throwaway venv). Run from prototypes/central-street:
-  python tools/key_sky.py <keyed image> <out name> [<keyed image> <out name> ...] [--sheet /path/sheet.jpg]
+  python tools/key_sky.py <keyed image> <out name> [<keyed image> <out name> ...] [--sheet /path/sheet.jpg] [--lo 60]
+
+A landmark that is itself painted green needs --lo raised above its paint's greenness (Hammersmith Bridge: --lo 60).
 """
 import sys
 
@@ -29,13 +31,20 @@ def key(path):
     # despill, only in a thin band along the sky's edge (real green paint elsewhere, e.g. a green bridge, stays)
     sky = Image.fromarray(((alpha < 0.98) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))
     edge = np.asarray(sky) > 0
+    # with a raised --lo, leave genuinely green paint (greenness below LO) alone even on the edge
+    if LO > 20:
+        edge &= greenness > 38   # above the paint (~34), below glow-over-key halos
     out[..., 1] = np.where(edge, np.minimum(g, (r + b) / 2 + 6), g)
     rgba = np.dstack([out, alpha * 255]).round().clip(0, 255).astype(np.uint8)
     return Image.fromarray(rgba)
 
 
 def main(args):
+    global LO, HI
     sheet = None
+    if '--lo' in args:
+        # for a landmark painted green itself (Hammersmith Bridge's sage paint reaches greenness ~34): raise LO, e.g. --lo 60
+        i = args.index('--lo'); LO = int(args[i + 1]); HI = max(HI, LO + 100); del args[i:i + 2]
     if '--sheet' in args:
         i = args.index('--sheet'); sheet = args[i + 1]; del args[i:i + 2]
     outs = []

@@ -99,7 +99,7 @@ BLOBS = {
     'assets/paintings/south-start-close-key.webp': '/_blob/68e2b9610be523c25656fc914b260fb1',
     'assets/paintings/south-end-close-key.webp': '/_blob/4558f6b2a097df305ca5b820961fd3c7',
     'assets/paintings/west-start-close-key.webp': '/_blob/5fd84081b4fdcfba07ddf082fb338409',
-    'assets/paintings/west-end-nhm-key.webp': '/_blob/4fff259592765fb731fe25bccb05c47a',  # Run 47: Natural History Museum
+    'assets/paintings/west-end-hammersmith-key.webp': '/_blob/73dfc0adcbf0923370ef509fab7a3c9e',  # Run 50: Hammersmith Bridge
     'assets/paintings/east-start-close-key.webp': '/_blob/3776fdf9188b9c9a6af41e3a8b4d257d',
     'assets/paintings/east-end-close-key.webp': '/_blob/054833451fcda62a4b8d86666eef6737',
     'assets/paintings/north-start-close-key.webp': '/_blob/ac48516fe5bc25efa16a3b4341518136',
