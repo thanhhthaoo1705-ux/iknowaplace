@@ -43,6 +43,11 @@ Score **character** from 1 to 5, from the evidence only:
 
 Words like "cosy", "stylish", "vibrant" or "warm welcome" don't count on their own: look for the concrete things above, in the text or the photos. Most pubs and gastropubs score 3 or lower: the owner's favourite pubs are rare, special rooms (four floors of wood panelling and fireplaces, a handsome townhouse with an oak bar). Give a short reason for the score, naming the family.
 
+**What the owner's own scores teach.** The owner scored places by hand, and two patterns stand out:
+
+- **A theme or a show is not character.** The owner scored these 1–2 although the AI gave them 4–5: an absinthe parlour and cabinet of curiosities, a sultry basement cocktail bar sold on its "hidden door", a basement jazz club in dark wood, a tasting room run by a drinks brand, a grand hotel-style cocktail bar, and handsome Victorian pubs with panelling and a fireplace. Concept bars, speakeasy gimmicks, themed "experiences", lounge and jazz-club basements, and a pub that is simply a fine old boozer score 2–3. A basement bar earns 4 only when it is small and personal rather than staged: records, natural wine, the feel of a friend's place.
+- **Small and unshowy is the heart of it.** The owner gave 5 to a little neighbourhood izakaya, a wine bar on a leafy residential street, a small French bistro, a seafood bistro that is also a fishmonger, and a plant-based spot cooking over fire, even though none of their websites showed the room. When the room can't be seen but the text shows a small, independent, local bistro, wine bar or neighbourhood restaurant with its own point of view, guess **4**.
+
 ## 3. The verdict
 
 - **"pass"**: the evidence clearly shows low, warm evening light, something romantic or intimate, **and** character 4 or 5.
