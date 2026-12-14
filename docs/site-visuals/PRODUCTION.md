@@ -2,7 +2,7 @@
 
 Visuals for the 3D city and zone streets of the redesign, made with Higgsfield through its CLI.
 
-**Budget:** 300 credits (owner raised it from 200 on 13 Dec 2026, for three more strips on Central, East, North and South; earlier raised from 100 on 10 Dec 2026). Hard stop at 300.
+**Budget:** 450 credits (owner raised it from 300 on 14 Dec 2026; from 200 to 300 on 13 Dec 2026, for three more strips on Central, East, North and South; earlier from 100 on 10 Dec 2026). Hard stop at 450.
 **Rules:**
 - Nano Banana Pro for images (2K, 16:9).
 - Kling 4.0 Flash or Kling 4.0 for video, and ask before each clip.
