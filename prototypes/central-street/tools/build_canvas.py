@@ -89,6 +89,8 @@ BLOBS = {
     # Anywhere in London (Runs 38-39, uploaded 13 Dec 2026): Big Ben end, Royal Albert Hall start
     'assets/paintings/anywhere-end.jpg': '/_blob/4fe7f9148f0f1a35a4954e75d0e2c2e7',
     'assets/paintings/anywhere-start.jpg': '/_blob/e1784c7ee9fa1afcf480538baa432397',
+    'assets/paintings/anywhere-end-key.webp': '/_blob/f9233c3ba7db1fc4c1ebf7dc991dc60a',  # Run 48: key-colour sky
+    'assets/paintings/anywhere-start-key.webp': '/_blob/a5ba01e68e14862660ff35164b2d2ed8',
     # Close-up start and end paintings (Run 40, uploaded 13 Dec 2026)
     'assets/paintings/north-end-close.jpg': '/_blob/a3739f982035c23a83bb2a8bc8f02cf0',
     'assets/paintings/central-end-close.jpg': '/_blob/5174652e0a5b504b368f5574185112aa',  # Run 43: low building in front

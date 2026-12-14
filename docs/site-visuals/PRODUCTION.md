@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 266 credits.
+**Spent so far:** 270 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -503,3 +503,6 @@ Owner: didn't like St Mary Abbots as West's end; asked whether the bridge idea c
 
 ### Run 47: West end, the Natural History Museum (14 Dec 2026), 2 credits
 Owner: change the Albert Bridge to the Natural History Museum. The Run 40 attempt wasn't recognisable, so the prompt spells out its real look (twin spired towers, the layered round-arched entrance, honey-buff and blue-grey terracotta bands) and puts it across Cromwell Road, close and centred at the end of the street. An edit of `closeups/key-west-end.webp` (green key sky kept). Prompt `prompts/key-west-end-nhm.txt`; raw image `closeups/key-west-end-nhm.webp`; keyed `assets/paintings/west-end-nhm-key.webp`; job d0e9f13f-6fe4-4195-8a18-77b076625061. Recognisable, centred, clean key.
+
+### Run 48: Anywhere start and end with a key-colour sky (14 Dec 2026), 2 × 2 = 4 credits
+Owner: Anywhere's painted skies also needed fixing. Same method as Run 45: each painting (`anywhere-end.jpg`, Big Ben and the London Eye; `anywhere-start.jpg`, the Royal Albert Hall) repainted with a flat green sky, then made transparent by `tools/key_sky.py` (`assets/paintings/anywhere-<end|start>-key.webp`). The sky shows cleanly through the London Eye's spokes. Prompts `prompts/key-anywhere-<end|start>.txt`; raw images `closeups/key-anywhere-<end|start>.webp`; job ids in `closeups/jobs-key.txt`.
