@@ -17,6 +17,8 @@ Last updated: 14 Dec 2026. Read this first when picking the project up again, th
 - Test page (`index.html`) exposes the app as `window.c` for scripted checks.
 
 ### Open / next
+- **Later on 14 Dec:** the Uncover button sits mid-screen where the end chalkboard stands, with no count of places under it (owner: counts are our own data, never shown to users). The site's results page still shows "N places" (`src/screens/Results.tsx`): owner asked whether to remove it, not yet answered.
+- **Bays in 3D (owner, 14 Dec):** curved bays are real bows (`bowBox` in `journey-template.html`, `op.bow = [f0, f1]`). Central's openings live in `index.html`'s test tail (`WINS`), which `build_canvas.py` bakes in: Central D's Art Deco stack and bowed shopfront, A's and C's oriels. East B's pub bay is a separate `EAST_OPENINGS.push` line. North has no bays. Checked in headless renders; canvas published.
 - Owner to check on the canvas: the Uncover button (not visible in headless tests) and how fast the first click is on a laptop (headless, no GPU: ~90 s first click, 3–5 s after). If slow, build the new stretch in the background.
 - Not yet seen in a street render: the Hammersmith Bridge end, the Anywhere start, the new side walls and the basement area.
 - Possible: check every zone's buildings for other basement windows that need an area.
