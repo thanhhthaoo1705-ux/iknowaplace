@@ -299,7 +299,7 @@ class Component extends DCLogic {
     el.append(img, glow, sky, box);
     // Stars live on the picture (shares of its width and height), above the horizon, thinning towards the mist.
     this.stars = Array.from({ length: 120 }, () => { const v = Math.pow(Math.random(), 1.6) * 0.92; return { x: Math.random(), y: v * MAP.horizon, r: 0.5 + Math.random() * 0.8, base: 0.25 + Math.random() * 0.45, speed: 1.83 + Math.random() * 4.88, ph: Math.random() * 6.283, fade: 1 - v, warm: Math.random() < 0.2 }; });
-    const v0 = VIEWS.occ; this.mapV = { z: v0.z, p: v0.p.slice(), at: v0.at.slice() }; this.mapPan = 0;
+    const v0 = VIEWS.occ; this.mapV = { z: v0.z, p: v0.p.slice(), at: v0.at.slice() }; this.mapX = v0.glide[0]; this.mapDir = 1; this.mapVel = (v0.glide[1] - v0.glide[0]) / v0.secs; // moving from the first frame
     if (!this.reduce) this.mapV.p[0] = v0.glide[0];
     this.mapLabels();
   }
@@ -342,9 +342,11 @@ class Component extends DCLogic {
     this.cmx += (this.mx - this.cmx) * Math.min(1, dt * 3); this.cmy += (this.my - this.cmy) * Math.min(1, dt * 3);
     if (!this.mapDive) { // glide towards this step's view
       const occ = s.stage !== 'area', tg = VIEWS[occ ? 'occ' : 'area'], e = this.reduce ? 1 : Math.min(1, dt * 1.5), tp = tg.p.slice();
-      if (occ && !this.reduce) { // fly from left to right, ease to a stop at the end and fly back, over and over
-        const f = 0.5 - 0.5 * Math.cos(Math.PI * (this.mapPan += dt) / tg.secs);
-        tp[0] = tg.glide[0] + (tg.glide[1] - tg.glide[0]) * f;
+      if (occ && !this.reduce) { // fly at a steady pace; near each end slow down, turn round and fly back, over and over
+        const [g0, g1] = tg.glide, sp = (g1 - g0) / tg.secs, k = 0.8, stop = sp / k; // stop = the distance it takes to slow down
+        if (this.mapDir > 0 && this.mapX > g1 - stop) this.mapDir = -1; else if (this.mapDir < 0 && this.mapX < g0 + stop) this.mapDir = 1;
+        this.mapVel += (this.mapDir * sp - this.mapVel) * Math.min(1, dt * k); this.mapX += this.mapVel * dt;
+        tp[0] = this.mapX;
       }
       v.z += (tg.z - v.z) * e; for (let i = 0; i < 2; i++) { v.p[i] += (tp[i] - v.p[i]) * e; v.at[i] += (tg.at[i] - v.at[i]) * e; }
     }
