@@ -17,7 +17,7 @@ Last updated: 14 Dec 2026. Read this first when picking the project up again, th
 - **Copy (owner):** the first question is "What's the *occasion?*". No copy may say "tonight" or "today" (people browse for other days and go in the daytime): the empty-detail heading is "Candlelit London", the hours label "Opening hours". Remember this when porting to the site.
 - **West end chalkboard:** "Kitchen's / the other way. / All of them."
 - **Side walls** match their fronts: the ground floor takes the shopfront colour up to the fascia, and side walls show the painting's rows at the front's scale.
-- **Basement area:** North's arched red-brick restaurant (strip D, building 2) has a railed lightwell (`'area'` railings, shown even when it hosts a place). That building is reused 3× more in North, 3× Central, 2× East, 2× South (`reuseArched`, at start-up).
+- **Basement area:** North's arched red-brick restaurant (strip D, building 2) has a railed lightwell (`'area'` railings, shown even when it hosts a place). That building gets one extra copy in Central, East and South (`ARCHED_REUSE`, at start-up); it used to be laid out 9–11 times per street, now at most 6 in any street (owner, 14 Dec).
 - **Anywhere holds every place:** balanced across zones; starts with 40, an "Uncover more candlelit places" button at the street's end adds an even share per click (max 3 clicks); end chalkboard only when all are out. Zone streets keep their 40-place limit (walk length/smoothness, not cost).
 - **Bug fixed:** street clean-up crashed on meshes with a list of materials, which stopped any rebuild (filters too).
 - Test page (`index.html`) exposes the app as `window.c` for scripted checks.
