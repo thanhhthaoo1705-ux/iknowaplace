@@ -102,6 +102,12 @@ input[type=range]{accent-color:#FF5A36}
 <div style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FF5A36;margin-top:8px">{{infoHint}}</div>
 </div>
 <div style="position:absolute;left:50%;bottom:30px;transform:translateX(-50%);max-width:90vw;text-align:center;pointer-events:none;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8C96AB">Scroll to walk · point left or right to look around · click a lit window</div>
+<sc-if value="{{showMore}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px">
+<button onClick="{{uncover}}" style="min-height:54px;padding:0 32px;border-radius:999px;border:1px solid #FF5A36;background:rgba(10,14,25,.62);backdrop-filter:blur(6px);color:#FF5A36;font-size:15px;font-weight:700;letter-spacing:.06em;cursor:pointer">Uncover more candlelit places</button>
+<div style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#C9D3E3">{{moreNote}}</div>
+</div>
+</sc-if>
 </div>
 </sc-if>
 
@@ -393,7 +399,8 @@ class Component extends DCLogic {
     // Anywhere in London (owner, 14 Dec 2026): take the places from each zone in turn, so every zone gets its fair share of the street
     // (taking the first 40 of the whole list gave Central 17 and West 1).
     const ordered = mix(list);
-    if (area && area.kind === 'all') { const by = {}; ordered.forEach((p) => (by[p.z] = by[p.z] || []).push(p)); const zs = Object.keys(by), out = []; for (let i = 0; out.length < ordered.length; i++) zs.forEach((z) => { if (by[z][i]) out.push(by[z][i]); }); return out.slice(0, 40); }
+    // Anywhere keeps every place: the street shows the first 40 and uncovers the rest in batches (buildStreet, uncover).
+    if (area && area.kind === 'all') { const by = {}; ordered.forEach((p) => (by[p.z] = by[p.z] || []).push(p)); const zs = Object.keys(by), out = []; for (let i = 0; out.length < ordered.length; i++) zs.forEach((z) => { if (by[z][i]) out.push(by[z][i]); }); return out; }
     return ordered.slice(0, 40);
   }
   areaTitle(a) { return !a ? '' : a.kind === 'all' ? 'Anywhere in London' : ZTITLE[a.name]; }
@@ -896,7 +903,7 @@ class Component extends DCLogic {
     return t;
   }
   chalkBoard(T, g, x, z, ry, lines) {
-    const grp = new T.Group(); grp.position.set(x, 0, z); grp.rotation.y = ry; grp.scale.setScalar(1.0125); g.add(grp); // 25% smaller than before (was 1.35)
+    const grp = new T.Group(); grp.position.set(x, 0, z); grp.rotation.y = ry; grp.scale.setScalar(1.0125); grp.userData.chalk = 1; g.add(grp); // 25% smaller than before (was 1.35)
     const wood = new T.MeshStandardMaterial({ color: 0x4a3322, roughness: 0.75 }), tex = this.chalkTex(T, lines);
     const slate = new T.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32, roughness: 0.95 });
     const PW = 0.66, PH = 0.95, lean = 0.2;
@@ -1186,9 +1193,15 @@ class Component extends DCLogic {
     });
     Object.values(bins).forEach((b) => { const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(b.p, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(b.n, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(b.uv, 2)); geo.setAttribute('color', new T.Float32BufferAttribute(b.c, 3)); geo.setIndex(b.i); geo.computeBoundingSphere(); g.add(new T.Mesh(geo, M[b.key])); });
   }
-  buildStreet(list) {
+  buildStreet(list, keep) {
     const T = window.THREE, sc = this.streetScene;
-    if (this.street) { sc.remove(this.street); this.street.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map && o.material.map !== this.brick && o.material.map !== this.cobble && o.material.map !== this.room && !o.material.map.userData.keep) o.material.map.dispose(); if (o.isReflector) o.dispose(); }); }
+    // Anywhere in London (owner, 14 Dec 2026): every place in the five zones, but the street starts with 40. At its end a button uncovers the
+    // rest, an even share per click, in at most 3 clicks (a remainder of 20 or fewer comes in one). The end chalkboard shows only once all are out.
+    if (this.state.area && this.state.area.kind === 'all') {
+      if (!keep) { this.anyFull = list; const rest = Math.max(0, list.length - 40); this.anyShown = Math.min(40, list.length); this.anyBatch = rest <= 20 ? rest : Math.ceil(rest / 3); }
+      list = this.anyFull.slice(0, this.anyShown);
+    } else this.anyFull = null;
+    if (this.street) { sc.remove(this.street); this.street.traverse((o) => { if (o.geometry) o.geometry.dispose(); /* a mesh may carry a list of materials (a box with a face per side) */ [].concat(o.material || []).forEach((m) => { const t = m.map; if (t && t.isTexture && t !== this.brick && t !== this.cobble && t !== this.room && !t.userData.keep) t.dispose(); }); if (o.isReflector) o.dispose(); }); }
     const g = this.street = new T.Group(); sc.add(g);
     if (this.state.area && this.state.area.kind === 'all' && !FRONTS.London) londonFronts();
     const ar = this.state.area, zn = ar && ar.kind === 'zone' ? ar.name : ar && ar.kind === 'all' ? 'London' : (list.length && list.every((p) => p.z === list[0].z) ? list[0].z : null), PF = zn && FRONTS[zn] ? this.loadFronts(T, zn) : null;
@@ -1211,7 +1224,7 @@ class Component extends DCLogic {
       roadPiece(zn, zNear, zFar);
       // Chalkboards at the two ends of the walk: one ahead where the street runs out, one just behind where you start.
       const chalk = Fz.chalk || FRONTS.Central.chalk;
-      this.chalkBoard(T, g, 0, zEnd + 4, 0, chalk.end);
+      if (!this.anyFull || this.anyShown >= this.anyFull.length) this.chalkBoard(T, g, 0, zEnd + 4, 0, chalk.end);
       this.chalkBoard(T, g, 0, ZS + 4, Math.PI, chalk.start);
       const pave = this.paveTex(T).clone(); pave.needsUpdate = true; pave.repeat.set(1, len / 2.8);
       const flag = new T.MeshStandardMaterial({ map: pave, color: 0xd8d0c6, emissive: 0x15120f, roughness: 0.55 }), kerb = new T.MeshStandardMaterial({ color: 0x8e8a86, emissive: 0x15120f, roughness: 0.6 });
@@ -1343,6 +1356,16 @@ class Component extends DCLogic {
     } };
   }
   setFade(v) { if (this.fadeEl) this.fadeEl.style.opacity = String(v); }
+  // Uncover the next batch of Anywhere places: a short dip to dark, the street rebuilt longer, the walker kept at the same spot and heading.
+  uncover() {
+    if (this.anim || !this.anyFull || this.anyShown >= this.anyFull.length) return;
+    const zc = ZS + (this.zEnd + 8 - ZS) * this.t;
+    this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.3, update: (k) => this.setFade(k * 0.85), done: () => {
+      this.anyShown = Math.min(this.anyFull.length, this.anyShown + this.anyBatch); this.buildStreet(this.anyFull, true);
+      this.t = this.tt = clamp((zc - ZS) / (this.zEnd + 8 - ZS)); this.setState({ atEnd: false });
+      this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.6, update: (k) => this.setFade(0.85 * (1 - k)), done: () => this.setFade(0) };
+    } };
+  }
   dive(area) {
     if (!this.renderer || this.anim) return;
     const T = window.THREE, cam = this.camera, list = this.areaPlaces(area, NOF);
@@ -1391,6 +1414,7 @@ class Component extends DCLogic {
       if (!this.anim) {
         this.lightUp = Math.min(1, this.lightUp + dt / 2);
         this.t += (this.tt - this.t) * (this.reduce ? 1 : Math.min(1, dt * 3));
+        if (s.stage === 'street' && this.anyFull) { const ae = this.t > 0.9; if (ae !== !!s.atEnd) this.setState({ atEnd: ae }); } // near the end: offer to uncover more
         const e4 = this.reduce ? 1 : Math.min(1, dt * 4); this.cmx += (this.mx - this.cmx) * e4; this.cmy += (this.my - this.cmy) * e4;
         const zA = ZS, zB = this.zEnd + 8, S = s.sel != null ? this.shops[s.sel] : null;
         // Look around like a 360 camera: with the pointer towards the left or right edge, the view keeps turning that way; the calm middle of the screen holds still.
@@ -1455,7 +1479,7 @@ class Component extends DCLogic {
     return {
       canvasRef: (el) => { this.canvas = el; }, rangeRef: (el) => { this.rangeEl = el; }, fadeRef: (el) => { this.fadeEl = el; },
       sceneLabel: s.stage === 'street' ? 'A candlelit street in ' + this.areaTitle(s.area) + ', with a lit window for each place.' : 'A miniature London at night, lit by candles.',
-      isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
+      isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showMore: s.stage === 'street' && s.sel == null && !!s.atEnd && !!this.anyFull && this.anyShown < this.anyFull.length, moreNote: this.anyFull ? Math.min(this.anyBatch, this.anyFull.length - this.anyShown) + ' more across London' : '', showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
       count3: String(s.count).padStart(3, '0'), ready: s.count >= 100, enter: () => this.setState({ stage: 'occ' }),
       stepLabel: steps[s.stage], savedCount: s.saved.length,
       occItems: OCCS.map(([id, label, hint], i) => ({ num: '0' + (i + 1), label, hint, pick: () => this.setState({ occ: id, stage: 'area', hoverArea: null }) })),
@@ -1475,6 +1499,7 @@ class Component extends DCLogic {
       infoMeta: ip ? ip.t + ' in ' + ip.nb + ' · ' + ip.p : 'Candles lit · ' + occ[1].toLowerCase(),
       infoHint: ip ? 'Click the lit window to step up' : 'Scroll down the street', clock: s.clock,
       onScrub: (e) => { this.tt = clamp(Number(e.target.value) / 1000); },
+      uncover: () => this.uncover(),
       prev: () => this.goTo((s.active < 0 ? 0 : s.active) - 1), next: () => this.goTo(s.active < 0 ? 0 : s.active + 1),
       onWheel: (e) => { if (s.stage === 'street' && s.sel == null) this.tt = clamp(this.tt + e.deltaY * 0.000061425 * this.facing()); },
       turnAround: () => { if (s.stage === 'street' && s.sel == null) this.yaw += Math.PI; },
