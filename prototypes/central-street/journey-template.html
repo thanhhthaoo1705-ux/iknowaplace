@@ -399,8 +399,8 @@ const MAP = { src: 'assets/map/london-night.webp', w: 2752, h: 1536, horizon: 0.
   anywhere: [0.49, 0.585] }; // Westminster, at the river's bend: the Anywhere street walks towards Big Ben (owner, 14 Dec 2026)
 // The map's two views: zoom (1 = the picture just covers the screen), the picture point to aim at, and where on screen it goes.
 // "Where to?" puts the city in the right two-thirds, clear of the question panel on the left.
-// "Who's it for tonight?" flies slowly over the city from left to right (owner, 14 Dec 2026): glide = picture x from and to, seconds per pass.
-const VIEWS = { occ: { z: 1.3, p: [0.5, 0.44], at: [0.5, 0.5], glide: [0.385, 0.615], secs: 50 }, area: { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] } };
+// "Who's it for tonight?" flies slowly over the city from left to right (owner, 14 Dec 2026): glide = picture x from and to (kept short of the picture's edges), seconds per pass.
+const VIEWS = { occ: { z: 1.6, p: [0.5, 0.43], at: [0.5, 0.5], glide: [0.36, 0.64], secs: 35 }, area: { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] } };
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
 const NOF = { nb: null, price: null, types: [], cuisines: [] };
@@ -481,7 +481,7 @@ class Component extends DCLogic {
     const box = this.mapLabelsEl = document.createElement('div'); box.style.cssText = 'position:absolute;inset:0;pointer-events:none';
     el.append(img, glow, sky, box);
     // Stars live on the picture (shares of its width and height), above the horizon, thinning towards the mist.
-    this.stars = Array.from({ length: 120 }, () => { const v = Math.pow(Math.random(), 1.6) * 0.92; return { x: Math.random(), y: v * MAP.horizon, r: 0.5 + Math.random() * 0.8, base: 0.25 + Math.random() * 0.45, speed: 0.6 + Math.random() * 1.6, ph: Math.random() * 6.283, fade: 1 - v, warm: Math.random() < 0.2 }; });
+    this.stars = Array.from({ length: 120 }, () => { const v = Math.pow(Math.random(), 1.6) * 0.92; return { x: Math.random(), y: v * MAP.horizon, r: 0.5 + Math.random() * 0.8, base: 0.25 + Math.random() * 0.45, speed: 0.84 + Math.random() * 2.24, ph: Math.random() * 6.283, fade: 1 - v, warm: Math.random() < 0.2 }; });
     const v0 = VIEWS.occ; this.mapV = { z: v0.z, p: v0.p.slice(), at: v0.at.slice() }; this.mapPan = 3; this.mapFade = 1;
     if (!this.reduce) this.mapV.p[0] = v0.glide[0] + (v0.glide[1] - v0.glide[0]) * 3 / v0.secs;
     this.mapLabels();
@@ -499,7 +499,7 @@ class Component extends DCLogic {
         for (let y = cy; y < cy + C; y++) for (let x = cx; x < cx + C; x++) { const i = (y * w + x) * 4, v = d[i] + d[i + 1]; sum += v; if (d[i] > d[i + 2] * 1.1 && v > best) { best = v; bx = x; by = y; } }
         if (best > 0 && best > (sum / (C * C)) * 1.25) pts.push([(bx + Math.random()) / w, (by + Math.random()) / h]);
       }
-      this.glints = pts.map(([x, y]) => ({ x, y, r: 0.65 + Math.random() * 0.5, speed: 0.4 + Math.random() * 1.2, ph: Math.random() * 6.283 }));
+      this.glints = pts.map(([x, y]) => ({ x, y, r: 0.65 + Math.random() * 0.5, speed: 0.56 + Math.random() * 1.68, ph: Math.random() * 6.283 }));
     } catch (e) { this.glints = []; } // a picture from another site can't be read: no glints, the map still works
   }
   // One label per zone that has places for the chosen occasion: the zone in italic serif, its neighbourhoods in small coral capitals.
