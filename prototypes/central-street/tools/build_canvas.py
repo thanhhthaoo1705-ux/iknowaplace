@@ -96,6 +96,8 @@ BLOBS = {
     'assets/paintings/east-start-close.jpg': '/_blob/f5550d84f3d74e8754ceaf6e70055088',
     'assets/paintings/south-end-close.jpg': '/_blob/93d670549c26b8def9da9dbf7ffa98cf',
     'assets/paintings/south-start-close.jpg': '/_blob/d8050c43e0051c76521b9c31b602abcc',
+    'assets/paintings/central-end-close.jpg': '/_blob/7118a7bf6d9079fc4562a1b2aba7094a',  # Run 41
+    'assets/paintings/central-start-close.jpg': '/_blob/3cdde52a96d5d1541e69883a9c99d0ca',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():
