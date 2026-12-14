@@ -139,7 +139,7 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
       [[7, 0], [7, 1], [7, 2], [7, 3], [5, 0], [10, 0], [5, 1], [5, 2], [5, 3], [9, 0], [4, 2], [1, 3], [4, 0], [6, 2], [3, 1]],
       // Hammersmith, Shepherd's Bush & Richmond
       [[3, 0], [3, 4], [4, 3]]],
-    end: 'assets/paintings/west-end-nhm-key.webp', endLift: 1.45, start: 'assets/paintings/west-start-close-key.webp', startShift: 0.25, backdrop: BIG_BACKDROP, sky: ['#2c2552', '#3e3670'], fog: '#3a3260',
+    end: 'assets/paintings/west-end-hammersmith-key.webp', endScale: 0.8, start: 'assets/paintings/west-start-close-key.webp', startShift: 0.25, backdrop: BIG_BACKDROP, sky: ['#2c2552', '#3e3670'], fog: '#3a3260',
     chalk: { start: ['Nothing down here', 'but pastel houses.', '', 'Turn around.'], end: ["Kitchen's that way.", '', 'All of them.'] } } };
 // East openings (windows, doors, shop entrances, railway arches), measured by tools/east_wins.py: [strip, building, u0, u1, v0, v1, options].
 // Each is cut out of the painted wall and rebuilt set back in 3D, like Central's.
@@ -1105,7 +1105,7 @@ class Component extends DCLogic {
       // The end painting (and the start painting behind you). A street may hang them larger (k), scaled about the painting's vanishing point
       // (vp, as a share of the way down), so the painted road still meets the 3D road; tint sets how much they are dimmed.
       const BD = Fz.backdrop || { k: 1, vp: 0.76, tint: 0x9aa2b8 }, bdY = 2.9 + 6.15 - BD.vp * 12.3, bdC = bdY + (2.9 - bdY) * BD.k;
-      const end = new T.Mesh(new T.PlaneGeometry(22 * BD.k, 12.3 * BD.k), new T.MeshBasicMaterial({ map: PF.end, color: BD.tint, fog: false, transparent: true, alphaMap: this.fadeTop(T, BD.fade || 0.38), depthWrite: false })); end.position.set(0, bdC + (Fz.endLift || 0), zFar - 0.5); /* endLift: raise the end painting (world units) when its landmark's base sits below the painting's horizon, so the 3D road doesn't cover it */ g.add(end); const back = new T.Mesh(end.geometry, end.material.clone()); back.material.map = PF.start; back.position.set((Fz.startShift || 0) * 22 * BD.k, bdC, zNear + 0.5); back.rotation.y = Math.PI; /* startShift: share of the painting's width to slide it so an off-centre landmark sits at the street's end */ g.add(back);
+      const end = new T.Mesh(new T.PlaneGeometry(22 * BD.k, 12.3 * BD.k), new T.MeshBasicMaterial({ map: PF.end, color: BD.tint, fog: false, transparent: true, alphaMap: this.fadeTop(T, BD.fade || 0.38), depthWrite: false })); const es = Fz.endScale || 1, yH = 2.9 + 12.3 * (0.5 - BD.vp); end.scale.set(es, es, 1); end.position.set(0, yH + (bdC - yH) * es + (Fz.endLift || 0), zFar - 0.5); /* endScale: shrink the end painting about its horizon, so the street still meets it */ /* endLift: raise the end painting (world units) when its landmark's base sits below the painting's horizon, so the 3D road doesn't cover it */ g.add(end); const back = new T.Mesh(end.geometry, end.material.clone()); back.material.map = PF.start; back.position.set((Fz.startShift || 0) * 22 * BD.k, bdC, zNear + 0.5); back.rotation.y = Math.PI; /* startShift: share of the painting's width to slide it so an off-centre landmark sits at the street's end */ g.add(back);
     }
     this.shops = []; this.wins = [];
     list.forEach((p, i) => {

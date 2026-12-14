@@ -12,3 +12,4 @@ anywhere-start 1ede0084-4181-4910-84b7-bffd033dd074
 central-start 9bcdae90-830b-4412-987d-28cd71bfbc4e
 central-end 3a97f617-894c-445f-b050-2ddddb12bcc0
 north-end 746df611-c4c1-4fe6-b453-391064b9a660
+west-end-hammersmith 66e9e6e1-6a0c-411c-8491-c4a4bd7a9bee

@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 276 credits.
+**Spent so far:** 278 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -509,3 +509,6 @@ Owner: Anywhere's painted skies also needed fixing. Same method as Run 45: each 
 
 ### Run 49: the last three with a key-colour sky (14 Dec 2026), 3 × 2 = 6 credits
 Owner: "close enough is not ok". Central's start (St Paul's) and end (BT Tower behind a low building, Run 44) and North's end (the gasholders) repainted with a flat green sky and keyed by `tools/key_sky.py` (`assets/paintings/<zone>-<start|end>-close-key.webp`); the sky shows through the gasholder frames. Every start and end painting now takes its street's own 3D sky. Prompts `prompts/key-<zone>-<start|end>.txt`; raw images `closeups/key-*.webp`; job ids in `closeups/jobs-key.txt`.
+
+### Run 50: West end back to Hammersmith Bridge, with a key-colour sky (14 Dec 2026), 2 credits
+Owner: changed their mind; use the Hammersmith riverside bridge (Run 41, `closeups/west-end-2.jpg`) instead of the Natural History Museum, 20% smaller, with the sky redone to fit the street. That painting repainted with a flat green sky; keyed with `tools/key_sky.py --lo 45`, because the bridge's own sage-green paint reaches greenness ~34 and the default threshold made it partly see-through. Hung at 80% (`endScale: 0.8` in West's FRONTS, scaled about the horizon so the street still meets the bridge). Prompt `prompts/key-west-end-hammersmith.txt`; raw image `closeups/key-west-end-hammersmith.webp`; keyed `assets/paintings/west-end-hammersmith-key.webp`; job 66e9e6e1-6a0c-411c-8491-c4a4bd7a9bee.
