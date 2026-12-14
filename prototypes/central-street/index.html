@@ -214,7 +214,11 @@ class Component extends DCLogic {
   areaPlaces(area, f) {
     f = f || this.state.fa;
     const list = this.zonePlaces(area).filter((p) => (!f.nb || p.nb === f.nb) && (!f.price || PRICES.indexOf(p.p) <= PRICES.indexOf(f.price)) && (!f.types.length || f.types.includes(p.t)) && (!f.cuisines.length || f.cuisines.includes(p.g)));
-    return mix(list).slice(0, 40);
+    // Anywhere in London (owner, 14 Dec 2026): take the places from each zone in turn, so every zone gets its fair share of the street
+    // (taking the first 40 of the whole list gave Central 17 and West 1).
+    const ordered = mix(list);
+    if (area && area.kind === 'all') { const by = {}; ordered.forEach((p) => (by[p.z] = by[p.z] || []).push(p)); const zs = Object.keys(by), out = []; for (let i = 0; out.length < ordered.length; i++) zs.forEach((z) => { if (by[z][i]) out.push(by[z][i]); }); return out.slice(0, 40); }
+    return ordered.slice(0, 40);
   }
   areaTitle(a) { return !a ? '' : a.kind === 'all' ? 'Anywhere in London' : ZTITLE[a.name]; }
   componentDidMount() {
