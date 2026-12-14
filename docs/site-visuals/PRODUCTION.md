@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 230 credits.
+**Spent so far:** 238 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -459,3 +459,13 @@ The owner asked to apply the Anywhere lesson to all five zones: the landmark clo
 | East | Christ Church Spitalfields | The Gherkin | |
 | South | Lambeth Town Hall | The Shard | Start has traffic lights and a zebra crossing |
 | West | Trellick Tower | Natural History Museum | Museum tower tops touch the top edge |
+
+### Run 41: Central and West starts and ends redone (13 Dec 2026), 4 × 2 = 8 credits
+Owner on Run 40: the BT Tower's proportions were wrong (too thick); choose other landmarks for Central's start and West's start; West's Natural History Museum was not recognisable. New picks: St Paul's Cathedral (Central start), Hammersmith Bridge (West end), the Albert Memorial (West start). Each from the zone's current painting as reference. Prompts `prompts/<start|end>-<zone>-closeup-2.txt`; images `closeups/<zone>-<start|end>-2.jpg`; job ids in `closeups/jobs-2.txt`.
+
+| Painting | Landmark | Notes |
+|---|---|---|
+| Central end | BT Tower, slim and tall | Proportions now right |
+| Central start | St Paul's Cathedral dome | Fills the end of the lane |
+| West end | Hammersmith Bridge | Green and gold pylons, river beyond; a hanging clock with numerals |
+| West start | Albert Memorial | Gilded figure under the canopy, park trees around it |
