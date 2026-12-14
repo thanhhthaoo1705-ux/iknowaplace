@@ -160,7 +160,7 @@ WEST_OPENINGS.forEach(([si, b, ...r]) => { const st = FRONTS.West.strips[si]; wh
 // stands in Central London). Its own sky, chalkboards, start (the Royal Albert Hall) and end (Big Ben with the London Eye; Runs 37–39).
 // Built when the app starts (loadLondon), not here, so it uses Central's strips as they are then (the test page swaps in repaired ones).
 const londonFronts = () => {
-  FRONTS.London = { strips: FRONTS.Central.strips, end: 'assets/paintings/anywhere-end.jpg', start: 'assets/paintings/anywhere-start.jpg',
+  FRONTS.London = { strips: FRONTS.Central.strips, end: 'assets/paintings/anywhere-end-key.webp', start: 'assets/paintings/anywhere-start-key.webp',
     sky: ['#16244a', '#2e3352'], fog: '#2a2c48', chalk: ANYWHERE_CHALK,
     // The landmarks should read big (owner): the backdrop paintings hang 1.5× larger, scaled about the painting's own vanishing point
     // (0.76 of the way down), and less dimmed than the zones' ones.
