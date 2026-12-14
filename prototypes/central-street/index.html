@@ -826,7 +826,7 @@ class Component extends DCLogic {
     set.side = []; set.top = []; set.wait = []; F.strips.forEach(([, cuts]) => cuts.slice(0, -1).forEach(() => { const c = document.createElement('canvas'); c.width = 40; c.height = BH; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = T.RepeatWrapping; t.anisotropy = 8; t.userData.keep = true; set.side.push(t); set.top.push(null); set.wait.push([]); }));
     set.relief = []; set.normal = []; let r0 = 0;
     // Railings: [[u0, u1], ...] spans per building; [u0, u1, 'area'] is a basement lightwell, railed even when the building hosts a place. Doors: [u0, u1, v0, v1] as fractions of the building (left→right, top→bottom); they are cut out of the wall and rebuilt set back in 3D.
-    set.rails = []; set.doors = []; set.doorMask = []; set.wpx = []; set.skip = []; F.strips.forEach((st) => st[1].slice(0, -1).forEach((_, b) => { set.wpx.push(st[1][b + 1] - st[1][b]); set.skip.push(+((st[6] && st[6][b]) || 0)); set.rails.push(st[4] ? st[4][b] : null); const d = st[5] && st[5][b]; set.doors.push(d || null);
+    set.rails = []; set.doors = []; set.doorMask = []; set.wpx = []; set.skip = []; set.ids = []; set.mix = F.mix !== false; /* every zone keeps twins apart (owner, 14 Dec 2026); mix: false turns it off */ F.strips.forEach((st) => st[1].slice(0, -1).forEach((_, b) => { set.wpx.push(st[1][b + 1] - st[1][b]); set.ids.push(st[0] + '@' + st[1][b]); /* same painting + cut = same building (the arched copies) */ set.skip.push(+((st[6] && st[6][b]) || 0)); set.rails.push(st[4] ? st[4][b] : null); const d = st[5] && st[5][b]; set.doors.push(d || null);
       if (!d) { set.doorMask.push(null); return; } const c = document.createElement('canvas'); c.width = 1024; c.height = 2048; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 2048); x.fillStyle = '#000';
       const ar = (st[1][b + 1] - st[1][b]) / 1536; d.forEach(([u0, u1, v0, v1, op]) => { if (op && op.arch) { const rx = (u1 - u0) * 512, ry = (u1 - u0) / 2 * ar * 2048; x.fillRect(u0 * 1024, v0 * 2048 + ry, (u1 - u0) * 1024, (v1 - v0) * 2048 - ry); x.beginPath(); x.ellipse((u0 + u1) * 512, v0 * 2048 + ry, rx, ry, 0, Math.PI, 0); x.fill(); } else x.fillRect(u0 * 1024 + 1.5, v0 * 2048 + 1.5, (u1 - u0) * 1024 - 3, (v1 - v0) * 2048 - 1.5); if (op && op.steps) { const vEnd = Math.min(op.flight ? op.flight[op.flight.length - 1] : v1, 0.928); x.fillRect(op.steps[0] * 1024, op.door * 2048, (op.steps[1] - op.steps[0]) * 1024, (vEnd - op.door) * 2048 + 2); } }); const t = new T.CanvasTexture(c); t.userData.keep = true; set.doorMask.push(t); }));
     F.strips.forEach(([, cuts, ru, nu]) => { const from = r0; r0 += cuts.length - 1; cuts.slice(0, -1).forEach(() => { set.relief.push(ru ? flat('#808080') : null); set.normal.push(nu ? flat('#8080ff') : null); });
@@ -1116,6 +1116,7 @@ class Component extends DCLogic {
       // Set-back per plot (metres behind the pavement line). Places stay on the line so their sign and window line up.
       const setback = (m, s, shop) => shop ? 0 : [0, 0, 0.35, 0.7, 1.1, 0.2][(((Math.round(Math.sin(m * 7.13 + s * 3.7) * 1000)) % 6) + 6) % 6];
       const fg = new T.PlaneGeometry(FW, FH), rk = { bars: [], rails: [], wells: [] }, bays = [], stoneMat = new T.MeshStandardMaterial({ color: 0xd2c3ad, emissive: 0x3a2d20, roughness: 0.8 }); this.modelMode = STREET_MODE === 'model'; if (this.modelMode) { const c2 = this.skyTex.image, gx2 = c2.getContext('2d'), gr2 = gx2.createLinearGradient(0, 0, 0, 256); gr2.addColorStop(0, '#24406a'); gr2.addColorStop(0.6, '#4a6a96'); gr2.addColorStop(1, '#5c7aa2'); gx2.fillStyle = gr2; gx2.fillRect(0, 0, 2, 256); this.skyTex.needsUpdate = true; this.streetScene.fog.color.set(0x2e4264); }
+      const picked = { [-1]: [], [1]: [] }; this.streetPlots = {}; /* picked: [building id, z] per side, for mixed zones; streetPlots: the laid-out houses, for test scripts */
       if (this.modelMode) { this.paintMats = null; this.modelStreet(T, g, list, zNear, zFar, FW, shopMats); } else [-1, 1].forEach((s) => {
         // Lay out this side house by house at each painting's true width. Places sit on a shopfront house centred on their own spot;
         // the gaps between places are filled with the next houses in turn, nudged at most ~25% wider or narrower to fit exactly.
@@ -1126,9 +1127,30 @@ class Component extends DCLogic {
         // order (separate turns for places and for fillers, so a terrace's houses follow one another). The far side starts halfway round.
         const ord = PF.order, oTot = ord ? ord.reduce((a, st) => a + st.length, 0) : 0, cnt = {}; let lastKey = null;
         const stretchAt = (z) => { const f = Math.min(0.999, Math.max(0, (ZS - z) / (ZS - zEnd))); let acc = 0; for (let i = 0; i < ord.length; i++) { acc += ord[i].length / oTot; if (f < acc) return i; } return ord.length - 1; };
-        const next = (shop, z) => { if (!ord) return next0(shop); const si = stretchAt(z), L = shop ? ord[si].filter((k) => !home(k)) : ord[si];
+        // Keeping twins apart (owner, 14 Dec 2026): both sides used to walk one sequence, the far side a few houses behind, so a building's
+        // twin stood across the street or a plot or two along. Now each pick is the least-used building whose twin stands nowhere near this
+        // spot, on this side or across the street. The keep-away distance starts at 30 m (about six houses) and shrinks only if nothing fits.
+        // A half-skipped building counts double. With neighbourhood stretches (West) the stretch's own order is kept, skipping ahead only
+        // past a house whose twin is too near.
+        const mine = picked[s], other = picked[-s], uses = new Array(N).fill(0), jit = (k) => ((Math.sin(k * 91.7 + s * 37.3 + mine.length * 13.1) * 43758.5453) % 1 + 1) % 1;
+        const near = (k, z, d) => [mine, other].some((L) => L.some(([id, zz]) => id === PF.ids[k] && Math.abs(zz - z) < d));
+        const nextMix = (shop, z) => { if (ord) return nextStretch(shop, z); for (const d of [30, 22, 14, 6, 0]) { let best = -1, bs = 1e9; for (let k = 0; k < N; k++) { const sk = PF.skip[k]; if (sk >= 1 || (shop && home(k)) || near(k, z, d)) continue;
+          const sc = uses[k] * (sk ? 2 : 1) + jit(k); if (sc < bs) { bs = sc; best = k; } } if (best >= 0) { uses[best]++; mine.push([PF.ids[best], z, best]); return best; } } return 0; };
+        const nextStretch = (shop, z) => { const si = stretchAt(z), L = shop ? ord[si].filter((k) => !home(k)) : ord[si], key = (shop ? 's' : 'f') + si;
+          if (cnt[key] == null) cnt[key] = s > 0 ? Math.floor(L.length / 2) : 0;
+          // A short stretch (Hammersmith has three houses) can run out: then borrow the least-used house of the next stretch along, or the
+          // one before, rather than let a twin come closer.
+          for (const d of [30, 22, 14]) { for (let t = 0; t < L.length; t++) { const k = L[(cnt[key] + t) % L.length]; if (near(k, z, d)) continue;
+            if (t === 0) cnt[key]++; uses[k]++; mine.push([PF.ids[k], z, k, t === 0 ? key : null]); return k; }
+            for (const sj of [si + 1, si - 1]) { if (!ord[sj]) continue; let best = -1, bs = 1e9;
+              ord[sj].forEach((k) => { if ((shop && home(k)) || near(k, z, d)) return; const sc = uses[k] + jit(k); if (sc < bs) { bs = sc; best = k; } });
+              if (best >= 0) { uses[best]++; mine.push([PF.ids[best], z, best, null]); return best; } } }
+          for (let t = 0; t < L.length; t++) { const k = L[(cnt[key] + t) % L.length]; if (t < L.length - 1 && near(k, z, 6)) continue;
+            if (t === 0) cnt[key]++; uses[k]++; mine.push([PF.ids[k], z, k, t === 0 ? key : null]); return k; }
+          return L[0]; };
+        const next = (shop, z) => { if (PF.mix) return nextMix(shop, z); if (!ord) return next0(shop); const si = stretchAt(z), L = shop ? ord[si].filter((k) => !home(k)) : ord[si];
           const key = (shop ? 's' : 'f') + si; if (cnt[key] == null) cnt[key] = s > 0 ? Math.floor(L.length / 2) : 0; lastKey = key; return L[cnt[key]++ % L.length]; };
-        const back = () => { if (ord) cnt[lastKey]--; else n--; };
+        const back = () => { if (PF.mix) { const [, , k, key] = mine.pop(); uses[k]--; if (key) cnt[key]--; } else if (ord) cnt[lastKey]--; else n--; };
         const shopZ = list.map((p, i) => ((i % 2 ? 1 : -1) === s ? P0 - i * SP : null)).filter((v) => v != null);
         const plots = [], fill = (top, bot, after = -1) => { const G = top - bot; if (G < 0.5) return; let ks = [], sum = 0; while (sum < G) {
           // A filler never repeats the house just before it or the place house right after it (two copies side by side read as one split house).
@@ -1136,7 +1158,7 @@ class Component extends DCLogic {
           if (ks.length > 1 && Math.abs(sum - wOf(ks[ks.length - 1]) - G) < Math.abs(sum - G)) { sum -= wOf(ks.pop()); back(); } const sc = G / sum; let z = top; ks.forEach((k) => { const w = wOf(k) * sc; plots.push({ k, zc: z - w / 2, w, shop: false }); z -= w; }); };
         const shops = shopZ.map((z) => { const k = next(true, z), w = wOf(k); return { k, zc: z, w, shop: true }; });
         let top = zNear; shops.forEach((sp) => { fill(top, sp.zc + sp.w / 2, sp.k); plots.push(sp); top = sp.zc - sp.w / 2; }); fill(top, zFar - 6);
-        plots.sort((p1, p2) => p2.zc - p1.zc);
+        plots.sort((p1, p2) => p2.zc - p1.zc); this.streetPlots[s] = plots.map((p) => [PF.ids[p.k], +p.zc.toFixed(2), p.shop]);
         const geos = {}, geoW = (w) => geos[w.toFixed(3)] || (geos[w.toFixed(3)] = new T.PlaneGeometry(w, FH));
         plots.forEach((P, idx) => { P.o = setback(idx, s, P.shop); });
         plots.forEach((P, idx) => {
