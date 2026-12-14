@@ -2341,5 +2341,139 @@
     "priceBand": "££",
     "websiteUrl": "https://peopleswine.co.uk/",
     "note": "An independent wine shop and bar on Roman Road, pouring organic and biodynamic bottles from small French producers."
+  },
+  {
+    "id": "toms-pasta",
+    "name": "Tom's Pasta",
+    "passesRule": true,
+    "neighbourhood": "Hackney",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "http://tomspasta.co.uk/",
+    "note": "A little pasta spot tucked inside Hackney Downs Studios, with fresh pasta made by Tom himself. Easy, unfussy and very good."
+  },
+  {
+    "id": "mu",
+    "name": "mu",
+    "passesRule": true,
+    "neighbourhood": "Dalston",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Japanese",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "http://www.mu-ldn.com/",
+    "note": "From the team behind Brilliant Corners: cocktails, natural wine and Japanese-inspired cooking over a robata grill, with live music Wednesday to Sunday."
+  },
+  {
+    "id": "74-duke",
+    "name": "74 Duke",
+    "passesRule": true,
+    "neighbourhood": "Mayfair",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "French",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://www.74duke.com/",
+    "note": "A new French brasserie on Duke Street for crisp vol-au-vents, truffled leeks and a long, unhurried dinner in Mayfair."
+  },
+  {
+    "id": "padella-borough-market",
+    "name": "Padella Borough Market",
+    "passesRule": true,
+    "neighbourhood": "Borough",
+    "zone": "South",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.padella.co/borough-market/",
+    "note": "The much-loved handmade pasta counter by Borough Market. No bookings, so join the queue; it's worth it."
+  },
+  {
+    "id": "padella-shoreditch",
+    "name": "Padella Shoreditch",
+    "passesRule": true,
+    "neighbourhood": "Shoreditch",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.padella.co/shoreditch/",
+    "note": "The Shoreditch home of the much-loved handmade pasta spot."
+  },
+  {
+    "id": "padella-soho",
+    "name": "Padella Soho",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.padella.co/soho/",
+    "note": "The Soho home of the much-loved handmade pasta spot, on Kingly Street."
+  },
+  {
+    "id": "leos-restaurant-and-bar",
+    "name": "Leo's Restaurant & Bar",
+    "passesRule": true,
+    "neighbourhood": "Lower Clapton",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.leosrestaurant.bar/",
+    "note": "A Sardinian bar and restaurant on Chatsworth Road. Walk in for a long aperitivo at the bar, or book the dining room for something to celebrate."
+  },
+  {
+    "id": "uchi",
+    "name": "UCHI",
+    "passesRule": true,
+    "neighbourhood": "Lower Clapton",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Japanese",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.uchihackney.com/",
+    "note": "Japanese home cooking shared around their table, in a cosy Clapton dining room."
   }
 ]
