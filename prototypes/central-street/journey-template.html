@@ -389,7 +389,8 @@ const MAP = { src: 'assets/map/london-night.webp', w: 2752, h: 1536, horizon: 0.
   anywhere: [0.49, 0.585] }; // Westminster, at the river's bend: the Anywhere street walks towards Big Ben (owner, 14 Dec 2026)
 // The map's two views: zoom (1 = the picture just covers the screen), the picture point to aim at, and where on screen it goes.
 // "Where to?" puts the city in the right two-thirds, clear of the question panel on the left.
-const VIEWS = { occ: { z: 1, p: [0.5, 0.5], at: [0.5, 0.5] }, area: { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] } };
+// "Who's it for tonight?" flies slowly over the city from left to right (owner, 14 Dec 2026): glide = picture x from and to, seconds per pass.
+const VIEWS = { occ: { z: 1.3, p: [0.5, 0.44], at: [0.5, 0.5], glide: [0.385, 0.615], secs: 50 }, area: { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] } };
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
 const NOF = { nb: null, price: null, types: [], cuisines: [] };
@@ -471,7 +472,8 @@ class Component extends DCLogic {
     el.append(img, glow, sky, box);
     // Stars live on the picture (shares of its width and height), above the horizon, thinning towards the mist.
     this.stars = Array.from({ length: 120 }, () => { const v = Math.pow(Math.random(), 1.6) * 0.92; return { x: Math.random(), y: v * MAP.horizon, r: 0.5 + Math.random() * 0.8, base: 0.25 + Math.random() * 0.45, speed: 0.6 + Math.random() * 1.6, ph: Math.random() * 6.283, fade: 1 - v, warm: Math.random() < 0.2 }; });
-    const v0 = VIEWS.occ; this.mapV = { z: v0.z, p: v0.p.slice(), at: v0.at.slice() };
+    const v0 = VIEWS.occ; this.mapV = { z: v0.z, p: v0.p.slice(), at: v0.at.slice() }; this.mapPan = 3; this.mapFade = 1;
+    if (!this.reduce) this.mapV.p[0] = v0.glide[0] + (v0.glide[1] - v0.glide[0]) * 3 / v0.secs;
     this.mapLabels();
   }
   // Twinkling city lights (owner, 14 Dec 2026): tiny points on lit pixels spread evenly over the whole city (one per small cell
@@ -487,7 +489,7 @@ class Component extends DCLogic {
         for (let y = cy; y < cy + C; y++) for (let x = cx; x < cx + C; x++) { const i = (y * w + x) * 4, v = d[i] + d[i + 1]; sum += v; if (d[i] > d[i + 2] * 1.1 && v > best) { best = v; bx = x; by = y; } }
         if (best > 0 && best > (sum / (C * C)) * 1.25) pts.push([(bx + Math.random()) / w, (by + Math.random()) / h]);
       }
-      this.glints = pts.map(([x, y]) => ({ x, y, r: 0.35 + Math.random() * 0.45, speed: 0.4 + Math.random() * 1.2, ph: Math.random() * 6.283 }));
+      this.glints = pts.map(([x, y]) => ({ x, y, r: 0.65 + Math.random() * 0.5, speed: 0.4 + Math.random() * 1.2, ph: Math.random() * 6.283 }));
     } catch (e) { this.glints = []; } // a picture from another site can't be read: no glints, the map still works
   }
   // One label per zone that has places for the chosen occasion: the zone in italic serif, its neighbourhoods in small coral capitals.
@@ -512,8 +514,16 @@ class Component extends DCLogic {
     const s = this.state, W = el.clientWidth, H = el.clientHeight, v = this.mapV; if (!W || !H) return;
     this.cmx += (this.mx - this.cmx) * Math.min(1, dt * 3); this.cmy += (this.my - this.cmy) * Math.min(1, dt * 3);
     if (!this.mapDive) { // glide towards this step's view
-      const tg = VIEWS[s.stage === 'area' ? 'area' : 'occ'], e = this.reduce ? 1 : Math.min(1, dt * 1.5);
-      v.z += (tg.z - v.z) * e; for (let i = 0; i < 2; i++) { v.p[i] += (tg.p[i] - v.p[i]) * e; v.at[i] += (tg.at[i] - v.at[i]) * e; }
+      const occ = s.stage !== 'area', tg = VIEWS[occ ? 'occ' : 'area'], e = this.reduce ? 1 : Math.min(1, dt * 1.5), tp = tg.p.slice();
+      let fade = 1;
+      if (occ && !this.reduce) { // fly from left to right; at the end of a pass the map dims, starts again at the left and brightens
+        const P = tg.secs, t0 = this.mapPan, t = (this.mapPan = t0 + dt) % P, f = t / P;
+        tp[0] = tg.glide[0] + (tg.glide[1] - tg.glide[0]) * f; fade = Math.min(1, t / 2.5, (P - t) / 2.5);
+        if (t < t0 % P) v.p[0] = tp[0]; // a new pass: jump back while the map is dark
+      }
+      v.z += (tg.z - v.z) * e; for (let i = 0; i < 2; i++) { v.p[i] += (tp[i] - v.p[i]) * e; v.at[i] += (tg.at[i] - v.at[i]) * e; }
+      this.mapFade += (fade - this.mapFade) * Math.min(1, dt * 4);
+      img.style.opacity = this.starCv.style.opacity = this.mapFade.toFixed(3);
     }
     // Zoom 1 = the picture just covers the screen. A little drift with the pointer gives the view some life.
     const z = Math.max(W / MAP.w, H / MAP.h) * v.z, drift = this.reduce || this.mapDive ? 0 : 1;
@@ -531,12 +541,13 @@ class Component extends DCLogic {
       const tw = this.reduce ? 1 : 0.55 + 0.45 * Math.sin(time * st.speed + st.ph) * Math.sin(time * st.speed * 2.3 + st.ph * 1.7), a = Math.max(0, st.base * tw * st.fade * fadeOut);
       g.fillStyle = st.warm ? 'rgba(255,226,190,' + a + ')' : 'rgba(226,232,255,' + a + ')'; g.beginPath(); g.arc(x, y, st.r, 0, 6.283); g.fill();
     });
-    // City lights: tiny, each slowly brightening and dimming at its own pace; added light, so they only ever brighten the road.
+    // City lights: tiny bright points with a faint halo, each slowly brightening and dimming at its own pace; added light, so they only ever brighten the road.
     g.globalCompositeOperation = 'lighter';
     (this.glints || []).forEach((gl) => {
       const [x, y] = at([gl.x, gl.y]); if (x < -6 || x > W + 6 || y < -6 || y > H + 6) return;
-      const w = this.reduce ? 0.5 : Math.pow(0.5 + 0.5 * Math.sin(time * gl.speed + gl.ph), 2), a = (0.05 + 0.32 * w) * fadeOut;
-      g.fillStyle = 'rgba(255,232,200,' + a.toFixed(3) + ')'; g.beginPath(); g.arc(x, y, gl.r * Math.max(1, z * 1.4), 0, 6.283); g.fill();
+      const w = this.reduce ? 0.5 : Math.pow(0.5 + 0.5 * Math.sin(time * gl.speed + gl.ph), 2), a = (0.12 + 0.88 * w) * fadeOut, r = gl.r * Math.max(1, z * 1.2);
+      g.fillStyle = 'rgba(255,214,160,' + (a * 0.3).toFixed(3) + ')'; g.beginPath(); g.arc(x, y, r * 3, 0, 6.283); g.fill(); // faint halo
+      g.fillStyle = 'rgba(255,244,225,' + a.toFixed(3) + ')'; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
     });
     g.globalCompositeOperation = 'source-over';
     // Labels: only on "Where to?", kept clear of the question panel and inside the screen.
