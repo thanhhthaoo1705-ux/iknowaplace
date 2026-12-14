@@ -103,6 +103,9 @@ BLOBS = {
     'assets/paintings/east-start-close-key.webp': '/_blob/3776fdf9188b9c9a6af41e3a8b4d257d',
     'assets/paintings/east-end-close-key.webp': '/_blob/054833451fcda62a4b8d86666eef6737',
     'assets/paintings/north-start-close-key.webp': '/_blob/ac48516fe5bc25efa16a3b4341518136',
+    'assets/paintings/central-start-close-key.webp': '/_blob/41ffeb90703ec32ca6d4e74b563143dd',  # Run 49
+    'assets/paintings/central-end-close-key.webp': '/_blob/59275e64854d1975c589f52e54874afd',
+    'assets/paintings/north-end-close-key.webp': '/_blob/a9772b57f1c7c5118c8181eb98542a2c',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():

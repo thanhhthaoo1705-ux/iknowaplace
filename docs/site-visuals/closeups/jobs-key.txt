@@ -9,3 +9,6 @@ west-end-albert df7f0c56-b5e7-4292-b3e3-4da4424376ce
 west-end-nhm d0e9f13f-6fe4-4195-8a18-77b076625061
 anywhere-end 87eeeb8f-57a0-4d62-8e3d-2ab8a2b62d1c
 anywhere-start 1ede0084-4181-4910-84b7-bffd033dd074
+central-start 9bcdae90-830b-4412-987d-28cd71bfbc4e
+central-end 3a97f617-894c-445f-b050-2ddddb12bcc0
+north-end 746df611-c4c1-4fe6-b453-391064b9a660

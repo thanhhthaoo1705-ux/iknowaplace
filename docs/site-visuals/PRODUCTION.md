@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 270 credits.
+**Spent so far:** 276 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -506,3 +506,6 @@ Owner: change the Albert Bridge to the Natural History Museum. The Run 40 attemp
 
 ### Run 48: Anywhere start and end with a key-colour sky (14 Dec 2026), 2 × 2 = 4 credits
 Owner: Anywhere's painted skies also needed fixing. Same method as Run 45: each painting (`anywhere-end.jpg`, Big Ben and the London Eye; `anywhere-start.jpg`, the Royal Albert Hall) repainted with a flat green sky, then made transparent by `tools/key_sky.py` (`assets/paintings/anywhere-<end|start>-key.webp`). The sky shows cleanly through the London Eye's spokes. Prompts `prompts/key-anywhere-<end|start>.txt`; raw images `closeups/key-anywhere-<end|start>.webp`; job ids in `closeups/jobs-key.txt`.
+
+### Run 49: the last three with a key-colour sky (14 Dec 2026), 3 × 2 = 6 credits
+Owner: "close enough is not ok". Central's start (St Paul's) and end (BT Tower behind a low building, Run 44) and North's end (the gasholders) repainted with a flat green sky and keyed by `tools/key_sky.py` (`assets/paintings/<zone>-<start|end>-close-key.webp`); the sky shows through the gasholder frames. Every start and end painting now takes its street's own 3D sky. Prompts `prompts/key-<zone>-<start|end>.txt`; raw images `closeups/key-*.webp`; job ids in `closeups/jobs-key.txt`.
