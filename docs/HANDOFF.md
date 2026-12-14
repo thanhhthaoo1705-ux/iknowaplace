@@ -71,7 +71,7 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 ### Done on 13 Dec 2026 (prototype, on the canvas; details in PRODUCT.md → Design direction)
 - **East doors and windows:** deeper recesses with brick reveals, arch soffits, a closed kick plane under doors (no blue gaps), and doors inside red-brick arches set back behind the glass (`in=X0:X1:Y0` flag in `tools/east_wins.py`).
 - **Hover panel:** "Lights on at" / name / "Type in Neighbourhood · £" / "Click the lit window to step up"; only the orange hint line when no window is pointed at.
-- **Place page:** Insider's picks get an oxblood ribbon and a gold name; AI places get an italic "Found and described with AI" under the buttons; clicking outside the panel returns to the street.
+- **Place page:** Insider's picks get an oxblood ribbon and a gold name; AI places get an italic "This place was suggested by AI" under the buttons; clicking outside the panel returns to the street.
 - **Places:** `tools/sync_places.py` refreshes the prototype's PLACES list from `src/data/places.json` + `ai-places.json` (180 places).
 - **Zone skies in code** (`ZONE_SKIES`): Central crescent, North full moon, East low warm clouds, South apricot, West violet. Dithered to avoid banding. The Higgsfield sky test (Run 26) was not used.
 - **Ticker:** two candle versions, picked at random. **Chalkboards** 25% smaller; a sixth set for "Anywhere in London" (design-only; users see five zones).
