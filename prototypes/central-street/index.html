@@ -78,7 +78,7 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
     ['assets/fronts/east-e.png', [40, 725, 1430, 2055, 2752]],
     ['assets/fronts/east-f.png', [0, 784, 1405, 2054, 2752]],
     ['assets/fronts/east-g.png', [0, 678, 1415, 2078, 2752], null, null, [[], [], [], []]]],
-    end: 'assets/paintings/east-end-close.jpg', start: 'assets/paintings/east-start-close.jpg', backdrop: BIG_BACKDROP, sky: ['#13243e', '#25405f'], fog: '#1d3048',
+    end: 'assets/paintings/east-end-close-key.webp', start: 'assets/paintings/east-start-close-key.webp', backdrop: BIG_BACKDROP, sky: ['#13243e', '#25405f'], fog: '#1d3048',
     chalk: { start: ['Psst.', "You're facing", 'the wrong way.'], end: ["You've walked", 'it all.', 'Missed one?', 'Turn around,', "they're still lit."] } },
   // North: Islington, Camden, King's Cross, Hampstead, Stoke Newington and Highbury. Five painterly strips (Runs 27–28), lined up by
   // tools/clean_north.py. Strip B's Dutch-gabled house (a near-repeat of Central's) is skipped (7th entry: skip flags per building; 1 = never used, 0.5 = used on every other round only, for a building too recognisable to repeat often).
@@ -93,7 +93,7 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
     ['assets/fronts/north-e.png', [32, 842, 1373, 2002, 2752]],
     ['assets/fronts/north-f.png', [20, 791, 1410, 2094, 2752]],
     ['assets/fronts/north-g.png', [0, 711, 1385, 2076, 2752], null, null, [[], [], [], []]]],
-    end: 'assets/paintings/north-end-close.jpg', start: 'assets/paintings/north-start-close.jpg', backdrop: BIG_BACKDROP, sky: ['#13243e', '#25405f'], fog: '#1d3048',
+    end: 'assets/paintings/north-end-close.jpg', start: 'assets/paintings/north-start-close-key.webp', backdrop: BIG_BACKDROP, sky: ['#13243e', '#25405f'], fog: '#1d3048',
     chalk: { start: ['Wrong way,', 'darling.', 'The candles are', 'up the hill.'], end: ["That's the top", 'of the hill.', "It's all downhill", 'from here, in', 'the best way.'] } },
   // South: Brixton, Peckham, Clapham, Bermondsey, Borough and Battersea. Four painterly strips (Runs 29–30; C is the redone C3), lined up by
   // tools/clean_south.py. Strips A and D start a little way in (x = 326 and 59), leaving out slivers of other buildings at their left edges,
@@ -109,7 +109,7 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
     ['assets/fronts/south-e.png', [0, 627, 1395, 2098, 2752], null, null, [[], null, null, []]],
     ['assets/fronts/south-f.png', [0, 779, 1393, 2013, 2752], null, null, [[], null, [], null]],
     ['assets/fronts/south-g.png', [0, 664, 1369, 2064, 2752], null, null, [[], [], [], []], null, [0.5, 0.5, 1, 1]]],
-    end: 'assets/paintings/south-end-close.jpg', start: 'assets/paintings/south-start-close.jpg', backdrop: BIG_BACKDROP, sky: ['#0a2630', '#3a4656'], fog: '#4a3846',
+    end: 'assets/paintings/south-end-close-key.webp', start: 'assets/paintings/south-start-close-key.webp', backdrop: BIG_BACKDROP, sky: ['#0a2630', '#3a4656'], fog: '#4a3846',
     chalk: { start: ['Wrong way, love.', '', 'The candles are', 'behind you.'], end: ['Every good night', 'ends somewhere.', 'Not yet, though.', 'Turn back.'] } },
   // West: Notting Hill, Bayswater, Kensington, Holland Park, Belgravia, Chelsea, Fulham, Hammersmith, Shepherd's Bush and Richmond.
   // Eleven painterly strips (Runs 31-34), lined up by tools/clean_west.py: 38 buildings (owner, 13 Dec 2026: drop a building only if it is
@@ -139,7 +139,7 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
       [[7, 0], [7, 1], [7, 2], [7, 3], [5, 0], [10, 0], [5, 1], [5, 2], [5, 3], [9, 0], [4, 2], [1, 3], [4, 0], [6, 2], [3, 1]],
       // Hammersmith, Shepherd's Bush & Richmond
       [[3, 0], [3, 4], [4, 3]]],
-    end: 'assets/paintings/west-end.webp', start: 'assets/paintings/west-start.jpg', sky: ['#2c2552', '#3e3670'], fog: '#3a3260',
+    end: 'assets/paintings/west-end-albert-key.webp', start: 'assets/paintings/west-start-close-key.webp', startShift: 0.25, backdrop: BIG_BACKDROP, sky: ['#2c2552', '#3e3670'], fog: '#3a3260',
     chalk: { start: ['Nothing down here', 'but pastel houses.', '', 'Turn around.'], end: ["Kitchen's that way.", '', 'All of them.'] } } };
 // East openings (windows, doors, shop entrances, railway arches), measured by tools/east_wins.py: [strip, building, u0, u1, v0, v1, options].
 // Each is cut out of the painted wall and rebuilt set back in 3D, like Central's.
@@ -1105,7 +1105,7 @@ class Component extends DCLogic {
       // The end painting (and the start painting behind you). A street may hang them larger (k), scaled about the painting's vanishing point
       // (vp, as a share of the way down), so the painted road still meets the 3D road; tint sets how much they are dimmed.
       const BD = Fz.backdrop || { k: 1, vp: 0.76, tint: 0x9aa2b8 }, bdY = 2.9 + 6.15 - BD.vp * 12.3, bdC = bdY + (2.9 - bdY) * BD.k;
-      const end = new T.Mesh(new T.PlaneGeometry(22 * BD.k, 12.3 * BD.k), new T.MeshBasicMaterial({ map: PF.end, color: BD.tint, fog: false, transparent: true, alphaMap: this.fadeTop(T, BD.fade || 0.38), depthWrite: false })); end.position.set(0, bdC, zFar - 0.5); g.add(end); const back = new T.Mesh(end.geometry, end.material.clone()); back.material.map = PF.start; back.position.set(0, bdC, zNear + 0.5); back.rotation.y = Math.PI; g.add(back);
+      const end = new T.Mesh(new T.PlaneGeometry(22 * BD.k, 12.3 * BD.k), new T.MeshBasicMaterial({ map: PF.end, color: BD.tint, fog: false, transparent: true, alphaMap: this.fadeTop(T, BD.fade || 0.38), depthWrite: false })); end.position.set(0, bdC, zFar - 0.5); g.add(end); const back = new T.Mesh(end.geometry, end.material.clone()); back.material.map = PF.start; back.position.set((Fz.startShift || 0) * 22 * BD.k, bdC, zNear + 0.5); back.rotation.y = Math.PI; /* startShift: share of the painting's width to slide it so an off-centre landmark sits at the street's end */ g.add(back);
     }
     this.shops = []; this.wins = [];
     list.forEach((p, i) => {

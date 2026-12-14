@@ -91,13 +91,16 @@ BLOBS = {
     'assets/paintings/anywhere-start.jpg': '/_blob/e1784c7ee9fa1afcf480538baa432397',
     # Close-up start and end paintings (Run 40, uploaded 13 Dec 2026)
     'assets/paintings/north-end-close.jpg': '/_blob/a3739f982035c23a83bb2a8bc8f02cf0',
-    'assets/paintings/north-start-close.jpg': '/_blob/864f26097d4537fdd92c3f08328203d3',
-    'assets/paintings/east-end-close.jpg': '/_blob/7e514ba2eccde874514044e06f0d3883',
-    'assets/paintings/east-start-close.jpg': '/_blob/f5550d84f3d74e8754ceaf6e70055088',
-    'assets/paintings/south-end-close.jpg': '/_blob/93d670549c26b8def9da9dbf7ffa98cf',
-    'assets/paintings/south-start-close.jpg': '/_blob/d8050c43e0051c76521b9c31b602abcc',
-    'assets/paintings/central-end-close.jpg': '/_blob/7118a7bf6d9079fc4562a1b2aba7094a',  # Run 41
+    'assets/paintings/central-end-close.jpg': '/_blob/5174652e0a5b504b368f5574185112aa',  # Run 43: low building in front
     'assets/paintings/central-start-close.jpg': '/_blob/3cdde52a96d5d1541e69883a9c99d0ca',
+    # key-colour skies (Run 45): transparent sky, the street's 3D sky shows through
+    'assets/paintings/south-start-close-key.webp': '/_blob/68e2b9610be523c25656fc914b260fb1',
+    'assets/paintings/south-end-close-key.webp': '/_blob/4558f6b2a097df305ca5b820961fd3c7',
+    'assets/paintings/west-start-close-key.webp': '/_blob/5fd84081b4fdcfba07ddf082fb338409',
+    'assets/paintings/west-end-albert-key.webp': '/_blob/28d54ca170af2459c14ce97f9c9759f9',  # Run 46: Albert Bridge
+    'assets/paintings/east-start-close-key.webp': '/_blob/3776fdf9188b9c9a6af41e3a8b4d257d',
+    'assets/paintings/east-end-close-key.webp': '/_blob/054833451fcda62a4b8d86666eef6737',
+    'assets/paintings/north-start-close-key.webp': '/_blob/ac48516fe5bc25efa16a3b4341518136',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():
