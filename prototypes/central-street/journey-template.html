@@ -462,6 +462,7 @@ class Component extends DCLogic {
   mapSetup(el) {
     this.mapEl = el; if (!el || el.firstChild) return;
     const img = this.mapImg = new Image(); img.src = MAP.src; img.alt = ''; img.draggable = false;
+    img.onload = () => this.mapGlints(img);
     img.style.cssText = 'position:absolute;left:0;top:0;width:' + MAP.w + 'px;height:' + MAP.h + 'px;max-width:none;transform-origin:0 0;will-change:transform;user-select:none';
     const glow = this.mapGlow = document.createElement('div'); // soft coral light under the zone you point at
     glow.style.cssText = 'position:absolute;left:0;top:0;width:360px;height:220px;margin:-110px 0 0 -180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,90,.34),rgba(255,110,70,.12) 55%,rgba(255,110,70,0));mix-blend-mode:screen;opacity:0;transition:opacity .35s;pointer-events:none';
@@ -472,6 +473,17 @@ class Component extends DCLogic {
     this.stars = Array.from({ length: 120 }, () => { const v = Math.pow(Math.random(), 1.6) * 0.92; return { x: Math.random(), y: v * MAP.horizon, r: 0.5 + Math.random() * 0.8, base: 0.25 + Math.random() * 0.45, speed: 0.6 + Math.random() * 1.6, ph: Math.random() * 6.283, fade: 1 - v, warm: Math.random() < 0.2 }; });
     const v0 = VIEWS.occ; this.mapV = { z: v0.z, p: v0.p.slice(), at: v0.at.slice() };
     this.mapLabels();
+  }
+  // Twinkling city lights (owner, 14 Dec 2026): pick a few hundred of the brightest warm points on the painted roads,
+  // so the streets shimmer softly like the stars. Read once from a small copy of the picture.
+  mapGlints(img) {
+    try {
+      const w = 688, h = Math.round(w * MAP.h / MAP.w), c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data, pts = [];
+      for (let y = Math.round(h * (MAP.horizon + 0.04)); y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, r = d[i], gg = d[i + 1], b = d[i + 2]; if (r > 150 && r > b * 1.6 && gg > 70) pts.push([x / w, y / h, r]); }
+      for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pts[i], pts[j]] = [pts[j], pts[i]]; }
+      this.glints = pts.slice(0, 320).map(([x, y]) => ({ x, y, r: 0.7 + Math.random() * 0.9, speed: 0.5 + Math.random() * 1.8, ph: Math.random() * 6.283 }));
+    } catch (e) { this.glints = []; } // a picture from another site can't be read: no glints, the map still works
   }
   // One label per zone that has places for the chosen occasion: the zone in italic serif, its neighbourhoods in small coral capitals.
   mapLabels() {
@@ -514,6 +526,15 @@ class Component extends DCLogic {
       const tw = this.reduce ? 1 : 0.55 + 0.45 * Math.sin(time * st.speed + st.ph) * Math.sin(time * st.speed * 2.3 + st.ph * 1.7), a = Math.max(0, st.base * tw * st.fade * fadeOut);
       g.fillStyle = st.warm ? 'rgba(255,226,190,' + a + ')' : 'rgba(226,232,255,' + a + ')'; g.beginPath(); g.arc(x, y, st.r, 0, 6.283); g.fill();
     });
+    // City lights on the roads: mostly a soft glow, now and then a brief sparkle; added light, so they only ever brighten the road.
+    g.globalCompositeOperation = 'lighter';
+    (this.glints || []).forEach((gl) => {
+      const [x, y] = at([gl.x, gl.y]); if (x < -6 || x > W + 6 || y < -6 || y > H + 6) return;
+      const w = this.reduce ? 0.5 : Math.pow(0.5 + 0.5 * Math.sin(time * gl.speed + gl.ph), 3), a = (0.12 + 0.55 * w) * fadeOut, rr = gl.r * (1 + 0.6 * w);
+      g.fillStyle = 'rgba(255,214,160,' + (a * 0.25).toFixed(3) + ')'; g.beginPath(); g.arc(x, y, rr * 3, 0, 6.283); g.fill();
+      g.fillStyle = 'rgba(255,236,205,' + a.toFixed(3) + ')'; g.beginPath(); g.arc(x, y, rr, 0, 6.283); g.fill();
+    });
+    g.globalCompositeOperation = 'source-over';
     // Labels: only on "Where to?", kept clear of the question panel and inside the screen.
     const showTags = s.stage === 'area' && !this.mapDive, er = el.getBoundingClientRect(), pr = this.panelEl && this.panelEl.isConnected ? this.panelEl.getBoundingClientRect() : null;
     const left = pr && pr.width ? pr.right - er.left + 28 : 24;
