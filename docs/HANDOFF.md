@@ -1,10 +1,28 @@
 # iknowaplace — handoff
 
-Last updated: 13 Dec 2026. Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
+Last updated: 14 Dec 2026. Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Current focus (13 Dec 2026): the 3D street redesign. All five zone streets and the "Anywhere in London" street are built. Next: the owner walks the Anywhere street
+## Current focus (14 Dec 2026): the 3D street redesign. All streets built; owner is checking details on the canvas
+
+### Done on 14 Dec 2026 (all committed; canvas published)
+- **Start/end paintings:** all 12 (5 zones + Anywhere) are close-ups with a key-colour sky removed by `prototypes/central-street/tools/key_sky.py`, so each street's own 3D sky shows behind the landmark (owner: "close enough is not ok"). West: Brompton Oratory start (slid to centre, `startShift`), Hammersmith Bridge end at 80% (`endScale`, keyed with `--lo 45` because the bridge is painted green). Central end: BT Tower behind a low building.
+- **Higgsfield:** 278 of **450** credits used (owner raised the cap from 300). Runs 37–50 in `docs/site-visuals/PRODUCTION.md`.
+- **West end chalkboard:** "Kitchen's / the other way. / All of them."
+- **Side walls** match their fronts: the ground floor takes the shopfront colour up to the fascia, and side walls show the painting's rows at the front's scale.
+- **Basement area:** North's arched red-brick restaurant (strip D, building 2) has a railed lightwell (`'area'` railings, shown even when it hosts a place). That building is reused 3× more in North, 3× Central, 2× East, 2× South (`reuseArched`, at start-up).
+- **Anywhere holds every place:** balanced across zones; starts with 40, an "Uncover more candlelit places" button at the street's end adds an even share per click (max 3 clicks); end chalkboard only when all are out. Zone streets keep their 40-place limit (walk length/smoothness, not cost).
+- **Bug fixed:** street clean-up crashed on meshes with a list of materials, which stopped any rebuild (filters too).
+- Test page (`index.html`) exposes the app as `window.c` for scripted checks.
+
+### Open / next
+- Owner to check on the canvas: the Uncover button (not visible in headless tests) and how fast the first click is on a laptop (headless, no GPU: ~90 s first click, 3–5 s after). If slow, build the new stretch in the background.
+- Not yet seen in a street render: the Hammersmith Bridge end, the Anywhere start, the new side walls and the basement area.
+- Possible: check every zone's buildings for other basement windows that need an area.
+- Owner is considering a **laptop-only** version for the portfolio. Recommendation given: laptop-first with a designed phone screen (short walk video + the list of places). Not decided; if chosen, update `CLAUDE.md` and `docs/PRODUCT.md` (they currently require mobile).
+- Commits are local, not pushed.
+
 
 ### Done: the "Anywhere in London" street (13 Dec 2026, on the canvas)
 - **Decisions (owner; details in PRODUCT.md → Design direction):** one design for the whole walk: Central's buildings and cobbles, walking towards Big Ben. It was first built as five zone stretches (West → Central); the owner walked it and asked for one design only. Its own sky (`ZONE_SKIES.London`: navy, faint orange city glow, no moon).
