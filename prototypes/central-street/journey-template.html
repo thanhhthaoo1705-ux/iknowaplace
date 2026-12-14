@@ -379,30 +379,31 @@ const reuseArched = () => {
 // The painted lamps are painted out of the wall (filled from the wall around them), so only the 3D lamp shows.
 // Roof balustrades are parapets on the roofline, not balconies, and stay painted.
 const RELIEF = [
-  ['west-f.png', 0, [['box', 0, 486, 957, 1048, 0.3], ['box', 486, 770, 931, 1007, 0.5], ['box', 480, 793, 1007, 1093, 0.5],
+  ['assets/fronts/west-f.png', 0, [['box', 0, 486, 957, 1048, 0.3], ['box', 486, 770, 931, 1007, 0.5], ['box', 480, 793, 1007, 1093, 0.5],
     ['col', 491, 528, 1093, 475, 538, 1410, 0.5], ['col', 729, 769, 1093, 715, 780, 1410, 0.5], ['lamp', 618, 649, 1117, 1159, 1097]]],
-  ['west-g.png', 0, [['box', 110, 213, 980, 1020, 0.3], ['box', 347, 450, 980, 1020, 0.3], ['box', 0, 487, 1020, 1050, 0.3],
+  ['assets/fronts/west-g.png', 0, [['box', 110, 213, 980, 1020, 0.3], ['box', 347, 450, 980, 1020, 0.3], ['box', 0, 487, 1020, 1050, 0.3],
     ['box', 517, 797, 955, 1003, 0.5], ['box', 487, 807, 1003, 1037, 0.55], ['box', 510, 800, 1037, 1093, 0.5],
     ['col', 527, 557, 1093, 510, 567, 1413, 0.5], ['col', 760, 790, 1093, 747, 800, 1413, 0.5]]],
-  ['west-g.png', 1562, [['iron', 1575, 2150, 973, 1062, 1077, 0.35]]],
-  ['west-h.png', 0, [['box', 0, 451, 917, 1056, 0.3], ['box', 451, 714, 897, 995, 0.5], ['box', 444, 714, 995, 1067, 0.5],
+  ['assets/fronts/west-g.png', 1562, [['iron', 1575, 2150, 973, 1062, 1077, 0.35]]],
+  ['assets/fronts/west-h.png', 0, [['box', 0, 451, 917, 1056, 0.3], ['box', 451, 714, 897, 995, 0.5], ['box', 444, 714, 995, 1067, 0.5],
     ['col', 456, 489, 1067, 441, 502, 1392, 0.5], ['col', 675, 708, 1067, 664, 719, 1392, 0.5], ['lamp', 578, 609, 1090, 1131, 1067]]],
-  ['west-h.png', 714, [['box', 714, 1137, 917, 1056, 0.3], ['box', 1134, 1382, 897, 995, 0.5], ['box', 1130, 1382, 995, 1067, 0.5],
+  ['assets/fronts/west-h.png', 714, [['box', 714, 1137, 917, 1056, 0.3], ['box', 1134, 1382, 897, 995, 0.5], ['box', 1130, 1382, 995, 1067, 0.5],
     ['col', 1144, 1178, 1067, 1127, 1192, 1399, 0.5], ['col', 1361, 1395, 1067, 1351, 1400, 1399, 0.5], ['lamp', 1259, 1290, 1090, 1131, 1067]]],
-  ['west-h.png', 1382, [['box', 1382, 1807, 917, 1056, 0.3], ['box', 1811, 2054, 897, 995, 0.5], ['box', 1804, 2054, 995, 1067, 0.5],
+  ['assets/fronts/west-h.png', 1382, [['box', 1382, 1807, 917, 1056, 0.3], ['box', 1811, 2054, 897, 995, 0.5], ['box', 1804, 2054, 995, 1067, 0.5],
     ['col', 1821, 1855, 1067, 1808, 1873, 1399, 0.5], ['col', 2038, 2068, 1067, 2030, 2075, 1399, 0.5], ['lamp', 1925, 1956, 1090, 1131, 1067]]],
-  ['west-h.png', 2054, [['box', 2054, 2487, 917, 1056, 0.3], ['box', 2491, 2752, 897, 995, 0.5], ['box', 2487, 2752, 995, 1067, 0.5],
+  ['assets/fronts/west-h.png', 2054, [['box', 2054, 2487, 917, 1056, 0.3], ['box', 2491, 2752, 897, 995, 0.5], ['box', 2487, 2752, 995, 1067, 0.5],
     ['col', 2498, 2532, 1067, 2487, 2545, 1399, 0.5], ['col', 2715, 2748, 1067, 2705, 2752, 1399, 0.5]]],
-  ['west-k.png', 1463, [['box', 1463, 1703, 1069, 1130, 0.3], ['box', 1938, 2137, 1069, 1130, 0.3], ['box', 1718, 1938, 1051, 1130, 0.5],
+  ['assets/fronts/west-k.png', 1463, [['box', 1463, 1703, 1069, 1130, 0.3], ['box', 1938, 2137, 1069, 1130, 0.3], ['box', 1718, 1938, 1051, 1130, 0.5],
     ['box', 1716, 1943, 1130, 1183, 0.5], ['col', 1726, 1754, 1183, 1716, 1765, 1424, 0.5], ['col', 1905, 1933, 1183, 1898, 1945, 1424, 0.5],
     ['lamp', 1810, 1836, 1188, 1226, 1181]]],
-  ['central-b6.png', 748, [['iron', 756, 1371, 896, 998, 1011, 0.35], ['lamp', 1148, 1177, 1103, 1177, 0]]],
-  ['central-d5.png', 662, [['box', 668, 900, 900, 966, 0.5], ['box', 662, 913, 966, 1047, 0.5], ['col', 675, 704, 1047, 662, 713, 1346, 0.5],
+  ['assets/fronts/central-b6.png', 748, [['iron', 756, 1371, 896, 998, 1011, 0.35], ['lamp', 1148, 1177, 1103, 1177, 0]]],
+  ['assets/fronts/central-d5.png', 662, [['box', 668, 900, 900, 966, 0.5], ['box', 662, 913, 966, 1047, 0.5], ['col', 675, 704, 1047, 662, 713, 1346, 0.5],
     ['col', 868, 900, 1047, 855, 913, 1346, 0.5], ['box', 923, 1258, 917, 1002, 0.3]]],
-  ['east-a.png', 2130, [['lamp', 2303, 2329, 1172, 1212, 0], ['lamp', 2580, 2607, 1176, 1212, 0]]],
-  ['east-b.png', 1412, [['bulb', 1419, 1439, 1076, 1102], ['bulb', 2043, 2064, 1076, 1102]]],
-  ['east-b.png', 2125, [['bulb', 2314, 2332, 1163, 1182]]],
+  ['assets/fronts/east-a.png', 2130, [['lamp', 2303, 2329, 1172, 1212, 0], ['lamp', 2580, 2607, 1176, 1212, 0]]],
+  ['assets/fronts/east-b.png', 1412, [['bulb', 1419, 1439, 1076, 1102], ['bulb', 2043, 2064, 1076, 1102]]],
+  ['assets/fronts/east-b.png', 2125, [['bulb', 2314, 2332, 1163, 1182]]],
 ];
+// Paintings are named by their full path, as the strips are: the design-canvas build swaps both for the uploaded copies.
 // Added to each matching building's openings at start-up (with reuseArched), after the test page swaps Central's strips, so the repaired
 // Central paintings get theirs; Anywhere reuses Central's strips. Each strip is visited once, as zones share strips.
 const addRelief = () => {
@@ -410,7 +411,7 @@ const addRelief = () => {
   Object.values(FRONTS).forEach((F) => F.strips.forEach((st) => {
     if (seen.has(st)) return; seen.add(st);
     RELIEF.forEach(([file, c0, parts]) => {
-      const b = st[1].indexOf(c0); if (!st[0].endsWith('/' + file) || b < 0 || b >= st[1].length - 1) return;
+      const b = st[1].indexOf(c0); if (st[0] !== file || b < 0 || b >= st[1].length - 1) return;
       const x0 = st[1][b], W = st[1][b + 1] - x0, U = (x) => (x - x0) / W, V = (y) => y / 1536;
       while (st.length < 6) st.push(null); if (!st[5]) st[5] = []; const list = (st[5][b] = st[5][b] || []);
       parts.forEach(([kind, a, c, d, e, g, h, P]) => list.push(
