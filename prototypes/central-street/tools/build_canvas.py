@@ -106,6 +106,8 @@ BLOBS = {
     'assets/paintings/central-start-close-key.webp': '/_blob/41ffeb90703ec32ca6d4e74b563143dd',  # Run 49
     'assets/paintings/central-end-close-key.webp': '/_blob/59275e64854d1975c589f52e54874afd',
     'assets/paintings/north-end-close-key.webp': '/_blob/a9772b57f1c7c5118c8181eb98542a2c',
+    # the zone map, London at night from above (Run 56, M8b; uploaded 14 Dec 2026 as a 2560 px WebP)
+    'assets/map/london-night.webp': '/_blob/b5ac920ac5e148cd4a74acd2613d4f66',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():
