@@ -158,10 +158,12 @@ Object.entries(EXTRA_OPENINGS).forEach(([z, list]) => list.forEach(([si, b, ...r
 // South G, the Brixton terrace (owner, 14 Dec 2026: "the column and door should have width to it, not flat"). Measured by hand on full-size
 // crops; kept out of tools/extra_wins.py's line so a re-run doesn't drop it. Each arched porch becomes a real porch 0.9 m deep, cut down to the
 // pavement so its step stands inside it. op.porch = [u where the door starts, u of the painted plaster beside it (for the porch walls), v of the
-// door's threshold]. The second porch now starts where the brick column between the two arches ends, so the column stays whole. The low
+// door's threshold, v of the garden pier's top, u of the door's middle]. In the painting a garden pier stands in front of the foot of each door,
+// so below the pier's top the back wall mirrors the door's clear half (the doors are symmetrical) and the floor and step copy the path clear of
+// the pier: from the side, the pier is only outside. The second porch now starts where the brick column between the two arches ends, so the column stays whole. The low
 // front-garden walls and their capped piers stand out from the house as real boxes: [u0, u1, v of the top, -, { box: metres out }].
-{ const G = FRONTS.South.strips[6][5], porch = (b, u0, u1, door, plaster) => { const o = G[b].find((r) => r[4] && r[4].arch); o[0] = u0; o[1] = u1; o[3] = 0.935; o[4] = { arch: 1, depth: 0.9, porch: [door, plaster, 0.9082] }; };
-  porch(0, 0.7756, 0.991, 0.828, 0.801); porch(1, 0.078, 0.278, 0.122, 0.1007);
+{ const G = FRONTS.South.strips[6][5], porch = (b, u0, u1, door, plaster, mid) => { const o = G[b].find((r) => r[4] && r[4].arch); o[0] = u0; o[1] = u1; o[3] = 0.935; o[4] = { arch: 1, depth: 0.9, porch: [door, plaster, 0.9082, 0.8444, mid] }; };
+  porch(0, 0.7756, 0.991, 0.828, 0.801, 0.905); porch(1, 0.078, 0.278, 0.122, 0.1007, 0.2);
   const wall = 0.8743, pier = 0.8444, box = (b, u0, u1, v, d) => G[b].push([u0, u1, v, 0.95, { box: d }]);
   box(0, 0, 0.5949, wall, 0.45); box(0, 0.5949, 0.6898, pier, 0.5); box(0, 0.9066, 1, pier, 0.5);
   box(1, 0, 0.027, pier, 0.5); box(1, 0.2326, 0.3234, pier, 0.5); box(1, 0.3234, 0.966, wall, 0.45); box(1, 0.966, 1, pier, 0.5); }
@@ -550,18 +552,21 @@ class Component extends DCLogic {
   // A deep arched porch (South G): the painted door and fanlight at true size on the back wall, plaster beside it and on both porch walls
   // (copied from the painted plaster), the arch's soffit copied from the stone arch, a stone floor and the door's step inside the porch.
   porch(T, f, [u0, u1, v0, , op], FW, FH, mat, stone) {
-    const [ud, up, vd] = op.porch, D = op.depth || 0.9, X = (u) => (u - 0.5) * FW, Y = (v) => (0.5 - v) * FH, V = (y) => 0.5 + y / FH, pl = (...a) => this.paintPlane(T, f, mat, ...a);
+    const [ud, up, vd, vo, um] = op.porch, D = op.depth || 0.9, X = (u) => (u - 0.5) * FW, Y = (v) => (0.5 - v) * FH, V = (y) => 0.5 + y / FH, pl = (...a) => this.paintPlane(T, f, mat, ...a);
     const x0 = X(u0), x1 = X(u1), xd = X(ud), w = x1 - x0, R = w / 2, cx = (x0 + x1) / 2, yT = Y(v0), yS = yT - R, yD = Y(vd), yG = 0.16 - f.position.y;
-    pl(x1 - xd, yT - yD, ud, u1, V(yD), V(yT), 0.6).position.set((xd + x1) / 2, (yD + yT) / 2, -D);          // the door and fanlight
+    const yO = Y(vo), xm = X(um), uR = 2 * um - u1;                                                            // below yO a garden pier hides the door's right half
+    pl(x1 - xd, yT - yO, ud, u1, V(yO), V(yT), 0.6).position.set((xd + x1) / 2, (yO + yT) / 2, -D);          // the door and fanlight, above the pier
+    pl(xm - xd, yO - yD, ud, um, V(yD), V(yO), 0.6).position.set((xd + xm) / 2, (yD + yO) / 2, -D);          // the door's clear half
+    pl(x1 - xm, yO - yD, um, uR, V(yD), V(yO), 0.6).position.set((xm + x1) / 2, (yD + yO) / 2, -D);          // ...mirrored for the hidden half
     pl(xd - x0, yT - yD, up, up, V(yD), V(yS), 0.45).position.set((x0 + xd) / 2, (yD + yT) / 2, -D);         // plaster beside the door
     [x0, x1].forEach((x) => { const m = pl(D, yS - yG, up, up, V(yD), V(yS), 0.4); m.rotation.y = Math.PI / 2; m.position.set(x, (yS + yG) / 2, -D / 2); });
     for (let i = 0, n = 12; i < n; i++) { const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n, am = (a0 + a1) / 2, seg = 2 * R * Math.sin((a1 - a0) / 2), Rs = R + 0.1, vv = V(yS + Math.sin(am) * Rs);
       const sf = pl(seg, D, 0.5 + (cx + Math.cos(am) * Rs) / FW, 0.5 + (cx + Math.cos(am) * Rs) / FW, vv, vv, 0.3); sf.position.set(cx + Math.cos(am) * R, yS + Math.sin(am) * R, -D / 2); sf.rotation.order = 'ZXY'; sf.rotation.set(Math.PI / 2, 0, am - Math.PI / 2); }
     // Floor and steps take the painted path and the painted step (a plain stone colour turned blue-grey in the night light).
-    const vP = V(yG + 0.04), fl = pl(w, D + 0.3, u0, u1, vP, vP, 0.3); fl.rotation.x = -Math.PI / 2; fl.position.set(cx, yG + 0.003, (0.3 - D) / 2); // runs 30 cm onto the pavement, closing the seam at the wall
+    const vP = V(yG + 0.04), fl = pl(w, D + 0.3, u0, um, vP, vP, 0.3); fl.rotation.x = -Math.PI / 2; fl.position.set(cx, yG + 0.003, (0.3 - D) / 2); // runs 30 cm onto the pavement, closing the seam at the wall
     const rise = yD - yG, n = Math.max(1, Math.round(rise / 0.17)); for (let i = 0; i < n; i++) { const yH = yG + rise * (n - i) / n, L = Math.min(D, 0.35 + i * 0.3), zF = -D + L;
-      pl(w, yH - yG, u0, u1, V(yG), V(yH), 0.45).position.set(cx, (yH + yG) / 2, zF);                                                    // riser
-      const tp = pl(w, L, u0, u1, V(yH) - 0.003, V(yH) - 0.003, 0.35); tp.rotation.x = -Math.PI / 2; tp.position.set(cx, yH, -D + L / 2); }  // tread
+      pl(w, yH - yG, u0, um, V(yG), V(yH), 0.45).position.set(cx, (yH + yG) / 2, zF);                                                    // riser
+      const tp = pl(w, L, u0, um, V(yH) - 0.003, V(yH) - 0.003, 0.35); tp.rotation.x = -Math.PI / 2; tp.position.set(cx, yH, -D + L / 2); }  // tread
   }
   // A front-garden wall or pier (South G) standing op.box metres out from the house: its front is the painting, its cap and sides copy the
   // painting just inside its top and side edges, and it stands on the pavement. Nothing is cut out of the wall behind it.
@@ -1272,7 +1277,7 @@ class Component extends DCLogic {
           this.groundPool(T, g, s * 3.25, z, 1.9, w * 0.85, isShop ? 0.55 : mat === this.paintMats[k][0] ? 0.4 : 0.22);
           const vv = mat.map === this.paintMats[k][1].map ? 1 : 0;
           if (PF.doors[k]) PF.doors[k].forEach((d) => this.doorway(T, f, d, w, FH, (em) => doorMat(k, vv, em), stoneMat));
-          if (PF.doors[k]) PF.doors[k].forEach(([u0, u1, , , op]) => { if (!op || !(op.bay || op.bow || op.box)) return; const zu = (u) => (s < 0 ? z + w / 2 - u * w : z - w / 2 + u * w); if (op.box) { u0 = 0; u1 = 1; } /* a garden wall keeps lamps off the whole front, gateways included */ bays.push([s, Math.min(zu(u0), zu(u1)), Math.max(zu(u0), zu(u1)), 4.02 + o - (op.box || op.depth || (op.bow ? 0.45 : 0.55))]); });
+          if (PF.doors[k]) PF.doors[k].forEach(([u0, u1, , , op]) => { if (!op || !(op.bay || op.bow || op.box)) return; const zu = (u) => (s < 0 ? z + w / 2 - u * w : z - w / 2 + u * w); if (op.box) { u0 = 0; u1 = 1; } /* a garden wall keeps lamps off the whole front, gateways included */ bays.push([s, Math.min(zu(u0), zu(u1)), Math.max(zu(u0), zu(u1)), op.box ? 0 : 4.02 + o - (op.depth || (op.bow ? 0.45 : 0.55))]); /* a garden wall drops every lamp in front of the house, set back or not */ });
           if (PF.rails[k]) PF.rails[k].forEach(([u0, u1, kind]) => { if (isShop && kind !== 'area') return; /* 'area': a basement lightwell (basement windows at the foot), railed even when the building hosts a place */ const zz = (u) => (s < 0 ? z + w / 2 - u * w : z - w / 2 + u * w); this.railing(rk, s, 4.02 + o, zz(u0), zz(u1)); });
           // Side walls, front to back, on both sides of the house: they show above a lower neighbour and where houses stand at different depths,
           // so each house reads as a solid block. Sized once the painting has loaded (its edge heights come from the painting).
