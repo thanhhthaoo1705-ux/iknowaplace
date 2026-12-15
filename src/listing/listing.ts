@@ -90,7 +90,7 @@ export function comparePlaces(a: Place, b: Place): number {
  * Spreads the owner's favourites (Insider's picks) through the list, pattern A:
  * two favourites first, then two other places and one favourite, repeated
  * (★ ★ · · ★ · · ★ …). When either group runs out, the rest of the other follows.
- * Both groups keep their order from comparePlaces.
+ * Both groups keep the order they arrive in.
  */
 export function mixFavourites(sorted: Place[]): Place[] {
   const favourites = sorted.filter((p) => p.favourite)
@@ -105,13 +105,43 @@ export function mixFavourites(sorted: Place[]): Place[] {
   return mixed
 }
 
-/** The results list: occasion, area and all filters applied, then sorted and mixed. */
-export function listPlaces(places: Place[], query: Query): Place[] {
+/** A number from 0 to 2^32 − 1 that depends only on the text and the seed (FNV-1a, then mixed). */
+function shuffleKey(text: string, seed: number): number {
+  let h = (seed ^ 0x811c9dc5) >>> 0
+  for (let k = 0; k < text.length; k++) h = Math.imul(h ^ text.charCodeAt(k), 16777619)
+  h ^= h >>> 15
+  h = Math.imul(h, 0x2c1b3c6d)
+  h ^= h >>> 12
+  return h >>> 0
+}
+
+/**
+ * Shuffles places in an order fixed by the seed: the same seed always gives the same order,
+ * and a place removed by a filter doesn't change the order of the rest.
+ */
+export function shuffleBySeed(list: Place[], seed: number): Place[] {
+  return list
+    .map((p) => ({ p, key: shuffleKey(p.id, seed) }))
+    .sort((a, b) => a.key - b.key || comparePlaces(a.p, b.p))
+    .map(({ p }) => p)
+}
+
+/** A fresh seed for a new visit to a results page. */
+export function newShuffleSeed(): number {
+  return Math.floor(Math.random() * 2 ** 32)
+}
+
+/**
+ * The results list: occasion, area and all filters applied, then ordered and mixed.
+ * With a seed (owner, 15 Dec 2026), each visit shows the places in its own shuffled order;
+ * the favourites pattern stays the same. Without one, the order is fixed (comparePlaces).
+ */
+export function listPlaces(places: Place[], query: Query, seed?: number): Place[] {
   const { maxPrice, cuisines, types } = query.filters
   const matches = placesForOccasionAndArea(places, query)
     .filter((p) => matchesPrice(p, maxPrice) && matchesCuisine(p, cuisines) && matchesType(p, types))
     .sort(comparePlaces)
-  return mixFavourites(matches)
+  return mixFavourites(seed === undefined ? matches : shuffleBySeed(matches, seed))
 }
 
 // ---------- Filter options (faceted) ----------
