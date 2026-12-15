@@ -48,3 +48,6 @@ docs/intro-2/refs/
 # Local backups of the sheets (made before every scripted edit) and temporary render scripts
 data/backups/
 *.tmp.mjs
+
+# Moodboard: style references saved from the web; not ours to publish (repo is public)
+docs/moodboard/
