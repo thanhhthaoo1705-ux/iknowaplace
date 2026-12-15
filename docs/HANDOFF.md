@@ -113,7 +113,7 @@ The site is being redesigned as a 3D journey: occasion → zone map → dive →
 
 ### Loose ends
 - 3 Gorges zone slip (see the North section above): fix in the data and check other AI places, when the owner agrees.
-- Uncommitted on purpose: `package.json`/`package-lock.json` (three.js and ThreeUI from a 9 Dec experiment; ThreeUI is temporary) and `docs/moodboard/`. Leave them alone unless the owner says otherwise.
+- `three` (and `@types/three`) are committed dependencies (15 Dec 2026, owner): the street's `vendor/three-bundle.js` is built from them (`npx vite build --config prototypes/central-street/vendor/vite.config.mjs`). ThreeUI was uninstalled: it was never used. `docs/moodboard/` stays uncommitted on purpose (web images; the repo is public).
 - Everything from 13 Dec is committed and pushed (last: 2e34890). Several sessions edit `journey-template.html` at once, so stage only your own lines.
 
 ### Still to do for v1 (from before the redesign)
