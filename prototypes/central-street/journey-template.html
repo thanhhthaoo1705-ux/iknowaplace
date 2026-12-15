@@ -509,7 +509,11 @@ const VIEWS = { occ: { z: 1.6, p: [0.5, 0.43], at: [0.5, 0.5], glide: [0.36, 0.6
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
 const NOF = { nb: null, price: null, types: [], cuisines: [] };
-const mix = (list) => { const fav = list.filter((p) => p.f), rest = list.filter((p) => !p.f), out = []; let i = 0, j = 0; if (fav.length) out.push(...fav.slice(0, 2)); i = Math.min(2, fav.length); while (i < fav.length || j < rest.length) { out.push(...rest.slice(j, j + 2)); j += 2; if (i < fav.length) out.push(fav[i++]); } return out; };
+// Each visit to a street shuffles its places (owner, 15 Dec 2026), keeping the Insider's pick rhythm: two picks first, then two others and one pick.
+// The shuffle comes from a seed drawn on entering the street (dive), so filtering during that visit keeps the same order.
+const shufKey = (name, seed) => { let h = (seed ^ 0x811c9dc5) >>> 0; for (let k = 0; k < name.length; k++) h = Math.imul(h ^ name.charCodeAt(k), 16777619); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; return h >>> 0; };
+const shuffled = (list, seed) => list.map((p) => [shufKey(p.n, seed), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+const mix = (list, seed) => { const fav = shuffled(list.filter((p) => p.f), seed), rest = shuffled(list.filter((p) => !p.f), seed), out = []; let i = 0, j = 0; if (fav.length) out.push(...fav.slice(0, 2)); i = Math.min(2, fav.length); while (i < fav.length || j < rest.length) { out.push(...rest.slice(j, j + 2)); j += 2; if (i < fav.length) out.push(fav[i++]); } return out; };
 class Component extends DCLogic {
   constructor(p) {
     super(p);
@@ -525,7 +529,7 @@ class Component extends DCLogic {
     const list = this.zonePlaces(area).filter((p) => (!f.nb || p.nb === f.nb) && (!f.price || PRICES.indexOf(p.p) <= PRICES.indexOf(f.price)) && (!f.types.length || f.types.includes(p.t)) && (!f.cuisines.length || f.cuisines.includes(p.g)));
     // Anywhere in London (owner, 14 Dec 2026): take the places from each zone in turn, so every zone gets its fair share of the street
     // (taking the first 40 of the whole list gave Central 17 and West 1).
-    const ordered = mix(list);
+    const ordered = mix(list, this.shuf);
     // Anywhere keeps every place: the street shows the first 40 and uncovers the rest in batches (buildStreet, uncover).
     if (area && area.kind === 'all') { const by = {}; ordered.forEach((p) => (by[p.z] = by[p.z] || []).push(p)); const zs = Object.keys(by), out = []; for (let i = 0; out.length < ordered.length; i++) zs.forEach((z) => { if (by[z][i]) out.push(by[z][i]); }); return out; }
     return ordered.slice(0, 40);
@@ -1719,6 +1723,7 @@ class Component extends DCLogic {
     this.anim = { t: 0, dur: r ? 0.01 : 0.45, update: (k) => this.setIris(1 - inC(k)), done: () => { this.setIris(0); this.anim = { t: 0, dur: 0.06, update: () => {}, done: build }; } };
   }
   dive(area) {
+    this.shuf = Math.floor(Math.random() * 4294967296); // a new street order on every visit (see mix)
     if (!this.renderer || this.anim) return;
     const T = window.THREE, cam = this.camera, list = this.areaPlaces(area, NOF);
     this.setState({ stage: 'dive', area, sel: null, active: -1, hover: null, hoverArea: null, filter: false, fa: NOF, fd: NOF, fmsg: '' });
