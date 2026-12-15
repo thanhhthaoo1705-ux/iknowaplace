@@ -2475,5 +2475,72 @@
     "priceBand": "££",
     "websiteUrl": "https://www.uchihackney.com/",
     "note": "Japanese home cooking shared around their table, in a cosy Clapton dining room."
+  },
+  {
+    "id": "the-devonshire",
+    "name": "The Devonshire",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.devonshiresoho.co.uk/",
+    "note": "Soho's much-loved pub pours a perfect pint of Guinness downstairs. Upstairs is a candlelit restaurant built around a wood-ember grill, for dry-aged Scottish beef and Oban langoustines."
+  },
+  {
+    "id": "osteria-angelina",
+    "name": "Osteria Angelina",
+    "passesRule": true,
+    "neighbourhood": "Spitalfields",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://angelina.london/osteria/",
+    "note": "The Spitalfields sister of Angelina in Dalston, cooking Itameshi (Italian food with Japanese ingredients), with fresh pasta made daily in its open pasta lab. Relaxed, generous and no dress code."
+  },
+  {
+    "id": "brutto",
+    "name": "Brutto",
+    "passesRule": true,
+    "neighbourhood": "Farringdon",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://msha.ke/brutto/",
+    "note": "A Florentine trattoria with very low lighting, music you can hear and a lively New York-style bar. Classic dishes, big flavours and a properly convivial night out."
+  },
+  {
+    "id": "angelina",
+    "name": "Angelina",
+    "passesRule": true,
+    "neighbourhood": "Dalston",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "special-occasion"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://www.angelina.london/",
+    "note": "The original Angelina on Dalston Lane: a set kondate menu of Italian cooking with Japanese ingredients, for an evening that feels like an occasion."
   }
 ]
