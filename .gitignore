@@ -44,3 +44,7 @@ docs/intro-2/frames/
 docs/intro-2/clips/
 docs/intro-2/boards/
 docs/intro-2/refs/
+
+# Local backups of the sheets (made before every scripted edit) and temporary render scripts
+data/backups/
+*.tmp.mjs
