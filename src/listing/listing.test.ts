@@ -10,6 +10,7 @@ import {
   listPlaces,
   looseningOptions,
   mixFavourites,
+  shuffleBySeed,
   type Query,
 } from './listing.ts'
 
@@ -234,5 +235,40 @@ describe('real places', () => {
         }
       }
     }
+  })
+})
+
+describe('shuffled results (a new order on each visit)', () => {
+  const many: Place[] = [
+    ...Array.from({ length: 8 }, (_, i) => place({ id: `F${i}`, favourite: true })),
+    ...Array.from({ length: 20 }, (_, i) => place({ id: `o${i}` })),
+  ]
+  const query: Query = { occasion: 'date-night', area: ANYWHERE, filters: NO_FILTERS }
+  const ids = (list: Place[]) => list.map((p) => p.id)
+  const pattern = (list: Place[]) => list.map((p) => (p.favourite ? '★' : '·')).join('')
+
+  it('gives the same order for the same seed', () => {
+    expect(ids(listPlaces(many, query, 42))).toEqual(ids(listPlaces(many, query, 42)))
+  })
+
+  it('gives different orders for different seeds', () => {
+    const orders = new Set([1, 2, 3, 4, 5].map((seed) => ids(listPlaces(many, query, seed)).join()))
+    expect(orders.size).toBeGreaterThan(1)
+  })
+
+  it('keeps the favourites pattern whatever the seed', () => {
+    const fixed = pattern(listPlaces(many, query))
+    expect(fixed.startsWith('★★··★··★')).toBe(true)
+    for (const seed of [1, 99, 123456]) expect(pattern(listPlaces(many, query, seed))).toBe(fixed)
+  })
+
+  it('keeps the same places, only reordered', () => {
+    expect(ids(listPlaces(many, query, 7)).sort()).toEqual(ids(listPlaces(many, query)).sort())
+  })
+
+  it('keeps the order of the remaining places when some are filtered out', () => {
+    const all = ids(shuffleBySeed(many, 9))
+    const some = ids(shuffleBySeed(many.filter((_, i) => i % 3 !== 0), 9))
+    expect(some).toEqual(all.filter((id) => some.includes(id)))
   })
 })

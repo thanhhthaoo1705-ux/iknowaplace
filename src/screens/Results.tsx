@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import FilterBar from '../components/FilterBar'
 import PlaceCard from '../components/PlaceCard'
 import { secondaryButton, textLink } from '../components/styles'
@@ -9,6 +9,7 @@ import {
   filterOptions,
   listPlaces,
   looseningOptions,
+  newShuffleSeed,
   type Filters,
   type LooseningKind,
   type Query,
@@ -27,7 +28,12 @@ const LOOSEN_LABELS: Record<LooseningKind, string> = {
 export default function Results() {
   const [params, setParams] = useSearchParams()
   const query = paramsToQuery(params)
-  const results = listPlaces(places, query)
+  // Each visit gets its own shuffled order. The seed is kept in this page's history entry,
+  // so Back from a place, a refresh or a filter change keeps the same order.
+  const location = useLocation()
+  const savedSeed = (location.state as { shuffle?: number } | null)?.shuffle
+  const [seed] = useState(() => savedSeed ?? newShuffleSeed())
+  const results = listPlaces(places, query, seed)
   const options = filterOptions(places, query)
 
   const search = params.toString()
@@ -37,7 +43,11 @@ export default function Results() {
 
   // Filter changes replace the history entry, so Back returns to the previous screen
   // rather than undoing filters one tap at a time.
-  const setQuery = (next: Query) => setParams(queryToParams(next), { replace: true })
+  const setQuery = (next: Query) => setParams(queryToParams(next), { replace: true, state: { shuffle: seed } })
+
+  useEffect(() => {
+    if (savedSeed !== seed) setParams(params, { replace: true, state: { shuffle: seed } })
+  }, [savedSeed, seed, params, setParams])
   const setFilters = (filters: Filters) => setQuery({ ...query, filters })
 
   const occasionLabel = query.occasion ? OCCASION_LABELS[query.occasion] : 'Any occasion'
