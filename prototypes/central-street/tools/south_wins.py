@@ -37,7 +37,7 @@ R = {
   (378, 1128, 554, 1380, 'w nb'), (598, 1192, 678, 1465, 'd ns'), (712, 1125, 878, 1380, 'w nb'),
   # market arcade: the tall glazing behind the green iron frame, the side windows and the glowing arched passage
   (973, 635, 1093, 995, 'w nb ns'), (1116, 635, 1333, 995, 'w nb ns'), (1359, 635, 1481, 995, 'w nb ns'),
-  (973, 1058, 1093, 1365, 'w nb ns'), (1359, 1058, 1481, 1365, 'w nb ns'), (1117, 1055, 1333, 1470, 'da ns rc=0.2 psg=1290:1240:0.38 pz=7.6 pd=0.06 pm=r'),
+  (973, 1058, 1093, 1365, 'w nb ns'), (1359, 1058, 1481, 1365, 'w nb ns'), (1117, 1055, 1333, 1470, 'da ns rc=0.2 psg=1290:1240:0.38 pz=7.6 pd=0.06 pm=r pf=1465'),
   # pale stone house over the plum cocktail bar (dormers left flat)
   (1627, 505, 1715, 660, 'w'), (1835, 505, 1925, 660, 'w'),
   (1627, 805, 1717, 998, 'w'), (1835, 805, 1927, 998, 'w'),
@@ -72,7 +72,7 @@ R = {
   # Borough building: four bays of sashes on two floors, the oxblood wine bar, and the carriage arch to the inn yard
   (95, 518, 193, 642, 'w'), (318, 518, 415, 642, 'w'), (540, 518, 640, 642, 'w'), (762, 518, 862, 642, 'w'),
   (98, 780, 195, 990, 'w'), (318, 780, 418, 990, 'w'), (543, 780, 642, 990, 'w'), (765, 780, 865, 990, 'w'),
-  (62, 1205, 160, 1460, 'd ns'), (203, 1145, 528, 1360, 'w nb'), (700, 1100, 945, 1460, 'da ns psg=1130:1290:0.74:700:945 pz=1.64 pd=0.06'),
+  (62, 1205, 160, 1460, 'd ns'), (203, 1145, 528, 1360, 'w nb'), (700, 1100, 945, 1460, 'da ns psg=1130:1290:0.74:700:945 pz=1.64 pd=0.06 pf=1475 pc pa=822:1172:50'),
   # hop merchant's building (dormers left flat)
   (1071, 635, 1148, 778, 'w'), (1238, 635, 1318, 778, 'w'),
   (1071, 895, 1151, 1075, 'w'), (1238, 895, 1321, 1075, 'w'),
@@ -165,6 +165,11 @@ for k, rows in R.items():
                 if pd: op['depth'] = pd  # the arch's own thickness in front of the passage (default 0.45 m)
                 pm = next((g[3:] for g in fl if g.startswith('pm=')), None)
                 if pm: op['pmirror'] = pm
+                if 'pc' in fl: op['pplain'] = 1  # a plain ceiling (no hanging lamp stretched over it)
+                pa = next((g[3:] for g in fl if g.startswith('pa=')), None)
+                if pa: aL, aC, aR = map(float, pa.split(':')); op['parch'] = [round((aL - cuts[b]) / w, 4), round(aC / H, 4), round(aR / w, 4)]  # far opening: left side, top row, corner radius (px)
+                pf = next((float(g[3:]) for g in fl if g.startswith('pf=')), None)
+                if pf: op['passage'] = (op['passage'] + [None] * 7)[:7] + [round(pf / H, 4)]  # the painted floor's row at the arch
         out.append([SI[k], b, round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4)] + ([op] if op else []))
         col = (255, 0, 255) if kind == 'bay' else (0, 255, 0) if kind.startswith('w') else (0, 128, 255)
         cv2.rectangle(ov, (int(X0), int(Y0)), (int(X1), int(Y1)), col, 4)

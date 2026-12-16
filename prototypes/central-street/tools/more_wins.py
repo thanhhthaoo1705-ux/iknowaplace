@@ -17,6 +17,9 @@ its eaves, for a pitched roof up to the arch's crown (the renderer's tunnel()); 
 (about 4.67 * (1 - S) / S keeps the painter's eye where the street camera walks). On a 'd' box the passage has a flat ceiling.
 pd=M = the arch's own thickness in front of the passage (default 0.45 m; thin where the painted walls start at the opening),
 pm=l|r = that wall and its half of the floor copy the other side, mirrored (a figure or counter painted against it would stretch).
+pc = a plain ceiling, carried back from the painted ceiling just inside the arch (a hanging lamp would stretch over it),
+pa=L:T:R = the passage ends in a painted far opening: its left side, top row and corner radius (strip px); built as a real opening,
+pf=ROW = the row of the painted passage floor at the arch, when the painted building stands lower than the pavement (row ~1427).
 Run from prototypes/central-street with numpy and opencv:  python tools/more_wins.py   (set CHECK_DIR for overlays)
 
 Since 16 Dec 2026 the snap moves an edge at most 6 px and the sill search runs only for boxes flagged 'sill': the old 18 px snap
@@ -166,7 +169,7 @@ R = {
   # Shoreditch warehouse over the navy shopfront
   *grid([(197, 402), (561, 924)], [(439, 674), (826, 1038)]), (200, 1159, 397, 1455, 'd ns'), (488, 1170, 655, 1379, 'w nb'), (667, 1182, 803, 1455, 'd ns'), (826, 1170, 992, 1379, 'w nb'),
   # red-brick chambers with the carved arch (closed, once)
-  (1224, 91, 1303, 273), *grid([(1500, 1576), (1629, 1705), (1765, 1841)], [(91, 273), (412, 603), (755, 962)]), (1224, 417, 1303, 606), (1180, 1105, 1355, 1200, 'wa ns'), (1177, 1205, 1372, 1455, 'd ns psg=1288:1296:0.56 pz=2.2 pd=0.06'), (1492, 1212, 1591, 1455, 'd ns'), (1606, 1133, 1894, 1379, 'w nb'),
+  (1224, 91, 1303, 273), *grid([(1500, 1576), (1629, 1705), (1765, 1841)], [(91, 273), (412, 603), (755, 962)]), (1224, 417, 1303, 606), (1180, 1105, 1355, 1200, 'wa ns'), (1177, 1205, 1372, 1455, 'd ns psg=1288:1296:0.56 pz=2.2 pd=0.06 pf=1458'), (1492, 1212, 1591, 1455, 'd ns'), (1606, 1133, 1894, 1379, 'w nb'),
   # Georgian house (home)
   (2155, 326, 2235, 406), (2376, 326, 2455, 406), *grid([(2076, 2179), (2268, 2371), (2458, 2561)], [(518, 692), (823, 1027)]), (2064, 1182, 2182, 1455, 'da ns'), (2298, 1189, 2382, 1455, 'd ns'), (2406, 1189, 2583, 1379, 'w nb'),
  ],
@@ -262,7 +265,7 @@ R = {
  ],
  'south-k': [
   # Borough archway building (once)
-  *grid([(103, 230), (442, 573), (785, 912)], [(379, 558)]), (106, 705, 235, 952), (785, 705, 912, 952), (363, 815, 643, 1455, 'da ns psg=982:1310:0.7:363:643:1010 pz=2.0 pd=0.06'), (0, 1109, 295, 1341, 'w nb'), (730, 1106, 997, 1341, 'w nb'),
+  *grid([(103, 230), (442, 573), (785, 912)], [(379, 558)]), (106, 705, 235, 952), (785, 705, 912, 952), (363, 815, 643, 1455, 'da ns psg=982:1310:0.7:363:643:1010 pz=2.0 pd=0.06 pf=1465'), (0, 1109, 295, 1341, 'w nb'), (730, 1106, 997, 1341, 'w nb'),
   # brick terrace over the green pub
   *grid([(1159, 1270), (1391, 1497), (1621, 1735), (1852, 1955)], [(394, 558), (705, 947)]), (1352, 1103, 1508, 1348, 'w nb'), (1523, 1189, 1618, 1455, 'd ns'), (1633, 1103, 1773, 1348, 'w nb'), (1879, 1103, 1977, 1455, 'd ns'),
   # red-brick corner pub
@@ -379,6 +382,11 @@ if __name__ == '__main__':
                 if pd: op['depth'] = pd  # the arch's own thickness in front of the passage (default 0.45 m)
                 pm = next((f[3:] for f in fl if f.startswith('pm=')), None)
                 if pm: op['pmirror'] = pm
+                if 'pc' in fl: op['pplain'] = 1  # a plain ceiling (no hanging lamp stretched over it)
+                pa = next((f[3:] for f in fl if f.startswith('pa=')), None)
+                if pa: aL, aC, aR = map(float, pa.split(':')); op['parch'] = [round((aL - cuts[b]) / w, 4), round(aC / H, 4), round(aR / w, 4)]  # far opening: left side, top row, corner radius (px)
+                pf = next((float(f[3:]) for f in fl if f.startswith('pf=')), None)
+                if pf: op['passage'] = (op['passage'] + [None] * 7)[:7] + [round(pf / H, 4)]  # the painted floor's row at the arch
             pt = next((f[3:] for f in fl if f.startswith('pt=')), None)
             if pt: op['pointed'] = float(pt)
             out.setdefault(key, []).append([cuts[b], round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4), op])
