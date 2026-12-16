@@ -6,7 +6,7 @@ Last updated: 16 Dec 2026 (afternoon). Read this first when picking the project 
 
 ## Latest (16 Dec 2026, afternoon): 3D window fixes and real 3D passages
 
-Commits `79a6f8d` to `067e934`. All committed and on the canvas (version `1797435647-1331`). **Not pushed yet:** `main` is 11 commits ahead of `origin/main`.
+Commits `79a6f8d` to `067e934`. All committed, pushed (16 Dec 2026) and on the canvas.
 
 ### Done
 - **Window recesses** (owner rules, saved in memory):
@@ -41,7 +41,6 @@ Commits `79a6f8d` to `067e934`. All committed and on the canvas (version `179743
 
 ### Open / next
 - **Owner to check the five passages on the canvas**, close up and looking up.
-- **Push** the 11 commits when the owner is happy.
 - **Owner rules for passages** are saved in memory (`feedback-passage-follow-painted-geometry.md`):
   - Walls and roof follow the painted floor edges and eaves.
   - Check close up and off to the side.
