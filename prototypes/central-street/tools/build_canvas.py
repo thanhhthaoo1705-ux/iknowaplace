@@ -10,7 +10,9 @@ import sys
 out = Path(sys.argv[1] if len(sys.argv) > 1 else 'Journey.dc.html')  # where to write the artboard; publish it as project/Journey.dc.html
 
 t = (src / 'journey-template.html').read_text().split('\n')
-line = next(l for l in (src / 'index.html').read_text().split('\n') if l.startswith("if(q.get('street'))"))
+ix = (src / 'index.html').read_text()
+a0 = ix.index("\nif(q.get('street'))") + 1
+line = ix[a0:ix.index('\n', ix.index("if(q.get('f2') && !q.get('nowin'))", a0))].replace('\n', '')  # the strip list may wrap onto a second line
 
 f2 = "if(q.get('f2')) "
 a = line.index(f2) + len(f2)
@@ -79,7 +81,7 @@ BLOBS = {
     'assets/fronts/west-d.png': '/_blob/daa6931c91a859c65eb6409c47c1d119',
     'assets/fronts/west-e.png': '/_blob/7d5a72a437ba4318c3496c537d8c2811',
     'assets/fronts/west-f.png': '/_blob/328c2b1edd25843e0c7a6fa13be3fbc0',
-    'assets/fronts/west-g.png': '/_blob/9e756823c39c80ca566f3f8dae340676',
+    'assets/fronts/west-g.png': '/_blob/70b74a669d8dc3e6a351bf6d07470237',  # G3: the hotel ground floor redone (15 Dec 2026)
     'assets/fronts/west-h.png': '/_blob/b5db335e5988fd20ea1b0d827302a329',
     'assets/fronts/west-i.png': '/_blob/a7cd0077bd2a7aa49d48bcfb5dcda85a',
     'assets/fronts/west-j.png': '/_blob/c3cca22a09a34bd06f2b7330508ee8d3',
@@ -100,6 +102,7 @@ BLOBS = {
     'assets/paintings/south-end-close-key.webp': '/_blob/4558f6b2a097df305ca5b820961fd3c7',
     'assets/paintings/west-start-close-key.webp': '/_blob/5fd84081b4fdcfba07ddf082fb338409',
     'assets/paintings/west-end-hammersmith-key.webp': '/_blob/73dfc0adcbf0923370ef509fab7a3c9e',  # Run 50: Hammersmith Bridge
+    'assets/paintings/west-end-hammersmith-2-key.webp': '/_blob/41f1b14e3f0bc34d7dfc9b8dd01e3bf6',  # Run 64: no side houses, bridge runs on to the left
     'assets/paintings/east-start-close-key.webp': '/_blob/3776fdf9188b9c9a6af41e3a8b4d257d',
     'assets/paintings/east-end-close-key.webp': '/_blob/054833451fcda62a4b8d86666eef6737',
     'assets/paintings/north-start-close-key.webp': '/_blob/ac48516fe5bc25efa16a3b4341518136',
@@ -108,10 +111,40 @@ BLOBS = {
     'assets/paintings/north-end-close-key.webp': '/_blob/a9772b57f1c7c5118c8181eb98542a2c',
     # the zone map, London at night from above (Run 56, M8b; uploaded 14 Dec 2026 as a 2560 px WebP)
     'assets/map/london-night.webp': '/_blob/b5ac920ac5e148cd4a74acd2613d4f66',
+    # Runs 57-63 (uploaded 15 Dec 2026 as WebP copies, quality 92): five or six more strips per zone
+    'assets/fronts/central-h.png': '/_blob/04a775bafdcdb9dc82c8fcbc299145db',
+    'assets/fronts/central-i.png': '/_blob/88dc3e5f290fd3b3caa9a85980e1729b',
+    'assets/fronts/central-j.png': '/_blob/6dc6ced111ddc974acacb7146c44945e',
+    'assets/fronts/central-k.png': '/_blob/3524dda7c182b385218b25be6f44cf30',
+    'assets/fronts/central-l.png': '/_blob/8f5146ec8840321de2c3b905b56e1072',
+    'assets/fronts/central-m2.png': '/_blob/4e38552a7cc06b52970e2d8dd32e57e4',
+    'assets/fronts/central-n.png': '/_blob/bcd3604a265308ed4db61ffb509a6fe5',
+    'assets/fronts/east-h.png': '/_blob/3c5f8c2e23a035e61618d1f6c75b8e8c',
+    'assets/fronts/east-i.png': '/_blob/d3cd88355329be5439ea5f649155217b',
+    'assets/fronts/east-j2.png': '/_blob/99deb37626627ce73dc15ee572e1c016',
+    'assets/fronts/east-k.png': '/_blob/a18b9dc97f4f09512d708977ed942260',
+    'assets/fronts/east-l.png': '/_blob/80a5768786f0f12d418dfb6c6e7d9b74',
+    'assets/fronts/east-m.png': '/_blob/0ebc5e00d956e7b853fcbe3098546e1a',
+    'assets/fronts/north-h.png': '/_blob/c7eb4bdacbb97cbe1bda0e30c1b6c2bf',
+    'assets/fronts/north-i.png': '/_blob/3633e64b2b76a514f1704c83ae32a7fd',
+    'assets/fronts/north-j.png': '/_blob/5d5a5e886a7b484ca6a1e4dd093da128',
+    'assets/fronts/north-k.png': '/_blob/25be6cdb14cbe0304302e68b46726914',
+    'assets/fronts/north-l.png': '/_blob/abea37647720d503e5b4c46751f41ab0',
+    'assets/fronts/south-h.png': '/_blob/f7178b000ac2e785328fe1e1104efa1f',
+    'assets/fronts/south-i.png': '/_blob/d883c8c638e739cf5102d663c439ebf7',
+    'assets/fronts/south-j.png': '/_blob/5fd2d5ab1477f43ec374ace348dbf55e',
+    'assets/fronts/south-k.png': '/_blob/ec702f06200331b23872654c2fa2f473',
+    'assets/fronts/south-l2.png': '/_blob/199daf9d9e3dfa319d2dc7d623b59f7d',
+    'assets/fronts/west-l.png': '/_blob/1a8f9316dea9fa20ed9cee71441abba8',
+    'assets/fronts/west-m.png': '/_blob/7e1e4dc3c83efa44a96b29f63d317abe',
+    'assets/fronts/west-n.png': '/_blob/73baa6bff1c1569fc10de576ae2214d1',
+    'assets/fronts/west-o.png': '/_blob/995d52416a4c4c934d64d5b6bfe6dcee',
+    'assets/fronts/west-p.png': '/_blob/22339ba3eb1bafa02e06504afc4269ec',
+    'assets/fronts/west-q.png': '/_blob/3c46b432d93e7eb25117fa9f7e43de4d',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():
-    s = s.replace("'" + k + "'", "'" + v + "'")
+    s = s.replace("'" + k + "'", "'" + v + "'").replace('"' + k + '"', '"' + v + '"')  # MORE_OPENINGS keys are JSON (double quotes)
 left = sorted(set(p for p in s.split("'") if p.startswith('assets/')))
 print('paths left unconverted (unused by the current street):', left)
 out.parent.mkdir(parents=True, exist_ok=True)
