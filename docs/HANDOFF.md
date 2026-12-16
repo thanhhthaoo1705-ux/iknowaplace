@@ -1,8 +1,50 @@
 # iknowaplace — handoff
 
-Last updated: 16 Dec 2026. Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
+Last updated: 16 Dec 2026 (afternoon). Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
+
+## Latest (16 Dec 2026, afternoon): 3D window fixes and real 3D passages
+
+Commits `79a6f8d` to `067e934`. All committed and on the canvas (version `1797435647-1331`). **Not pushed yet:** `main` is 11 commits ahead of `origin/main`.
+
+### Done
+- **Window recesses** (owner rules, saved in memory):
+  - A shopfront with arched glazing bars inside a rectangular frame recesses as the whole rectangle (`w nb`, not `wa`).
+  - Flat-topped rounded arches.
+  - Recesses fit their painted frames; pointed Gothic arches added; warped upper windows fixed.
+- **Painted passages are now real 3D tunnels** ("tour into the picture"). Each one is a real passage behind its opening, textured from the painting as seen from the painter's eye.
+  - The code is `tunnel()` in `journey-template.html`. Each passage is marked with `psg=` and its options in `tools/south_wins.py` or `tools/more_wins.py`; both files' docstrings list every option:
+    - `pz`: length
+    - `pd`: depth (flush below 0.1)
+    - `pm`: mirror one wall
+    - `pf`: the painted floor row
+    - `pc`: plain or even ceiling
+    - `pa`: a real far opening
+    - `pl`: real lamps
+  - The five passages:
+    - Soho "Doppo" arcade (Central H)
+    - South A's green iron market arcade
+    - South C's brick carriage arch
+    - East K's open double doors
+    - South K's yellow Borough archway
+- **Real lamps in passages:** painted hanging lamps smeared across the 3D ceiling, so they are now real 3D lamps.
+  - South A has three globes and an even ceiling (this stopped the streaks and flashing).
+  - South C has a six-sided lantern.
+  - South K has a globe centred under the ridge (owner asked for it in the middle).
+  - A shader removes the painted lamp from the ceiling, pixel by pixel.
+- **Black-screen fixes:** zero-area triangles gave broken lighting values that the glow effect spread over the whole screen. Every tunnel now computes proper lighting directions (normals) and skips flat gable triangles.
+
+### Open / next
+- **Owner to check the five passages on the canvas**, close up and looking up.
+- **Push** the 11 commits when the owner is happy.
+- **Owner rules for passages** are saved in memory (`feedback-passage-follow-painted-geometry.md`):
+  - Walls and roof follow the painted floor edges and eaves.
+  - Check close up and off to the side.
+  - "Close enough is not ok".
+- **How to check a passage:** a headless probe renders each passage from six spots and prints brightness and % black. Its scripts were in the session scratchpad and are gone. To rebuild it, add a hook in `tunnel()` that records each passage, then render from the street with `?stage=street&f2=1&nb=South&w=8000&t=0.1`.
+  - Use `t=0.5` for East: far buildings there are unlit at t=0.1.
+- **Other sessions publish to the same canvas:** read the live `project/Journey.dc.html` and diff it before publishing.
 
 ## Current focus (16 Dec 2026): more buildings per street, 3D on every front, the West bridge end
 
