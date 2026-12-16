@@ -6,7 +6,7 @@ Last updated: 16 Dec 2026
 
 ## Also 16 Dec 2026, evening: places (Round 4, Newcomer Wines) and the About section
 
-- **239 places** now: 138 Insider picks + 101 AI-recommended. All committed, pushed and on the canvas.
+- **239 places** now: 138 Insider picks + 101 AI-recommended. All committed, pushed and on the canvas (latest places publish `1797448387-96c1`, which includes the il trillo and Augustine Kitchen zone fixes).
 - **Newcomer Wines Dalston** added as an Insider's pick (East, wine bar). Claude filled three cells, purple in the sheet, for the owner to confirm: the "just-me" tag (based on no bookings / walk-ins), the ££ price and the note.
 - **Round 4 finished and merged:** the owner kept 15 of 64 and rejected 49; details under "Where things stand" below. Zone fixes: il trillo → West; Augustine Kitchen → Battersea, South (it had been mislabelled "World's End").
 - **Reviewing a round:** when the owner says "open next 10", open Google searches (name + area + London), not the venues' websites (saved in memory). The AI sometimes gives a housing-estate name as the area (e.g. Clifton Estate, Tappesfield Estate): fix it to the real neighbourhood before merging.
