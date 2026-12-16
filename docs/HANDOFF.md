@@ -1,8 +1,27 @@
 # iknowaplace — handoff
 
-Last updated: 14 Dec 2026. Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
+Last updated: 16 Dec 2026. Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
+
+## Current focus (16 Dec 2026): more buildings per street, 3D on every front, the West bridge end
+
+### Done on 15–16 Dec 2026 (all committed and pushed; canvas published)
+- **29 more building strips** (Runs 57–63): five or six per zone, each zone approved separately by the owner (Central H–N, East H–M, North H–L, South H–L2, West L–Q). West G's hotel ground floor redone (G3); West M's first building dropped and its fascia lettering painted out. Counts per zone are in `prototypes/central-street/README.md`.
+- **Owner rules (saved in PRODUCT.md):** a building keeps its real purpose (chapel, bank, library, fire station, stables, theatre, home: closed or skipped, never a place; a façade is never reused for something else, so the Dalston Art Deco cinema front is not used); a one-of-a-kind landmark stands once per street (skip `-1`); no front more than 6 times in a street (now at most 6 in Central and East, 5 in North and West, 4 in South and Anywhere).
+- **Zone streets show every matching place** (the 40 cap is gone). Places and streets shuffle on each visit, keeping the Insider's pick rhythm.
+- **3D openings for the new strips:** every window, door, shopfront and arched entrance hand-marked (`tools/more_wins.py` → `tools/more-wins.json` → `MORE_OPENINGS`, attached by painting wherever a strip is used). South H's two door lanterns are 3D lamps and West N's window hood stands proud. East L's small wall uplighters stay painted (no matching 3D lamp shape).
+- **Door fix:** eight older doors (Central A6, B6, D5, both on E; East A; North F; South F) started inside the lit glass panel above the door, which showed as a step in 3D. Found by scanning all 358 doors; `DOOR_FIX` moves their tops to the frame bar.
+- **West end, Hammersmith Bridge (Run 64):** repainted without the side houses, the bridge running on to the left edge (`west-end-hammersmith-2-key.webp`, uncropped; `endCrop` no longer used). The street's houses now stop at the painting (`endClear`, West only), so the last houses hide the bridge's ends instead of being painted over by it. Owner picked this version from renders.
+- **Canvas:** `tools/build_canvas.py` fixed (wrapped strip list, JSON keys) and maps all new pictures. Before publishing, read the live `project/Journey.dc.html` and diff it: other sessions publish to the same canvas.
+- **Higgsfield:** 368 of **450** credits used.
+- `docs/moodboard/` is git-ignored (web images; the repo is public).
+
+### Open / next
+- **Owner to walk the new strips on the canvas**, zone by zone, and the West end.
+- **Round 4 of the pipeline** is in its last step (`qualify`, see "Places" below); then review, dropdown fix and the sheet for the owner.
+- The other zones' end paintings still sit 6 m inside their last houses (no `endClear`): no complaint so far; their paintings have painted side houses that blend in. Apply `endClear` only if the owner sees the same overlap there.
+- Earlier open items from 14 Dec below still stand (zone map tuning, Results "N places" question, laptop-only idea).
 
 ## Current focus (14 Dec 2026): the 3D street redesign. All streets built; owner is checking details on the canvas
 
@@ -18,7 +37,7 @@ Last updated: 14 Dec 2026. Read this first when picking the project up again, th
 - **West end chalkboard:** "Kitchen's / the other way. / All of them."
 - **Side walls** match their fronts: the ground floor takes the shopfront colour up to the fascia, and side walls show the painting's rows at the front's scale.
 - **Basement area:** North's arched red-brick restaurant (strip D, building 2) has a railed lightwell (`'area'` railings, shown even when it hosts a place). That building gets one extra copy in Central, East and South (`ARCHED_REUSE`, at start-up); it used to be laid out 9–11 times per street, now at most 6 in any street (owner, 14 Dec).
-- **Anywhere holds every place:** balanced across zones; starts with 40, an "Uncover more candlelit places" button at the street's end adds an even share per click (max 3 clicks); end chalkboard only when all are out. Zone streets keep their 40-place limit (walk length/smoothness, not cost).
+- **Anywhere holds every place:** balanced across zones; starts with 40, an "Uncover more candlelit places" button at the street's end adds an even share per click (max 3 clicks); end chalkboard only when all are out. Zone streets used to stop at 40 places; since 15 Dec they show every matching place.
 - **Bug fixed:** street clean-up crashed on meshes with a list of materials, which stopped any rebuild (filters too).
 - Test page (`index.html`) exposes the app as `window.c` for scripted checks.
 
