@@ -7,6 +7,7 @@ at the top of a painted sill. Output: tools/north-wins.json, one entry per openi
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway.
 Flags: nb = shop window (set deeper), ns = keep the box as marked (no snapping), deep = set further back,
 in=X0:X1:Y0 = the entrance door inside a big opening, set a further 0.4 m back.
+sp=X0:X1:D = a splayed entrance: angled glass walls from the opening's edges back to the doorway X0:X1, D m behind the wall face.
 Strip B's Dutch-gabled house is skipped in the street, so it has no openings here.
 Needs numpy and opencv-python-headless. Run from prototypes/central-street:  python tools/north_wins.py  (set CHECK_DIR to also save overlays)
 
@@ -67,7 +68,8 @@ R = {
   # coal-yard building: two floors of sashes; at street level glazing between cast-iron columns and a deep entrance
   (1511, 520, 1601, 670, 'w'), (1701, 520, 1791, 670, 'w'), (1886, 520, 1976, 670, 'w'),
   (1511, 780, 1603, 970, 'w'), (1701, 780, 1791, 970, 'w'), (1886, 780, 1976, 970, 'w'),
-  (1468, 1105, 1626, 1440, 'w nb'), (1666, 1105, 1826, 1455, 'd ns deep in=1700:1806:1210'), (1861, 1105, 2016, 1440, 'w nb'),
+  # (16 Dec 2026: the left door is a door, the glass beside it a window; the entrance is a splayed bay, its angled glass walls in 3D)
+  (1467, 1107, 1567, 1452, 'd ns'), (1585, 1105, 1624, 1375, 'w ns nb'), (1657, 1107, 1832, 1455, 'd ns sp=1693:1801:0.5'), (1861, 1105, 2016, 1440, 'w nb'),
   # Islington stucco house: sashes, the front door in its doorcase, the oxblood restaurant
   (2151, 400, 2246, 575, 'w'), (2361, 400, 2451, 575, 'w'), (2569, 400, 2661, 575, 'w'),
   (2151, 725, 2246, 960, 'w'), (2361, 725, 2453, 960, 'w'), (2569, 725, 2661, 960, 'w'),
@@ -154,6 +156,8 @@ for k, rows in R.items():
         for f_ in fl:
             if f_.startswith('in='):  # the entrance door inside a big opening, set further back: in=X0:X1:Y0 in strip px
                 a, c, y = (int(n) for n in f_[3:].split(':')); op['inner'] = [round((a - cuts[b]) / w, 4), round((c - cuts[b]) / w, 4), round(y / H, 4)]
+            if f_.startswith('sp='):  # a splayed entrance: the doorway X0:X1 at the back, D m behind a thin frame at the wall face
+                a, c, dd = f_[3:].split(':'); op = {'depth': 0.06, 'inner': [round((int(a) - cuts[b]) / w, 4), round((int(c) - cuts[b]) / w, 4)], 'splay': float(dd)}
         out.append([SI[k], b, round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4)] + ([op] if op else []))
         col = (0, 255, 0) if kind.startswith('w') else (0, 128, 255)
         cv2.rectangle(ov, (int(X0), int(Y0)), (int(X1), int(Y1)), col, 4)
