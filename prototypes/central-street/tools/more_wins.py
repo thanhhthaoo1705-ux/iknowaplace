@@ -9,7 +9,8 @@ strongest painted edge within 18 px (as in extra_wins.py), and a window's bottom
 Output: tools/more-wins.json, {painting: [[building cut start, u0, u1, v0, v1, options], ...]}, keyed by painting so it attaches the
 same way in every street (Central's strips are swapped in by the test page; Anywhere reuses them).
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway. Flags: nb = no sill search (shop windows),
-ns = keep the box as marked, deep = set further back.
+ns = keep the box as marked, deep = set further back,
+rc=X = a flat-topped arch with rounded corners of radius X (a share of the width) instead of a semicircle.
 Run from prototypes/central-street with numpy and opencv:  python tools/more_wins.py   (set CHECK_DIR for overlays)
 """
 from pathlib import Path
@@ -93,7 +94,7 @@ R = {
   # yellow-brick flower-trade building with arched windows
   (2258, 250, 2333, 318), (2508, 250, 2583, 318),
   *grid([(2227, 2311), (2402, 2485), (2561, 2644)], [(417, 538), (629, 765), (864, 1053)], 'wa'),
-  (2197, 1165, 2356, 1364, 'wa nb'), (2394, 1195, 2492, 1455, 'd ns'), (2523, 1165, 2659, 1364, 'wa nb'),
+  (2192, 1170, 2360, 1364, 'wa nb ns rc=0.26'), (2394, 1195, 2492, 1455, 'd ns'), (2525, 1171, 2685, 1364, 'wa nb ns rc=0.27'),
  ],
  'central-m2': [
   # Mount Street terracotta with two ornate gables
@@ -357,6 +358,8 @@ if __name__ == '__main__':
             elif 'deep' in fl: op = {'depth': 0.34}
             else: op = {'depth': 0.32}
             if kind in ('wa', 'da'): op['arch'] = 1
+            rc = next((f[3:] for f in fl if f.startswith('rc=')), None)
+            if rc: op['corner'] = float(rc)
             out.setdefault(key, []).append([cuts[b], round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4), op])
             cv2.rectangle(ov, (int(X0), int(Y0)), (int(X1), int(Y1)), (0, 255, 0) if kind.startswith('w') else (0, 128, 255), 4)
         for x in cuts: cv2.line(ov, (x, 0), (x, H), (0, 0, 255), 3)
