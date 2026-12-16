@@ -32,6 +32,7 @@ Commits `79a6f8d` to `067e934`. All committed and on the canvas (version `179743
   - South A has three globes and an even ceiling (this stopped the streaks and flashing).
   - South C has a six-sided lantern.
   - South K has a globe centred under the ridge (owner asked for it in the middle).
+  - South C's far wall lantern (painted on the inn yard behind the arch) is painted out with the new `pe=` option, because from the street it hung right under the 3D lantern (owner: "2 lights hand in hand"). Canvas version `1797436652-c70d`.
   - A shader removes the painted lamp from the ceiling, pixel by pixel.
 - **Black-screen fixes:** zero-area triangles gave broken lighting values that the glow effect spread over the whole screen. Every tunnel now computes proper lighting directions (normals) and skips flat gable triangles.
 
