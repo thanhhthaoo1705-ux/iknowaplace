@@ -9,9 +9,12 @@ strongest painted edge within 18 px (as in extra_wins.py), and a window's bottom
 Output: tools/more-wins.json, {painting: [[building cut start, u0, u1, v0, v1, options], ...]}, keyed by painting so it attaches the
 same way in every street (Central's strips are swapped in by the test page; Anywhere reuses them).
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway. Flags: nb = no sill search (shop windows),
-ns = keep the box as marked, deep = set further back,
+ns = keep the box as marked, deep = set further back, pt=X = a pointed (Gothic) arch rising X times the width,
 rc=X = a flat-topped arch with rounded corners of radius X (a share of the width) instead of a semicircle.
 Run from prototypes/central-street with numpy and opencv:  python tools/more_wins.py   (set CHECK_DIR for overlays)
+
+Since 16 Dec 2026 the snap moves an edge at most 6 px and the sill search runs only for boxes flagged 'sill': the old 18 px snap
+and sill search often jumped to a stone surround or stopped at a lit candle, so the hand-marked box (checked on overlays) is trusted.
 """
 from pathlib import Path
 import json, os, numpy as np, cv2
@@ -106,7 +109,7 @@ R = {
   *grid([(1250, 1356), (1492, 1606), (1735, 1833)], [(500, 674), (803, 1000)]),
   (1212, 1150, 1386, 1385, 'w nb'), (1447, 1150, 1690, 1385, 'w nb'), (1755, 1150, 1868, 1455, 'd ns'),
   # soot-dark Fleet Street tavern
-  *grid([(2098, 2182), (2306, 2394), (2523, 2614)], [(406, 500), (614, 705), (876, 1045)]),
+  *grid([(2098, 2182), (2306, 2394), (2523, 2614)], [(406, 500), (614, 757), (876, 1045)]),
   (2030, 1160, 2215, 1356, 'w nb'), (2255, 1160, 2364, 1455, 'd ns'), (2402, 1160, 2591, 1356, 'w nb'),
  ],
  'central-n': [
@@ -131,7 +134,7 @@ R = {
   # Victorian gabled hall (landmark, once)
   (992, 397, 1167, 598, 'wa'), *grid([(815, 921), (988, 1167), (1227, 1333)], [(724, 958)], 'wa'), (795, 1124, 992, 1364, 'w nb'), (1018, 1121, 1136, 1455, 'd ns'), (1159, 1124, 1356, 1364, 'w nb'),
   # dark-brick house with the black shopfront
-  (1523, 364, 1614, 462), (1727, 364, 1818, 462), *grid([(1515, 1624), (1720, 1830)], [(573, 689), (852, 1030)]), (1470, 1212, 1568, 1455, 'd ns'), (1594, 1159, 1761, 1364, 'w nb'), (1795, 1212, 1886, 1455, 'd ns'),
+  (1523, 364, 1614, 462), (1727, 364, 1818, 462), *grid([(1515, 1624), (1720, 1830)], [(573, 733), (852, 1030)]), (1470, 1212, 1568, 1455, 'd ns'), (1594, 1159, 1761, 1364, 'w nb'), (1795, 1212, 1886, 1455, 'd ns'),
  ],
  'east-i': [
   # fire station (closed, once): upper windows and the two engine arches
@@ -165,7 +168,7 @@ R = {
   # yellow-brick pub with arched windows
   *grid([(242, 356), (492, 606), (745, 861)], [(391, 594), (742, 967)], 'wa'), (152, 1118, 402, 1326, 'w nb'), (467, 1121, 629, 1455, 'd ns'), (689, 1118, 939, 1326, 'w nb'),
   # striped Gothic building (once)
-  *grid([(1124, 1224), (1341, 1439), (1556, 1656)], [(397, 603), (742, 967)], 'wa'), (1068, 1114, 1197, 1455, 'd ns'), (1230, 1118, 1561, 1356, 'w nb'), (1603, 1114, 1720, 1455, 'd ns'),
+  *grid([(1124, 1224), (1341, 1439), (1556, 1656)], [(397, 603), (742, 967)], 'wa pt=0.85'), (1068, 1114, 1197, 1455, 'd ns'), (1230, 1118, 1561, 1356, 'w nb'), (1603, 1114, 1720, 1455, 'd ns'),
   # Fournier Street-style house (closed)
   *grid([(1902, 2015), (2164, 2280), (2424, 2542)], [(295, 515), (659, 962)]), (1830, 1114, 2098, 1348, 'w nb'), (2144, 1114, 2311, 1455, 'd ns'), (2348, 1114, 2606, 1348, 'w nb'),
  ],
@@ -209,7 +212,7 @@ R = {
  ],
  'north-k': [
   # Gothic-windowed pub (closed, once)
-  (242, 633, 417, 894, 'wa'), (614, 633, 788, 894, 'wa'), (179, 1103, 412, 1341, 'w nb'), (455, 1124, 588, 1455, 'd ns'), (621, 1103, 856, 1341, 'w nb'),
+  (246, 646, 320, 894, 'wa ns pt=1'), (335, 645, 419, 894, 'wa ns pt=1'), (616, 646, 690, 894, 'wa ns pt=1'), (705, 645, 787, 894, 'wa ns pt=1'), (179, 1103, 412, 1341, 'w nb'), (455, 1124, 588, 1455, 'd ns'), (621, 1103, 856, 1341, 'w nb'),
   # brick house over the white shopfront
   *grid([(1076, 1194), (1311, 1432), (1545, 1664)], [(421, 609), (755, 967)]), (1018, 1197, 1261, 1348, 'w nb'), (1315, 1197, 1439, 1455, 'd ns'), (1497, 1197, 1727, 1348, 'w nb'),
   # corner pub with the lantern (once)
@@ -219,13 +222,13 @@ R = {
   # dark-brick house over the green restaurant
   *grid([(224, 333), (492, 598), (758, 867)], [(470, 655), (811, 1027)]), (159, 1155, 412, 1371, 'w nb'), (447, 1155, 568, 1455, 'd ns'), (591, 1155, 791, 1371, 'w nb'), (826, 1212, 927, 1455, 'd ns'),
   # Holloway Gothic (closed, once)
-  (1103, 508, 1174, 682, 'wa ns'), (1303, 455, 1394, 682, 'wa ns'), (1523, 508, 1594, 682, 'wa ns'), (1103, 818, 1174, 1018, 'wa ns'), (1303, 795, 1394, 1018, 'wa ns'), (1523, 818, 1594, 1018, 'wa ns'), (1045, 1159, 1255, 1386, 'w nb'), (1306, 1227, 1394, 1455, 'd ns'), (1436, 1159, 1652, 1386, 'w nb'),
+  (1103, 508, 1174, 682, 'wa ns pt=0.87'), (1303, 455, 1394, 682, 'wa ns pt=0.87'), (1523, 508, 1594, 682, 'wa ns pt=0.87'), (1103, 818, 1174, 1018, 'wa ns pt=0.87'), (1303, 795, 1394, 1018, 'wa ns pt=0.87'), (1523, 818, 1594, 1018, 'wa ns pt=0.87'), (1045, 1159, 1255, 1386, 'w nb'), (1306, 1227, 1394, 1455, 'd ns'), (1436, 1159, 1652, 1386, 'w nb'),
   # stucco-trimmed house over the navy shopfront
   *grid([(1845, 1947), (2136, 2250), (2424, 2533)], [(333, 482), (568, 730), (841, 1030)]), (1936, 1164, 2088, 1371, 'w nb'), (2148, 1212, 2242, 1455, 'd ns'), (2300, 1164, 2452, 1371, 'w nb'),
  ],
  'south-h': [
   # Gothic-windowed yellow brick over the teal restaurant
-  (242, 485, 311, 633, 'wa'), (356, 485, 427, 633, 'wa'), *grid([(159, 245), (300, 379), (432, 515)], [(765, 970)], 'wa'), (106, 1174, 194, 1455, 'd ns'), (220, 1114, 568, 1356, 'w nb'),
+  (242, 485, 311, 633, 'wa pt=0.8'), (356, 485, 427, 633, 'wa pt=0.8'), *grid([(159, 245), (300, 379), (432, 515)], [(765, 970)], 'wa pt=0.8'), (106, 1174, 194, 1455, 'd ns'), (220, 1114, 568, 1356, 'w nb'),
   # yellow-brick pair over the white and green shopfronts
   *grid([(800, 902), (1121, 1235)], [(558, 689), (811, 997)]), (667, 1136, 886, 1352, 'w nb'), (906, 1205, 985, 1455, 'd ns'), (1048, 1205, 1136, 1455, 'd ns'), (1155, 1139, 1341, 1352, 'w nb'),
   # bow-fronted stucco corner (once)
@@ -305,7 +308,7 @@ R = {
   # stone-quoined yellow brick over the green pub
   *grid([(155, 280), (397, 512), (633, 755)], [(348, 533)]), *grid([(155, 280), (397, 512), (633, 755)], [(689, 909)], 'w ns'), (109, 1114, 235, 1455, 'd ns'), (295, 1079, 621, 1318, 'w nb'), (674, 1114, 795, 1455, 'd ns'),
   # dark-brick house over the navy restaurant
-  *grid([(967, 1083), (1200, 1306)], [(470, 648), (773, 992)]), (924, 1129, 1038, 1341, 'w nb'), (1073, 1129, 1371, 1341, 'w nb'),
+  *grid([(967, 1083), (1200, 1306)], [(470, 648), (773, 992)]), (924, 1134, 1038, 1455, 'd ns'), (1073, 1129, 1371, 1341, 'w nb'),
   # cream-brick cottage over the teal shopfront
   *grid([(1542, 1667), (1811, 1932)], [(765, 985)]), (1455, 1121, 1583, 1455, 'd ns'), (1644, 1129, 1750, 1455, 'd ns'), (1770, 1121, 2015, 1356, 'w nb'),
   # red brick over the plum restaurant
@@ -324,7 +327,7 @@ R = {
 }
 
 
-def best(prof, c, sign, rad=18):
+def best(prof, c, sign, rad=6):
     """The strongest edge of the right direction within rad px of c, if it is clear enough."""
     lo, hi = max(2, c - rad), min(len(prof) - 3, c + rad)
     v, i = max((sign * (prof[i + 2] - prof[i - 2]), i) for i in range(lo, hi))
@@ -344,7 +347,7 @@ if __name__ == '__main__':
                 xs = slice(nX0 + (nX1 - nX0) // 4, nX1 - (nX1 - nX0) // 4); rowp = L[:, xs].mean(1)
                 nY0 = Y0 if kind == 'wa' else best(rowp, Y0, +1)
                 moves.append(max(abs(nX0 - X0), abs(nX1 - X1), abs(nY0 - Y0))); X0, X1, Y0 = nX0, nX1, nY0
-            if kind in ('w', 'wa') and 'nb' not in fl and 'ns' not in fl:
+            if kind in ('w', 'wa') and 'sill' in fl:  # opt-in: the search often stopped at a stone surround or a lit candle (16 Dec)
                 ref = L[Y0 + (Y1 - Y0) // 3: Y1 - (Y1 - Y0) // 3, X0 - 14:X0 - 4].mean()
                 for y in range(Y1 - 45, min(Y1 + 12, H - 1)):
                     if (L[y, X0 - 14:X0 - 4].mean() + L[y, X1 + 4:X1 + 14].mean()) / 2 > ref + 45:
@@ -360,6 +363,8 @@ if __name__ == '__main__':
             if kind in ('wa', 'da'): op['arch'] = 1
             rc = next((f[3:] for f in fl if f.startswith('rc=')), None)
             if rc: op['corner'] = float(rc)
+            pt = next((f[3:] for f in fl if f.startswith('pt=')), None)
+            if pt: op['pointed'] = float(pt)
             out.setdefault(key, []).append([cuts[b], round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4), op])
             cv2.rectangle(ov, (int(X0), int(Y0)), (int(X1), int(Y1)), (0, 255, 0) if kind.startswith('w') else (0, 128, 255), 4)
         for x in cuts: cv2.line(ov, (x, 0), (x, H), (0, 0, 255), 3)

@@ -7,9 +7,12 @@ strips (assets/fronts/<zone>-<e|f|g>.png, from tools/clean_extra.py), in strip p
 {zone: [[strip, building, u0, u1, v0, v1, options], ...]}, where strip is the index in FRONTS[zone].strips.
 
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway, bay = a bay window built as a real box.
-Flags: nb = no sill search (shop windows), ns = keep the box as marked (no snapping), deep = set further back,
+Flags: nb = shop window (set deeper), ns = keep the box as marked (no snapping), deep = set further back,
 bay=F0:F1:YR:R0:R1:E0:E1:YE = as in tools/south_wins.py (front face, painted roof top row and eave row, in strip px).
 Needs numpy and opencv-python-headless. Run from prototypes/central-street:  python tools/extra_wins.py  (set CHECK_DIR for overlays)
+
+Since 16 Dec 2026 the snap moves an edge at most 6 px and the sill search runs only for boxes flagged 'sill': the old 18 px snap
+and sill search often jumped to a stone surround or stopped at a lit candle, so the hand-marked box (checked on overlays) is trusted.
 """
 from pathlib import Path
 import json, os, numpy as np, cv2
@@ -89,9 +92,9 @@ R = {
   (198, 359, 292, 521), (492, 361, 588, 524), (197, 700, 291, 889), (488, 695, 591, 891),
   (105, 1065, 235, 1460, 'd ns'), (280, 1058, 473, 1342, 'w nb'), (487, 1058, 679, 1342, 'w nb'),
   (886, 696, 975, 892), (1159, 698, 1239, 892),
-  (793, 1065, 917, 1460, 'd ns'), (960, 1058, 1338, 1320, 'w nb'),
+  (793, 1065, 917, 1460, 'd ns'), (965, 1061, 1338, 1337, 'w nb ns'),
   (1526, 368, 1635, 533), (1811, 369, 1913, 535), (1522, 702, 1626, 897), (1805, 689, 1914, 898),
-  (1445, 1065, 1571, 1460, 'd ns'), (1610, 1060, 1970, 1300, 'w nb'),
+  (1445, 1065, 1571, 1460, 'd ns'), (1609, 1062, 1993, 1339, 'w nb ns'),
   (2196, 700, 2297, 896), (2485, 702, 2576, 897),
   (2107, 1065, 2226, 1460, 'd ns'), (2272, 1062, 2655, 1340, 'w nb'),
  ],
@@ -139,7 +142,7 @@ R = {
   (869, 320, 952, 462, 'wa'), (1036, 321, 1160, 512, 'w nb ns'), (1233, 318, 1333, 461, 'wa'),
   (869, 560, 964, 737, 'wa'), (1036, 595, 1160, 786, 'w nb ns'), (1233, 570, 1333, 740, 'wa'),
   (869, 880, 964, 1022, 'wa'), (1036, 869, 1160, 1060, 'w nb ns'), (1240, 865, 1330, 1022, 'wa'),
-  (886, 1165, 1029, 1385, 'w nb'), (1048, 1165, 1171, 1460, 'd ns'), (1179, 1165, 1365, 1389, 'w nb'),
+  (840, 1165, 1027, 1384, 'w nb ns'), (1048, 1165, 1171, 1460, 'd ns'), (1179, 1165, 1365, 1389, 'w nb'),
   (1495, 440, 1600, 640), (1698, 440, 1802, 640), (1905, 440, 2007, 640),
   (1500, 750, 1600, 1000), (1707, 750, 1802, 1000), (1905, 745, 2007, 1010),
   (1469, 1150, 1659, 1380, 'w nb'), (1695, 1180, 1821, 1460, 'd ns'), (1850, 1150, 2040, 1380, 'w nb'),
@@ -195,7 +198,7 @@ R = {
 }
 
 
-def best(prof, c, sign, rad=18):
+def best(prof, c, sign, rad=6):
     """The strongest edge of the right direction within rad px of c, if it is clear enough."""
     lo, hi = max(2, c - rad), min(len(prof) - 3, c + rad)
     v, i = max((sign * (prof[i + 2] - prof[i - 2]), i) for i in range(lo, hi))
@@ -215,7 +218,7 @@ for name, rows in R.items():
             xs = slice(nX0 + (nX1 - nX0) // 4, nX1 - (nX1 - nX0) // 4); rowp = L[:, xs].mean(1)
             nY0 = Y0 if kind == 'wa' else best(rowp, Y0, +1)
             moves.append(max(abs(nX0 - X0), abs(nX1 - X1), abs(nY0 - Y0))); X0, X1, Y0 = nX0, nX1, nY0
-        if kind in ('w', 'wa') and 'nb' not in fl and 'ns' not in fl:
+        if kind in ('w', 'wa') and 'sill' in fl:  # opt-in: the search often stopped at a stone surround or a lit candle (16 Dec)
             # Sill: the first row near the bottom where pale paint spreads beyond the frame's sides.
             ref = L[Y0 + (Y1 - Y0) // 3: Y1 - (Y1 - Y0) // 3, X0 - 14:X0 - 4].mean()
             for y in range(Y1 - 45, min(Y1 + 12, H - 1)):
