@@ -327,6 +327,23 @@ Made by the owner with Higgsfield (AI video); the owner's plan allows public use
 - **A building keeps its purpose (owner, 15 Dec 2026):** a chapel, bank, library, fire station, stables, theatre or home never holds a place; it stands closed or is skipped. A façade is never reused for something else (the Dalston Art Deco cinema front is not used).
 - **Landmarks once per street (owner, 15 Dec 2026):** a one-of-a-kind building (the Greenwich market arch, the Camberwell library, the Boundary Estate blocks…) appears only once in a street.
 - **3D on every front (owner, 15 Dec 2026):** windows, doors, shopfronts, arched entrances, bays and painted lamps or hoods on every strip are built in 3D, set back or standing out; a painted feature stays flat only where no 3D shape matches it (East L's small wall uplighters).
+- **Logo (owner, 16 Dec 2026):** "iknowaplace" always appears as the logo, one lowercase word in the La Belle Aurore script, including inside copy and as a sign-off ("I know a place" is never spelled out as words).
+
+### About section, "The idea" (locked 16 Dec 2026)
+
+A short brand story for visitors (not a "How it works" page). Mockups: the design canvas "iknowaplace — About section mockups".
+
+- **Look:** the occasion screen's palette: midnight navy `#0a0e19`, cream text `#F3F1EC`, a coral `#FF5A36` rule before the "The idea" label, the signature in gold `#E9CF95`. Background: faint moonlit window panes (top left), a warm candle glow (bottom right) that flickers slowly (still under reduced motion), and fine grain.
+- **Photos:** two only, generated with Higgsfield in a modern, photographic look (reference board approved by the owner first): a tall taper on a bistro table (portrait) and a London shopfront at dusk with glowing windows (landscape). Cream borders; the shopfront overlaps the taper's lower corner.
+- **Copy (owner's words):**
+  > iknowaplace is a love letter to London's candlelit corners, written by someone with a soft spot for dim lights and a good evening out…
+  > to the cosy neighbourhood restaurants, the little wine bars and the places you'll want to linger a little longer…
+  > from tall, wax-dripping candles to tiny tealights barely bigger than a coin, no flame is too small…
+  > Whatever the occasion, iknowaplace
+
+  Each line trails off with `…` (one character, no leading dots); the sign-off has none.
+- **Desktop (locked, "Option 1"):** "The idea" at the top left; the text in the left column at 18px Bodoni Moda, line height 1.6, alternating left / right / left alignment, with the sign-off ("Whatever the occasion," above the gold logo) right-aligned at the bottom of the column; photos on the right.
+- **Phone (locked):** both photos first (taper indented right, shopfront left), then the text with the desktop's rhythm and plenty of air: 16px, line height 1.7, 40px between lines, the same left / right / left alignment, the sign-off right-aligned.
 
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
