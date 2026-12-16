@@ -1061,7 +1061,7 @@
     "cuisineGroup": "French",
     "cuisineLabel": "French bistro",
     "zone": "South",
-    "neighbourhood": "World's End",
+    "neighbourhood": "Battersea",
     "shortDescription": "A candlelit neighbourhood French bistro with an intimate feel, perfect for a quiet date over regional dishes.",
     "occasions": [
       "date-night",
@@ -2440,7 +2440,7 @@
     "placeType": "restaurant",
     "cuisineGroup": "Italian & pizza",
     "cuisineLabel": "Italian",
-    "zone": "South",
+    "zone": "West",
     "neighbourhood": "World's End",
     "shortDescription": "A Tuscan-inspired neighbourhood Italian restaurant in the heart of Chelsea.",
     "occasions": [
