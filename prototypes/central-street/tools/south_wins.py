@@ -9,8 +9,9 @@ Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched do
 Flags: nb = shop window (set deeper), ns = keep the box as marked (no snapping), deep = set further back, tunnel = a carriage arch (0.9 m deep),
 in=X0:X1:Y0 = the entrance door inside a big opening, set a further 0.4 m back, rc=X = a flat-topped arch with rounded corners,
 psg=X:Y:S[:L:R[:E]] and pz=M = a walk-through passage carrying the painted passage (see tools/more_wins.py),
+pq=X = the column (strip px) the far end shows where the arch's right side hides it, instead of a mirrored copy,
 pe=X0:Y0:X1:Y1:S,... = boxes of the painted passage painted out (strip px), each filled from its left (S '<') or right ('>') edge column:
-for a painted lamp that a real 3D lamp would otherwise stand next to (South C's far wall lantern, owner 16 Dec 2026),
+for a painted lamp that a real 3D lamp would otherwise stand next to (South C's far wall lantern, owner 16 Dec 2026) or a figure on a mirrored wall (South A),
 bay=F0:F1:YR:R0:R1:E0:E1:YE = the bay's front face (F0..F1, where its angled sides turn) and the outline of its painted roof: top row YR,
 R0..R1 wide there; eave row YE, E0..E1 wide there (measured on full-size crops, 13 Dec 2026: the 3D roof is shaped and textured from it).
 A bay's box is X0..X1 at the wall, from its eave (Y0) to the underside of its base (Y1); it stands BAY_OUT metres proud of the wall.
@@ -39,7 +40,7 @@ R = {
   (378, 1128, 554, 1380, 'w nb'), (598, 1192, 678, 1465, 'd ns'), (712, 1125, 878, 1380, 'w nb'),
   # market arcade: the tall glazing behind the green iron frame, the side windows and the glowing arched passage
   (973, 635, 1093, 995, 'w nb ns'), (1116, 635, 1333, 995, 'w nb ns'), (1359, 635, 1481, 995, 'w nb ns'),
-  (973, 1058, 1093, 1365, 'w nb ns'), (1359, 1058, 1481, 1365, 'w nb ns'), (1117, 1055, 1333, 1470, 'da ns rc=0.2 psg=1290:1240:0.38 pz=7.6 pd=0.06 pm=r pf=1465 pc=1250:1175 pl=1279:1111:12.4:0:c,1298:1148:9:0:c,1311:1170:7.6:0:c'),
+  (973, 1058, 1093, 1365, 'w nb ns'), (1359, 1058, 1481, 1365, 'w nb ns'), (1117, 1055, 1333, 1470, 'da ns rc=0.2 psg=1383:1250:0.38 pq=1284 pz=7.6 pd=0.06 pm=r pf=1465 pc=1250:1175 pl=1279:1111:12.4:0:c,1298:1148:9:0:c,1311:1170:7.6:0:c pe=1287:1198:1334:1452:<'),
   # pale stone house over the plum cocktail bar (dormers left flat)
   (1627, 505, 1715, 660, 'w'), (1835, 505, 1925, 660, 'w'),
   (1627, 805, 1717, 998, 'w'), (1835, 805, 1927, 998, 'w'),
@@ -174,6 +175,8 @@ for k, rows in R.items():
                 if pl: op['plamps'] = [[round((float(q.split(':')[0]) - cuts[b]) / w, 4), round(float(q.split(':')[1]) / H, 4), round(float(q.split(':')[2]) / w, 5)] + [float(v) for v in q.split(':')[3:4]] + q.split(':')[4:5] for q in pl.split(',')]  # globe lamps X:Y:R (px)
                 pa = next((g[3:] for g in fl if g.startswith('pa=')), None)
                 if pa: aL, aC, aR = map(float, pa.split(':')); op['parch'] = [round((aL - cuts[b]) / w, 4), round(aC / H, 4), round(aR / w, 4)]  # far opening: left side, top row, corner radius (px)
+                pq = next((float(g[3:]) for g in fl if g.startswith('pq=')), None)
+                if pq: op['pfar'] = round((pq - cuts[b]) / w, 4)  # far end: the column shown where the arch's right side hides it (px)
                 pe = next((g[3:] for g in fl if g.startswith('pe=')), None)
                 if pe: op['perase'] = [[round((float(x0) - cuts[b]) / w, 4), round((float(x1) - cuts[b]) / w, 4), round(float(y0) / H, 4), round(float(y1) / H, 4), sd] for x0, y0, x1, y1, sd in (q.split(':') for q in pe.split(','))]  # painted out (px box, patched from side sd)
                 pf = next((float(g[3:]) for g in fl if g.startswith('pf=')), None)
