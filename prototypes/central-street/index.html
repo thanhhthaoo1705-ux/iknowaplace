@@ -746,7 +746,7 @@ class Component extends DCLogic {
     const xl = uL != null ? (uL - 0.5) * FW : x0, xr = uR != null ? (uR - 0.5) * FW : x1, ci = (xl + xr) / 2, yE = vE != null ? (0.5 - vE) * FH : yT;
     const add = (geo) => { const p = geo.attributes.position, uv = geo.attributes.uv;
       for (let i = 0; i < p.count; i++) { const k = d / (d - p.getZ(i)); uv.setXY(i, 0.5 + (ex + (p.getX(i) - ex) * k) / FW, 0.5 + (ey + (p.getY(i) - ey) * k) / FH); }
-      f.add(new T.Mesh(geo, mat(0.6))); };
+      geo.computeVertexNormals(); f.add(new T.Mesh(geo, mat(0.6))); }; // real normals: a triangle without them lit as NaN, and the bloom spread it into a black screen
     // A surface from corner A along edge B - A and edge C - A, cut into nu × nv pieces (many along the depth: the painting's perspective
     // is not linear in depth, so the UVs need dense vertices to follow it).
     const quad = (A, B, C, nu, nv) => { const g = new T.PlaneGeometry(1, 1, nu, nv), p = g.attributes.position, uv = g.attributes.uv;
