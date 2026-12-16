@@ -5,10 +5,13 @@ Same method as tools/east_wins.py: each opening is a rough box marked by hand on
 at the top of a painted sill. Output: tools/north-wins.json, one entry per opening: [strip, building, u0, u1, v0, v1, options].
 
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway.
-Flags: nb = no sill search, ns = keep the box as marked (no snapping), deep = set further back,
+Flags: nb = shop window (set deeper), ns = keep the box as marked (no snapping), deep = set further back,
 in=X0:X1:Y0 = the entrance door inside a big opening, set a further 0.4 m back.
 Strip B's Dutch-gabled house is skipped in the street, so it has no openings here.
 Needs numpy and opencv-python-headless. Run from prototypes/central-street:  python tools/north_wins.py  (set CHECK_DIR to also save overlays)
+
+Since 16 Dec 2026 the snap moves an edge at most 6 px and the sill search runs only for boxes flagged 'sill': the old 18 px snap
+and sill search often jumped to a stone surround or stopped at a lit candle, so the hand-marked box (checked on overlays) is trusted.
 """
 from pathlib import Path
 import json, os, numpy as np, cv2
@@ -114,7 +117,7 @@ R = {
 }
 
 
-def best(prof, c, sign, rad=18):
+def best(prof, c, sign, rad=6):
     """The strongest edge of the right direction within rad px of c, if it is clear enough."""
     lo, hi = max(2, c - rad), min(len(prof) - 3, c + rad)
     v, i = max((sign * (prof[i + 2] - prof[i - 2]), i) for i in range(lo, hi))
@@ -133,7 +136,7 @@ for k, rows in R.items():
             xs = slice(nX0 + (nX1 - nX0) // 4, nX1 - (nX1 - nX0) // 4); rowp = L[:, xs].mean(1)
             nY0 = Y0 if kind == 'wa' else best(rowp, Y0, +1)
             moves.append(max(abs(nX0 - X0), abs(nX1 - X1), abs(nY0 - Y0))); X0, X1, Y0 = nX0, nX1, nY0
-        if kind in ('w', 'wa') and 'nb' not in fl and 'ns' not in fl:
+        if kind in ('w', 'wa') and 'sill' in fl:  # opt-in: the search often stopped at a stone surround or a lit candle (16 Dec)
             # Sill: the first row near the bottom where pale paint spreads beyond the frame's sides.
             ref = L[Y0 + (Y1 - Y0) // 3: Y1 - (Y1 - Y0) // 3, X0 - 14:X0 - 4].mean()
             for y in range(Y1 - 45, min(Y1 + 12, H - 1)):

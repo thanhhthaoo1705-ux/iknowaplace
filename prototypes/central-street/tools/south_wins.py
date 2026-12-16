@@ -6,13 +6,16 @@ Windows are snapped to their painted frame and stop at the top of a painted sill
 opening: [strip, building, u0, u1, v0, v1, options].
 
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway, bay = a bay window built as a real box.
-Flags: nb = no sill search, ns = keep the box as marked (no snapping), deep = set further back, tunnel = a carriage arch (0.9 m deep),
+Flags: nb = shop window (set deeper), ns = keep the box as marked (no snapping), deep = set further back, tunnel = a carriage arch (0.9 m deep),
 in=X0:X1:Y0 = the entrance door inside a big opening, set a further 0.4 m back,
 bay=F0:F1:YR:R0:R1:E0:E1:YE = the bay's front face (F0..F1, where its angled sides turn) and the outline of its painted roof: top row YR,
 R0..R1 wide there; eave row YE, E0..E1 wide there (measured on full-size crops, 13 Dec 2026: the 3D roof is shaped and textured from it).
 A bay's box is X0..X1 at the wall, from its eave (Y0) to the underside of its base (Y1); it stands BAY_OUT metres proud of the wall.
 Left flat on purpose: dormers, and the segmental fanlights over D's railway arches (only their shopfronts below are recessed).
 Needs numpy and opencv-python-headless. Run from prototypes/central-street:  python tools/south_wins.py  (set CHECK_DIR to also save overlays)
+
+Since 16 Dec 2026 the snap moves an edge at most 6 px and the sill search runs only for boxes flagged 'sill': the old 18 px snap
+and sill search often jumped to a stone surround or stopped at a lit candle, so the hand-marked box (checked on overlays) is trusted.
 """
 from pathlib import Path
 import json, os, numpy as np, cv2
@@ -41,7 +44,7 @@ R = {
   # Clapham pub: sashes, the arched first-floor windows, the arched bar windows and the fanlit central door
   (2147, 435, 2237, 590, 'w'), (2350, 435, 2439, 590, 'w'), (2554, 435, 2643, 590, 'w'),
   (2145, 720, 2237, 968, 'wa'), (2349, 720, 2439, 968, 'wa'), (2553, 720, 2643, 968, 'wa'),
-  (2099, 1210, 2199, 1350, 'w nb'), (2257, 1115, 2357, 1352, 'wa nb'), (2387, 1115, 2499, 1460, 'da ns'), (2527, 1118, 2623, 1352, 'wa nb'),
+  (2090, 1196, 2208, 1460, 'd ns'), (2257, 1115, 2357, 1352, 'wa nb'), (2387, 1115, 2499, 1460, 'da ns'), (2527, 1118, 2623, 1352, 'wa nb'),
  ],
  'b': [
   # Peckham factory: two floors of wide iron-framed windows, the long restaurant window and its open door
@@ -108,7 +111,7 @@ R = {
 }
 
 
-def best(prof, c, sign, rad=18):
+def best(prof, c, sign, rad=6):
     """The strongest edge of the right direction within rad px of c, if it is clear enough."""
     lo, hi = max(2, c - rad), min(len(prof) - 3, c + rad)
     v, i = max((sign * (prof[i + 2] - prof[i - 2]), i) for i in range(lo, hi))
@@ -127,7 +130,7 @@ for k, rows in R.items():
             xs = slice(nX0 + (nX1 - nX0) // 4, nX1 - (nX1 - nX0) // 4); rowp = L[:, xs].mean(1)
             nY0 = Y0 if kind == 'wa' else best(rowp, Y0, +1)
             moves.append(max(abs(nX0 - X0), abs(nX1 - X1), abs(nY0 - Y0))); X0, X1, Y0 = nX0, nX1, nY0
-        if kind in ('w', 'wa') and 'nb' not in fl and 'ns' not in fl:
+        if kind in ('w', 'wa') and 'sill' in fl:  # opt-in: the search often stopped at a stone surround or a lit candle (16 Dec)
             # Sill: the first row near the bottom where pale paint spreads beyond the frame's sides.
             ref = L[Y0 + (Y1 - Y0) // 3: Y1 - (Y1 - Y0) // 3, X0 - 14:X0 - 4].mean()
             for y in range(Y1 - 45, min(Y1 + 12, H - 1)):

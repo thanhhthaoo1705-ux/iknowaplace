@@ -6,12 +6,15 @@ painted frame and stop at the top of a painted sill. Output: tools/west-wins.jso
 [strip, building, u0, u1, v0, v1, options], and the WEST_OPENINGS line in journey-template.html (then run tools/rebuild.py).
 
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway, bay = a bay built as a real box.
-Flags: nb = no sill search, ns = keep the box as marked (no snapping), out=M = how far a bay stands proud (default BAY_OUT),
+Flags: nb = shop window (set deeper), ns = keep the box as marked (no snapping), out=M = how far a bay stands proud (default BAY_OUT),
 bay=F0:F1:YR:R0:R1:E0:E1:YE = the bay's front face and the outline of its painted roof (measured on full-size crops).
 Bays (13 Dec 2026): the lilac Notting Hill home's ground-floor bay (B), the Earl's Court home's first-floor bay (D), and the
 terracotta Brompton Road building's corner oriel (F), which is shallower (0.3 m) because its painted dome stays on the wall.
 Left flat on purpose: dormers (K), balustrades, and the Cheyne Walk balcony (its windows are recessed behind it).
 Needs numpy and opencv-python-headless. Run from prototypes/central-street:  python tools/west_wins.py  (set CHECK_DIR for overlays)
+
+Since 16 Dec 2026 the snap moves an edge at most 6 px and the sill search runs only for boxes flagged 'sill': the old 18 px snap
+and sill search often jumped to a stone surround or stopped at a lit candle, so the hand-marked box (checked on overlays) is trusted.
 """
 from pathlib import Path
 import json, os, re, numpy as np, cv2
@@ -129,7 +132,7 @@ R = {
   # Lancaster Gate hotel over its oxblood restaurant
   *row([(933, 1008), (1150, 1225), (1367, 1442)], 308, 417), *row([(933, 1008), (1150, 1225), (1367, 1442)], 520, 658),
   *row([(930, 1008), (1150, 1230), (1367, 1442)], 797, 1000),
-  (883, 1137, 1092, 1375, 'w nb'), (1130, 1147, 1258, 1460, 'd ns'), (1300, 1137, 1500, 1375, 'w nb'),
+  (879, 1140, 1072, 1378, 'w nb ns'), (1130, 1147, 1258, 1460, 'd ns'), (1300, 1137, 1500, 1375, 'w nb'),
   # Cheyne Walk home (its first-floor windows sit behind the painted iron balcony)
   *row([(1630, 1713), (1813, 1897), (1997, 2080)], 383, 483), *row([(1630, 1713), (1813, 1897), (1997, 2080)], 580, 717),
   *row([(1630, 1717), (1813, 1900), (1997, 2083)], 833, 1050, 'w nb'),
@@ -171,7 +174,7 @@ R = {
 }
 
 
-def best(prof, c, sign, rad=18):
+def best(prof, c, sign, rad=6):
     """The strongest edge of the right direction within rad px of c, if it is clear enough."""
     lo, hi = max(2, c - rad), min(len(prof) - 3, c + rad)
     v, i = max((sign * (prof[i + 2] - prof[i - 2]), i) for i in range(lo, hi))
@@ -193,7 +196,7 @@ for k, rows in R.items():
             xs = slice(nX0 + (nX1 - nX0) // 4, nX1 - (nX1 - nX0) // 4); rowp = L[:, xs].mean(1)
             nY0 = Y0 if kind == 'wa' else best(rowp, Y0, +1)
             moves.append(max(abs(nX0 - X0), abs(nX1 - X1), abs(nY0 - Y0))); X0, X1, Y0 = nX0, nX1, nY0
-        if kind in ('w', 'wa') and 'nb' not in fl and 'ns' not in fl:
+        if kind in ('w', 'wa') and 'sill' in fl:  # opt-in: the search often stopped at a stone surround or a lit candle (16 Dec)
             # Sill: the first row near the bottom where pale paint spreads beyond the frame's sides.
             ref = L[Y0 + (Y1 - Y0) // 3: Y1 - (Y1 - Y0) // 3, X0 - 14:X0 - 4].mean()
             for y in range(Y1 - 45, min(Y1 + 12, H - 1)):
