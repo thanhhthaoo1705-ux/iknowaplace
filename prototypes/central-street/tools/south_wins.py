@@ -72,7 +72,7 @@ R = {
   # Borough building: four bays of sashes on two floors, the oxblood wine bar, and the carriage arch to the inn yard
   (95, 518, 193, 642, 'w'), (318, 518, 415, 642, 'w'), (540, 518, 640, 642, 'w'), (762, 518, 862, 642, 'w'),
   (98, 780, 195, 990, 'w'), (318, 780, 418, 990, 'w'), (543, 780, 642, 990, 'w'), (765, 780, 865, 990, 'w'),
-  (62, 1205, 160, 1460, 'd ns'), (203, 1145, 528, 1360, 'w nb'), (700, 1100, 945, 1460, 'da ns psg=1130:1290:0.74:700:945 pz=1.64 pd=0.06 pf=1475 pc pa=822:1172:50'),
+  (62, 1205, 160, 1460, 'd ns'), (203, 1145, 528, 1360, 'w nb'), (700, 1100, 945, 1460, 'da ns psg=1130:1290:0.74:700:945 pz=1.64 pd=0.06 pf=1475 pc pa=822:1172:50 pl=860:1188:26:0.9:l>'),
   # hop merchant's building (dormers left flat)
   (1071, 635, 1148, 778, 'w'), (1238, 635, 1318, 778, 'w'),
   (1071, 895, 1151, 1075, 'w'), (1238, 895, 1321, 1075, 'w'),
@@ -169,7 +169,7 @@ for k, rows in R.items():
                 pcx = next((g[3:] for g in fl if g.startswith('pc=')), None)
                 if pcx: op['pplain'] = [round((float(pcx.split(':')[0]) - cuts[b]) / w, 4), round(float(pcx.split(':')[1]) / H, 4)]  # one even colour, from that point (px)
                 pl = next((g[3:] for g in fl if g.startswith('pl=')), None)
-                if pl: op['plamps'] = [[round((float(q.split(':')[0]) - cuts[b]) / w, 4), round(float(q.split(':')[1]) / H, 4), round(float(q.split(':')[2]) / w, 5)] for q in pl.split(',')]  # globe lamps X:Y:R (px)
+                if pl: op['plamps'] = [[round((float(q.split(':')[0]) - cuts[b]) / w, 4), round(float(q.split(':')[1]) / H, 4), round(float(q.split(':')[2]) / w, 5)] + [float(v) for v in q.split(':')[3:4]] + q.split(':')[4:5] for q in pl.split(',')]  # globe lamps X:Y:R (px)
                 pa = next((g[3:] for g in fl if g.startswith('pa=')), None)
                 if pa: aL, aC, aR = map(float, pa.split(':')); op['parch'] = [round((aL - cuts[b]) / w, 4), round(aC / H, 4), round(aR / w, 4)]  # far opening: left side, top row, corner radius (px)
                 pf = next((float(g[3:]) for g in fl if g.startswith('pf=')), None)
