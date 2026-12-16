@@ -21,7 +21,7 @@ pc = a plain ceiling, carried back from the painted ceiling just inside the arch
 pc=X:Y = a ceiling of one even colour, the painting's at X:Y (strip px),
 pl=X:Y:R[:K],... = globe lamps painted hanging in the passage (centre and radius, strip px), built as real globes on cords (use with pc);
 K = how far in (the painted size against the true size, under 1) for a big lamp near the arch; a fifth value l makes it a
-six-sided lantern (R its half height), and < or > in it patches the painted lamp from its left or right side only,
+six-sided lantern (R its half height), and < or > in it patches the painted lamp from its left or right side only, and c hangs it on the passage's centre line,
 pa=L:T:R = the passage ends in a painted far opening: its left side, top row and corner radius (strip px); built as a real opening,
 pf=ROW = the row of the painted passage floor at the arch, when the painted building stands lower than the pavement (row ~1427).
 Run from prototypes/central-street with numpy and opencv:  python tools/more_wins.py   (set CHECK_DIR for overlays)
@@ -269,7 +269,7 @@ R = {
  ],
  'south-k': [
   # Borough archway building (once)
-  *grid([(103, 230), (442, 573), (785, 912)], [(379, 558)]), (106, 705, 235, 952), (785, 705, 912, 952), (363, 815, 643, 1455, 'da ns psg=982:1310:0.7:363:643:1010 pz=2.0 pd=0.06 pf=1465 pl=547:997:25:0.85'), (0, 1109, 295, 1341, 'w nb'), (730, 1106, 997, 1341, 'w nb'),
+  *grid([(103, 230), (442, 573), (785, 912)], [(379, 558)]), (106, 705, 235, 952), (785, 705, 912, 952), (363, 815, 643, 1455, 'da ns psg=982:1310:0.7:363:643:1010 pz=2.0 pd=0.06 pf=1465 pl=547:997:25:0.85:c'), (0, 1109, 295, 1341, 'w nb'), (730, 1106, 997, 1341, 'w nb'),
   # brick terrace over the green pub
   *grid([(1159, 1270), (1391, 1497), (1621, 1735), (1852, 1955)], [(394, 558), (705, 947)]), (1352, 1103, 1508, 1348, 'w nb'), (1523, 1189, 1618, 1455, 'd ns'), (1633, 1103, 1773, 1348, 'w nb'), (1879, 1103, 1977, 1455, 'd ns'),
   # red-brick corner pub
