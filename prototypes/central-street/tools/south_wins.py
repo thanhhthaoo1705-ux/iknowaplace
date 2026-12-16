@@ -9,6 +9,8 @@ Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched do
 Flags: nb = shop window (set deeper), ns = keep the box as marked (no snapping), deep = set further back, tunnel = a carriage arch (0.9 m deep),
 in=X0:X1:Y0 = the entrance door inside a big opening, set a further 0.4 m back, rc=X = a flat-topped arch with rounded corners,
 psg=X:Y:S[:L:R[:E]] and pz=M = a walk-through passage carrying the painted passage (see tools/more_wins.py),
+pe=X0:Y0:X1:Y1:S,... = boxes of the painted passage painted out (strip px), each filled from its left (S '<') or right ('>') edge column:
+for a painted lamp that a real 3D lamp would otherwise stand next to (South C's far wall lantern, owner 16 Dec 2026),
 bay=F0:F1:YR:R0:R1:E0:E1:YE = the bay's front face (F0..F1, where its angled sides turn) and the outline of its painted roof: top row YR,
 R0..R1 wide there; eave row YE, E0..E1 wide there (measured on full-size crops, 13 Dec 2026: the 3D roof is shaped and textured from it).
 A bay's box is X0..X1 at the wall, from its eave (Y0) to the underside of its base (Y1); it stands BAY_OUT metres proud of the wall.
@@ -72,7 +74,7 @@ R = {
   # Borough building: four bays of sashes on two floors, the oxblood wine bar, and the carriage arch to the inn yard
   (95, 518, 193, 642, 'w'), (318, 518, 415, 642, 'w'), (540, 518, 640, 642, 'w'), (762, 518, 862, 642, 'w'),
   (98, 780, 195, 990, 'w'), (318, 780, 418, 990, 'w'), (543, 780, 642, 990, 'w'), (765, 780, 865, 990, 'w'),
-  (62, 1205, 160, 1460, 'd ns'), (203, 1145, 528, 1360, 'w nb'), (700, 1100, 945, 1460, 'da ns psg=1130:1290:0.74:700:945 pz=1.64 pd=0.06 pf=1475 pc pa=822:1172:50 pl=860:1188:26:0.9:l>'),
+  (62, 1205, 160, 1460, 'd ns'), (203, 1145, 528, 1360, 'w nb'), (700, 1100, 945, 1460, 'da ns psg=1130:1290:0.74:700:945 pz=1.64 pd=0.06 pf=1475 pc pa=822:1172:50 pl=860:1188:26:0.9:l> pe=903:1204:944:1251:<'),
   # hop merchant's building (dormers left flat)
   (1071, 635, 1148, 778, 'w'), (1238, 635, 1318, 778, 'w'),
   (1071, 895, 1151, 1075, 'w'), (1238, 895, 1321, 1075, 'w'),
@@ -172,6 +174,8 @@ for k, rows in R.items():
                 if pl: op['plamps'] = [[round((float(q.split(':')[0]) - cuts[b]) / w, 4), round(float(q.split(':')[1]) / H, 4), round(float(q.split(':')[2]) / w, 5)] + [float(v) for v in q.split(':')[3:4]] + q.split(':')[4:5] for q in pl.split(',')]  # globe lamps X:Y:R (px)
                 pa = next((g[3:] for g in fl if g.startswith('pa=')), None)
                 if pa: aL, aC, aR = map(float, pa.split(':')); op['parch'] = [round((aL - cuts[b]) / w, 4), round(aC / H, 4), round(aR / w, 4)]  # far opening: left side, top row, corner radius (px)
+                pe = next((g[3:] for g in fl if g.startswith('pe=')), None)
+                if pe: op['perase'] = [[round((float(x0) - cuts[b]) / w, 4), round((float(x1) - cuts[b]) / w, 4), round(float(y0) / H, 4), round(float(y1) / H, 4), sd] for x0, y0, x1, y1, sd in (q.split(':') for q in pe.split(','))]  # painted out (px box, patched from side sd)
                 pf = next((float(g[3:]) for g in fl if g.startswith('pf=')), None)
                 if pf: op['passage'] = (op['passage'] + [None] * 7)[:7] + [round(pf / H, 4)]  # the painted floor's row at the arch
         out.append([SI[k], b, round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4)] + ([op] if op else []))
