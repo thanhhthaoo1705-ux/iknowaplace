@@ -33,8 +33,9 @@ Commits `79a6f8d` to `067e934`. All committed and on the canvas (version `179743
   - South A has three globes and an even ceiling (this stopped the streaks and flashing). They hang down the middle of the hall (`c` style; owner: they leaned too far right).
   - South A's shopfronts leaned and kinked seen from the side: the vanishing point was 90 px off (now 1383:1250, measured from the floor edge, sill, transom and fascia lines). The figure and counter on the mirrored right side are painted out, and the far end fills its hidden strip with plain wall (`pq`). **Check a passage's vanishing point from its painted lines first** when walls look distorted off to the side.
   - South C has a six-sided lantern.
+  - South C is a real barrel vault (a round arch with no eaves gets a half-round vault, one even colour from the painted vault via `pc=X:Y`); its far wall is only a thin rim round the far arch. Before, a square box behind the round arch left a flat slab that looked like a stray frame.
   - South K has a globe centred under the ridge (owner asked for it in the middle).
-  - South C's far wall lantern (painted on the inn yard behind the arch) is painted out with the new `pe=` option, because from the street it hung right under the 3D lantern (owner: "2 lights hand in hand"). Canvas version `1797438558-a094`.
+  - South C's far wall lantern (painted on the inn yard behind the arch) is painted out with the new `pe=` option, because from the street it hung right under the 3D lantern (owner: "2 lights hand in hand"). Canvas version `1797439343-7da1`.
   - A shader removes the painted lamp from the ceiling, pixel by pixel.
 - **Black-screen fixes:** zero-area triangles gave broken lighting values that the glow effect spread over the whole screen. Every tunnel now computes proper lighting directions (normals) and skips flat gable triangles.
 
