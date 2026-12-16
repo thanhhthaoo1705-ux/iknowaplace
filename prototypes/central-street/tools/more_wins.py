@@ -23,6 +23,9 @@ pl=X:Y:R[:K],... = globe lamps painted hanging in the passage (centre and radius
 K = how far in (the painted size against the true size, under 1) for a big lamp near the arch; a fifth value l makes it a
 six-sided lantern (R its half height), and < or > in it patches the painted lamp from its left or right side only, and c hangs it on the passage's centre line,
 pa=L:T:R = the passage ends in a painted far opening: its left side, top row and corner radius (strip px); built as a real opening,
+pe=X0:Y0:X1:Y1:S,... = boxes of the painted passage painted out (strip px), each filled from its left ('<') or right ('>') edge column,
+pdr=L:R = two door leaves painted standing open into the passage, built as real doors hinged at the opening's sides; L and R are
+the columns (strip px) of their painted free edges, which set how far they open (use pe= to paint them out of the passage walls),
 pf=ROW = the row of the painted passage floor at the arch, when the painted building stands lower than the pavement (row ~1427).
 Run from prototypes/central-street with numpy and opencv:  python tools/more_wins.py   (set CHECK_DIR for overlays)
 
@@ -173,7 +176,7 @@ R = {
   # Shoreditch warehouse over the navy shopfront
   *grid([(197, 402), (561, 924)], [(439, 674), (826, 1038)]), (200, 1159, 397, 1455, 'd ns'), (488, 1170, 655, 1379, 'w nb'), (667, 1182, 803, 1455, 'd ns'), (826, 1170, 992, 1379, 'w nb'),
   # red-brick chambers with the carved arch (closed, once)
-  (1224, 91, 1303, 273), *grid([(1500, 1576), (1629, 1705), (1765, 1841)], [(91, 273), (412, 603), (755, 962)]), (1224, 417, 1303, 606), (1180, 1105, 1355, 1200, 'wa ns'), (1177, 1205, 1372, 1455, 'd ns psg=1288:1296:0.56 pz=2.2 pd=0.06 pf=1458'), (1492, 1212, 1591, 1455, 'd ns'), (1606, 1133, 1894, 1379, 'w nb'),
+  (1224, 91, 1303, 273), *grid([(1500, 1576), (1629, 1705), (1765, 1841)], [(91, 273), (412, 603), (755, 962)]), (1224, 417, 1303, 606), (1180, 1105, 1355, 1200, 'wa ns'), (1177, 1205, 1372, 1455, 'd ns psg=1288:1296:0.56 pz=2.2 pd=0.06 pf=1458 pdr=1200:1338 pe=1171:1203:1203:1452:>,1336:1203:1370:1452:<'), (1492, 1212, 1591, 1455, 'd ns'), (1606, 1133, 1894, 1379, 'w nb'),
   # Georgian house (home)
   (2155, 326, 2235, 406), (2376, 326, 2455, 406), *grid([(2076, 2179), (2268, 2371), (2458, 2561)], [(518, 692), (823, 1027)]), (2064, 1182, 2182, 1455, 'da ns'), (2298, 1189, 2382, 1455, 'd ns'), (2406, 1189, 2583, 1379, 'w nb'),
  ],
@@ -393,6 +396,10 @@ if __name__ == '__main__':
                 if pl: op['plamps'] = [[round((float(q.split(':')[0]) - cuts[b]) / w, 4), round(float(q.split(':')[1]) / H, 4), round(float(q.split(':')[2]) / w, 5)] + [float(v) for v in q.split(':')[3:4]] + q.split(':')[4:5] for q in pl.split(',')]  # globe lamps X:Y:R (px)
                 pa = next((f[3:] for f in fl if f.startswith('pa=')), None)
                 if pa: aL, aC, aR = map(float, pa.split(':')); op['parch'] = [round((aL - cuts[b]) / w, 4), round(aC / H, 4), round(aR / w, 4)]  # far opening: left side, top row, corner radius (px)
+                pe = next((f[3:] for f in fl if f.startswith('pe=')), None)
+                if pe: op['perase'] = [[round((float(x0) - cuts[b]) / w, 4), round((float(x1) - cuts[b]) / w, 4), round(float(y0) / H, 4), round(float(y1) / H, 4), sd] for x0, y0, x1, y1, sd in (q.split(':') for q in pe.split(','))]  # painted out (px box, patched from side sd)
+                pdr = next((f[4:] for f in fl if f.startswith('pdr=')), None)
+                if pdr: op['pdoors'] = [round((float(x) - cuts[b]) / w, 4) for x in pdr.split(':')]  # open door leaves: their painted free edges (px)
                 pf = next((float(f[3:]) for f in fl if f.startswith('pf=')), None)
                 if pf: op['passage'] = (op['passage'] + [None] * 7)[:7] + [round(pf / H, 4)]  # the painted floor's row at the arch
             pt = next((f[3:] for f in fl if f.startswith('pt=')), None)
