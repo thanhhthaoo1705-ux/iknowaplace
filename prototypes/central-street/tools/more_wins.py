@@ -11,8 +11,9 @@ same way in every street (Central's strips are swapped in by the test page; Anyw
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway. Flags: nb = no sill search (shop windows),
 ns = keep the box as marked, deep = set further back, pt=X = a pointed (Gothic) arch rising X times the width,
 rc=X = a flat-topped arch with rounded corners of radius X (a share of the width) instead of a semicircle.
-psg=X:Y:S = a walk-through passage built as a 7 m tunnel carrying the painted passage: X:Y its vanishing point (strip px), S how much
-smaller the far end is painted than the arch (the renderer's tunnel()).
+psg=X:Y:S[:L:R[:E]] = a walk-through passage built as a 7 m tunnel carrying the painted passage: X:Y its vanishing point (strip px), S how
+much smaller the far end is painted than the arch, L:R where its side walls stand at the wall face, from the painted floor edges, and E the row of
+its eaves, for a pitched roof up to the arch's crown (the renderer's tunnel()).
 Run from prototypes/central-street with numpy and opencv:  python tools/more_wins.py   (set CHECK_DIR for overlays)
 
 Since 16 Dec 2026 the snap moves an edge at most 6 px and the sill search runs only for boxes flagged 'sill': the old 18 px snap
@@ -54,7 +55,7 @@ R = {
   (811, 1106, 1159, 1333, 'w nb'), (1205, 1135, 1311, 1455, 'd ns'),
   # Burlington-style arcade: upper windows and the glowing arched passage
   *grid([(1447, 1523), (1614, 1750), (1833, 1909)], [(83, 258), (417, 667)]),
-  (1470, 848, 1894, 1455, 'da ns psg=1749:1240:0.4'),
+  (1470, 848, 1894, 1455, 'da ns psg=1749:1240:0.4:1624:1869:930'),
   # white faience building over the oxblood restaurant
   *grid([(2106, 2220), (2318, 2439), (2538, 2659)], [(91, 265), (394, 591), (758, 970)]),
   (2068, 1098, 2273, 1348, 'w nb'), (2318, 1098, 2447, 1455, 'd ns'), (2492, 1098, 2705, 1348, 'w nb'),
@@ -366,7 +367,9 @@ if __name__ == '__main__':
             rc = next((f[3:] for f in fl if f.startswith('rc=')), None)
             if rc: op['corner'] = float(rc)
             ps = next((f[4:] for f in fl if f.startswith('psg=')), None)
-            if ps: vx, vy, sc = map(float, ps.split(':')); op = {'depth': 0.45, 'arch': 1, 'passage': [round((vx - cuts[b]) / w, 4), round(vy / H, 4), sc]}
+            if ps:
+                vx, vy, sc, *lr = map(float, ps.split(':'))
+                op = {'depth': 0.45, 'arch': 1, 'passage': [round((vx - cuts[b]) / w, 4), round(vy / H, 4), sc] + [round((x - cuts[b]) / w, 4) for x in lr[:2]] + [round(y / H, 4) for y in lr[2:]]}
             pt = next((f[3:] for f in fl if f.startswith('pt=')), None)
             if pt: op['pointed'] = float(pt)
             out.setdefault(key, []).append([cuts[b], round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4), op])
