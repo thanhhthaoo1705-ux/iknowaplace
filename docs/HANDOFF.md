@@ -4,9 +4,9 @@ Last updated: 16 Dec 2026 (evening). Read this first when picking the project up
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Latest (16 Dec 2026, afternoon): 3D window fixes and real 3D passages
+## Latest (16 Dec 2026, evening): 3D window fixes, real 3D passages, passage fixes from the owner's walk
 
-Commits `79a6f8d` to `067e934`. All committed, pushed (16 Dec 2026) and on the canvas.
+Commits `79a6f8d` to `0067d53`. All committed, pushed (16 Dec 2026) and on the canvas (latest passage publish `1797445000-9177`).
 
 ### Done
 - **Door fixes (16 Dec, evening; commit `4c8f763`, canvas `1797443856-3110`):**
@@ -38,17 +38,20 @@ Commits `79a6f8d` to `067e934`. All committed, pushed (16 Dec 2026) and on the c
     - South K's yellow Borough archway
 - **Real lamps in passages:** painted hanging lamps smeared across the 3D ceiling, so they are now real 3D lamps.
   - South A has three globes and an even ceiling (this stopped the streaks and flashing). They hang down the middle of the hall (`c` style; owner: they leaned too far right).
-  - South A's shopfronts leaned and kinked seen from the side: the vanishing point was 90 px off (now 1383:1250, measured from the floor edge, sill, transom and fascia lines). The figure and counter on the mirrored right side are painted out, and the far end fills its hidden strip with plain wall (`pq`). **Check a passage's vanishing point from its painted lines first** when walls look distorted off to the side.
   - South C has a six-sided lantern.
-  - East K's carved-arch doorway has real open doors (each opened so it matches the painted leaf from the painter's eye; the painted leaves are patched out of the walls). A passage floor above the pavement now stands on a warm stone step. Canvas version `1797445000-9177`.
-  - South C is a real barrel vault (a round arch with no eaves gets a half-round vault, one even colour from the painted vault via `pc=X:Y`); its far wall is only a thin rim round the far arch. Before, a square box behind the round arch left a flat slab that looked like a stray frame.
   - South K has a globe centred under the ridge (owner asked for it in the middle).
-  - South C's far wall lantern (painted on the inn yard behind the arch) is painted out with the new `pe=` option, because from the street it hung right under the 3D lantern (owner: "2 lights hand in hand"). Canvas version `1797439343-7da1`.
   - A shader removes the painted lamp from the ceiling, pixel by pixel.
+- **Passage fixes from the owner's walk (16 Dec, evening; commits `1a4c279` to `0067d53`):**
+  - **South C (carriage arch):** the lantern painted on the inn yard's far wall hung right under the 3D lantern (owner: "2 lights hand in hand"), so it is painted out (`pe=`). The passage is now a real barrel vault: a round arch with no eaves gets a half-round vault in one even colour from the painted vault (`pc=X:Y`), and its far wall is only a thin rim round the far arch. Before, a square box behind the round arch left a flat slab that looked like a stray frame.
+  - **South A (market arcade):** the globes hang down the middle of the hall (`c` style). The shopfronts leaned and kinked from the side because the vanishing point was 90 px off (now 1383:1250, measured from the floor edge, sill, transom and fascia lines). The figure and counter on the mirrored right side are painted out, and the far end fills its hidden strip with plain wall (`pq`).
+  - **East K (carved-arch doorway, "red-brick chambers", once per East street):** the open door leaves are real doors (`pdr=`), each opened so it matches the painted leaf from the painter's eye; the painted leaves are patched out of the walls. A passage floor above the pavement stands on a warm stone step.
+  - **Lesson:** when a passage's walls look distorted off to the side, **check its vanishing point from its painted lines first**.
+  - **Check passages with `tools/probe_passage.mjs`** (see below).
 - **Black-screen fixes:** zero-area triangles gave broken lighting values that the glow effect spread over the whole screen. Every tunnel now computes proper lighting directions (normals) and skips flat gable triangles.
 
 ### Open / next
-- **Owner to check the five passages on the canvas**, close up and looking up.
+- **Owner to check the five passages on the canvas**, close up and looking up: South A, South C and East K were fixed after the owner's walk on 16 Dec; Soho "Doppo" (Central H) and South K not yet looked at closely. East K stands once among ~100 houses a side, so it is hard to find on foot: use the probe.
+- Known small leftovers: in South C, a visible line where the painted walls meet the plain vault (owner not asked yet), and a small dark patch behind the lantern seen only from right under it.
 - **Owner rules for passages** are saved in memory (`feedback-passage-follow-painted-geometry.md`):
   - Walls and roof follow the painted floor edges and eaves.
   - Check close up and off to the side.
