@@ -37,7 +37,7 @@ R = {
   (378, 1128, 554, 1380, 'w nb'), (598, 1192, 678, 1465, 'd ns'), (712, 1125, 878, 1380, 'w nb'),
   # market arcade: the tall glazing behind the green iron frame, the side windows and the glowing arched passage
   (973, 635, 1093, 995, 'w nb ns'), (1116, 635, 1333, 995, 'w nb ns'), (1359, 635, 1481, 995, 'w nb ns'),
-  (973, 1058, 1093, 1365, 'w nb ns'), (1359, 1058, 1481, 1365, 'w nb ns'), (1117, 1055, 1333, 1470, 'da ns rc=0.2 psg=1290:1240:0.38 pz=7.6 pd=0.06 pm=r pf=1465'),
+  (973, 1058, 1093, 1365, 'w nb ns'), (1359, 1058, 1481, 1365, 'w nb ns'), (1117, 1055, 1333, 1470, 'da ns rc=0.2 psg=1290:1240:0.38 pz=7.6 pd=0.06 pm=r pf=1465 pc=1250:1175 pl=1279:1111:12.4,1298:1148:9,1311:1170:7.6'),
   # pale stone house over the plum cocktail bar (dormers left flat)
   (1627, 505, 1715, 660, 'w'), (1835, 505, 1925, 660, 'w'),
   (1627, 805, 1717, 998, 'w'), (1835, 805, 1927, 998, 'w'),
@@ -166,6 +166,10 @@ for k, rows in R.items():
                 pm = next((g[3:] for g in fl if g.startswith('pm=')), None)
                 if pm: op['pmirror'] = pm
                 if 'pc' in fl: op['pplain'] = 1  # a plain ceiling (no hanging lamp stretched over it)
+                pcx = next((g[3:] for g in fl if g.startswith('pc=')), None)
+                if pcx: op['pplain'] = [round((float(pcx.split(':')[0]) - cuts[b]) / w, 4), round(float(pcx.split(':')[1]) / H, 4)]  # one even colour, from that point (px)
+                pl = next((g[3:] for g in fl if g.startswith('pl=')), None)
+                if pl: op['plamps'] = [[round((float(q.split(':')[0]) - cuts[b]) / w, 4), round(float(q.split(':')[1]) / H, 4), round(float(q.split(':')[2]) / w, 5)] for q in pl.split(',')]  # globe lamps X:Y:R (px)
                 pa = next((g[3:] for g in fl if g.startswith('pa=')), None)
                 if pa: aL, aC, aR = map(float, pa.split(':')); op['parch'] = [round((aL - cuts[b]) / w, 4), round(aC / H, 4), round(aR / w, 4)]  # far opening: left side, top row, corner radius (px)
                 pf = next((float(g[3:]) for g in fl if g.startswith('pf=')), None)
