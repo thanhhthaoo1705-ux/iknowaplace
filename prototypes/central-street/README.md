@@ -109,6 +109,7 @@ How the code turns a painting into a street, and what that asks of the painting:
 - `more_wins.py`: measures the openings of those 29 strips from hand-marked boxes, snapped to their painted frames (`ns` pins a box where the snap went wrong); writes `more-wins.json`, which goes in as `MORE_OPENINGS` in the template and attaches to each strip by painting wherever it is used.
 - `build_canvas.py`: builds the design canvas's Journey board from the template, swapping every picture for its uploaded canvas asset (a new picture must be uploaded first and its id added to `BLOBS`).
 - `check_repeats.mjs`: simulates how each street fills its plots and counts places where the same building stands twice side by side (13 Dec 2026: 3–7 per street before the fix, none after).
+- `probe_passage.mjs`: renders one walk-through passage (East K's doorway, South C's carriage arch, …) from six spots in headless Chrome, finding it in the shuffled street, to check it close up and from the side (16 Dec 2026). Usage in its header.
 - `sync_places.py`: refreshes the street's place list (`const PLACES=` in `index.html`) from `src/data/places.json` and `src/data/ai-places.json`. Run it whenever the site's data changes, then rebuild the canvas.
 - `rebuild.py`: rebuild `index.html` from `journey-template.html`.
 

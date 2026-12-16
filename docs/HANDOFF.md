@@ -53,8 +53,7 @@ Commits `79a6f8d` to `067e934`. All committed, pushed (16 Dec 2026) and on the c
   - Walls and roof follow the painted floor edges and eaves.
   - Check close up and off to the side.
   - "Close enough is not ok".
-- **How to check a passage:** a headless probe renders each passage from six spots and prints brightness and % black. Its scripts were in the session scratchpad and are gone. To rebuild it, add a hook in `tunnel()` that records each passage, then render from the street with `?stage=street&f2=1&nb=South&w=8000&t=0.1`.
-  - Use `t=0.5` for East: far buildings there are unlit at t=0.1.
+- **How to check a passage:** `node prototypes/central-street/tools/probe_passage.mjs <outdir> <Zone> <painting.png@cut> [views]` (serve the folder on port 8765 first) finds the building in the shuffled street and renders its passage from six spots: front, near, left, right, up, low. Examples: `East east-k.png@1070`, `South south-c.png@0`, `South south-a.png@961`. Custom views and details are in the script's header.
 - **Other sessions publish to the same canvas:** read the live `project/Journey.dc.html` and diff it before publishing.
 
 ## Current focus (16 Dec 2026): more buildings per street, 3D on every front, the West bridge end
