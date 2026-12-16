@@ -1,6 +1,6 @@
 # iknowaplace — handoff
 
-Last updated: 16 Dec 2026 (afternoon). Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
+Last updated: 16 Dec 2026 (evening). Read this first when picking the project up again, then `CLAUDE.md` and `docs/PRODUCT.md` (the source of truth for every decision).
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
@@ -9,6 +9,12 @@ Last updated: 16 Dec 2026 (afternoon). Read this first when picking the project 
 Commits `79a6f8d` to `067e934`. All committed, pushed (16 Dec 2026) and on the canvas.
 
 ### Done
+- **Door fixes (16 Dec, evening; commit `4c8f763`, canvas `1797443856-3110`):**
+  - **Reveals no longer copy a neighbour's glass.** A recess's side reveals copy the wall about 25 cm outside the opening; where another opening of the same building starts closer than that, they now copy the middle of the frame bar between the two (`near()` in `doorway()`, which now gets the building's openings as `sib`). Before, North L's green shop door showed lit window glass on its sides, reading as tall side windows down to the floor. About 40 openings across East, South and West had the same fault and are fixed too.
+  - **Splayed entrance, new option `sp=X0:X1:D`** (`tools/north_wins.py` → `splay` in the JSON): angled glass walls run from the opening's edges back to the doorway X0:X1, D m behind the wall face. Used on North B2's black cast-iron bay, where a straight box with side walls stretched from the black column read as a thick door.
+  - North B2's painted left door was marked as a window: it is now a door, and the narrow glass beside it a window.
+  - `tools/north-wins.json` and `NORTH_OPENINGS` were edited by hand to match `north_wins.py` (opencv isn't installed on this machine, so the script wasn't re-run).
+  - **Headless check without opencv:** serve the folder on port 8765, load `?stage=street&f2=1&nb=North&w=8000&t=0.1` over the Chrome DevTools protocol (as `tools/shot.mjs` does), read `c.streetPlots` to find a building's z, then set `c.tt`/`c.yaw` and call `run(150)` before each screenshot. Use a fresh Chrome profile each run, or the old `index.html` stays cached.
 - **Window recesses** (owner rules, saved in memory):
   - A shopfront with arched glazing bars inside a rectangular frame recesses as the whole rectangle (`w nb`, not `wa`).
   - Flat-topped rounded arches.
