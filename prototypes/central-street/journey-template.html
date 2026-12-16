@@ -532,7 +532,7 @@ class Component extends DCLogic {
     const ordered = mix(list, this.shuf);
     // Anywhere keeps every place: the street shows the first 40 and uncovers the rest in batches (buildStreet, uncover).
     if (area && area.kind === 'all') { const by = {}; ordered.forEach((p) => (by[p.z] = by[p.z] || []).push(p)); const zs = Object.keys(by), out = []; for (let i = 0; out.length < ordered.length; i++) zs.forEach((z) => { if (by[z][i]) out.push(by[z][i]); }); return out; }
-    return ordered.slice(0, 40);
+    return ordered; // zone streets show every matching place (owner, 15 Dec 2026; was capped at 40)
   }
   areaTitle(a) { return !a ? '' : a.kind === 'all' ? 'Anywhere in London' : ZTITLE[a.name]; }
   componentDidMount() {
