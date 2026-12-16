@@ -2542,5 +2542,22 @@
     "priceBand": "££££",
     "websiteUrl": "https://www.angelina.london/",
     "note": "The original Angelina on Dalston Lane: a set kondate menu of Italian cooking with Japanese ingredients, for an evening that feels like an occasion."
+  },
+  {
+    "id": "newcomer-wines-dalston",
+    "name": "Newcomer Wines Dalston",
+    "passesRule": true,
+    "neighbourhood": "Dalston",
+    "zone": "East",
+    "placeType": "wine-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://newcomerwines.com/",
+    "note": "An Austrian-run wine shop by day and wine bar by night on Dalston Lane, with a list rewritten every week and a garden for cosy evenings. Walk in, ask what's new and settle in with some Speck."
   }
 ]
