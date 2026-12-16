@@ -22,6 +22,7 @@ Commits `79a6f8d` to `067e934`. All committed and on the canvas (version `179743
     - `pc`: plain or even ceiling
     - `pa`: a real far opening
     - `pl`: real lamps
+    - `pe`: paint a box out of the passage (filled from its left or right edge column); `pq`: the column the far end shows where the arch's right side hides it (South only, `tools/south_wins.py`)
   - The five passages:
     - Soho "Doppo" arcade (Central H)
     - South A's green iron market arcade
@@ -30,9 +31,10 @@ Commits `79a6f8d` to `067e934`. All committed and on the canvas (version `179743
     - South K's yellow Borough archway
 - **Real lamps in passages:** painted hanging lamps smeared across the 3D ceiling, so they are now real 3D lamps.
   - South A has three globes and an even ceiling (this stopped the streaks and flashing). They hang down the middle of the hall (`c` style; owner: they leaned too far right).
+  - South A's shopfronts leaned and kinked seen from the side: the vanishing point was 90 px off (now 1383:1250, measured from the floor edge, sill, transom and fascia lines). The figure and counter on the mirrored right side are painted out, and the far end fills its hidden strip with plain wall (`pq`). **Check a passage's vanishing point from its painted lines first** when walls look distorted off to the side.
   - South C has a six-sided lantern.
   - South K has a globe centred under the ridge (owner asked for it in the middle).
-  - South C's far wall lantern (painted on the inn yard behind the arch) is painted out with the new `pe=` option, because from the street it hung right under the 3D lantern (owner: "2 lights hand in hand"). Canvas version `1797436985-fdb4`.
+  - South C's far wall lantern (painted on the inn yard behind the arch) is painted out with the new `pe=` option, because from the street it hung right under the 3D lantern (owner: "2 lights hand in hand"). Canvas version `1797438558-a094`.
   - A shader removes the painted lamp from the ceiling, pixel by pixel.
 - **Black-screen fixes:** zero-area triangles gave broken lighting values that the glow effect spread over the whole screen. Every tunnel now computes proper lighting directions (normals) and skips flat gable triangles.
 
