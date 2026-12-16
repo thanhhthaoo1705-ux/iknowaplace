@@ -4,6 +4,17 @@ Last updated: 16 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
+## Also 16 Dec 2026, evening: places (Round 4, Newcomer Wines) and the About section
+
+- **239 places** now: 138 Insider picks + 101 AI-recommended. All committed, pushed and on the canvas.
+- **Newcomer Wines Dalston** added as an Insider's pick (East, wine bar). Claude filled three cells, purple in the sheet, for the owner to confirm: the "just-me" tag (based on no bookings / walk-ins), the ££ price and the note.
+- **Round 4 finished and merged:** the owner kept 15 of 64 and rejected 49; details under "Where things stand" below. Zone fixes: il trillo → West; Augustine Kitchen → Battersea, South (it had been mislabelled "World's End").
+- **Reviewing a round:** when the owner says "open next 10", open Google searches (name + area + London), not the venues' websites (saved in memory). The AI sometimes gives a housing-estate name as the area (e.g. Clifton Estate, Tappesfield Estate): fix it to the real neighbourhood before merging.
+- **Excel lock file:** `pipeline:merge` and `fix-dropdowns.py` refuse while a `~$<sheet>.xlsx` lock file exists. If Excel has no workbook open (`osascript -e 'tell application "Microsoft Excel" to get name of every workbook'` → `missing value`), the lock file is stale and can be deleted.
+- **About section, "The idea"** was locked by the owner in another session: look, copy, desktop and phone layouts, and the logo rule are in `docs/PRODUCT.md`; mockups are on the "iknowaplace — About section mockups" canvas. Not built in the app yet.
+- **Background jobs stop when Claude Code restarts** (e.g. after installing a plugin). `pipeline:qualify` resumes where it stopped; run it with `caffeinate -i` so the Mac doesn't sleep.
+- **context-mode plugin** installed for Claude Code (user-level, 16 Dec): it shortens large tool output and indexes the rest for `ctx_search`. Remove with `claude plugin marketplace remove context-mode`.
+
 ## Latest (16 Dec 2026, evening): 3D window fixes, real 3D passages, passage fixes from the owner's walk
 
 Commits `79a6f8d` to `0067d53`. All committed, pushed (16 Dec 2026) and on the canvas (latest passage publish `1797445000-9177`).
@@ -74,7 +85,7 @@ Commits `79a6f8d` to `0067d53`. All committed, pushed (16 Dec 2026) and on the c
 
 ### Open / next
 - **Owner to walk the new strips on the canvas**, zone by zone, and the West end.
-- **Round 4 of the pipeline** is in its last step (`qualify`, see "Places" below); then review, dropdown fix and the sheet for the owner.
+- **Round 4 of the pipeline** is done and merged (see the 16 Dec evening section above).
 - The other zones' end paintings still sit 6 m inside their last houses (no `endClear`): no complaint so far; their paintings have painted side houses that blend in. Apply `endClear` only if the owner sees the same overlap there.
 - Earlier open items from 14 Dec below still stand (zone map tuning, Results "N places" question, laptop-only idea).
 
@@ -218,7 +229,7 @@ The layout and journey stay; the **look** changes: typography, colours, textures
 ## Where things stand (v1 steps 1–6 done)
 - **Site:** the full journey works: entry → occasion → where → results (faceted filters) → detail → outbound links, plus ♡ Saved (localStorage). React 19 + TypeScript + Vite + Tailwind v4 + react-router.
 - **Places: 239** = 138 Insider picks (66 marked Insider's pick; `src/data/places.json`, from the sheet via `npm run convert-picks`) + 101 AI-recommended (`src/data/ai-places.json`, via `npm run pipeline:merge`, rounds 1–4). Newcomer Wines Dalston added as an Insider's pick on 16 Dec.
-- **Round 4 done (15–16 Dec 2026):** 500 candidates, 377 judged by the AI (123 had no website text), 64 to review + 5 spot checks in `pipeline/review-2026-12-16.xlsx`. The owner kept 15 (one with fixed tags) and rejected 49; spot checks left blank (agree with the AI). Area fixes made before the merge: Naïfs → Peckham, Maremma → Brixton (the AI had used housing-estate names). Open question for the owner: il trillo and Augustine Kitchen sit in "World's End" under South, though World's End (Chelsea) is West. Gemini 503 errors are retried by simply running `pipeline:qualify` again. For the next round: `discover --new-round`, then gather, qualify, review, and after the review merge, place-ids, sync_places + canvas, commit, push.
+- **Round 4 done (15–16 Dec 2026):** 500 candidates, 377 judged by the AI (123 had no website text), 64 to review + 5 spot checks in `pipeline/review-2026-12-16.xlsx`. The owner kept 15 (one with fixed tags) and rejected 49; spot checks left blank (agree with the AI). Area fixes made before the merge: Naïfs → Peckham, Maremma → Brixton (the AI had used housing-estate names). il trillo (World's End, Chelsea) moved to West; Augustine Kitchen was mislabelled "World's End" but is at 63 Battersea Bridge Road, so it is now Battersea, South (owner, 16 Dec). Gemini 503 errors are retried by simply running `pipeline:qualify` again. For the next round: `discover --new-round`, then gather, qualify, review, and after the review merge, place-ids, sync_places + canvas, commit, push.
 - **AI taste rule:** `taste-v5` (14 Dec, adopted). Check changes with `npm run pipeline:qualify -- --reviewed --run <name>`, `-- --favourites --run <name>`, then `npm run pipeline:taste -- --run <name>`.
 - **Live Google data:** each place's Place ID is in `src/data/google-place-ids.json` (`npm run pipeline:place-ids`). Cards show 1 photo; the detail page shows 4 photos per place in total (the card's photo reused + 3 more on scroll), today's hours with open now, the week, the rating, photographer credits and Google Maps attribution. The "why it's on the list" line is a **"blind date with a book" quote card** after the photos. With no photo, a **book cover** (the name on brown paper) appears instead.
 - **Entry:** the owner's three-act Higgsfield film (`src/screens/Entry.tsx`, `src/components/entry/`, logic in `src/entry/animation.ts`): each scroll plays the next act (phones letterboxed until portrait clips exist), Find a place appears between the napkins on the last frame, reduced motion gets the shopfront still. Clips are converted with `npm run convert-animation`.
