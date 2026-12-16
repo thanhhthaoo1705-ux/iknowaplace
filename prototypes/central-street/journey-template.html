@@ -257,12 +257,23 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
   East: { strips: [
     ['assets/fronts/east-a.png', [0, 560, 1470, 2130, 2752]],
     ['assets/fronts/east-b.png', [0, 740, 1412, 2125, 2752], null, null, [null, null, null, [[0.31, 0.99]]]],
-    ['assets/fronts/east-c.png', [0, 745, 1532, 2062, 2690], null, null, [null, null, null, []]],
-    ['assets/fronts/east-d.png', [0, 545, 1062, 1542, 1860, 2475, 3168], null, null, [null, [], null, null, null, []]],
+    ['assets/fronts/east-c.png', [0, 745, 1532, 2062, 2690], null, null, [null, [], null, []], null, [0, -1, 0, 0]], // the chapel keeps its purpose: closed (owner, 15 Dec 2026)
+    ['assets/fronts/east-d.png', [0, 545, 1062, 1542, 1860, 2475, 3168], null, null, [null, [], null, null, null, []], null, [0, 0, -1, 0, 0, 0]],
     // Three more strips (Run 36, 13 Dec 2026): Columbia Road shops; Shoreditch, Hoxton and Broadway Market; a terrace of Bethnal Green cottages (homes).
     ['assets/fronts/east-e.png', [40, 725, 1430, 2055, 2752]],
     ['assets/fronts/east-f.png', [0, 784, 1405, 2054, 2752]],
-    ['assets/fronts/east-g.png', [0, 678, 1415, 2078, 2752], null, null, [[], [], [], []]]],
+    ['assets/fronts/east-g.png', [0, 678, 1415, 2078, 2752], null, null, [[], [], [], []]],
+    // Five more strips (Run 58, owner 15 Dec 2026). Owner: a building keeps its real purpose, so only real restaurant, pub or
+    // shop fronts (and converted workshops and factories) can hold a place; the fire station, pie-and-mash shop, soup kitchen and
+    // Fournier Street house stay closed, and the Dalston Art Deco cinema front is not used. J2 is a Boundary Estate block of flats.
+    ['assets/fronts/east-h.png', [0, 731, 1414, 1930, 2752], null, null, null, null, [0, -1, 0, 1]],
+    ['assets/fronts/east-i.png', [46, 971, 1479, 2101, 2680], null, null, [[], [], null, []], null, [-1, -1, 0, 0]],
+    ['assets/fronts/east-j2.png', [107, 1027, 1723, 2654], null, null, [[], [], []], null, [-1, -1, -1]],
+    ['assets/fronts/east-k.png', [99, 1070, 1969, 2657], null, null, [null, [], []], null, [0, -1, 0]],
+    ['assets/fronts/east-l.png', [54, 1001, 1778, 2683], null, null, [null, null, []], null, [0, -1, 0]],
+    // One more (Run 62, owner 15 Dec 2026): ordinary repeatable buildings, so fewer fronts reach 6 uses. Curtain Road warehouse, Bethnal
+    // Green Road house, Mare Street building, Kingsland Road shop.
+    ['assets/fronts/east-m.png', [73, 749, 1386, 2084, 2723]]],
     end: 'assets/paintings/east-end-close-key.webp', start: 'assets/paintings/east-start-close-key.webp', backdrop: BIG_BACKDROP, sky: ['#13243e', '#25405f'], fog: '#1d3048',
     chalk: { start: ['Psst.', "You're facing", 'the wrong way.'], end: ["You've walked", 'it all.', 'Missed one?', 'Turn around,', "they're still lit."] } },
   // North: Islington, Camden, King's Cross, Hampstead, Stoke Newington and Highbury. Five painterly strips (Runs 27–28), lined up by
@@ -270,14 +281,21 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
   // Strip D stops at the corner (x = 2908): the corner building's side wall, painted in perspective, is left out.
   North: { strips: [
     ['assets/fronts/north-a.png', [262, 875, 1358, 2142, 2752]],
-    ['assets/fronts/north-b.png', [0, 1080, 1717, 2292, 2752], null, null, null, null, [0, 0, 1, 0]],
+    ['assets/fronts/north-b.png', [0, 1080, 1717, 2292, 2752], null, null, null, null, [-1, 0, 1, 0]],
     ['assets/fronts/north-b2.png', [0, 885, 1435, 2065, 2752]],
     ['assets/fronts/north-c.png', [0, 742, 1413, 2187, 2752]],
     ['assets/fronts/north-d.png', [0, 738, 1405, 1825, 2467, 2908], null, null, [null, [[0.01, 0.72, 'area']], [], null, []]],
     // Three more strips (Run 36): Primrose Hill, Camden Passage, Highgate, Hampstead; Kentish Town, Camden canal, Upper Street, Exmouth Market; a Barnsbury terrace (homes).
     ['assets/fronts/north-e.png', [32, 842, 1373, 2002, 2752]],
-    ['assets/fronts/north-f.png', [20, 791, 1410, 2094, 2752]],
-    ['assets/fronts/north-g.png', [0, 711, 1385, 2076, 2752], null, null, [[], [], [], []]]],
+    ['assets/fronts/north-f.png', [20, 791, 1410, 2094, 2752], null, null, [null, null, [], null], null, [0, 0, -1, 0]], // the former bank keeps its purpose: closed (owner, 15 Dec 2026)
+    ['assets/fronts/north-g.png', [0, 711, 1385, 2076, 2752], null, null, [[], [], [], []]],
+    // Five more strips (Run 58, owner 15 Dec 2026). Closed, never a place: the Camden stables, the Almeida-style theatre building,
+    // the Hampstead house and Chapel Market pub (both dark), the Highbury terrace of homes, the Camden lock cottage, Holloway Gothic (dark).
+    ['assets/fronts/north-h.png', [0, 838, 1414, 2080, 2683], null, null, [[], [], null, null], null, [-1, -1, 0, -1]],
+    ['assets/fronts/north-i.png', [23, 838, 1346, 1995, 2752], null, null, [null, [], [], null], null, [0, 0, 0, -1]],
+    ['assets/fronts/north-j.png', [0, 914, 1842, 2752], null, null, [[], [], []]],
+    ['assets/fronts/north-k.png', [31, 951, 1784, 2691], null, null, [[], null, null], null, [-1, 0, -1]],
+    ['assets/fronts/north-l.png', [76, 986, 1700, 2676], null, null, [null, [], null], null, [0, -1, 0]]],
     end: 'assets/paintings/north-end-close-key.webp', start: 'assets/paintings/north-start-close-key.webp', backdrop: BIG_BACKDROP, sky: ['#13243e', '#25405f'], fog: '#1d3048',
     chalk: { start: ['Wrong way,', 'darling.', 'The candles are', 'up the hill.'], end: ["That's the top", 'of the hill.', "It's all downhill", 'from here, in', 'the best way.'] } },
   // South: Brixton, Peckham, Clapham, Bermondsey, Borough and Battersea. Four painterly strips (Runs 29–30; C is the redone C3), lined up by
@@ -285,15 +303,22 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
   // and B stops at x = 2713 for the same reason. D's two railway arches are one building, as on East.
   // The three bay-window houses (B 4th, C 5th, D 1st) are closed shops or homes ([]), so no sign ever hangs beside a bay.
   South: { strips: [
-    ['assets/fronts/south-a.png', [326, 961, 1517, 2057, 2752]],
+    ['assets/fronts/south-a.png', [326, 961, 1517, 2057, 2752], null, null, null, null, [0, -1, 0, 0]],
     ['assets/fronts/south-b.png', [0, 903, 1444, 2019, 2713], null, null, [null, null, [], []], null, [0, 0, 0, 0.5]],
-    ['assets/fronts/south-c.png', [0, 983, 1415, 1870, 2308, 2752], null, null, [null, null, null, null, []]],
+    ['assets/fronts/south-c.png', [0, 983, 1415, 1870, 2308, 2752], null, null, [null, null, null, null, []], null, [-1, -1, 0, 0, 0]],
     ['assets/fronts/south-d.png', [59, 596, 1752, 2238, 2878, 3168], null, null, [[], null, [], null, []]],
     // Three more strips (Run 36): Bermondsey, Borough and Southwark; Clapham, Peckham, Greenwich, Camberwell (four fronts came back unlit: closed shops);
     // a terrace of Brixton bay-fronted homes.
     ['assets/fronts/south-e.png', [0, 627, 1395, 2098, 2752], null, null, [[], null, null, []]],
     ['assets/fronts/south-f.png', [0, 779, 1393, 2013, 2752], null, null, [[], null, [], null]],
-    ['assets/fronts/south-g.png', [0, 664, 1369, 2064, 2752], null, null, [[], [], [], []], null, [0.5, 0.5, 1, 1]]],
+    ['assets/fronts/south-g.png', [0, 664, 1369, 2064, 2752], null, null, [[], [], [], []], null, [0.5, 0.5, 1, 1]],
+    // Five more strips (Run 58, owner 15 Dec 2026; L redone as L2 without pink, each shopfront in its own building's colour).
+    // The Camberwell library keeps its purpose (closed); J is a terrace of homes. Landmarks stand once per street (skip -1).
+    ['assets/fronts/south-h.png', [20, 624, 1384, 2057, 2752], null, null, [null, null, null, []], null, [0, 0, -1, -1]],
+    ['assets/fronts/south-i.png', [0, 703, 1368, 2057, 2752]],
+    ['assets/fronts/south-j.png', [0, 917, 1835, 2752], null, null, [[], [], []]],
+    ['assets/fronts/south-k.png', [0, 1028, 2049, 2638], null, null, null, null, [-1, 0, 0]],
+    ['assets/fronts/south-l2.png', [136, 884, 1774, 2676], null, null, null, null, [0, 0, -1]]],
     end: 'assets/paintings/south-end-close-key.webp', start: 'assets/paintings/south-start-close-key.webp', backdrop: BIG_BACKDROP, sky: ['#0a2630', '#3a4656'], fog: '#4a3846',
     chalk: { start: ['Wrong way, love.', '', 'The candles are', 'behind you.'], end: ['Every good night', 'ends somewhere.', 'Not yet, though.', 'Turn back.'] } },
   // West: Notting Hill, Bayswater, Kensington, Holland Park, Belgravia, Chelsea, Fulham, Hammersmith, Shepherd's Bush and Richmond.
@@ -308,22 +333,30 @@ const FRONTS = { Central: { strips: [['assets/fronts/old-central-strip-1.jpg', [
     ['assets/fronts/west-d.png', [52, 828, 1424, 1958, 2448, 3158], null, null, [null, null, [], null, null]],
     ['assets/fronts/west-e.png', [220, 803, 1424, 2023, 2752]],
     ['assets/fronts/west-f.png', [0, 802, 1472, 2093, 2752], null, null, [[], null, null, null]],
-    ['assets/fronts/west-g.png', [0, 818, 1562, 2168, 2752], null, null, [[], null, [[0.28, 1]], null]],
+    ['assets/fronts/west-g.png', [0, 818, 1562, 2168, 2752], null, null, [[], null, [[0.28, 1]], null], null, [0, -1, 0, 0]],
     ['assets/fronts/west-h.png', [0, 714, 1382, 2054, 2752], null, null, [[], [], [], []]],
     ['assets/fronts/west-i.png', [0, 698, 1367, 2072, 2752], null, null, [[], [], [], []]],
     ['assets/fronts/west-j.png', [150, 754]],
-    ['assets/fronts/west-k.png', [1463, 2137], null, null, [[]]]],
+    ['assets/fronts/west-k.png', [1463, 2137], null, null, [[]]],
+    // Six more strips (Runs 58 and 62, owner 15 Dec 2026), L to Q, indices 11 to 16. L's Fulham front is dark; M's first building is not
+    // used (owner); N's Barnes house and O's Bedford Park terrace are homes. Q: Pimlico Road, Elystan Street, Parsons Green, Brook Green.
+    ['assets/fronts/west-l.png', [0, 711, 1456, 2049, 2737], null, null, [null, null, [], null]],
+    ['assets/fronts/west-m.png', [176, 1021, 1812, 2668], null, null, null, null, [1, 0, 0]],
+    ['assets/fronts/west-n.png', [0, 398, 1058, 1888, 2752], null, null, [[], null, null, null]],
+    ['assets/fronts/west-o.png', [0, 917, 1835, 2752], null, null, [[], [], []]],
+    ['assets/fronts/west-p.png', [8, 875, 1414, 2064, 2737]],
+    ['assets/fronts/west-q.png', [0, 829, 1428, 2070, 2752]]],
     // Four neighbourhood stretches from the start of the street to its end, both sides together; each stretch's length follows its number of
     // buildings. Fillers go through a stretch in this order, so the terrace houses stand side by side. [strip, building].
     stretches: [
       // Notting Hill & Bayswater
-      [[1, 0], [1, 1], [3, 3], [8, 1], [8, 2], [6, 1], [0, 3], [1, 0], [1, 1], [3, 3], [6, 1], [0, 3]],
+      [[1, 0], [1, 1], [3, 3], [8, 1], [8, 2], [6, 1], [0, 3], [11, 0], [11, 1], [12, 1], [1, 0], [1, 1], [3, 3], [6, 1], [0, 3]],
       // Kensington, Holland Park & Earl's Court
-      [[6, 0], [4, 1], [2, 0], [2, 1], [2, 2], [1, 2], [6, 3], [3, 2]],
+      [[6, 0], [4, 1], [2, 0], [2, 1], [2, 2], [1, 2], [6, 3], [3, 2], [15, 1]],
       // Belgravia, Knightsbridge, Chelsea & Fulham
-      [[7, 0], [7, 1], [7, 2], [7, 3], [5, 0], [10, 0], [5, 1], [5, 2], [5, 3], [9, 0], [4, 2], [1, 3], [4, 0], [6, 2], [3, 1]],
-      // Hammersmith, Shepherd's Bush & Richmond
-      [[3, 0], [3, 4], [4, 3]]],
+      [[7, 0], [7, 1], [7, 2], [7, 3], [5, 0], [10, 0], [5, 1], [5, 2], [5, 3], [9, 0], [4, 2], [1, 3], [4, 0], [6, 2], [3, 1], [16, 0], [16, 1], [11, 2], [16, 2]],
+      // Hammersmith, Shepherd's Bush, Chiswick, Ealing, Barnes & Richmond
+      [[3, 0], [3, 4], [4, 3], [11, 3], [12, 2], [16, 3], [15, 2], [15, 0], [14, 0], [14, 1], [14, 2], [13, 2], [15, 3], [13, 0], [13, 1]]],
     end: 'assets/paintings/west-end-hammersmith-key.webp', endScale: 0.58, endShift: -0.03, endCrop: [0.378, 0.727], start: 'assets/paintings/west-start-close-key.webp', startShift: 0.25, backdrop: BIG_BACKDROP, sky: ['#2c2552', '#3e3670'], fog: '#3a3260',
     chalk: { start: ['Nothing down here', 'but pastel houses.', '', 'Turn around.'], end: ["Kitchen's", 'the other way.', '', 'All of them.'] } } };
 // East openings (windows, doors, shop entrances, railway arches), measured by tools/east_wins.py: [strip, building, u0, u1, v0, v1, options].
@@ -1599,7 +1632,7 @@ class Component extends DCLogic {
         // the gaps between places are filled with the next houses in turn, nudged at most ~25% wider or narrower to fit exactly.
         const wOf = (k) => PF.wpx[k] / 1536 * FH, home = (k) => !!PF.rails[k], off = s > 0 ? 7 : 0; let n = 0;
         const STEP = [5, 7, 11, 13].find((p) => N % p); // a step sharing no factor with N, so each side walks through every building (South has 30: step 5 kept each side to 6)
-        const next0 = (shop) => { for (let t = 0; t < 2 * N; t++) { const k = (((n++) * STEP + off) % N + N) % N; const sk = PF.skip[k]; if (sk >= 1 || (sk && Math.floor(n / N) % 2)) continue; if (!shop || !home(k)) return k; } return 0; };
+        const next0 = (shop) => { for (let t = 0; t < 2 * N; t++) { const k = (((n++) * STEP + off) % N + N) % N; const sk = PF.skip[k]; if (sk >= 1 || (sk > 0 && Math.floor(n / N) % 2)) continue; if (!shop || !home(k)) return k; } return 0; };
         // With neighbourhood stretches (West), the building comes from the stretch at that point of the street, taken in the stretch's own
         // order (separate turns for places and for fillers, so a terrace's houses follow one another). The far side starts halfway round.
         const ord = PF.order, oTot = ord ? ord.reduce((a, st) => a + st.length, 0) : 0, cnt = {}; let lastKey = null;
@@ -1610,9 +1643,10 @@ class Component extends DCLogic {
         // A half-skipped building counts double. With neighbourhood stretches (West) the stretch's own order is kept, skipping ahead only
         // past a house whose twin is too near.
         const mine = picked[s], other = picked[-s], uses = new Array(N).fill(0), jit = (k) => ((Math.sin(k * 91.7 + s * 37.3 + mine.length * 13.1) * 43758.5453) % 1 + 1) % 1;
-        const near = (k, z, d) => [mine, other].some((L) => L.some(([id, zz]) => id === PF.ids[k] && Math.abs(zz - z) < d));
+        // A one-of-a-kind landmark (skip -1: Greenwich market arch, Camberwell library…) stands only once per street, on either side (owner, 15 Dec 2026).
+        const near = (k, z, d) => [mine, other].some((L) => L.some(([id, zz]) => id === PF.ids[k] && (PF.skip[k] < 0 || Math.abs(zz - z) < d)));
         const nextMix = (shop, z) => { if (ord) return nextStretch(shop, z); for (const d of [30, 22, 14, 6, 0]) { let best = -1, bs = 1e9; for (let k = 0; k < N; k++) { const sk = PF.skip[k]; if (sk >= 1 || (shop && home(k)) || near(k, z, d)) continue;
-          const sc = uses[k] * (sk ? 2 : 1) + jit(k); if (sc < bs) { bs = sc; best = k; } } if (best >= 0) { uses[best]++; mine.push([PF.ids[best], z, best]); return best; } } return 0; };
+          const sc = uses[k] * (sk > 0 ? 2 : 1) + jit(k); if (sc < bs) { bs = sc; best = k; } } if (best >= 0) { uses[best]++; mine.push([PF.ids[best], z, best]); return best; } } return 0; };
         const nextStretch = (shop, z) => { const si = stretchAt(z), L = shop ? ord[si].filter((k) => !home(k)) : ord[si], key = (shop ? 's' : 'f') + si;
           if (cnt[key] == null) cnt[key] = s > 0 ? Math.floor(L.length / 2) : 0;
           // A short stretch (Hammersmith has three houses) can run out: then borrow the least-used house of the next stretch along, or the
