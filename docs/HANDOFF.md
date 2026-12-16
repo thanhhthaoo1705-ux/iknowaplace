@@ -22,7 +22,8 @@ Commits `79a6f8d` to `067e934`. All committed, pushed (16 Dec 2026) and on the c
     - `pc`: plain or even ceiling
     - `pa`: a real far opening
     - `pl`: real lamps
-    - `pe`: paint a box out of the passage (filled from its left or right edge column); `pq`: the column the far end shows where the arch's right side hides it (South only, `tools/south_wins.py`)
+    - `pe`: paint a box out of the passage (filled from its left or right edge column; South and the newer strips); `pq`: the column the far end shows where the arch's right side hides it (South only)
+    - `pdr=L:R`: two door leaves painted open into the passage, built as real doors hinged at its sides (East K)
   - The five passages:
     - Soho "Doppo" arcade (Central H)
     - South A's green iron market arcade
@@ -33,6 +34,7 @@ Commits `79a6f8d` to `067e934`. All committed, pushed (16 Dec 2026) and on the c
   - South A has three globes and an even ceiling (this stopped the streaks and flashing). They hang down the middle of the hall (`c` style; owner: they leaned too far right).
   - South A's shopfronts leaned and kinked seen from the side: the vanishing point was 90 px off (now 1383:1250, measured from the floor edge, sill, transom and fascia lines). The figure and counter on the mirrored right side are painted out, and the far end fills its hidden strip with plain wall (`pq`). **Check a passage's vanishing point from its painted lines first** when walls look distorted off to the side.
   - South C has a six-sided lantern.
+  - East K's carved-arch doorway has real open doors (each opened so it matches the painted leaf from the painter's eye; the painted leaves are patched out of the walls). A passage floor above the pavement now stands on a warm stone step. Canvas version `1797445000-9177`.
   - South C is a real barrel vault (a round arch with no eaves gets a half-round vault, one even colour from the painted vault via `pc=X:Y`); its far wall is only a thin rim round the far arch. Before, a square box behind the round arch left a flat slab that looked like a stray frame.
   - South K has a globe centred under the ridge (owner asked for it in the middle).
   - South C's far wall lantern (painted on the inn yard behind the arch) is painted out with the new `pe=` option, because from the street it hung right under the 3D lantern (owner: "2 lights hand in hand"). Canvas version `1797439343-7da1`.
