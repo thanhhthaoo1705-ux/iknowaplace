@@ -311,6 +311,19 @@ const WIN_FIX = {
   'assets/fronts/west-i.png': [[0,104,645,110,196,660,880], [0,107,386,105,198,377,535], [0,151,1045,152,302,1044,1319], [0,305,645,305,400,671,880], [0,308,361,312,397,388,537], [0,485,645,504,609,661,882], [0,505,386,506,601,377,535], [698,767,646,790,883,670,886], [698,791,386,801,878,391,537], [698,990,386,990,1082,387,537], [698,1081,1047,1082,1227,1055,1321], [698,1171,645,1194,1275,677,886], [698,1192,387,1189,1287,376,537], [1367,1456,646,1473,1575,660,885], [1367,1459,387,1475,1571,376,536], [1367,1508,1047,1532,1678,1046,1321], [1367,1654,645,1670,1777,660,885], [1367,1661,375,1676,1767,394,537], [1367,1859,645,1878,1981,660,884], [1367,1863,386,1878,1975,377,535], [2072,2141,646,2168,2257,670,884], [2072,2145,387,2163,2257,377,536], [2072,2340,645,2358,2464,669,885], [2072,2346,361,2351,2452,364,537], [2072,2437,1047,2458,2599,1059,1321], [2072,2545,646,2566,2652,676,885], [2072,2549,387,2565,2660,377,538]],
   'assets/fronts/west-k.png': [[1463,1545,678,1564,1640,670,803], [1463,1551,455,1553,1652,460,582], [1463,1557,908,1568,1642,910,1075], [1463,1750,671,1771,1843,686,798], [1463,1753,453,1767,1841,473,584], [1463,1771,907,1768,1847,917,1054], [1463,1953,665,1967,2047,683,799], [1463,1955,454,1971,2043,471,582], [1463,1965,900,1969,2049,916,1072]],
 };
+// Door tops moved down to the middle of the frame bar under the lit glass panel above the door (owner, 16 Dec 2026): these doors' set-back
+// openings started inside that glass, so in 3D the panel's lower edge was sliced off by a step. Each was found by scanning every
+// door for a top edge with lit glass both above and below it, checked by eye, and the new top measured from the painting.
+// Per painting: [building cut start, door's left px, old top px, new top px].
+const DOOR_FIX = {
+  'assets/fronts/central-a6.png': [[1397,1462.3,1198.1,1211]],
+  'assets/fronts/central-b6.png': [[2026,2519.6,1129,1172]],
+  'assets/fronts/central-d5.png': [[662,763.8,1090.6,1129]],
+  'assets/fronts/central-e.png': [[0,318,1205,1223], [1418,1700,1205,1228]],
+  'assets/fronts/east-a.png': [[2130,2607,1185,1208]],
+  'assets/fronts/north-f.png': [[1410,1695,1180,1219]],
+  'assets/fronts/south-f.png': [[2013,2286,1150,1175]],
+};
 const fixWins = () => {
   if (fixWins.done) return; fixWins.done = true; const seen = new Set();
   Object.values(FRONTS).forEach((F) => F.strips.forEach((st) => {
@@ -323,6 +336,18 @@ const fixWins = () => {
       if (k < 0) return;
       const list = (st[5][b] = st[5][b].slice()), o = list[k];
       list[k] = [(x0n - x0) / W, (x1n - x0) / W, y0n / 1536, y1n / 1536, ...o.slice(4)];
+    });
+  }));
+  const seenD = new Set();
+  Object.values(FRONTS).forEach((F) => F.strips.forEach((st) => {
+    const fx = DOOR_FIX[st[0]]; if (seenD.has(st) || !fx || !st[5]) return; seenD.add(st);
+    st[5] = st[5].slice();
+    fx.forEach(([c0, ox, oy, y0n]) => {
+      const b = st[1].indexOf(c0); if (b < 0 || b >= st[1].length - 1 || !st[5][b]) return;
+      const x0 = st[1][b], W = st[1][b + 1] - x0;
+      const k = st[5][b].findIndex((o) => o && !(o[4] && (o[4].win || o[4].rel)) && Math.abs(x0 + o[0] * W - ox) < 2.5 && Math.abs(o[2] * 1536 - oy) < 2.5);
+      if (k < 0) return;
+      const list = (st[5][b] = st[5][b].slice()); list[k] = [list[k][0], list[k][1], y0n / 1536, ...list[k].slice(3)];
     });
   }));
 };
