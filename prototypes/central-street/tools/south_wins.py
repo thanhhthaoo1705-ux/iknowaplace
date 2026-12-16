@@ -7,7 +7,8 @@ opening: [strip, building, u0, u1, v0, v1, options].
 
 Kinds: w = window, wa = arched window, d = door or shop entrance, da = arched doorway, bay = a bay window built as a real box.
 Flags: nb = shop window (set deeper), ns = keep the box as marked (no snapping), deep = set further back, tunnel = a carriage arch (0.9 m deep),
-in=X0:X1:Y0 = the entrance door inside a big opening, set a further 0.4 m back,
+in=X0:X1:Y0 = the entrance door inside a big opening, set a further 0.4 m back, rc=X = a flat-topped arch with rounded corners,
+psg=X:Y:S[:L:R[:E]] and pz=M = a walk-through passage carrying the painted passage (see tools/more_wins.py),
 bay=F0:F1:YR:R0:R1:E0:E1:YE = the bay's front face (F0..F1, where its angled sides turn) and the outline of its painted roof: top row YR,
 R0..R1 wide there; eave row YE, E0..E1 wide there (measured on full-size crops, 13 Dec 2026: the 3D roof is shaped and textured from it).
 A bay's box is X0..X1 at the wall, from its eave (Y0) to the underside of its base (Y1); it stands BAY_OUT metres proud of the wall.
@@ -36,7 +37,7 @@ R = {
   (378, 1128, 554, 1380, 'w nb'), (598, 1192, 678, 1465, 'd ns'), (712, 1125, 878, 1380, 'w nb'),
   # market arcade: the tall glazing behind the green iron frame, the side windows and the glowing arched passage
   (973, 635, 1093, 995, 'w nb ns'), (1116, 635, 1333, 995, 'w nb ns'), (1359, 635, 1481, 995, 'w nb ns'),
-  (973, 1058, 1093, 1365, 'w nb ns'), (1359, 1058, 1481, 1365, 'w nb ns'), (1116, 1055, 1333, 1470, 'da ns deep'),
+  (973, 1058, 1093, 1365, 'w nb ns'), (1359, 1058, 1481, 1365, 'w nb ns'), (1117, 1055, 1333, 1470, 'da ns rc=0.2 psg=1290:1240:0.38 pz=7.6 pd=0.06 pm=r'),
   # pale stone house over the plum cocktail bar (dormers left flat)
   (1627, 505, 1715, 660, 'w'), (1835, 505, 1925, 660, 'w'),
   (1627, 805, 1717, 998, 'w'), (1835, 805, 1927, 998, 'w'),
@@ -71,7 +72,7 @@ R = {
   # Borough building: four bays of sashes on two floors, the oxblood wine bar, and the carriage arch to the inn yard
   (95, 518, 193, 642, 'w'), (318, 518, 415, 642, 'w'), (540, 518, 640, 642, 'w'), (762, 518, 862, 642, 'w'),
   (98, 780, 195, 990, 'w'), (318, 780, 418, 990, 'w'), (543, 780, 642, 990, 'w'), (765, 780, 865, 990, 'w'),
-  (62, 1205, 160, 1460, 'd ns'), (203, 1145, 528, 1360, 'w nb'), (690, 1100, 950, 1460, 'da ns tunnel'),
+  (62, 1205, 160, 1460, 'd ns'), (203, 1145, 528, 1360, 'w nb'), (700, 1100, 945, 1460, 'da ns psg=1130:1290:0.74:700:945 pz=1.64 pd=0.06'),
   # hop merchant's building (dormers left flat)
   (1071, 635, 1148, 778, 'w'), (1238, 635, 1318, 778, 'w'),
   (1071, 895, 1151, 1075, 'w'), (1238, 895, 1321, 1075, 'w'),
@@ -154,6 +155,16 @@ for k, rows in R.items():
                 op['bay'] = [U(f0), U(f1), round(yr / H, 4), U(r0), U(r1), U(e0), U(e1), round(ye / H, 4)]
             if f_.startswith('in='):  # the entrance door inside a big opening, set further back: in=X0:X1:Y0 in strip px
                 a, c, y = (int(n) for n in f_[3:].split(':')); op['inner'] = [round((a - cuts[b]) / w, 4), round((c - cuts[b]) / w, 4), round(y / H, 4)]
+            if f_.startswith('rc='): op['corner'] = float(f_[3:])  # flat-topped arch with rounded corners (radius as a share of the width)
+            if f_.startswith('psg='):  # a walk-through passage, as in tools/more_wins.py: psg=X:Y:S[:L:R[:E]] in strip px, pz=M its length
+                vx, vy, sc, *lr = map(float, f_[4:].split(':'))
+                op.update({'depth': 0.45, 'passage': [round((vx - cuts[b]) / w, 4), round(vy / H, 4), sc] + [round((x - cuts[b]) / w, 4) for x in lr[:2]] + [round(y / H, 4) for y in lr[2:]]})
+                pz = next((float(g[3:]) for g in fl if g.startswith('pz=')), None)
+                if pz: op['passage'] = (op['passage'] + [None] * 6)[:6] + [pz]
+                pd = next((float(g[3:]) for g in fl if g.startswith('pd=')), None)
+                if pd: op['depth'] = pd  # the arch's own thickness in front of the passage (default 0.45 m)
+                pm = next((g[3:] for g in fl if g.startswith('pm=')), None)
+                if pm: op['pmirror'] = pm
         out.append([SI[k], b, round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4)] + ([op] if op else []))
         col = (255, 0, 255) if kind == 'bay' else (0, 255, 0) if kind.startswith('w') else (0, 128, 255)
         cv2.rectangle(ov, (int(X0), int(Y0)), (int(X1), int(Y1)), col, 4)
