@@ -13,7 +13,10 @@ ns = keep the box as marked, deep = set further back, pt=X = a pointed (Gothic) 
 rc=X = a flat-topped arch with rounded corners of radius X (a share of the width) instead of a semicircle.
 psg=X:Y:S[:L:R[:E]] = a walk-through passage built as a 7 m tunnel carrying the painted passage: X:Y its vanishing point (strip px), S how
 much smaller the far end is painted than the arch, L:R where its side walls stand at the wall face, from the painted floor edges, and E the row of
-its eaves, for a pitched roof up to the arch's crown (the renderer's tunnel()).
+its eaves, for a pitched roof up to the arch's crown (the renderer's tunnel()); pz=M sets the passage's length in metres instead of 7
+(about 4.67 * (1 - S) / S keeps the painter's eye where the street camera walks). On a 'd' box the passage has a flat ceiling.
+pd=M = the arch's own thickness in front of the passage (default 0.45 m; thin where the painted walls start at the opening),
+pm=l|r = that wall and its half of the floor copy the other side, mirrored (a figure or counter painted against it would stretch).
 Run from prototypes/central-street with numpy and opencv:  python tools/more_wins.py   (set CHECK_DIR for overlays)
 
 Since 16 Dec 2026 the snap moves an edge at most 6 px and the sill search runs only for boxes flagged 'sill': the old 18 px snap
@@ -163,7 +166,7 @@ R = {
   # Shoreditch warehouse over the navy shopfront
   *grid([(197, 402), (561, 924)], [(439, 674), (826, 1038)]), (200, 1159, 397, 1455, 'd ns'), (488, 1170, 655, 1379, 'w nb'), (667, 1182, 803, 1455, 'd ns'), (826, 1170, 992, 1379, 'w nb'),
   # red-brick chambers with the carved arch (closed, once)
-  (1224, 91, 1303, 273), *grid([(1500, 1576), (1629, 1705), (1765, 1841)], [(91, 273), (412, 603), (755, 962)]), (1224, 417, 1303, 606), (1170, 1106, 1364, 1455, 'da ns deep'), (1492, 1212, 1591, 1455, 'd ns'), (1606, 1133, 1894, 1379, 'w nb'),
+  (1224, 91, 1303, 273), *grid([(1500, 1576), (1629, 1705), (1765, 1841)], [(91, 273), (412, 603), (755, 962)]), (1224, 417, 1303, 606), (1180, 1105, 1355, 1200, 'wa ns'), (1177, 1205, 1372, 1455, 'd ns psg=1288:1296:0.56 pz=2.2 pd=0.06'), (1492, 1212, 1591, 1455, 'd ns'), (1606, 1133, 1894, 1379, 'w nb'),
   # Georgian house (home)
   (2155, 326, 2235, 406), (2376, 326, 2455, 406), *grid([(2076, 2179), (2268, 2371), (2458, 2561)], [(518, 692), (823, 1027)]), (2064, 1182, 2182, 1455, 'da ns'), (2298, 1189, 2382, 1455, 'd ns'), (2406, 1189, 2583, 1379, 'w nb'),
  ],
@@ -259,7 +262,7 @@ R = {
  ],
  'south-k': [
   # Borough archway building (once)
-  *grid([(103, 230), (442, 573), (785, 912)], [(379, 558)]), (106, 705, 235, 952), (785, 705, 912, 952), (348, 826, 667, 1455, 'da ns deep'), (0, 1109, 295, 1341, 'w nb'), (730, 1106, 997, 1341, 'w nb'),
+  *grid([(103, 230), (442, 573), (785, 912)], [(379, 558)]), (106, 705, 235, 952), (785, 705, 912, 952), (363, 815, 643, 1455, 'da ns psg=982:1310:0.7:363:643:1010 pz=2.0 pd=0.06'), (0, 1109, 295, 1341, 'w nb'), (730, 1106, 997, 1341, 'w nb'),
   # brick terrace over the green pub
   *grid([(1159, 1270), (1391, 1497), (1621, 1735), (1852, 1955)], [(394, 558), (705, 947)]), (1352, 1103, 1508, 1348, 'w nb'), (1523, 1189, 1618, 1455, 'd ns'), (1633, 1103, 1773, 1348, 'w nb'), (1879, 1103, 1977, 1455, 'd ns'),
   # red-brick corner pub
@@ -369,7 +372,13 @@ if __name__ == '__main__':
             ps = next((f[4:] for f in fl if f.startswith('psg=')), None)
             if ps:
                 vx, vy, sc, *lr = map(float, ps.split(':'))
-                op = {'depth': 0.45, 'arch': 1, 'passage': [round((vx - cuts[b]) / w, 4), round(vy / H, 4), sc] + [round((x - cuts[b]) / w, 4) for x in lr[:2]] + [round(y / H, 4) for y in lr[2:]]}
+                op.update({'depth': 0.45, 'passage': [round((vx - cuts[b]) / w, 4), round(vy / H, 4), sc] + [round((x - cuts[b]) / w, 4) for x in lr[:2]] + [round(y / H, 4) for y in lr[2:]]})
+                pz = next((float(f[3:]) for f in fl if f.startswith('pz=')), None)
+                if pz: op['passage'] = (op['passage'] + [None] * 6)[:6] + [pz]
+                pd = next((float(f[3:]) for f in fl if f.startswith('pd=')), None)
+                if pd: op['depth'] = pd  # the arch's own thickness in front of the passage (default 0.45 m)
+                pm = next((f[3:] for f in fl if f.startswith('pm=')), None)
+                if pm: op['pmirror'] = pm
             pt = next((f[3:] for f in fl if f.startswith('pt=')), None)
             if pt: op['pointed'] = float(pt)
             out.setdefault(key, []).append([cuts[b], round(u0, 4), round(u1, 4), round(Y0 / H, 4), round(Y1 / H, 4), op])
