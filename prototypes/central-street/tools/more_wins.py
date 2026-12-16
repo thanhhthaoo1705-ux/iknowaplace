@@ -18,6 +18,8 @@ its eaves, for a pitched roof up to the arch's crown (the renderer's tunnel()); 
 pd=M = the arch's own thickness in front of the passage (default 0.45 m; thin where the painted walls start at the opening),
 pm=l|r = that wall and its half of the floor copy the other side, mirrored (a figure or counter painted against it would stretch).
 pc = a plain ceiling, carried back from the painted ceiling just inside the arch (a hanging lamp would stretch over it),
+pc=X:Y = a ceiling of one even colour, the painting's at X:Y (strip px),
+pl=X:Y:R,... = globe lamps painted hanging in the passage (centre and radius, strip px), built as real globes on cords (use with pc),
 pa=L:T:R = the passage ends in a painted far opening: its left side, top row and corner radius (strip px); built as a real opening,
 pf=ROW = the row of the painted passage floor at the arch, when the painted building stands lower than the pavement (row ~1427).
 Run from prototypes/central-street with numpy and opencv:  python tools/more_wins.py   (set CHECK_DIR for overlays)
@@ -383,6 +385,10 @@ if __name__ == '__main__':
                 pm = next((f[3:] for f in fl if f.startswith('pm=')), None)
                 if pm: op['pmirror'] = pm
                 if 'pc' in fl: op['pplain'] = 1  # a plain ceiling (no hanging lamp stretched over it)
+                pcx = next((f[3:] for f in fl if f.startswith('pc=')), None)
+                if pcx: op['pplain'] = [round((float(pcx.split(':')[0]) - cuts[b]) / w, 4), round(float(pcx.split(':')[1]) / H, 4)]  # one even colour, from that point (px)
+                pl = next((f[3:] for f in fl if f.startswith('pl=')), None)
+                if pl: op['plamps'] = [[round((float(q.split(':')[0]) - cuts[b]) / w, 4), round(float(q.split(':')[1]) / H, 4), round(float(q.split(':')[2]) / w, 5)] for q in pl.split(',')]  # globe lamps X:Y:R (px)
                 pa = next((f[3:] for f in fl if f.startswith('pa=')), None)
                 if pa: aL, aC, aR = map(float, pa.split(':')); op['parch'] = [round((aL - cuts[b]) / w, 4), round(aC / H, 4), round(aR / w, 4)]  # far opening: left side, top row, corner radius (px)
                 pf = next((float(f[3:]) for f in fl if f.startswith('pf=')), None)
