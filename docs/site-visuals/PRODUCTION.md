@@ -9,7 +9,7 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 - Check the cost before every run.
 - Show the reference pictures and get approval before any run that uses references.
 
-**Spent so far:** 300 credits.
+**Spent so far:** 368 credits.
 
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
@@ -545,3 +545,53 @@ Owner chose M8 (mist) and asked for it again without the second river near the h
 - A fresh text-only version (prompt `prompts/map-m11.txt`, job 580e029c-e46a-44a4-a22c-83224d120047) was blocked by Higgsfield's safety filter as a false alarm and refunded.
 
 **Chosen (14 Dec 2026):** M8b is the zone map, on both question screens, with twinkling stars drawn in code. Web copy: `prototypes/central-street/assets/map/london-night.webp`. Recorded in `docs/PRODUCT.md` (Design direction).
+
+### Run 57: five more Central strips H to L (15 Dec 2026), 5 × 2 = 10 credits
+Owner: zone streets now show every matching place (no 40 cap), so Central and East (55 places) laid some fronts out 7–8 times. Asked for 17 more buildings per zone (5 strips), with structures unlike any already used and true to the zone. Central first as a check.
+- **Reference:** `zones/central.webp` only. **Files:** prompts `prompts/front-central-painterly-h.txt` to `-l.txt`; images `fronts/painterly/central-h.jpg` to `-l.jpg` (16:9).
+- **Job ids:** 86db5251-0381-4137-895c-0f46879573c9 (H), d590733b-d798-40cc-a291-db007f839560 (I), 76009741-7468-4ee1-a8f3-7ba739c2730a (J), c08bfe6d-c1a0-4096-9996-a03a1539a557 (K), 0c756bf1-50eb-45e7-a8c4-50b3adc1737e (L).
+- **H:** Staple Inn-style Tudor timber-framed house (dark oak front, unlit), St James's dark panelled shop (unlit), Burlington-style stone arcade with a glowing glass-roofed passage (teal front inside), white glazed-faience Edwardian building (oxblood restaurant). A sliver of a house at the left edge.
+- **I:** Smithfield-style market hall with green ironwork arches (restaurant), Tudor-revival half-timbered pub (dark green), curved Nash stucco Quadrant with a colonnade (plum), red-brick and stone corner building with a domed cupola (navy).
+- **J:** a Fitzroy Square terrace of three stone-faced homes with pilasters and a central pediment, slivers of the next houses at both edges.
+- **K:** Lincoln's Inn-style Tudor gatehouse with turrets and oak gates (no shop), low Shepherd Market pub (bottle green), rounded Marylebone corner pub with granite pilasters (oxblood).
+- **Owner (15 Dec 2026):** skip I's curved Nash colonnade (not a real building: the Quadrant is Portland stone and lost its colonnade in 1848), K's Tudor gatehouse and L's Strand hotel; the paintings stay on file. L's hotel front was first recoloured all navy (one hotel, one restaurant colour).
+- **L:** Strand hotel ground floor with columns and a glowing arched entrance between navy and bottle-green fronts, 1920s steel-windowed building over black tiles (teal), brown-brick house (oxblood, an extra), yellow-brick flower-trade building with arched windows (ochre). **To fix in post:** three painted wall lanterns and two bollards on the pavement.
+
+### Run 58: five more strips each for East, North, South and West (15 Dec 2026), 20 × 2 = 40 credits
+Owner: same brief as Run 57, generated while Central was being wired in. Each zone's own painting as the only reference (`zones/<zone>.webp`). West's new strips are L to P (it already had A to K; the first two came back named J and K and were renamed O and P so they don't overwrite the West J and K buildings in use). Prompts now also rule out wall lanterns. Two weatherboarded houses (Hampstead, Dulwich) were swapped for brick ones before generating: weatherboarding is rare in London.
+- **Files:** prompts `prompts/front-<zone>-painterly-<h..l>.txt` (West `-l..p`); images `fronts/painterly/<zone>-<letter>.jpg` (16:9).
+- **Job ids:** east-h 649d415f-fe9e-403d-861d-dbc34762ae52; east-i 3b102415-f7e9-4a6b-bac9-d33830cabb7f; east-j 8a10e534-3eaf-412b-9bf6-7bee01876038; east-k ca5fe92e-88e9-4c78-8888-46b0685404cb; east-l 9e5ddd7e-7bf5-4640-903f-5815cbed1b77; north-h 356e6aaa-c73e-4473-872a-45c71d6a998f; north-i d20fcaab-d8ef-491d-a1ed-a5cdea5198b4; north-j 859a0034-5582-4d23-b520-07c5f5652c12; north-k 18fea250-a5a2-4bb7-80fe-d6a0c2b22f7e; north-l 6c0e066b-c028-49b2-9b5a-1641c9a70f22; south-h f8cd3ffd-e60b-4b68-8737-c2313b6e74cb; south-i 88254a8f-deca-4222-96a5-5fdc0e447488; south-j f6dd698d-9e8f-4365-b4e2-72f861ca2d76; south-k eaf39b34-651b-47cc-81c1-799de7f71962; south-l b50b053c-1013-4760-a67a-9698a50f9f02; west-o ae0994ca-4edd-4e04-9fbb-3fb80a88c2e5; west-p 24492094-3df2-4f50-b9d7-001eb8caea0a; west-l 0c885b6a-d314-41a9-a5df-fc7ce7a1be1f; west-m 8bc8eec3-76ae-47a3-8d18-361111dcb7c9; west-n 3d0c8d19-76cb-412d-b9be-684ef4530bc8.
+- **East:** H Wilton's-style Georgian row, Spitalfields terracotta market building, Limehouse riverside pub, Rio-style Art Deco front; I Bethnal Green fire station, Hoxton pie-and-mash tiled shop, Shoreditch workshop, corner pub; J red-brick gabled terrace of homes (asked for Boundary Estate; came back lower and simpler); K Hackney Wick canal factory, Brune Street terracotta soup kitchen, Fournier Street house; L Clapton pub, striped Whitechapel Gothic, Hackney stucco-topped building (front unlit).
+- **North:** H Camden stables arches (bricked-up arches below, no shop), Almeida-style stucco, Tufnell Park gabled pub, Muswell Hill turret corner; I Crouch End gabled parade, Hampstead Heath Street house and Chapel Market pub (both fronts dark), Camden piano factory; J Highbury Italianate terrace; K Camden lock cottage, Highgate white timber shopfront, King's Cross Lighthouse Building; L Stoke Newington soot-dark house, Holloway Gothic (front dark), Kentish Town pub.
+- **South:** H Herne Hill Gothic, Dulwich house, Vauxhall curved stucco tavern, Camberwell library; I Deptford, Bankside, Clapham Old Town pub, Elephant and Castle banded building; J Camberwell Grove terrace; K Greenwich market arch, Borough cast-iron columns, Brixton corner pub; L pink Coldharbour Lane house, Kennington house, Bermondsey biscuit factory.
+- **West:** L Paddington stucco, Notting Hill pub, Fulham house (front dark), Shepherd's Bush Dutch gable (repeats West E's gable type); M Kensington Arts and Crafts, Bayswater grey stucco, Hammersmith buff terracotta (**"RESTAURANT", "COCKTAIL BAR" and "WINE BAR" lettered on the fascias: paint out**); N Barnes house, Richmond pub, Chiswick pink brick with a pediment; O Bedford Park gabled homes; P Chiswick pub, Kensington Church Street house, Upper Mall house, Ealing parade.
+
+### Run 59: one more Central strip M (15 Dec 2026), 2 credits
+Owner asked for one more Central strip after skipping three Run 57 buildings. Prompt `prompts/front-central-painterly-m.txt`; image `fronts/painterly/central-m.jpg`; job 47283359-e243-4e7c-bf77-b4e610982505. Three buildings came back, not four (the Holborn Gothic one is missing): Mount Street pink terracotta with ornate gables (plum), Jermyn Street red brick and stone with a mahogany front, soot-dark Fleet Street tavern (black front).
+
+
+### Run 60: Central M redone with matching shopfronts (15 Dec 2026), 2 credits
+Owner: each shopfront should take its own building's colour (a code recolour of M's middle front came out muddy and blotchy, so the owner asked to regenerate). An edit of `fronts/painterly/central-m.jpg` (the only reference) changing only the shopfront colours. Prompt `prompts/front-central-painterly-m2.txt`; image `fronts/painterly/central-m2.jpg`; job 7baf1033-5a13-45d1-81d6-108d9a46d15c. Result: the Mount Street front in the building's pink-red terracotta, the Jermyn Street front in deep brick red, the Fleet Street front still black; everything else unchanged. M2 is the one used.
+
+### Run 61: East J redone as a Boundary Estate block of homes (15 Dec 2026), 2 credits
+Owner: a building keeps its real purpose; J's terrace is to be homes. Prompt `prompts/front-east-painterly-j2.txt`; image `fronts/painterly/east-j2.jpg`; job fdca036e-eaf3-4741-80ec-b4c93226ba0b. Three red-and-buff striped Arts and Crafts blocks with Dutch gables and arched stair bays, all homes. J2 is the one used; `east-j` was dropped.
+
+### Run 62: South L and West G's hotel redone (15 Dec 2026), 2 × 2 = 4 credits
+- **South L2:** the pink Coldharbour Lane front recoloured so each shopfront takes its own building's colour (no pink). Prompt `prompts/front-south-painterly-l2.txt`; image `fronts/painterly/south-l2.jpg`; job e14e06c0-78a3-4b77-a6c3-5a3255adc930.
+- **West G3:** owner, "when restaurant color and deco look like the hotel: keep, if not, redo". An edit of West G giving the hotel's ground floor white stucco and Corinthian pilasters to match the floors above. Prompt `prompts/front-west-painterly-g3.txt`; raw image `fronts/painterly/west-g3-edit.jpg`; job 0c0e9685-7be9-4e1a-97a0-ab64afda4aa6. The edit shifted the whole picture, so only the hotel's ground floor (x 812–1572, y 962–1420, feathered) was aligned and pasted into the original: `fronts/painterly/west-g3.jpg`, used by `tools/clean_west.py`.
+
+### Run 63: one more strip each for Central, East and West (15 Dec 2026), 3 × 2 = 6 credits
+Owner: "have central and east, each one more strip to bring down the time a building appear 6 times", and for West, which lost West M's first building (painted drainpipes). Each zone's own painting as the only reference.
+- **Files:** prompts `prompts/front-central-painterly-n.txt`, `front-east-painterly-m.txt`, `front-west-painterly-q.txt`; images `fronts/painterly/central-n.jpg`, `east-m.jpg`, `west-q.jpg`.
+- **Job ids:** central-n 69966d15-7247-4455-85b8-3122c293ce7e; east-m 7fb100d3-f3cf-4e02-ab7e-a7f89440e6fe; west-q 4188b13e-2ae0-49fd-90af-c42dccddba43.
+- **Central N:** Soho Dean Street house (brown front), Marylebone High Street red brick with a Dutch gable, Fitzrovia cream stucco, Lamb's Conduit Street house (slate front). **East M:** yellow-brick terrace over a timber front, brown-brick house over an arched-window bar, red-brick house (oxblood), grey-brick shop. **West Q:** white stucco (slate front), brown-brick house, red-brick house (oxblood), yellow-brick house (ochre pub).
+
+### Run 64: Hammersmith Bridge end without side houses (16 Dec 2026), 2 credits
+Owner: the West end's crop (`endCrop`, added to hide the painting's own side houses beside the 3D ones) cut the bridge off on the left: in the painting the deck and chains ran behind a painted house, so no crop or shift could show the rest. An edit of `closeups/key-west-end-hammersmith.webp` takes every building off both sides and carries the deck, chains and rods on to the left edge over the river and embankment; towers unchanged in size and place, green key sky kept. Keyed with `tools/key_sky.py --lo 45` (`assets/paintings/west-end-hammersmith-2-key.webp`) and hung uncropped at the same `endScale` 0.58 / `endShift` −0.03, so the street's last 3D houses cover the bridge's ends from every point of the walk (checked in renders at 75%, 90% and the end). Prompt `prompts/key-west-end-hammersmith-2.txt`; raw image `closeups/key-west-end-hammersmith-2.webp`; job abb83173-2a8f-49db-9119-cd59aaf6ca51.
+
+### Rules added while wiring Runs 57–63 (owner, 15 Dec 2026)
+- **A building keeps its purpose.** A fire station, chapel, library, bank, stables or house never holds a place: it stands closed (no sign) or is skipped. The Dalston Art Deco cinema front (East H) is skipped.
+- **One-of-a-kind landmarks stand once per street** (skip `-1` in the strip list): e.g. Greenwich market arch, Camberwell library, the Muswell Hill turret corner, the Boundary Estate blocks.
+- **West M's first building** (Kensington Arts and Crafts) is no longer used; its fascia lettering on the other two was painted out.
+- **3D openings for every new strip:** windows, doors, shopfronts and arched entrances of all 29 strips were marked by hand and are cut out and set back in 3D (`tools/more_wins.py` → `tools/more-wins.json` → `MORE_OPENINGS`). The bow-fronted corner's two door lanterns (South H) are built in 3D and the white hood over West N's end-house sash stands out. Left painted: East L's small wall uplighters (no 3D lamp shape fits them).
+

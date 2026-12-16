@@ -7,7 +7,8 @@ West uses eleven strips (owner, 13 Dec 2026: 37 buildings, dropped only if cultu
   d  west-d.jpg    Hammersmith pub, Fulham Road, Earl's Court home with a bay, powder-blue Notting Hill, Shepherd's Bush pub (21:9)
   e  west-e2.jpg   King's Road corner pub, Holland Park Avenue, peach King's Road, Richmond Georgian
   f  west-f2.jpg   Eaton Square home, Brompton Road terracotta, Elizabeth Street, Motcomb Street
-  g  west-g2.jpg   Holland Park villa (home), Lancaster Gate hotel, Cheyne Walk home, Kensington High Street
+  g  west-g3.jpg   Holland Park villa (home), Lancaster Gate hotel, Cheyne Walk home, Kensington High Street
+                   (west-g2.jpg with the hotel's restaurant ground floor from the Run 61 edit pasted in, owner 15 Dec 2026)
   h  west-h.jpg    Eaton Square terrace of homes
   i  west-i.jpg    Notting Hill pastel terrace of homes
   j  west-e.jpg    first E strip: only its Dutch-gabled Chelsea corner pub is used
@@ -34,7 +35,7 @@ OUT = HERE / 'assets/fronts'
 H, BASE = 1536, 1470
 # Source file and measured foot of the buildings (px from the top in the original).
 STRIPS = {'a': ('west-a.jpg', 1419), 'b': ('west-b.jpg', 1428), 'c': ('west-c2.jpg', 1428), 'd': ('west-d.jpg', 1233),
-          'e': ('west-e2.jpg', 1458), 'f': ('west-f2.jpg', 1452), 'g': ('west-g2.jpg', 1414), 'h': ('west-h.jpg', 1457),
+          'e': ('west-e2.jpg', 1458), 'f': ('west-f2.jpg', 1452), 'g': ('west-g3.jpg', 1414), 'h': ('west-h.jpg', 1457),
           'i': ('west-i.jpg', 1443), 'j': ('west-e.jpg', 1430), 'k': ('west-f.jpg', 1458)}
 
 # Steps to fill, per strip: (x0, x1, y_top_of_step, y_foot), in the original's pixels.
@@ -74,8 +75,9 @@ def repair_g(img):
         img[1300:1303, sx0:sx1] = (sill * 0.6).astype(np.uint8)  # its shadow
     # 4. The ends of the railings' handrail beside the door: brick from just above them.
     fill_down(img, 1730, 1754, 1240, 1290, n=26)
-    # 5. The railing post left of the door: brick from just left of it.
-    img[1248:1414, 1563:1580] = img[1248:1414, 1546:1563]
+    # 5. The railing post left of the door: brick from just right of it (left of it is now the hotel's white pilaster).
+    img[1248:1414, 1563:1580] = img[1248:1414, 1580:1597]
+    img[1330:1414, 1562:1580] = img[1246:1330, 1562:1580]  # and the grey foot of the old post beside the hotel pilaster: the brick above it
     # Basement grilles in the villa's stucco base.
     for gx0, gx1 in ((126, 232), (362, 474)):
         fill_down(img, gx0, gx1, 1368, 1404, n=26)
