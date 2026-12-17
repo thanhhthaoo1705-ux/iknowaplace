@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .nb:hover,.nb:focus-visible{color:#FF5A36}
 input[type=range]{accent-color:#FF5A36}
 .scroll::-webkit-scrollbar{width:0}
-@media (prefers-reduced-motion: reduce){.rise,.slidein,.title,.tick{animation:none}.sw,.sw *{transition:none}}
+@media (prefers-reduced-motion: reduce){.rise,.slidein,.title,.tick{animation:none}}
 </style>
 </helmet>
 <div tabindex="0" onKeyDown="{{onKey}}" aria-label="iknowaplace. Choose an occasion, then a neighbourhood, then walk its street." style="position:relative;height:100vh;min-height:680px;overflow:hidden;background:#0a0e19;color:#F3F1EC;font-family:'Hanken Grotesk',system-ui,sans-serif;outline:none">
@@ -142,7 +142,7 @@ input[type=range]{accent-color:#FF5A36}
 <aside class="slidein" aria-label="Filter" style="position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);box-sizing:border-box;background:rgba(10,14,25,.93);backdrop-filter:blur(10px);border-left:1px solid rgba(201,211,227,.2);padding:30px 32px;display:flex;flex-direction:column;gap:20px;overflow:auto">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:40px">Filter</h2><button onClick="{{closeFilter}}" aria-label="Close the filter" style="min-height:44px;min-width:44px;background:none;border:1px solid rgba(201,211,227,.4);border-radius:999px;font-size:16px">×</button></div>
 <sc-if value="{{showPick}}" hint-placeholder-val="{{ true }}">
-<button role="switch" aria-checked="{{pickOn}}" onClick="{{togglePick}}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0;background:none;border:0;color:#F3F1EC;font-size:15px;text-align:left"><span>{{pickLabel}}</span><span class="sw" aria-hidden="true" style="position:relative;flex:none;width:42px;height:24px;border-radius:999px;background:{{pickTrack}};transition:background .2s"><span style="position:absolute;top:2px;left:{{pickKnob}};width:20px;height:20px;border-radius:999px;background:#F3F1EC;transition:left .2s"></span></span></button>
+<button aria-pressed="{{pickOn}}" onClick="{{togglePick}}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 34px 0 16px;background:{{pickBg}};border:0;border-top:2px solid {{pickEdge}};border-bottom:2px solid {{pickEdge}};clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%);font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:17px;color:{{pickInk}}">{{pickLabel}}<span aria-hidden="true" style="font-family:'Hanken Grotesk',sans-serif;font-style:normal;font-size:12px">{{pickHeart}}</span></button>
 </sc-if>
 <sc-for list="{{filterGroups}}" as="fg" hint-placeholder-count="4">
 <div role="group" aria-label="{{fg.title}}">
@@ -596,7 +596,7 @@ const NOF = { pick: false, nbs: [], prices: [], types: [], cuisines: [], done: [
 const inName = (nb) => nb.replace(/^The /, 'the ');
 function cascade(pool, f) {
   const uniq = (a) => Array.from(new Set(a)).sort(), out = Object.assign({}, f), qs = [];
-  // "Insider's picks only" (owner, 17 Dec 2026): a switch above the questions, offered when the street has picks and other places.
+  // "Insider's picks only" (owner, 17 Dec 2026): a ribbon toggle above the questions, offered when the street has picks and other places.
   const nPicks = pool.filter((p) => p.f).length, pickAll = pool.length, showPick = nPicks > 0 && nPicks < pool.length;
   out.pick = !!f.pick && nPicks > 0;
   if (out.pick) pool = pool.filter((p) => p.f);
@@ -2106,7 +2106,9 @@ class Component extends DCLogic {
       occLabel: occ[1], occLower: occ[1].toLowerCase(), zoneItems,
       backToOcc: () => this.setState({ stage: 'occ', hoverArea: null }),
       areaName: this.areaTitle(s.area), areaSub: 'Candles on · ' + occ[1].toLowerCase(),
-      showFilter: s.filter && s.stage === 'street', filterGroups, showPick: cas.showPick, pickOn: cf.pick ? 'true' : 'false', pickLabel: "Insider's picks only (" + cas.nPicks + ')', pickTrack: cf.pick ? '#FF5A36' : 'rgba(201,211,227,.25)', pickKnob: cf.pick ? '20px' : '2px', togglePick: () => setD('pick', { pick: !cf.pick }), filterMsg: s.fmsg, filterSay: s.fsay || '', filterOpen: s.filter ? 'true' : 'false',
+      showFilter: s.filter && s.stage === 'street', filterGroups, showPick: cas.showPick, pickOn: cf.pick ? 'true' : 'false', pickLabel: "Insider's picks only (" + cas.nPicks + ')', // The switch wears the place page's Insider's pick ribbon (owner, 17 Dec 2026): full oxblood satin when on, an empty ribbon when off.
+      pickBg: cf.pick ? 'linear-gradient(180deg,#4A0F16,#7A1E26 30%,#9A3038 50%,#7A1E26 72%,#3E0C12)' : 'rgba(122,30,38,.18)', pickEdge: cf.pick ? '#D9B66E' : 'rgba(217,182,110,.45)',
+      pickInk: cf.pick ? '#E8C985' : 'rgba(232,201,133,.75)', pickHeart: cf.pick ? '♥' : '♡', togglePick: () => setD('pick', { pick: !cf.pick }), filterMsg: s.fmsg, filterSay: s.fsay || '', filterOpen: s.filter ? 'true' : 'false',
       filterLabel: nActive ? 'Filter · ' + nActive : 'Filter', filterBg: nActive ? '#FF5A36' : 'rgba(10,14,25,.55)', filterFg: nActive ? '#0a0e19' : '#FF5A36',
       openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', fsay: '', sel: null }), closeFilter: () => this.setState({ filter: false }),
       clearFilter: () => this.setState({ fd: NOF, fmsg: '', fsay: '' }),
