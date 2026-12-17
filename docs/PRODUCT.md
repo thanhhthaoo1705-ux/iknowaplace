@@ -347,6 +347,10 @@ A short brand story for visitors (not a "How it works" page). Mockups: the desig
 - **Where it lives (owner, 17 Dec 2026):** its own page, `/the-idea`. It is not linked from the header or footer, and not placed next to ♡ Saved. Two ways in:
   - **The logo:** the "iknowaplace" logo (top left) opens "The idea" instead of replaying the entry film.
   - **A sign-off on each place page:** "Whatever the occasion," above the gold logo at the end of the place detail page, linking to "The idea".
+- **Ways out (owner, 17 Dec 2026):**
+  - **The sign-off** on "The idea" page links to "What's the occasion?" (never to the page itself).
+  - **"Find a place →"** in small cream text with a coral arrow, right-aligned under the gold logo, also goes to "What's the occasion?".
+  - **"← Back"** at the top, by the "The idea" label, returns to the previous screen (e.g. the place page); a visitor who arrived from outside the site goes to "What's the occasion?" instead.
 
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
