@@ -584,6 +584,8 @@ const NOF = { nb: null, prices: [], types: [], cuisines: [], done: [] };
 // Each question offers only what the answers above it leave, so no combination can come up empty.
 // After an earlier answer changes, later answers that still fit are kept and the rest are dropped.
 // A question with one option or none is skipped. Returns the tidied answers and the questions to ask.
+// A neighbourhood name inside a sentence: "Wine bar in the City", though the label on its own is "The City" (owner, 17 Dec 2026).
+const inName = (nb) => nb.replace(/^The /, 'the ');
 function cascade(pool, f) {
   const uniq = (a) => Array.from(new Set(a)).sort(), out = Object.assign({}, f), qs = [];
   const nbs = uniq(pool.map((p) => p.nb));
@@ -2099,7 +2101,7 @@ class Component extends DCLogic {
       infoFull: s.hover != null && !!ip,
       infoEyebrow: ip ? (s.hover != null ? 'Lights on at' : 'Where you are') : 'Walk on',
       infoName: ip ? ip.n : 'Candlelit London',
-      infoMeta: ip ? ip.t + ' in ' + ip.nb + ' · ' + ip.p : 'Candles lit · ' + occ[1].toLowerCase(),
+      infoMeta: ip ? ip.t + ' in ' + inName(ip.nb) + ' · ' + ip.p : 'Candles lit · ' + occ[1].toLowerCase(),
       infoHint: ip ? 'Click the lit window to step up' : 'Scroll down the street', clock: s.clock,
       onScrub: (e) => { this.tt = clamp(Number(e.target.value) / 1000); },
       uncover: () => this.uncover(),
