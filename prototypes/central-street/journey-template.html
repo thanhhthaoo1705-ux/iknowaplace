@@ -199,6 +199,10 @@ const K = 14, ZS = 10, SP = 8;
 // Where the first place stands along the street (z, metres). The walk starts at ZS, so the first place is ZS - P0 = 16 m ahead:
 // about two buildings of fronts come before it (owner, 13 Dec 2026: at 6 m the first place was too close to the start and easy to miss).
 const P0 = -6;
+// Walking pace is set in metres, not as a share of the street (owner, 17 Dec 2026): a filtered street is shorter, and a share of it
+// felt slower. WALK_REF is the walk the pace was tuned on (13 Dec: a 40-place street, ZS to zEnd + 8 = 330 m); walkScale() keeps that pace
+// on any street, so a scroll step is about 2 cm whatever the street's length.
+const WALK_REF = 330;
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const ease3 = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 const inZone = (p, z) => p.z === z || p.z2 === z;
@@ -1953,6 +1957,7 @@ class Component extends DCLogic {
       this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.6, update: (k) => this.setFade(1 - k), done: () => this.setFade(0) };
     } };
   }
+  walkScale() { return this.zEnd != null ? WALK_REF / Math.max(20, ZS - (this.zEnd + 8)) : 1; }
   setFade(v) { if (this.fadeEl) this.fadeEl.style.opacity = String(v); }
   // Camera lens over the street: o = 1 open (hidden), 0 shut (all dark). A soft-edged circle of view with a dark ring around it.
   setIris(o) {
@@ -2108,10 +2113,10 @@ class Component extends DCLogic {
       onScrub: (e) => { this.tt = clamp(Number(e.target.value) / 1000); },
       uncover: () => this.uncover(),
       prev: () => this.goTo((s.active < 0 ? 0 : s.active) - 1), next: () => this.goTo(s.active < 0 ? 0 : s.active + 1),
-      onWheel: (e) => { if (s.stage === 'street' && s.sel == null) this.tt = clamp(this.tt + e.deltaY * 0.000061425 * this.facing()); },
+      onWheel: (e) => { if (s.stage === 'street' && s.sel == null) this.tt = clamp(this.tt + e.deltaY * 0.000061425 * this.walkScale() * this.facing()); },
       turnAround: () => { if (s.stage === 'street' && s.sel == null) this.yaw += Math.PI; },
       onDown: (e) => { point(e); this.dragging = true; this.dragMoved = false; this.dragY = e.clientY; this.dragX = e.clientX; this.dragT = this.tt; this.dragYaw = this.yaw; this.dragDir = this.facing(); },
-      onMove: (e) => { point(e); this.pointerIn = true; if (this.dragging && s.stage === 'street' && s.sel == null) { const dy = this.dragY - e.clientY, dx = e.clientX - this.dragX; if (Math.abs(dy) > 6 || Math.abs(dx) > 6) this.dragMoved = true; if (this.dragMoved) { this.tt = clamp(this.dragT + dy * 0.0016 * this.dragDir); this.yaw = this.dragYaw + dx * 0.006; } } },
+      onMove: (e) => { point(e); this.pointerIn = true; if (this.dragging && s.stage === 'street' && s.sel == null) { const dy = this.dragY - e.clientY, dx = e.clientX - this.dragX; if (Math.abs(dy) > 6 || Math.abs(dx) > 6) this.dragMoved = true; if (this.dragMoved) { this.tt = clamp(this.dragT + dy * 0.0016 * this.walkScale() * this.dragDir); this.yaw = this.dragYaw + dx * 0.006; } } },
       onUp: (e) => {
         point(e); const moved = this.dragMoved; this.dragging = false; if (moved || !this.ray || this.anim) return;
         this.ray.setFromCamera(this.ndc, this.camera);
@@ -2121,8 +2126,8 @@ class Component extends DCLogic {
       onKey: (e) => {
         if (s.stage !== 'street') return;
         const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, walk = s.sel == null && e.target === e.currentTarget;
-        if (walk && (k === 'ArrowUp' || k === 'w')) { e.preventDefault(); this.tt = clamp(this.tt + 0.012 * this.facing()); }
-        else if (walk && (k === 'ArrowDown' || k === 's')) { e.preventDefault(); this.tt = clamp(this.tt - 0.012 * this.facing()); }
+        if (walk && (k === 'ArrowUp' || k === 'w')) { e.preventDefault(); this.tt = clamp(this.tt + 0.012 * this.walkScale() * this.facing()); }
+        else if (walk && (k === 'ArrowDown' || k === 's')) { e.preventDefault(); this.tt = clamp(this.tt - 0.012 * this.walkScale() * this.facing()); }
         else if (walk && (k === 'ArrowLeft' || k === 'a')) { e.preventDefault(); this.yaw += Math.PI / 8; }
         else if (walk && (k === 'ArrowRight' || k === 'd')) { e.preventDefault(); this.yaw -= Math.PI / 8; }
         else if (e.key === 'Enter' && s.sel == null && e.target === e.currentTarget) open(s.active);
