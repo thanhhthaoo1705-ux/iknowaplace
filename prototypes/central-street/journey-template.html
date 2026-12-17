@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .nb:hover,.nb:focus-visible{color:#FF5A36}
 input[type=range]{accent-color:#FF5A36}
 .scroll::-webkit-scrollbar{width:0}
-@media (prefers-reduced-motion: reduce){.rise,.slidein,.title,.tick{animation:none}}
+@media (prefers-reduced-motion: reduce){.rise,.slidein,.title,.tick{animation:none}.sw,.sw *{transition:none}}
 </style>
 </helmet>
 <div tabindex="0" onKeyDown="{{onKey}}" aria-label="iknowaplace. Choose an occasion, then a neighbourhood, then walk its street." style="position:relative;height:100vh;min-height:680px;overflow:hidden;background:#0a0e19;color:#F3F1EC;font-family:'Hanken Grotesk',system-ui,sans-serif;outline:none">
@@ -141,6 +141,9 @@ input[type=range]{accent-color:#FF5A36}
 <sc-if value="{{showFilter}}" hint-placeholder-val="{{ false }}">
 <aside class="slidein" aria-label="Filter" style="position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);box-sizing:border-box;background:rgba(10,14,25,.93);backdrop-filter:blur(10px);border-left:1px solid rgba(201,211,227,.2);padding:30px 32px;display:flex;flex-direction:column;gap:20px;overflow:auto">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:40px">Filter</h2><button onClick="{{closeFilter}}" aria-label="Close the filter" style="min-height:44px;min-width:44px;background:none;border:1px solid rgba(201,211,227,.4);border-radius:999px;font-size:16px">×</button></div>
+<sc-if value="{{showPick}}" hint-placeholder-val="{{ true }}">
+<button role="switch" aria-checked="{{pickOn}}" onClick="{{togglePick}}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0;background:none;border:0;color:#F3F1EC;font-size:15px;text-align:left"><span>{{pickLabel}}</span><span class="sw" aria-hidden="true" style="position:relative;flex:none;width:42px;height:24px;border-radius:999px;background:{{pickTrack}};transition:background .2s"><span style="position:absolute;top:2px;left:{{pickKnob}};width:20px;height:20px;border-radius:999px;background:#F3F1EC;transition:left .2s"></span></span></button>
+</sc-if>
 <sc-for list="{{filterGroups}}" as="fg" hint-placeholder-count="4">
 <div role="group" aria-label="{{fg.title}}">
 <div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:{{fg.titleColor}};margin-bottom:10px">{{fg.title}}</div>
@@ -582,7 +585,7 @@ const MAP = { src: 'assets/map/london-night.webp', w: 2752, h: 1536, horizon: 0.
 const VIEWS = { occ: { z: 1.6, p: [0.5, 0.43], at: [0.5, 0.5], glide: [0.36, 0.64], secs: 27 }, area: { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] } };
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
-const NOF = { nbs: [], prices: [], types: [], cuisines: [], done: [] };
+const NOF = { pick: false, nbs: [], prices: [], types: [], cuisines: [], done: [] };
 // The filter asks its questions in order (owner, 17 Dec 2026): neighbourhood → type → cuisine → price range.
 // Neighbourhood, type, cuisine and price range each take any number of answers (neighbourhood since 17 Dec 2026).
 // Price range picks exact bands (££ shows only ££ places; was an "Up to" ceiling until 17 Dec 2026).
@@ -593,6 +596,10 @@ const NOF = { nbs: [], prices: [], types: [], cuisines: [], done: [] };
 const inName = (nb) => nb.replace(/^The /, 'the ');
 function cascade(pool, f) {
   const uniq = (a) => Array.from(new Set(a)).sort(), out = Object.assign({}, f), qs = [];
+  // "Insider's picks only" (owner, 17 Dec 2026): a switch above the questions, offered when the street has picks and other places.
+  const nPicks = pool.filter((p) => p.f).length, pickAll = pool.length, showPick = nPicks > 0 && nPicks < pool.length;
+  out.pick = !!f.pick && nPicks > 0;
+  if (out.pick) pool = pool.filter((p) => p.f);
   const nbs = uniq(pool.map((p) => p.nb));
   out.nbs = (f.nbs || []).filter((n) => nbs.includes(n));
   // Each option carries how many places it leaves (shown only in the filter, e.g. "Chinatown (1)"; owner, 17 Dec 2026).
@@ -614,7 +621,7 @@ function cascade(pool, f) {
   const set = { nbs: out.nbs.length > 0, types: out.types.length > 0, cuisines: out.cuisines.length > 0, prices: out.prices.length > 0 };
   const done = f.done || [];
   let last = -1; qs.forEach((q, i) => { if (done.includes(q.key) || set[q.key]) last = i; });
-  return { f: out, qs, nOpen: last + 2 };
+  return { f: out, qs, nOpen: last + 2, showPick, nPicks, pickAll };
 }
 // Each visit to a street shuffles its places (owner, 15 Dec 2026), keeping the Insider's pick rhythm: two picks first, then two others and one pick.
 // The shuffle comes from a seed drawn on entering the street (dive), so filtering during that visit keeps the same order.
@@ -633,7 +640,7 @@ class Component extends DCLogic {
   zonePlaces(area, occ) { const all = this.forOcc(occ || this.state.occ); return !area || area.kind === 'all' ? all : all.filter((p) => inZone(p, area.name)); }
   areaPlaces(area, f) {
     f = f || this.state.fa;
-    const list = this.zonePlaces(area).filter((p) => (!f.nbs.length || f.nbs.includes(p.nb)) && (!f.prices.length || f.prices.includes(p.p)) && (!f.types.length || f.types.includes(p.t)) && (!f.cuisines.length || f.cuisines.includes(p.g)));
+    const list = this.zonePlaces(area).filter((p) => (!f.pick || p.f) && (!f.nbs.length || f.nbs.includes(p.nb)) && (!f.prices.length || f.prices.includes(p.p)) && (!f.types.length || f.types.includes(p.t)) && (!f.cuisines.length || f.cuisines.includes(p.g)));
     // Anywhere in London (owner, 14 Dec 2026): take the places from each zone in turn, so every zone gets its fair share of the street
     // (taking the first 40 of the whole list gave Central 17 and West 1).
     const ordered = mix(list, this.shuf);
@@ -2085,7 +2092,7 @@ class Component extends DCLogic {
       const opts = q.vals.map((v) => Object.assign({ label: v + ' (' + q.n[v] + ')', pick: () => pickV(q.key, v) }, chip(isOn(q.key, v))));
       return { title: q.title, opts: open ? [any].concat(opts) : [], titleColor: open ? '#C9D3E3' : 'rgba(201,211,227,.4)' };
     });
-    const nActive = s.fa.nbs.length + s.fa.prices.length + s.fa.types.length + s.fa.cuisines.length;
+    const nActive = (s.fa.pick ? 1 : 0) + s.fa.nbs.length + s.fa.prices.length + s.fa.types.length + s.fa.cuisines.length;
     const steps = { load: 'Candlelit · romantic · intimate', occ: 'Step 1 of 2 · the occasion', area: 'Step 2 of 2 · ' + occ[1], dive: occ[1], street: occ[1] + ' · ' + this.areaTitle(s.area) };
     const point = (e) => { const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; if (this.ndc) this.ndc.set(x * 2 - 1, -(y * 2 - 1)); this.mx = x - 0.5; this.my = 0.5 - y; };
     const open = (i) => { if (i != null && i >= 0) this.setState({ sel: i }); };
@@ -2099,7 +2106,7 @@ class Component extends DCLogic {
       occLabel: occ[1], occLower: occ[1].toLowerCase(), zoneItems,
       backToOcc: () => this.setState({ stage: 'occ', hoverArea: null }),
       areaName: this.areaTitle(s.area), areaSub: 'Candles on · ' + occ[1].toLowerCase(),
-      showFilter: s.filter && s.stage === 'street', filterGroups, filterMsg: s.fmsg, filterSay: s.fsay || '', filterOpen: s.filter ? 'true' : 'false',
+      showFilter: s.filter && s.stage === 'street', filterGroups, showPick: cas.showPick, pickOn: cf.pick ? 'true' : 'false', pickLabel: "Insider's picks only (" + cas.nPicks + ')', pickTrack: cf.pick ? '#FF5A36' : 'rgba(201,211,227,.25)', pickKnob: cf.pick ? '20px' : '2px', togglePick: () => setD('pick', { pick: !cf.pick }), filterMsg: s.fmsg, filterSay: s.fsay || '', filterOpen: s.filter ? 'true' : 'false',
       filterLabel: nActive ? 'Filter · ' + nActive : 'Filter', filterBg: nActive ? '#FF5A36' : 'rgba(10,14,25,.55)', filterFg: nActive ? '#0a0e19' : '#FF5A36',
       openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', fsay: '', sel: null }), closeFilter: () => this.setState({ filter: false }),
       clearFilter: () => this.setState({ fd: NOF, fmsg: '', fsay: '' }),
