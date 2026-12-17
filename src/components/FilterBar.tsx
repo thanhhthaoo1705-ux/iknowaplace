@@ -13,7 +13,7 @@ const toggle = <T,>(list: T[], value: T) =>
   list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
 
 // A "Filters" button that opens price (a ceiling, pick one), cuisine and type (pick any).
-// Each option shows how many places you'd see; only useful options appear.
+// Only options with places in the current results appear (no counts are shown).
 export default function FilterBar({ options, filters, onChange }: FilterBarProps) {
   // "Up to" the most expensive band shown is the same as "Any price", so it's left out.
   const topBand = options.price.at(-1)
@@ -47,7 +47,7 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
         {showPrice && (
           <Group legend="Price">
             <Option selected={!filters.maxPrice} onClick={() => onChange({ ...filters, maxPrice: undefined })}>
-              Any · {options.anyPriceCount}
+              Any
             </Option>
             {priceOptions.map((o) => (
               <Option
@@ -55,7 +55,7 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
                 selected={o.selected}
                 onClick={() => onChange({ ...filters, maxPrice: o.selected ? undefined : o.value })}
               >
-                Up to {o.value} · {o.count}
+                Up to {o.value}
               </Option>
             ))}
           </Group>
@@ -69,7 +69,7 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
                 selected={o.selected}
                 onClick={() => onChange({ ...filters, cuisines: toggle(filters.cuisines, o.value) })}
               >
-                {o.value} · {o.count}
+                {o.value}
               </Option>
             ))}
           </Group>
@@ -83,7 +83,7 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
                 selected={o.selected}
                 onClick={() => onChange({ ...filters, types: toggle(filters.types, o.value) })}
               >
-                {PLACE_TYPE_LABELS[o.value]} · {o.count}
+                {PLACE_TYPE_LABELS[o.value]}
               </Option>
             ))}
           </Group>

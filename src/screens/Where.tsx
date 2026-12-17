@@ -31,7 +31,7 @@ export default function Where() {
       </header>
 
       <Link to={linkTo(ANYWHERE)} className={primaryButton}>
-        Anywhere in London · {choices.anywhereCount}
+        Anywhere in London
       </Link>
 
       <nav aria-label="Zones" className="space-y-3">
@@ -44,7 +44,7 @@ export default function Where() {
             return (
               <li key={z.zone}>
                 <Link to={to} replace className={chip(open)} aria-current={open ? 'true' : undefined}>
-                  {z.zone} · {z.count}
+                  {z.zone}
                 </Link>
               </li>
             )
@@ -60,13 +60,13 @@ export default function Where() {
           <ul className="flex flex-wrap gap-2">
             <li>
               <Link to={linkTo({ kind: 'zone', zone: openZone.zone })} className={chip()}>
-                All of {openZone.zone} · {openZone.count}
+                All of {openZone.zone}
               </Link>
             </li>
             {openZone.neighbourhoods.map((n) => (
               <li key={n.neighbourhood}>
                 <Link to={linkTo({ kind: 'neighbourhood', neighbourhood: n.neighbourhood })} className={chip()}>
-                  {n.neighbourhood} · {n.count}
+                  {n.neighbourhood}
                 </Link>
               </li>
             ))}
