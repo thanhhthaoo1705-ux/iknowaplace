@@ -590,19 +590,21 @@ function cascade(pool, f) {
   const uniq = (a) => Array.from(new Set(a)).sort(), out = Object.assign({}, f), qs = [];
   const nbs = uniq(pool.map((p) => p.nb));
   if (out.nb && !nbs.includes(out.nb)) out.nb = null;
-  if (nbs.length > 1) qs.push({ key: 'nb', title: 'Neighbourhood', vals: nbs });
+  // Each option carries how many places it leaves (shown only in the filter, e.g. "Chinatown (1)"; owner, 17 Dec 2026).
+  const tally = (list, key) => list.reduce((m, p) => ((m[p[key]] = (m[p[key]] || 0) + 1), m), {});
+  if (nbs.length > 1) qs.push({ key: 'nb', title: 'Neighbourhood', vals: nbs, n: tally(pool, 'nb'), all: pool.length });
   pool = pool.filter((p) => !out.nb || p.nb === out.nb);
   const ts = TYPES.filter((t) => pool.some((p) => p.t === t));
   out.types = f.types.filter((t) => ts.includes(t));
-  if (ts.length > 1) qs.push({ key: 'types', title: 'Type', vals: ts });
+  if (ts.length > 1) qs.push({ key: 'types', title: 'Type', vals: ts, n: tally(pool, 't'), all: pool.length });
   pool = pool.filter((p) => !out.types.length || out.types.includes(p.t));
   const gs = uniq(pool.map((p) => p.g));
   out.cuisines = f.cuisines.filter((g) => gs.includes(g));
-  if (gs.length > 1) qs.push({ key: 'cuisines', title: 'Cuisine', vals: gs });
+  if (gs.length > 1) qs.push({ key: 'cuisines', title: 'Cuisine', vals: gs, n: tally(pool, 'g'), all: pool.length });
   pool = pool.filter((p) => !out.cuisines.length || out.cuisines.includes(p.g));
   const ps = PRICES.filter((v) => pool.some((p) => p.p === v));
   out.prices = (f.prices || []).filter((v) => ps.includes(v));
-  if (ps.length > 1) qs.push({ key: 'prices', title: 'Price range', vals: ps });
+  if (ps.length > 1) qs.push({ key: 'prices', title: 'Price range', vals: ps, n: tally(pool, 'p'), all: pool.length });
   // A question is open once every question above it is answered ("Any" counts) or one below it already is.
   const set = { nb: !!out.nb, types: out.types.length > 0, cuisines: out.cuisines.length > 0, prices: out.prices.length > 0 };
   const done = f.done || [];
@@ -2073,8 +2075,8 @@ class Component extends DCLogic {
     const pickV = (key, v) => setD(key, { [key]: multi[key] ? tog(cf[key], v) : cf[key] === v ? null : v });
     const filterGroups = cas.qs.map((q, i) => {
       const open = i < cas.nOpen;
-      const any = Object.assign({ label: 'Any', pick: () => setD(q.key, { [q.key]: multi[q.key] ? [] : null }) }, chip(isAny(q.key)));
-      const opts = q.vals.map((v) => Object.assign({ label: v, pick: () => pickV(q.key, v) }, chip(isOn(q.key, v))));
+      const any = Object.assign({ label: 'Any (' + q.all + ')', pick: () => setD(q.key, { [q.key]: multi[q.key] ? [] : null }) }, chip(isAny(q.key)));
+      const opts = q.vals.map((v) => Object.assign({ label: v + ' (' + q.n[v] + ')', pick: () => pickV(q.key, v) }, chip(isOn(q.key, v))));
       return { title: q.title, opts: open ? [any].concat(opts) : [], titleColor: open ? '#C9D3E3' : 'rgba(201,211,227,.4)' };
     });
     const nActive = (s.fa.nb ? 1 : 0) + s.fa.prices.length + s.fa.types.length + s.fa.cuisines.length;
