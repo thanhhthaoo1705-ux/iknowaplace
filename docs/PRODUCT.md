@@ -344,6 +344,9 @@ A short brand story for visitors (not a "How it works" page). Mockups: the desig
   Each line trails off with `…` (one character, no leading dots); the sign-off has none.
 - **Desktop (locked, "Option 1"):** "The idea" at the top left; the text in the left column at 18px Bodoni Moda, line height 1.6, alternating left / right / left alignment, with the sign-off ("Whatever the occasion," above the gold logo) right-aligned at the bottom of the column; photos on the right.
 - **Phone (locked):** both photos first (taper indented right, shopfront left), then the text with the desktop's rhythm and plenty of air: 16px, line height 1.7, 40px between lines, the same left / right / left alignment, the sign-off right-aligned.
+- **Where it lives (owner, 17 Dec 2026):** its own page, `/the-idea`. It is not linked from the header or footer, and not placed next to ♡ Saved. Two ways in:
+  - **The logo:** the "iknowaplace" logo (top left) opens "The idea" instead of replaying the entry film.
+  - **A sign-off on each place page:** "Whatever the occasion," above the gold logo at the end of the place detail page, linking to "The idea".
 
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
