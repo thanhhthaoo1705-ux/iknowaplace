@@ -27,6 +27,8 @@ export type Filters = {
   cuisines: CuisineGroup[]
   /** Empty = any type. Several = any of them. */
   types: PlaceType[]
+  /** True = only the owner's favourites (Insider's picks). Undefined/false = every place. */
+  picksOnly?: boolean
 }
 
 export type Query = {
@@ -69,6 +71,10 @@ function matchesCuisine(place: Place, cuisines: CuisineGroup[]): boolean {
 
 function matchesType(place: Place, types: PlaceType[]): boolean {
   return types.length === 0 || types.includes(place.placeType)
+}
+
+function matchesPicks(place: Place, picksOnly?: boolean): boolean {
+  return !picksOnly || place.favourite === true
 }
 
 // ---------- Results ----------
@@ -137,9 +143,12 @@ export function newShuffleSeed(): number {
  * the favourites pattern stays the same. Without one, the order is fixed (comparePlaces).
  */
 export function listPlaces(places: Place[], query: Query, seed?: number): Place[] {
-  const { maxPrice, cuisines, types } = query.filters
+  const { maxPrice, cuisines, types, picksOnly } = query.filters
   const matches = placesForOccasionAndArea(places, query)
-    .filter((p) => matchesPrice(p, maxPrice) && matchesCuisine(p, cuisines) && matchesType(p, types))
+    .filter(
+      (p) =>
+        matchesPicks(p, picksOnly) && matchesPrice(p, maxPrice) && matchesCuisine(p, cuisines) && matchesType(p, types),
+    )
     .sort(comparePlaces)
   return mixFavourites(seed === undefined ? matches : shuffleBySeed(matches, seed))
 }
@@ -159,6 +168,12 @@ export type FilterOptions = {
   price: FilterOption<PriceBand>[]
   cuisine: FilterOption<CuisineGroup>[]
   type: FilterOption<PlaceType>[]
+  /**
+   * The "Insider's pick only" switch (owner, 17 Dec 2026): how many Insider's picks the other
+   * filters leave, and whether to offer the switch (only when there are picks and other places,
+   * or when it's already on, so it can be turned off).
+   */
+  picks: { count: number; shown: boolean; selected: boolean }
 }
 
 /**
@@ -169,11 +184,14 @@ export type FilterOptions = {
  */
 export function filterOptions(places: Place[], query: Query): FilterOptions {
   const base = placesForOccasionAndArea(places, query)
-  const { maxPrice, cuisines, types } = query.filters
+  const { maxPrice, cuisines, types, picksOnly } = query.filters
 
-  const forPrice = base.filter((p) => matchesCuisine(p, cuisines) && matchesType(p, types))
-  const forCuisine = base.filter((p) => matchesPrice(p, maxPrice) && matchesType(p, types))
-  const forType = base.filter((p) => matchesPrice(p, maxPrice) && matchesCuisine(p, cuisines))
+  const picked = base.filter((p) => matchesPicks(p, picksOnly))
+  const forPrice = picked.filter((p) => matchesCuisine(p, cuisines) && matchesType(p, types))
+  const forCuisine = picked.filter((p) => matchesPrice(p, maxPrice) && matchesType(p, types))
+  const forType = picked.filter((p) => matchesPrice(p, maxPrice) && matchesCuisine(p, cuisines))
+  const forPicks = base.filter((p) => matchesPrice(p, maxPrice) && matchesCuisine(p, cuisines) && matchesType(p, types))
+  const pickCount = forPicks.filter((p) => p.favourite).length
 
   const presentBands = new Set(forPrice.map((p) => p.priceBand))
   const price = PRICE_BANDS.filter((band) => presentBands.has(band) || band === maxPrice).map((band) => ({
@@ -187,6 +205,11 @@ export function filterOptions(places: Place[], query: Query): FilterOptions {
     price,
     cuisine: countEach(CUISINE_GROUPS, forCuisine, (p) => p.cuisineGroup, cuisines),
     type: countEach(PLACE_TYPES, forType, (p) => p.placeType, types),
+    picks: {
+      count: pickCount,
+      shown: !!picksOnly || (pickCount > 0 && pickCount < forPicks.length),
+      selected: !!picksOnly,
+    },
   }
 }
 
@@ -212,7 +235,7 @@ export function isFilterShown<T>(options: FilterOption<T>[]): boolean {
 
 // ---------- Empty state ----------
 
-export type LooseningKind = 'price' | 'cuisine' | 'type' | 'area' | 'occasion'
+export type LooseningKind = 'picks' | 'price' | 'cuisine' | 'type' | 'area' | 'occasion'
 
 export type Loosening = {
   /** Which choice to relax, e.g. 'price' → "Any price", 'area' → "Anywhere in London". */
@@ -228,6 +251,7 @@ export type Loosening = {
 export function looseningOptions(places: Place[], query: Query): Loosening[] {
   const { filters } = query
   const candidates: [LooseningKind, boolean, Query][] = [
+    ['picks', !!filters.picksOnly, { ...query, filters: { ...filters, picksOnly: undefined } }],
     ['price', filters.maxPrice !== undefined, { ...query, filters: { ...filters, maxPrice: undefined } }],
     ['cuisine', filters.cuisines.length > 0, { ...query, filters: { ...filters, cuisines: [] } }],
     ['type', filters.types.length > 0, { ...query, filters: { ...filters, types: [] } }],

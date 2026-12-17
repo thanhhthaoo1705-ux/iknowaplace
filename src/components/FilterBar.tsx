@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { PLACE_TYPE_LABELS } from '../data/vocabulary'
 import { isFilterShown, type FilterOptions, type Filters } from '../listing/listing'
+import SourceLabel from './SourceLabel'
 import { chip, secondaryButton, textLink } from './styles'
 
 type FilterBarProps = {
@@ -23,13 +24,15 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
   const showPrice = isFilterShown(options.price)
   const showCuisine = isFilterShown(options.cuisine)
   const showType = isFilterShown(options.type)
-  const activeCount = (filters.maxPrice ? 1 : 0) + filters.cuisines.length + filters.types.length
+  const showPicks = options.picks.shown
+  const activeCount =
+    (filters.picksOnly ? 1 : 0) + (filters.maxPrice ? 1 : 0) + filters.cuisines.length + filters.types.length
   const active = activeCount > 0
 
   const [open, setOpen] = useState(false)
   const panelId = useId()
 
-  if (!showPrice && !showCuisine && !showType && !active) return null
+  if (!showPicks && !showPrice && !showCuisine && !showType && !active) return null
 
   return (
     <div className="space-y-4">
@@ -45,6 +48,14 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
       </button>
 
       <div id={panelId} hidden={!open} className="space-y-4">
+        {showPicks && (
+          <PicksSwitch
+            on={filters.picksOnly === true}
+            count={options.picks.count}
+            onToggle={() => onChange({ ...filters, picksOnly: filters.picksOnly ? undefined : true })}
+          />
+        )}
+
         {showPrice && (
           <Group legend="Price">
             <Option selected={!filters.maxPrice} onClick={() => onChange({ ...filters, maxPrice: undefined })}>
@@ -97,6 +108,36 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
         )}
       </div>
     </div>
+  )
+}
+
+// "Insider's pick only (n)" with a switch (owner, 17 Dec 2026): the card's Insider's pick label, then plain text, then the switch.
+function PicksSwitch({ on, count, onToggle }: { on: boolean; count: number; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      onClick={onToggle}
+      className="flex min-h-11 w-full items-center gap-2 text-left text-sm"
+    >
+      <span className="flex">
+        <SourceLabel place={{ source: 'insider', favourite: true }} />
+      </span>
+      <span>only ({count})</span>
+      <span
+        aria-hidden="true"
+        className={`relative ml-auto h-6 w-11 shrink-0 rounded-full border motion-safe:transition-colors ${
+          on ? 'border-ember bg-ember' : 'border-parchment/40 bg-parchment/15'
+        }`}
+      >
+        <span
+          className={`absolute top-0.5 h-[18px] w-[18px] rounded-full motion-safe:transition-[left] ${
+            on ? 'left-[22px] bg-night' : 'left-0.5 bg-parchment'
+          }`}
+        />
+      </span>
+    </button>
   )
 }
 

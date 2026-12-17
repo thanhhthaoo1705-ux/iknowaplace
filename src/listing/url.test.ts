@@ -30,6 +30,13 @@ describe('search ↔ web address', () => {
     expect(paramsToQuery(queryToParams(zone))).toEqual({ ...zone, filters: { ...NO_FILTERS, maxPrice: undefined } })
   })
 
+  it("keeps the Insider's pick switch in the address", () => {
+    const picks: Query = { area: ANYWHERE, filters: { ...NO_FILTERS, picksOnly: true } }
+    expect(resultsPath(picks)).toBe('/results?picks=1')
+    expect(paramsToQuery(queryToParams(picks)).filters.picksOnly).toBe(true)
+    expect(paramsToQuery(new URLSearchParams('picks=yes')).filters.picksOnly).toBeUndefined()
+  })
+
   it('ignores unknown or hand-edited values', () => {
     const query = paramsToQuery(
       new URLSearchParams('occasion=brunch&zone=narnia&price=9&cuisine=martian&cuisine=bar&cuisine=bar&type=cafe'),

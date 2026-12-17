@@ -272,3 +272,47 @@ describe('shuffled results (a new order on each visit)', () => {
     expect(some).toEqual(all.filter((id) => some.includes(id)))
   })
 })
+
+describe("Insider's pick only (owner, 17 Dec 2026)", () => {
+  // a and b are the owner's favourites; c, d and g are other date-night places anywhere.
+  const WITH_PICKS = PLACES.map((p) => (p.id === 'a' || p.id === 'b' ? { ...p, favourite: true } : p))
+  const picksOnly = (filters: Partial<Query['filters']> = {}) =>
+    query({ filters: { ...NO_FILTERS, ...filters, picksOnly: true } })
+
+  it('keeps only Insider’s picks when on', () => {
+    expect(ids(listPlaces(WITH_PICKS, picksOnly()))).toEqual(['a', 'b'])
+  })
+
+  it('combines with the other filters', () => {
+    expect(ids(listPlaces(WITH_PICKS, picksOnly({ cuisines: ['Bar'] })))).toEqual(['b'])
+  })
+
+  it('offers the switch with the number of picks the other filters leave', () => {
+    expect(filterOptions(WITH_PICKS, query()).picks).toEqual({ count: 2, shown: true, selected: false })
+    expect(filterOptions(WITH_PICKS, query({ filters: { ...NO_FILTERS, cuisines: ['Bar'] } })).picks.count).toBe(1)
+  })
+
+  it('hides the switch when there are no picks, or only picks', () => {
+    expect(filterOptions(PLACES, query()).picks.shown).toBe(false)
+    const onlyPicks = query({
+      area: { kind: 'neighbourhood', neighbourhood: 'Soho' },
+      filters: { ...NO_FILTERS, types: ['wine-bar'] },
+    })
+    expect(filterOptions(WITH_PICKS, onlyPicks).picks.shown).toBe(false)
+  })
+
+  it('keeps the switch shown while it is on, so it can be turned off', () => {
+    const onButNone = query({ filters: { ...NO_FILTERS, picksOnly: true, cuisines: ['Japanese'] } })
+    expect(filterOptions(WITH_PICKS, onButNone).picks).toEqual({ count: 0, shown: true, selected: true })
+  })
+
+  it('narrows the other filters’ options and counts to the picks', () => {
+    const options = filterOptions(WITH_PICKS, picksOnly())
+    expect(options.cuisine.map((o) => `${o.value}: ${o.count}`).sort()).toEqual(['Bar: 1', 'French: 1'])
+  })
+
+  it('offers turning it off when nothing matches', () => {
+    const none = query({ filters: { ...NO_FILTERS, picksOnly: true, cuisines: ['Japanese'] } })
+    expect(looseningOptions(WITH_PICKS, none).map((o) => o.kind)).toContain('picks')
+  })
+})
