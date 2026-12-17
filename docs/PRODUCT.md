@@ -136,7 +136,7 @@ Wine bars and cocktail bars use the cuisine "Bar". Pubs use their food's cuisine
 
 | Zone | Example neighbourhoods |
 |---|---|
-| Central | Soho, Covent Garden, Fitzrovia, Marylebone, Mayfair, the City, Bloomsbury |
+| Central | Soho, Covent Garden, Fitzrovia, Marylebone, Mayfair, The City, Bloomsbury |
 | North | Camden, Islington, King's Cross, Hampstead, Stoke Newington, Highbury |
 | East | Shoreditch, Hackney, Dalston, Bethnal Green, Spitalfields, Stratford |
 | South | Brixton, Peckham, Clapham, Bermondsey, Borough, Battersea |
