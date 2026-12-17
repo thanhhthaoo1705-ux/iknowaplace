@@ -141,6 +141,9 @@ BLOBS = {
     'assets/fronts/west-o.png': '/_blob/995d52416a4c4c934d64d5b6bfe6dcee',
     'assets/fronts/west-p.png': '/_blob/22339ba3eb1bafa02e06504afc4269ec',
     'assets/fronts/west-q.png': '/_blob/3c46b432d93e7eb25117fa9f7e43de4d',
+    # "The idea" (About) photos, uploaded 17 Dec 2026
+    'assets/about/about-taper.jpg': '/_blob/03b891a2ba1758e433d0bedd33481ab1',
+    'assets/about/about-table.jpg': '/_blob/ea13c9b39ff90887f714f909f41bad02',
 }
 s = s.replace('/_blob/3dcf3ea44aabd940e07dcdca73967228', '/_blob/9a98337b98940c1a2011411fc118e109')
 for k, v in BLOBS.items():
