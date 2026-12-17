@@ -6,7 +6,7 @@ Last updated: 17 Dec 2026
 
 ## 17 Dec 2026: filter changes (street Filter panel + site filters)
 
-Commits `4c75593` to `f6e9886`, all pushed (17 Dec). Canvas: latest publish `1797541475-b4d2`. Rules are in `docs/PRODUCT.md` (Journey, Price bands, Listing rules, Street hover panel).
+Commits `4c75593` to `78d892c`, all pushed (17 Dec). Canvas: latest publish `1797541475-b4d2`. Rules are in `docs/PRODUCT.md` (Journey, Price bands, Listing rules, Street hover panel).
 
 - **Step-by-step street filter** (`cascade()` in `journey-template.html`). The questions come in order: Neighbourhood → Type → Cuisine → Price range.
   - When the panel opens, only Neighbourhood shows its options; the other questions show just their titles, dimmed.
@@ -21,12 +21,23 @@ Commits `4c75593` to `f6e9886`, all pushed (17 Dec). Canvas: latest publish `179
   - **Behaviour:** shown only when the street has both Insider's picks and other places. When on, the street holds only picks; every question below offers only what they leave, with counts to match, and answers that no longer fit are dropped. It adds 1 to "Filter · n". Flip it at any time; it isn't one of the stepped questions.
   - **Code:** `cascade()` (`pick`, `nPicks`, `showPick`), `areaPlaces()` (`!f.pick || p.f`), the panel markup above `filterGroups`. Screen readers hear "Insider's pick only (n)" as a switch. The `.sw` slide is off under reduced motion.
   - **Checked:** both states rendered at the panel's width in a test page; behaviour driven headlessly (Central, date night: 19 picks; with Soho ticked, the switch leaves 6 restaurants, so Type is skipped).
-  - **On the site too (owner, 17 Dec):** `FilterBar` has the same row: the cards' ember "Insider's pick" label, "only (n)", and an ember switch. Logic in `listing.ts` (`picksOnly`, `filterOptions().picks`, a `'picks'` loosening, "Not only Insider's picks"); `picks=1` in the address; 8 new tests. The results page's visible "55 places" line was removed (it broke the counts-only-in-filters rule); screen readers hear "List updated" instead.
+  - **On the site too:** see "The site's filters" below.
 - **Price range = exact bands** (££ shows only ££), multi-select. This replaces "Up to" in the street. The site's `FilterBar` keeps the "Up to" ceiling until the street is ported.
 - **Counts only in filters** (owner; an exception to the 14 Dec no-counts rule; memory updated). Counts are shown in brackets: "Chinatown (1)", "Any (55)", "Up to ££ (4)", in the street panel and the site's `FilterBar`. Each count is what that option leaves given the answers above it. The Where screen, the empty state's loosening buttons and the street show no counts. (Earlier the same day the counts were removed everywhere, `4c75593`, then the owner asked for them back in the filter.)
 - **"The City"** is capitalised as a neighbourhood: 4 rows in `data/insider-picks.xlsx` (backup in `data/backups/`), then `convert-picks` and `sync_places.py`, plus the street map label. Mid-sentence it stays lowercase. The street hover reads "Wine bar in the City" (`inName()`).
 - **Even walking pace:** scrolling moved a share of the street, so filtered (shorter) streets walked slower (0.85 m vs 2.76 m per 100 px scroll). Wheel, drag and arrow keys are now scaled by street length (`walkScale()`, `WALK_REF = 330`): about 2 m per 100 px everywhere, the pace tuned on 13 Dec. Full streets now feel about 25% slower than they did on 15–16 Dec; the owner may want it faster.
 - **Testing:** the test page (`index.html`) doesn't render the Filter panel, so it was driven headlessly through `c.renderVals()` (scratchpad script, not in the repo). `?stage=street&nb=Central&f=1` applies a Wine bar filter.
+- **The site's filters (React app, `src/`), as of `78d892c`:**
+  - **Panel:** the Filters button opens the panel ("Filters · n" counts the user's own choices).
+    - Top row: the Insider's pick switch. It shows the cards' ember "Insider's pick" label, then "only (n)", then an ember switch (`role="switch"`). It's offered when the results have both picks and other places, or while it's on.
+    - Then Price (an "Up to" ceiling), Cuisine and Type. Every option shows a count in brackets.
+  - **Unlike the street:** all filters show at once (no step-by-step questions), there's no Neighbourhood question (the area comes from the Where screen), and price stays an "Up to" ceiling. These differences go away when the street is ported.
+  - **Options and counts:** each filter's options come from the results after the *other* filters (faceted). The Insider's pick switch narrows them all.
+  - **Code:** `src/listing/listing.ts`: `Filters.picksOnly`; `filterOptions()` returns `picks: { count, shown, selected }`; `looseningOptions()` has a `'picks'` kind. `src/listing/url.ts` keeps the switch as `picks=1`. `src/components/FilterBar.tsx` (`PicksSwitch`). `src/screens/Results.tsx` has the "Not only Insider's picks" empty-state button.
+  - **No visible count on the results page:** the "55 places" line above the cards is gone (it broke the counts-only-in-filters rule). An `sr-only` live region says "List updated" so screen readers still hear the change. The Where screen and the empty-state buttons have no counts either (`4c75593`).
+  - **Tests:** 200 pass (8 new: list, combined filters, switch shown/hidden/count, narrowed options, loosening, address round trip). Lint and build pass.
+  - **Checked:** headless Chrome at phone width (430 px) on `/results?occasion=date-night&zone=central`: Central for date night has 19 picks out of 55, the switch shows 19 cards, the address gains `picks=1`, and the button reads "Filters · 1".
+  - **Owner to check:** the switch on a real phone and with the keyboard (Tab to it, Space to flip).
 - **Owner to check on the canvas:** the panel's look (Insider's pick row, dimmed titles, chip wrapping with counts) on desktop and phone, and the new walking pace.
 - **Chinatown** has one place (Experimental Cocktail Club). The owner asked; nothing was changed.
 
