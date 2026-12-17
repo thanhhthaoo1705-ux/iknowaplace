@@ -1,8 +1,27 @@
 # iknowaplace — handoff
 
-Last updated: 16 Dec 2026
+Last updated: 17 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
+
+## 17 Dec 2026: filter changes (street Filter panel + site filters)
+
+Commits `4c75593` to `81ed959`, all pushed (17 Dec). Canvas: latest publish `1797540199-5599`. Rules are in `docs/PRODUCT.md` (Journey, Price bands, Listing rules, Street hover panel).
+
+- **Step-by-step street filter** (`cascade()` in `journey-template.html`). The questions come in order: Neighbourhood → Type → Cuisine → Price range.
+  - When the panel opens, only Neighbourhood shows its options; the other questions show just their titles, dimmed.
+  - Answering a question opens the next one ("Any" counts as an answer). "Show places" works at any point.
+  - Each question offers only what the answers above it leave, so no combination comes up empty.
+  - Changing an earlier answer keeps the later answers that still fit and drops the rest.
+  - A question with one option is skipped. A newly opened question is announced to screen readers; focus stays put.
+- **Every question is multi-select**, Neighbourhood included (e.g. Soho + The City).
+- **Price range = exact bands** (££ shows only ££), multi-select. This replaces "Up to" in the street. The site's `FilterBar` keeps the "Up to" ceiling until the street is ported.
+- **Counts only in filters** (owner; an exception to the 14 Dec no-counts rule; memory updated). Counts are shown in brackets: "Chinatown (1)", "Any (55)", "Up to ££ (4)", in the street panel and the site's `FilterBar`. Each count is what that option leaves given the answers above it. The Where screen, the empty state's loosening buttons and the street show no counts. (Earlier the same day the counts were removed everywhere, `4c75593`, then the owner asked for them back in the filter.)
+- **"The City"** is capitalised as a neighbourhood: 4 rows in `data/insider-picks.xlsx` (backup in `data/backups/`), then `convert-picks` and `sync_places.py`, plus the street map label. Mid-sentence it stays lowercase. The street hover reads "Wine bar in the City" (`inName()`).
+- **Even walking pace:** scrolling moved a share of the street, so filtered (shorter) streets walked slower (0.85 m vs 2.76 m per 100 px scroll). Wheel, drag and arrow keys are now scaled by street length (`walkScale()`, `WALK_REF = 330`): about 2 m per 100 px everywhere, the pace tuned on 13 Dec. Full streets now feel about 25% slower than they did on 15–16 Dec; the owner may want it faster.
+- **Testing:** the test page (`index.html`) doesn't render the Filter panel, so it was driven headlessly through `c.renderVals()` (scratchpad script, not in the repo). `?stage=street&nb=Central&f=1` applies a Wine bar filter.
+- **Owner to check on the canvas:** the panel's look (dimmed titles, chip wrapping with counts) on desktop and phone, and the new walking pace.
+- **Chinatown** has one place (Experimental Cocktail Club). The owner asked; nothing was changed.
 
 ## Also 16 Dec 2026, evening: places (Round 4, Newcomer Wines) and the About section
 
