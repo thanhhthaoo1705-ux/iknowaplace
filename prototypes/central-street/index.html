@@ -391,7 +391,36 @@ const MAP = { src: 'assets/map/london-night.webp', w: 2752, h: 1536, horizon: 0.
 const VIEWS = { occ: { z: 1.6, p: [0.5, 0.43], at: [0.5, 0.5], glide: [0.36, 0.64], secs: 27 }, area: { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] } };
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
-const NOF = { nb: null, price: null, types: [], cuisines: [] };
+const NOF = { nb: null, price: null, types: [], cuisines: [], done: [] };
+// The filter asks its questions in order (owner, 17 Dec 2026): neighbourhood → type → cuisine → up to (price).
+// Each question offers only what the answers above it leave, so no combination can come up empty.
+// After an earlier answer changes, later answers that still fit are kept and the rest are dropped.
+// A question with one option or none is skipped. Returns the tidied answers and the questions to ask.
+function cascade(pool, f) {
+  const uniq = (a) => Array.from(new Set(a)).sort(), out = Object.assign({}, f), qs = [];
+  const nbs = uniq(pool.map((p) => p.nb));
+  if (out.nb && !nbs.includes(out.nb)) out.nb = null;
+  if (nbs.length > 1) qs.push({ key: 'nb', title: 'Neighbourhood', vals: nbs });
+  pool = pool.filter((p) => !out.nb || p.nb === out.nb);
+  const ts = TYPES.filter((t) => pool.some((p) => p.t === t));
+  out.types = f.types.filter((t) => ts.includes(t));
+  if (ts.length > 1) qs.push({ key: 'types', title: 'Type', vals: ts });
+  pool = pool.filter((p) => !out.types.length || out.types.includes(p.t));
+  const gs = uniq(pool.map((p) => p.g));
+  out.cuisines = f.cuisines.filter((g) => gs.includes(g));
+  if (gs.length > 1) qs.push({ key: 'cuisines', title: 'Cuisine', vals: gs });
+  pool = pool.filter((p) => !out.cuisines.length || out.cuisines.includes(p.g));
+  // "Up to" the dearest band left is the same as Any, so it's left out; so are bands cheaper than every place left.
+  const bi = pool.map((p) => PRICES.indexOf(p.p)), lo = Math.min(...bi), hi = Math.max(...bi);
+  const ps = PRICES.filter((v, i) => i >= lo && i < hi);
+  if (out.price && !ps.includes(out.price)) out.price = null;
+  if (ps.length) qs.push({ key: 'price', title: 'Up to', vals: ps });
+  // A question is open once every question above it is answered ("Any" counts) or one below it already is.
+  const set = { nb: !!out.nb, types: out.types.length > 0, cuisines: out.cuisines.length > 0, price: !!out.price };
+  const done = f.done || [];
+  let last = -1; qs.forEach((q, i) => { if (done.includes(q.key) || set[q.key]) last = i; });
+  return { f: out, qs, nOpen: last + 2 };
+}
 // Each visit to a street shuffles its places (owner, 15 Dec 2026), keeping the Insider's pick rhythm: two picks first, then two others and one pick.
 // The shuffle comes from a seed drawn on entering the street (dive), so filtering during that visit keeps the same order.
 const shufKey = (name, seed) => { let h = (seed ^ 0x811c9dc5) >>> 0; for (let k = 0; k < name.length; k++) h = Math.imul(h ^ name.charCodeAt(k), 16777619); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; return h >>> 0; };
@@ -1841,15 +1870,25 @@ class Component extends DCLogic {
       .map((z) => Object.assign(z, { color: s.hoverArea === (z.key || '*') ? '#FF5A36' : '#F3F1EC', hover: () => this.setState({ hoverArea: z.key || '*' }), unhover: () => this.setState({ hoverArea: null }) }));
     const zp = this.zonePlaces(s.area), fd = s.fd;
     const chip = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? '#F3F1EC' : 'transparent', fg: on ? '#0a0e19' : '#F3F1EC', border: on ? '#F3F1EC' : 'rgba(201,211,227,.4)' });
-    const setD = (patch) => this.setState({ fd: Object.assign({}, fd, patch), fmsg: '' });
     const tog = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : arr.concat(v));
-    const nbs = Array.from(new Set(zp.map((p) => p.nb))).sort(), gs = Array.from(new Set(zp.map((p) => p.g))).sort();
-    const filterGroups = [
-      { title: 'Neighbourhood', opts: [Object.assign({ label: 'Any', pick: () => setD({ nb: null }) }, chip(!fd.nb))].concat(nbs.map((n) => Object.assign({ label: n, pick: () => setD({ nb: fd.nb === n ? null : n }) }, chip(fd.nb === n)))) },
-      { title: 'Up to', opts: [Object.assign({ label: 'Any', pick: () => setD({ price: null }) }, chip(!fd.price))].concat(PRICES.map((v) => Object.assign({ label: v, pick: () => setD({ price: v }) }, chip(fd.price === v)))) },
-      { title: 'Type', opts: TYPES.map((v) => Object.assign({ label: v, pick: () => setD({ types: tog(fd.types, v) }) }, chip(fd.types.includes(v)))) },
-      { title: 'Cuisine', opts: gs.map((v) => Object.assign({ label: v, pick: () => setD({ cuisines: tog(fd.cuisines, v) }) }, chip(fd.cuisines.includes(v)))) },
-    ];
+    const cas = cascade(zp, fd), cf = cas.f;
+    // Answering a question marks it done (so the next one opens); the answers are tidied so every option left still has places.
+    // The newly opened question is announced to screen readers; focus stays where it is.
+    const setD = (key, patch) => {
+      const done = (cf.done || []).includes(key) ? cf.done : (cf.done || []).concat(key);
+      const next = cascade(zp, Object.assign({}, cf, patch, { done })), nq = next.qs[next.nOpen - 1];
+      this.setState({ fd: next.f, fmsg: '', fsay: next.nOpen > cas.nOpen && nq ? 'Next: ' + nq.title : '' });
+    };
+    const multi = { types: true, cuisines: true };
+    const isOn = (key, v) => (multi[key] ? cf[key].includes(v) : cf[key] === v);
+    const isAny = (key) => (multi[key] ? !cf[key].length : !cf[key]);
+    const pickV = (key, v) => setD(key, { [key]: multi[key] ? tog(cf[key], v) : cf[key] === v ? null : v });
+    const filterGroups = cas.qs.map((q, i) => {
+      const open = i < cas.nOpen;
+      const any = Object.assign({ label: 'Any', pick: () => setD(q.key, { [q.key]: multi[q.key] ? [] : null }) }, chip(isAny(q.key)));
+      const opts = q.vals.map((v) => Object.assign({ label: v, pick: () => pickV(q.key, v) }, chip(isOn(q.key, v))));
+      return { title: q.title, opts: open ? [any].concat(opts) : [], titleColor: open ? '#C9D3E3' : 'rgba(201,211,227,.4)' };
+    });
     const nActive = (s.fa.nb ? 1 : 0) + (s.fa.price ? 1 : 0) + s.fa.types.length + s.fa.cuisines.length;
     const steps = { load: 'Candlelit · romantic · intimate', occ: 'Step 1 of 2 · the occasion', area: 'Step 2 of 2 · ' + occ[1], dive: occ[1], street: occ[1] + ' · ' + this.areaTitle(s.area) };
     const point = (e) => { const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; if (this.ndc) this.ndc.set(x * 2 - 1, -(y * 2 - 1)); this.mx = x - 0.5; this.my = 0.5 - y; };
@@ -1864,11 +1903,11 @@ class Component extends DCLogic {
       occLabel: occ[1], occLower: occ[1].toLowerCase(), zoneItems,
       backToOcc: () => this.setState({ stage: 'occ', hoverArea: null }),
       areaName: this.areaTitle(s.area), areaSub: 'Candles on · ' + occ[1].toLowerCase(),
-      showFilter: s.filter && s.stage === 'street', filterGroups, filterMsg: s.fmsg, filterOpen: s.filter ? 'true' : 'false',
+      showFilter: s.filter && s.stage === 'street', filterGroups, filterMsg: s.fmsg, filterSay: s.fsay || '', filterOpen: s.filter ? 'true' : 'false',
       filterLabel: nActive ? 'Filter · ' + nActive : 'Filter', filterBg: nActive ? '#FF5A36' : 'rgba(10,14,25,.55)', filterFg: nActive ? '#0a0e19' : '#FF5A36',
-      openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', sel: null }), closeFilter: () => this.setState({ filter: false }),
-      clearFilter: () => this.setState({ fd: NOF, fmsg: '' }),
-      applyFilter: () => { const l = this.areaPlaces(s.area, fd); if (!l.length) { this.setState({ fmsg: 'Nothing candlelit matches all of that. Try removing a filter.' }); return; } this.setState({ fa: fd, filter: false, sel: null, hover: null, active: -1 }); this.relight(l); },
+      openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', fsay: '', sel: null }), closeFilter: () => this.setState({ filter: false }),
+      clearFilter: () => this.setState({ fd: NOF, fmsg: '', fsay: '' }),
+      applyFilter: () => { const l = this.areaPlaces(s.area, cf); if (!l.length) { this.setState({ fmsg: 'Nothing candlelit matches all of that. Try removing a filter.' }); return; } this.setState({ fa: cf, filter: false, fsay: '', sel: null, hover: null, active: -1 }); this.relight(l); },
       backToMap: () => this.toMap(),
       // Only a pointed-at window shows the place; otherwise the panel keeps just its orange hint.
       infoFull: s.hover != null && !!ip,
