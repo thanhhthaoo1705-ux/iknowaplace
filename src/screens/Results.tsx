@@ -101,7 +101,7 @@ function EmptyState({ query, onLoosen }: { query: Query; onLoosen: (q: Query) =>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
           <button key={o.kind} type="button" className={secondaryButton} onClick={() => onLoosen(o.query)}>
-            {LOOSEN_LABELS[o.kind]} · {o.count}
+            {LOOSEN_LABELS[o.kind]}
           </button>
         ))}
       </div>

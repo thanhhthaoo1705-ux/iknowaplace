@@ -31,7 +31,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 ## User journey
 1. **Entry:** a hand-drawn, storybook animation in three acts (see Entry animation below). A "Skip to places →" link is always visible, and a "Find a place" button appears at the end; both go straight to step 2.
 2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me.
-3. **Where?** Neighbourhoods grouped by zone, each with a count (e.g. "Soho · 8"), plus **Anywhere in London**. Neighbourhoods with fewer than 3 places are hidden.
+3. **Where?** Neighbourhoods grouped by zone, plus **Anywhere in London**. No place counts are shown (owner, 14 Dec 2026: never show our own data numbers in the UI). Neighbourhoods with fewer than 3 places are hidden.
 4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type).
 5. **Detail page:** more photos, live hours, why it's on the list, ♡ save and "Book a table on their site ↗".
 6. **Saved:** ♡'d places, kept in localStorage.
@@ -41,10 +41,10 @@ Occasion and area can be changed from the results page without starting again.
 ## Screens
 - **Entry:** one of two short films, picked at random per visit (the letter, three acts; the miniature, two acts); always-visible skip link; "Find a place" button on the final frame.
 - **Occasion:** five large options; tapping one moves on.
-- **Where:** two steps. First Anywhere in London and the zones with counts (Central · North · East · South · West); picking a zone reveals "All of <zone>" plus its neighbourhood chips with counts. A zone with no neighbourhood chips goes straight to its results.
+- **Where:** two steps. First Anywhere in London and the zones (Central · North · East · South · West); picking a zone reveals "All of <zone>" plus its neighbourhood chips. No counts on any of them. A zone with no neighbourhood chips goes straight to its results.
 - **Results:**
   - a summary line ("Date night · Soho") with Change links
-  - a **Filters** button (showing how many are on, e.g. "Filters · 2") that opens the filter options; the options offer only what's available in the current results, each with a count. The list shows straight away, with filters closed
+  - a **Filters** button (showing how many are on, e.g. "Filters · 2") that opens the filter options; the options offer only what's available in the current results, without counts. (The "· 2" on the button counts the user's own choices, not places, so it stays.) The list shows straight away, with filters closed
   - cards: photo, name, neighbourhood · type · price band, a short "why it's on the list" line, the place's label (see Labels below), and ♡
   - an empty state that names the limiting filter and offers one-tap loosening (e.g. "Any price", "Anywhere in London")
 - **Place detail:**
@@ -132,7 +132,7 @@ Wine bars and cocktail bars use the cuisine "Bar". Pubs use their food's cuisine
 
 ### Areas (locked)
 - Each place stores a **zone** and a **neighbourhood** (shown on cards, e.g. "Soho · Central").
-- **Where screen:** neighbourhoods grouped by zone, with counts **for the chosen occasion**. Neighbourhoods with fewer than 3 matching places are hidden but still reachable through their zone and Anywhere in London. Zones with no matching places are hidden too, so occasion + area never leads to an empty list.
+- **Where screen:** neighbourhoods grouped by zone, worked out **for the chosen occasion** (no counts shown). Neighbourhoods with fewer than 3 matching places are hidden but still reachable through their zone and Anywhere in London. Zones with no matching places are hidden too, so occasion + area never leads to an empty list.
 
 | Zone | Example neighbourhoods |
 |---|---|
@@ -143,7 +143,7 @@ Wine bars and cocktail bars use the cuisine "Bar". Pubs use their food's cuisine
 | West | Notting Hill, Chelsea, Kensington, Hammersmith, Shepherd's Bush, Richmond |
 
 - Borderline neighbourhoods (e.g. Clerkenwell) are assigned a zone when the first place there is added, and that choice is recorded here.
-- **Borderline places can have a second zone** (sheet column "Zone 2", stored as `alsoInZone`). The card shows the main zone ("Clerkenwell · Central"), but the place counts and appears under **both** zones on the Where screen and in results. Current pairs: Clerkenwell (Central + North), Pimlico and Belgravia (Central + West), South Bank and Waterloo (South + Central), Putney (South + West).
+- **Borderline places can have a second zone** (sheet column "Zone 2", stored as `alsoInZone`). The card shows the main zone ("Clerkenwell · Central"), but the place is included under **both** zones on the Where screen and in results. Current pairs: Clerkenwell (Central + North), Pimlico and Belgravia (Central + West), South Bank and Waterloo (South + Central), Putney (South + West).
 - Chains: one entry per London branch, named "Brand Neighbourhood".
 
 ### Cuisines (filter, locked)
@@ -197,7 +197,7 @@ Fields:
 2. Apply the optional filters: price (ceiling), cuisine and type (each multi-select).
    - **Filters only offer options that exist in the current results** (faceted filtering). E.g. if Soho has only ££, £££ and ££££ places, the price filter shows only those three; a zone with all four bands shows all four.
    - Each filter's options are worked out from the results after occasion, area and the *other* filters, ignoring its own selection, so a user can always switch between the options it shows.
-   - Each option shows a count (e.g. "££ · 4").
+   - Options show no counts (e.g. "Up to ££", not "££ · 4"); counts are worked out only to hide options with no places. The same goes for the empty state's loosening buttons.
    - A filter with only one available option is hidden.
    - Because options with no places are never shown, filters alone can't produce an empty list.
 3. Sort hand-chosen places first, then AI-recommended places by confidence, then by name. Then **mix in the favourites, pattern A (locked 29 Nov 2026)**: two favourites first, then two other places and one favourite, repeated (★ ★ · · ★ · · ★ …). Favourites keep the same sort order among themselves; when either group runs out, the rest of the other follows. Filters apply first, so the pattern runs within the matches. **Shuffled per visit (owner, 15 Dec 2026):** each visit to a results page (and to a street in the 3D journey) shuffles the favourites and the other places, each group on its own, before the pattern is applied, so the same street doesn't always open with the same places. The shuffle comes from a seed kept with that page's history entry: Back from a place, a refresh or a filter change keeps the visit's order; arriving again from the area screen gives a new one. Filtering, sorting and the pattern stay deterministic for a given seed.
@@ -348,7 +348,7 @@ A short brand story for visitors (not a "How it works" page). Mockups: the desig
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
 - The list changes correctly when the occasion, area or filters change, and the empty state offers loosening.
-- Filters only ever offer options that exist in the current results, with correct counts.
+- Filters only ever offer options that exist in the current results; no place counts appear anywhere in the UI.
 - Saved places persist after a browser refresh on the same device and browser.
 - Cards and detail pages show live Google photos and hours, and fall back gracefully when the daily limit is reached.
 - The pipeline adds 20–40 gap-filling places (about 120–150 in total) and a run report, and the AI's agreement with the answer key is documented.
