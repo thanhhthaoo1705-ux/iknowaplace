@@ -31,7 +31,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 ## User journey
 1. **Entry:** a hand-drawn, storybook animation in three acts (see Entry animation below). A "Skip to places →" link is always visible, and a "Find a place" button appears at the end; both go straight to step 2.
 2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me.
-3. **Where?** Neighbourhoods grouped by zone, plus **Anywhere in London**. No place counts are shown (owner, 14 Dec 2026: never show our own data numbers in the UI). Neighbourhoods with fewer than 3 places are hidden.
+3. **Where?** Neighbourhoods grouped by zone, plus **Anywhere in London**. No place counts are shown (owner, 14 Dec 2026: never show our own data numbers in the UI; the filter is the one exception, 17 Dec 2026). Neighbourhoods with fewer than 3 places are hidden.
 4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type).
 5. **Detail page:** more photos, live hours, why it's on the list, ♡ save and "Book a table on their site ↗".
 6. **Saved:** ♡'d places, kept in localStorage.
@@ -44,7 +44,7 @@ Occasion and area can be changed from the results page without starting again.
 - **Where:** two steps. First Anywhere in London and the zones (Central · North · East · South · West); picking a zone reveals "All of <zone>" plus its neighbourhood chips. No counts on any of them. A zone with no neighbourhood chips goes straight to its results.
 - **Results:**
   - a summary line ("Date night · Soho") with Change links
-  - a **Filters** button (showing how many are on, e.g. "Filters · 2") that opens the filter options; the options offer only what's available in the current results, without counts. (The "· 2" on the button counts the user's own choices, not places, so it stays.) The list shows straight away, with filters closed
+  - a **Filters** button (showing how many are on, e.g. "Filters · 2") that opens the filter options; the options offer only what's available in the current results, each with a count in brackets, e.g. "Chinatown (1)" (owner, 17 Dec 2026: counts appear in the filter and nowhere else). (The "· 2" on the button counts the user's own choices, not places, so it stays.) The list shows straight away, with filters closed
   - cards: photo, name, neighbourhood · type · price band, a short "why it's on the list" line, the place's label (see Labels below), and ♡
   - an empty state that names the limiting filter and offers one-tap loosening (e.g. "Any price", "Anywhere in London")
 - **Place detail:**
@@ -197,7 +197,7 @@ Fields:
 2. Apply the optional filters: price (ceiling), cuisine and type (each multi-select).
    - **Filters only offer options that exist in the current results** (faceted filtering). E.g. if Soho has only ££, £££ and ££££ places, the price filter shows only those three; a zone with all four bands shows all four.
    - Each filter's options are worked out from the results after occasion, area and the *other* filters, ignoring its own selection, so a user can always switch between the options it shows.
-   - Options show no counts (e.g. "Up to ££", not "££ · 4"); counts are worked out only to hide options with no places. The same goes for the empty state's loosening buttons.
+   - **Counts only in the filter (owner, 17 Dec 2026):** each option shows how many places it leaves, in brackets: "Chinatown (1)", "Up to ££ (4)", "Any (12)". Nowhere else shows place counts: not the Where screen, the results header, the empty state's loosening buttons or the street.
    - A filter with only one available option is hidden.
    - **Step by step in the 3D street's Filter panel (owner, 17 Dec 2026):** the questions come in order: Neighbourhood → Type → Cuisine → Price range. When the panel opens, only the first question shows its options; the others show just their titles. Answering a question opens the next one ("Any" counts as an answer). Each question offers only what the answers above it leave, instead of ignoring its own selection as above. "Show places" works at any point, so the user needn't answer every question. If an earlier answer changes, later answers that still fit are kept and the rest are dropped. **Price range picks exact bands, any number of them** (owner, 17 Dec 2026): ££ shows only ££ places, ££ + £££ shows both; only bands the places left actually have are offered. This replaces the "Up to" ceiling in the street; the current site keeps the ceiling until the street is ported. A newly opened question is announced to screen readers; focus stays put.
    - Because options with no places are never shown, filters alone can't produce an empty list.
@@ -356,7 +356,7 @@ A short brand story for visitors (not a "How it works" page). Mockups: the desig
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
 - The list changes correctly when the occasion, area or filters change, and the empty state offers loosening.
-- Filters only ever offer options that exist in the current results; no place counts appear anywhere in the UI.
+- Filters only ever offer options that exist in the current results, with correct counts in brackets; no place counts appear anywhere else in the UI.
 - Saved places persist after a browser refresh on the same device and browser.
 - Cards and detail pages show live Google photos and hours, and fall back gracefully when the daily limit is reached.
 - The pipeline adds 20–40 gap-filling places (about 120–150 in total) and a run report, and the AI's agreement with the answer key is documented.

@@ -13,7 +13,8 @@ const toggle = <T,>(list: T[], value: T) =>
   list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
 
 // A "Filters" button that opens price (a ceiling, pick one), cuisine and type (pick any).
-// Only options with places in the current results appear (no counts are shown).
+// Only options with places in the current results appear, each with how many places it leaves, e.g. "French (4)".
+// Counts appear only in the filter, nowhere else in the UI (owner, 17 Dec 2026).
 export default function FilterBar({ options, filters, onChange }: FilterBarProps) {
   // "Up to" the most expensive band shown is the same as "Any price", so it's left out.
   const topBand = options.price.at(-1)
@@ -47,7 +48,7 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
         {showPrice && (
           <Group legend="Price">
             <Option selected={!filters.maxPrice} onClick={() => onChange({ ...filters, maxPrice: undefined })}>
-              Any
+              Any ({options.anyPriceCount})
             </Option>
             {priceOptions.map((o) => (
               <Option
@@ -55,7 +56,7 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
                 selected={o.selected}
                 onClick={() => onChange({ ...filters, maxPrice: o.selected ? undefined : o.value })}
               >
-                Up to {o.value}
+                Up to {o.value} ({o.count})
               </Option>
             ))}
           </Group>
@@ -69,7 +70,7 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
                 selected={o.selected}
                 onClick={() => onChange({ ...filters, cuisines: toggle(filters.cuisines, o.value) })}
               >
-                {o.value}
+                {o.value} ({o.count})
               </Option>
             ))}
           </Group>
@@ -83,7 +84,7 @@ export default function FilterBar({ options, filters, onChange }: FilterBarProps
                 selected={o.selected}
                 onClick={() => onChange({ ...filters, types: toggle(filters.types, o.value) })}
               >
-                {PLACE_TYPE_LABELS[o.value]}
+                {PLACE_TYPE_LABELS[o.value]} ({o.count})
               </Option>
             ))}
           </Group>
