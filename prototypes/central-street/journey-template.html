@@ -28,29 +28,39 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .nb:hover,.nb:focus-visible{color:#FF5A36}
 input[type=range]{accent-color:#FF5A36}
 .scroll::-webkit-scrollbar{width:0}
-/* "The idea" page (About section, locked 16-17 Dec 2026; spec in docs/PRODUCT.md). Desktop: text left, photos right; phone: photos first. */
+/* "The idea" page (About section; spec in docs/PRODUCT.md). Desktop copies the owner's mockup (1280 x 800, updated 17 Dec 2026)
+   and scales with the screen; under 760px it becomes the phone layout (photos first). */
 @keyframes flicker{0%,100%{opacity:.85}38%{opacity:1}52%{opacity:.72}70%{opacity:.95}}
 .flicker{animation:flicker 9s ease-in-out infinite}
 .idea{position:absolute;inset:0;z-index:40;overflow:auto;background:#0a0e19;color:#F3F1EC;pointer-events:auto}
 .idea-in{position:relative;max-width:1280px;margin:0 auto;padding:44px 64px 110px;box-sizing:border-box}
-.idea-grid{display:grid;grid-template-columns:38fr 62fr;gap:0 3%;align-items:start;margin-top:36px}
-.idea-text{display:flex;flex-direction:column;gap:30px;font-family:'Bodoni Moda',serif;font-size:18px;line-height:1.6}
-.idea-text p{margin:0}
-.idea-photos{position:relative;min-height:620px}
-.idea-fig{margin:0;padding:14px;background:#F3F1EC;box-shadow:0 30px 60px rgba(0,0,0,.55);box-sizing:border-box}
-.idea-fig img{display:block;width:100%;object-fit:cover}
-.idea-taper{position:absolute;left:14%;top:0;width:48%}
-.idea-table{position:absolute;right:0;top:330px;width:56%}
-.idea-sign{align-self:flex-end;background:none;border:0;padding:4px 0;text-align:right}
-.idea-sign:hover .idea-logo{color:#F3F1EC}
+.idea-stage{position:relative;container-type:inline-size;aspect-ratio:1280/800;margin-top:20px}
+.idea-stage>*{position:absolute;margin:0;box-sizing:border-box}
+.i-label{left:0;top:0;display:flex;align-items:center;gap:12px;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:max(11px,1.094cqw);font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#C9D3E3;line-height:1}
+.i-p{left:11.719cqw;width:32.656cqw;font-family:'Bodoni Moda',serif;font-size:max(13px,1.250cqw);line-height:1.6}
+.i-p1{top:8.516cqw}.i-p2{top:18.500cqw;text-align:right}.i-p3{top:25.492cqw}
+.i-inlogo{font-family:'La Belle Aurore',cursive;font-size:1.25em;line-height:1;white-space:nowrap}
+.i-sign{left:28.047cqw;top:32.477cqw;width:16.484cqw;background:none;border:0;padding:0;text-align:right;color:inherit}
+.i-sign1{display:block;font-family:'Bodoni Moda',serif;font-size:max(13px,1.250cqw);line-height:1.5}
+.i-logo{display:block;margin-top:2.992cqw;font-family:'La Belle Aurore',cursive;font-size:3.750cqw;line-height:1.1;color:#E9CF95;white-space:nowrap}
+.i-sign:hover .i-logo,.p-sign:hover .p-logo{color:#F3F1EC}
+.p-sign{align-self:flex-end;background:none;border:0;padding:4px 0;text-align:right}
+.i-find{right:55.625cqw;top:44.453cqw;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#F3F1EC;color:#0a0e19;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:.04em;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.i-fig{padding:1.094cqw;background:#F3F1EC;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.i-fig img{display:block;width:100%;object-fit:cover}
+.i-taper{left:53.125cqw;top:3.594cqw;width:23.594cqw;height:31.484cqw}
+.i-table{left:67.266cqw;top:29.453cqw;width:27.031cqw;height:20.156cqw}
 @media (max-width:760px){
 .idea-in{padding:28px 28px 96px}
-.idea-grid{grid-template-columns:1fr;margin-top:16px}
-.idea-photos{order:-1;min-height:0;display:flex;flex-direction:column;margin-bottom:72px}
-.idea-taper{position:static;width:78%;margin-left:22%}
-.idea-table{position:static;width:84%;margin-top:48px}
-.idea-fig{padding:12px}
-.idea-text{font-size:16px;line-height:1.7;gap:40px}
+.idea-stage{aspect-ratio:auto;display:flex;flex-direction:column;gap:40px;margin-top:4px}
+.idea-stage>*{position:static}
+.i-taper{order:1;width:78%;height:auto;margin-left:22%;padding:12px}
+.i-table{order:2;width:84%;height:auto;margin-top:8px;padding:12px}
+.i-label{order:3;margin-top:32px;font-size:12px}
+.i-p{order:4;width:auto;font-size:16px;line-height:1.7}.i-p1{margin-top:8px}
+.i-inlogo{font-size:22px}
+.i-sign{order:5;align-self:flex-end;width:auto}.i-sign1{font-size:16px}.i-logo{margin-top:14px;font-size:46px}
+.i-find{order:6;align-self:flex-end;margin-top:-18px}
 }
 @media (prefers-reduced-motion: reduce){.rise,.slidein,.title,.tick,.flicker{animation:none}.sw,.sw *{transition:none}}
 </style>
@@ -211,7 +221,7 @@ input[type=range]{accent-color:#FF5A36}
 <sc-if value="{{selAI}}" hint-placeholder-val="{{ false }}">
 <p style="margin:4px 0 0;color:#C9D3E3;font-style:italic">This place was suggested by AI</p>
 </sc-if>
-<button class="idea-sign" onClick="{{openIdea}}" aria-label="Whatever the occasion, iknowaplace. Read the idea" style="margin-top:auto"><span style="display:block;font-family:'Bodoni Moda',serif;font-size:16px;line-height:1.5">Whatever the occasion,</span><span class="idea-logo" style="display:block;margin-top:6px;font-family:'La Belle Aurore',cursive;font-size:40px;line-height:1.1;color:#E9CF95">iknowaplace</span></button>
+<button class="p-sign" onClick="{{openIdea}}" aria-label="Whatever the occasion, iknowaplace. Read the idea" style="margin-top:auto"><span style="display:block;font-family:'Bodoni Moda',serif;font-size:16px;line-height:1.5">Whatever the occasion,</span><span class="p-logo" style="display:block;margin-top:6px;font-family:'La Belle Aurore',cursive;font-size:40px;line-height:1.1;color:#E9CF95">iknowaplace</span></button>
 <p style="margin:0;font-size:11px;color:#8C96AB">Photos and hours via Google · Map data © OpenStreetMap contributors</p>
 </aside>
 </div>
@@ -225,20 +235,16 @@ input[type=range]{accent-color:#FF5A36}
 <div class="flicker" aria-hidden="true" style="position:fixed;right:-260px;bottom:-320px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,207,149,.16),rgba(233,207,149,.05) 55%,rgba(233,207,149,0));pointer-events:none"></div>
 <div class="idea-in">
 <button onClick="{{closeIdea}}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;background:none;border:0;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:.04em"><span aria-hidden="true" style="color:#FF5A36">←</span>Back</button>
-<div class="idea-grid">
-<div class="idea-text">
-<p style="display:flex;align-items:center;gap:12px;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#C9D3E3;line-height:1"><span aria-hidden="true" style="width:28px;height:1px;background:#FF5A36"></span>The idea</p>
-<h2 id="idea-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0">About iknowaplace</h2>
-<p><span style="font-family:'La Belle Aurore',cursive;font-size:1.33em;line-height:1;white-space:nowrap">iknowaplace</span> is a love letter to London’s candlelit corners, written by someone with a soft spot for dim lights and a good evening out…</p>
-<p style="text-align:right">the cosy neighbourhood restaurants, the little wine bars and the places you’ll want to linger a little longer</p>
-<p>from tall, wax-dripping candles to tiny tealights barely bigger than a coin, no flame is too small</p>
-<button class="idea-sign" onClick="{{ideaFind}}" aria-label="Whatever the occasion, iknowaplace. Find a place"><span style="display:block;font-family:'Bodoni Moda',serif;font-size:1em;line-height:1.5">Whatever the occasion,</span><span class="idea-logo" style="display:block;margin-top:14px;font-family:'La Belle Aurore',cursive;font-size:clamp(46px,4vw,58px);line-height:1.1;color:#E9CF95">iknowaplace</span></button>
-<button onClick="{{ideaFind}}" style="align-self:flex-end;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#F3F1EC;color:#0a0e19;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:.04em;box-shadow:0 10px 24px rgba(0,0,0,.35)">Find a place <span aria-hidden="true" style="color:#FF5A36">→</span></button>
-</div>
-<div class="idea-photos">
-<figure class="idea-fig idea-taper"><img src="assets/about/about-taper.jpg" alt="A brass candelabra of tall cream tapers, thick with dripped wax, on a worn green table in a dim wine bar" style="aspect-ratio:4/5"></figure>
-<figure class="idea-fig idea-table"><img src="assets/about/about-table.jpg" alt="A candlelit table for two just left behind, wine glasses, bread and napkins, by leather chairs and dark panelling" style="aspect-ratio:3/2"></figure>
-</div>
+<div class="idea-stage">
+<p class="i-label"><span aria-hidden="true" style="width:28px;height:1px;background:#FF5A36"></span>The idea</p>
+<h2 id="idea-h" style="width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">About iknowaplace</h2>
+<p class="i-p i-p1"><span class="i-inlogo">iknowaplace</span> is a love letter to London’s candlelit corners, written by someone with a soft spot for dim lights and a good evening out…</p>
+<p class="i-p i-p2">the cosy neighbourhood restaurants, the little wine bars and the places you’ll want to linger a little longer</p>
+<p class="i-p i-p3">from tall, wax-dripping candles to tiny tealights barely bigger than a coin, no flame is too small</p>
+<button class="i-sign" onClick="{{ideaFind}}" aria-label="Whatever the occasion, iknowaplace. Find a place"><span class="i-sign1">Whatever the occasion,</span><span class="i-logo">iknowaplace</span></button>
+<button class="i-find" onClick="{{ideaFind}}">Find a place <span aria-hidden="true" style="color:#FF5A36">→</span></button>
+<figure class="i-fig i-taper"><img src="assets/about/about-taper.jpg" alt="A brass candelabra of tall cream tapers, thick with dripped wax, on a worn green table in a dim wine bar" style="aspect-ratio:4/5"></figure>
+<figure class="i-fig i-table"><img src="assets/about/about-table.jpg" alt="A candlelit table for two just left behind, wine glasses, bread and napkins, by leather chairs and dark panelling" style="aspect-ratio:3/2"></figure>
 </div>
 </div>
 </section>
