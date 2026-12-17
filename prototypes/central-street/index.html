@@ -406,7 +406,7 @@ const NOF = { pick: false, nbs: [], prices: [], types: [], cuisines: [], done: [
 const inName = (nb) => nb.replace(/^The /, 'the ');
 function cascade(pool, f) {
   const uniq = (a) => Array.from(new Set(a)).sort(), out = Object.assign({}, f), qs = [];
-  // "Insider's picks only" (owner, 17 Dec 2026): a ribbon toggle above the questions, offered when the street has picks and other places.
+  // "Insider's picks only" (owner, 17 Dec 2026): a switch above the questions, offered when the street has picks and other places.
   const nPicks = pool.filter((p) => p.f).length, pickAll = pool.length, showPick = nPicks > 0 && nPicks < pool.length;
   out.pick = !!f.pick && nPicks > 0;
   if (out.pick) pool = pool.filter((p) => p.f);
@@ -1916,9 +1916,8 @@ class Component extends DCLogic {
       occLabel: occ[1], occLower: occ[1].toLowerCase(), zoneItems,
       backToOcc: () => this.setState({ stage: 'occ', hoverArea: null }),
       areaName: this.areaTitle(s.area), areaSub: 'Candles on · ' + occ[1].toLowerCase(),
-      showFilter: s.filter && s.stage === 'street', filterGroups, showPick: cas.showPick, pickOn: cf.pick ? 'true' : 'false', pickLabel: "Insider's picks only (" + cas.nPicks + ')', // The switch wears the place page's Insider's pick ribbon (owner, 17 Dec 2026): full oxblood satin when on, an empty ribbon when off.
-      pickBg: cf.pick ? 'linear-gradient(180deg,#4A0F16,#7A1E26 30%,#9A3038 50%,#7A1E26 72%,#3E0C12)' : 'rgba(122,30,38,.18)', pickEdge: cf.pick ? '#D9B66E' : 'rgba(217,182,110,.45)',
-      pickInk: cf.pick ? '#E8C985' : 'rgba(232,201,133,.75)', pickHeart: cf.pick ? '♥' : '♡', togglePick: () => setD('pick', { pick: !cf.pick }), filterMsg: s.fmsg, filterSay: s.fsay || '', filterOpen: s.filter ? 'true' : 'false',
+      showFilter: s.filter && s.stage === 'street', filterGroups, showPick: cas.showPick, pickOn: cf.pick ? 'true' : 'false', pickRest: 'only (' + cas.nPicks + ')', // "Insider's pick" wears the place page's ribbon; "only (n)" is plain text; the switch is oxblood with a gold knob when on (owner, 17 Dec 2026).
+      pickTrack: cf.pick ? '#7A1E26' : 'rgba(201,211,227,.18)', pickEdge: cf.pick ? '#D9B66E' : 'rgba(201,211,227,.4)', pickInk: cf.pick ? '#E8C985' : '#F3F1EC', pickKnob: cf.pick ? '20px' : '2px', togglePick: () => setD('pick', { pick: !cf.pick }), filterMsg: s.fmsg, filterSay: s.fsay || '', filterOpen: s.filter ? 'true' : 'false',
       filterLabel: nActive ? 'Filter · ' + nActive : 'Filter', filterBg: nActive ? '#FF5A36' : 'rgba(10,14,25,.55)', filterFg: nActive ? '#0a0e19' : '#FF5A36',
       openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', fsay: '', sel: null }), closeFilter: () => this.setState({ filter: false }),
       clearFilter: () => this.setState({ fd: NOF, fmsg: '', fsay: '' }),
