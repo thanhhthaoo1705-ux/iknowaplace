@@ -18,6 +18,7 @@ import { areaLabel, paramsToQuery, queryToParams } from '../listing/url'
 import { rememberSearch } from '../state/history'
 
 const LOOSEN_LABELS: Record<LooseningKind, string> = {
+  picks: 'Not only Insider’s picks',
   price: 'Any price',
   cuisine: 'Any cuisine',
   type: 'Any type',
@@ -74,8 +75,9 @@ export default function Results() {
 
       <FilterBar options={options} filters={query.filters} onChange={setFilters} />
 
-      <p aria-live="polite" className="text-sm opacity-80">
-        {results.length === 1 ? '1 place' : `${results.length} places`}
+      {/* No visible count (owner: counts appear only in the filter). Screen readers still hear that the list changed. */}
+      <p aria-live="polite" className="sr-only">
+        {results.length > 0 ? 'List updated' : ''}
       </p>
 
       {results.length > 0 ? (

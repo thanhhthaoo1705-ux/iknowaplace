@@ -1,7 +1,7 @@
 // Turns a search (occasion, area, filters) into a web address and back.
 // Keeping the search in the address means the back button, refresh and sharing all work.
 //
-//   /results?occasion=date-night&neighbourhood=Soho&price=2&cuisine=french&type=wine-bar
+//   /results?occasion=date-night&neighbourhood=Soho&picks=1&price=2&cuisine=french&type=wine-bar
 //
 // Unknown or hand-edited values are ignored rather than causing errors.
 
@@ -31,7 +31,8 @@ export function queryToParams(query: Query): URLSearchParams {
   if (query.occasion) params.set('occasion', query.occasion)
   if (query.area.kind === 'zone') params.set('zone', slug(query.area.zone))
   if (query.area.kind === 'neighbourhood') params.set('neighbourhood', query.area.neighbourhood)
-  const { maxPrice, cuisines, types } = query.filters
+  const { maxPrice, cuisines, types, picksOnly } = query.filters
+  if (picksOnly) params.set('picks', '1')
   if (maxPrice) params.set('price', String(PRICE_BANDS.indexOf(maxPrice) + 1))
   for (const c of cuisines) params.append('cuisine', slug(c))
   for (const t of types) params.append('type', t)
@@ -48,6 +49,7 @@ export function paramsToQuery(params: URLSearchParams): Query {
       maxPrice: Number.isInteger(price) && price >= 1 ? PRICE_BANDS[price - 1] : undefined,
       cuisines: unique(params.getAll('cuisine').map((c) => fromSlug(CUISINE_GROUPS, c))),
       types: unique(params.getAll('type').map((t) => fromSlug(PLACE_TYPES, t))),
+      ...(params.get('picks') === '1' ? { picksOnly: true } : {}),
     },
   }
 }
