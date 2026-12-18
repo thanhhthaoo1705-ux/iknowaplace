@@ -32,7 +32,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 1. **Entry:** a hand-drawn, storybook animation in three acts (see Entry animation below). A "Skip to places →" link is always visible, and a "Find a place" button appears at the end; both go straight to step 2.
 2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me.
 3. **Where?** Neighbourhoods grouped by zone, plus **Anywhere in London**. No place counts are shown (owner, 14 Dec 2026: never show our own data numbers in the UI; the filter is the one exception, 17 Dec 2026). Neighbourhoods with fewer than 3 places are hidden.
-4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type).
+4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type). In the 3D redesign this is the **List view**, one of two ways to browse an area alongside the candlelit street (see List view below).
 5. **Detail page:** more photos, live hours, why it's on the list, ♡ save and "Book a table on their site ↗".
 6. **Saved:** ♡'d places, kept in localStorage.
 
@@ -361,6 +361,20 @@ A short brand story for visitors (not a "How it works" page). Mockups: the desig
   - **The sign-off** on "The idea" page links to "What's the occasion?" (never to the page itself).
   - **"Find a place →"** in small cream text with a coral arrow, right-aligned under the gold logo, also goes to "What's the occasion?".
   - **"← Back"** at the top, by the "The idea" label, returns to the previous screen (e.g. the place page); a visitor who arrived from outside the site goes to "What's the occasion?" instead.
+
+### List view (locked 18 Dec 2026)
+The 3D street's companion: the same places as a grid of cards, for visitors who want to skim, use a keyboard or screen reader, or have a phone that struggles with 3D. Designed in the Journey prototype (`prototypes/central-street/journey-template.html`); built into the site when the journey is ported.
+- **Why (owner, 18 Dec 2026):** a portfolio site should be all-rounded. The street shows creative product design; the list shows the everyday, practical side, and gives recruiters a quick way in.
+- **The switch:** a pill at the top right of the street step, next to Saved and Filter, reading **STREET VIEW | LIST VIEW** (small caps, Hanken Grotesk). It is **one button**: a click anywhere on it switches to the other view (owner). Two equal halves; a cream thumb **slides** to the chosen half (about 0.35 s, easing out) while the labels swap colours; the other label turns coral on hover. Still with reduced motion. Screen readers hear e.g. "List view. Switch to the street".
+- **Which view first:** the visitor's last choice, remembered on their device (localStorage, like ♡ saves). Without one: Street, or List when the visitor asks for reduced motion. A device that can't run the 3D street gets "See every place as a list →", and the pill then shows List view only.
+- **One set of places:** both views show the same places in the same order (the street's shuffle for that visit), with the same filters, ♡ saves and place panel. In Anywhere in London the list shows every place at once (nothing to uncover). Applying a filter takes the list back to the top.
+- **Page:** the area as the heading (Bodoni Moda) with "Candles on · <occasion>" under it; no place counts. Footer line: "Photos via Google · Map data © OpenStreetMap contributors".
+- **Grid:** 3 columns on desktop, 2 on tablets (under 1024px), 1 on phones (under 640px); up to 1200px wide.
+- **Card:** one photo (4:3; candle-glow placeholder until the live Google photo loads, cropped to fit, never stretched) with a round ♡ button on its top-right corner; the Insider's pick ribbon (oxblood and gold, as on the place page) and a gold name for picks, or a quiet "Suggested by AI" line for AI-recommended places; the name (Bodoni Moda, turns coral on hover or focus); "Soho · Restaurant · ££"; the "why it's on the list" line, cut to two lines.
+- **Opening a place:** a card opens the same place panel as the street. Switching view keeps an open place open when the other view has it (the street may not have uncovered it yet in Anywhere).
+- **Keyboard:** Tab reaches the switch, every card and every ♡; Enter opens a card and moves focus into the panel; Esc or "Back to the street" closes it and returns focus to the same card, at the same scroll position. The walking keys do nothing while the list is showing.
+- **Performance:** the 3D street stops drawing while the list covers it.
+- **Cost:** one Google photo per card, loaded only as the card scrolls into view (about £0.16 per typical list visitor; see Budget after launch).
 
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
