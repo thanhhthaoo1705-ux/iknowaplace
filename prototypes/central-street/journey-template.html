@@ -28,6 +28,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .nb:hover,.nb:focus-visible{color:#FF5A36}
 input[type=range]{accent-color:#FF5A36}
 .scroll::-webkit-scrollbar{width:0}
+/* Place panel photo slots: candle-glow placeholder until live Google photos load */
+.ph-slot{display:flex;align-items:flex-end;padding:10px 12px;box-sizing:border-box;flex-shrink:0;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 50% 62%,rgba(255,190,110,.55),rgba(160,70,30,.28) 34%,rgba(10,14,25,0) 72%),#141B2D;color:#8C96AB;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 /* "The idea" page (About section; spec in docs/PRODUCT.md). Desktop copies the owner's mockup (1280 x 800, updated 17 Dec 2026)
    and scales with the screen; under 760px it becomes the phone layout (photos first). */
 @keyframes flicker{0%,100%{opacity:.85}38%{opacity:1}52%{opacity:.72}70%{opacity:.95}}
@@ -210,9 +212,16 @@ input[type=range]{accent-color:#FF5A36}
 <div><div style="color:#8C96AB">Price</div>{{sel.p}}</div>
 <div><div style="color:#8C96AB">Opening hours</div>[Live hours via Google]</div>
 </div>
+<!-- Photos: one main photo above the note, three below it. In the live site these are Google photos (attributed in the footer); here, candle-glow placeholders. -->
+<div class="ph-slot" role="img" aria-label="Photo of {{sel.n}}" style="aspect-ratio:4/3">[Photo via Google]</div>
 <div style="background:#F3F1EC;color:#141B2D;padding:22px 22px 18px;transform:rotate(-1.5deg);box-shadow:0 20px 40px rgba(0,0,0,.5)">
 <div style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#3F6A5E;margin-bottom:8px">Why it's on the list</div>
 <p style="margin:0;font-family:'La Belle Aurore',cursive;font-size:20px;line-height:1.5">{{sel.d}}</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<div class="ph-slot" role="img" aria-label="More of {{sel.n}}, photo 1" style="aspect-ratio:1">[Photo]</div>
+<div class="ph-slot" role="img" aria-label="More of {{sel.n}}, photo 2" style="aspect-ratio:1">[Photo]</div>
+<div class="ph-slot" role="img" aria-label="More of {{sel.n}}, photo 3" style="aspect-ratio:1">[Photo]</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
 <a href="#" style="display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:#FF5A36;color:#0a0e19;font-weight:700;text-decoration:none">Visit their website ↗</a>
