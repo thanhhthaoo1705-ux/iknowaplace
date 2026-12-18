@@ -1988,7 +1988,8 @@ class Component extends DCLogic {
       selRef: (el) => { if (el && el !== this.selEl) { this.selEl = el; if (this.state.view === 'list') el.focus({ preventScroll: true }); } else if (!el) this.selEl = null; },
       // Street | List (owner, 18 Dec 2026): the list holds the street's places in the street's order (Anywhere: all of them, nothing to uncover).
       isList, isWalk: s.stage === 'street' && !isList, canStreet: !s.glOff, streetOn: isList ? 'false' : 'true', listOn: isList ? 'true' : 'false',
-      viewStreet: () => this.setView('street'), viewList: () => this.setView('list'),
+      toggleView: () => { if (isList && s.glOff) return; this.setView(isList ? 'street' : 'list'); },
+      viewSay: s.glOff ? 'List view' : isList ? 'List view. Switch to the street' : 'Street view. Switch to the list',
       listRef: (el) => { this.listEl = el; },
       listTitle: this.areaTitle(s.area), listSub: 'Candles on · ' + occ[1].toLowerCase(),
       listItems: isList ? this.areaPlaces(s.area).map((p) => { const sv = s.saved.includes(p.n); return {
