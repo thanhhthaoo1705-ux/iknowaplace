@@ -90,8 +90,9 @@ const GUIDE_AND_BOOKING_HOSTS = ['designmynight.com', 'thefork.', 'quandoo.', 'b
 
 /** Pages for groups, events, private hire or gift vouchers: not "book a table" pages. */
 // Whole words only, so a setting like party_size=2 doesn't count.
-const NOT_BOOKING_A_TABLE = /\b(groups?|private|events?|hire|party|parties|functions?|gifts?|vouchers?|christmas|masterclass(es)?|tastings?)\b/i
-const TRACKING = /^(utm_|ot_source|corrid|gclid|fbclid)/i
+const NOT_BOOKING_A_TABLE = /\b(groups?|private|events?|hire|party|parties|functions?|gifts?|vouchers?|christmas|masterclass(es)?|tastings?|subscription|experiences?|quiz(-night)?|memberbooking|members?)\b/i
+/** Tracking tags, and settings that would open the booking page on a fixed (often past) date or a set tab. */
+const DROP_PARAMS = /^(utm_\w+|ot_source|otsource|corrid|correlationid|gclid|fbclid|_kx|tracking|client_id|ref|date|default_date|start_time|sd|avt|p|halo|primary_venue_id|searchtab|hidetabs|hideaddress)$/i
 
 /** Files and loader scripts on a booking platform are not pages a visitor can book on. */
 const NOT_A_PAGE = /\.(js|css|png|jpe?g|gif|svg|webp|ico|woff2?|json)$/i
@@ -112,25 +113,53 @@ export function bookingPageUrl(address: string): string | undefined {
   if (!/^https?:$/.test(url.protocol)) return undefined
   const host = url.hostname.toLowerCase()
   if (!hostMatches(host, BOOKING_HOSTS)) return undefined
+  // Unfilled templates in a page's code (e.g. ${state.venueId} or $DATE) are not addresses.
+  if (/[$`{}]|%7B|%24/i.test(address)) return undefined
+  // A Resy page for a venue in another city (group sites list their New York branches too).
+  if (host.includes('resy.com') && url.pathname.includes('/cities/') && !/\/cities\/(ldn|london)/i.test(url.pathname)) return undefined
   // OpenTable links carry the restaurant's number (rid or restref): every form of it becomes its standard booking page.
   const rid = url.searchParams.get('rid') ?? url.searchParams.get('restref')
   if (host.includes('opentable.') && rid && /^\d+$/.test(rid)) return `https://www.opentable.co.uk/restref/client/?rid=${rid}`
+  if (host.includes('opentable.') && /restref|booking\//i.test(url.pathname)) return undefined // a booking form with no restaurant number
   if (NOT_BOOKING_A_TABLE.test(url.pathname + url.search)) return undefined
   if (NOT_A_PAGE.test(url.pathname) || NOT_A_PAGE_PATH.test(url.pathname)) return undefined
   if ((url.pathname === '/' || url.pathname === '') && !url.search) return undefined
   // These sites are also guides: only their booking pages count, not reviews or listings.
   if (hostMatches(host, GUIDE_AND_BOOKING_HOSTS) && !/book|reserv|availability|widget|venue-?id/i.test(url.pathname + url.search)) return undefined
   url.hash = ''
-  for (const key of [...url.searchParams.keys()]) if (TRACKING.test(key)) url.searchParams.delete(key)
+  for (const key of [...url.searchParams.keys()]) if (DROP_PARAMS.test(key)) url.searchParams.delete(key)
   return url.toString()
 }
 
-/** Two addresses for the same booking page (ignoring www, a trailing slash and tracking tags) count once. */
-const pageKey = (address: string) => {
+/**
+ * The venue a booking address is for, as the platform names it: SevenRooms writes one venue as
+ * /reservations/<venue> or /explore/<venue>/…, OpenTable as a restaurant number or /r/<name>,
+ * Resy as /venues/<name>. Other platforms: the page's path.
+ */
+export function venueSlug(address: string): string {
   const url = new URL(address)
-  const rid = url.searchParams.get('rid') ?? url.searchParams.get('restref')
-  return `${url.hostname.replace(/^www\./, '').replace(/opentable\.(com|co\.uk)/, 'opentable')}${url.pathname.replace(/\/$/, '').toLowerCase()}${rid ? `?rid=${rid}` : ''}`
+  const host = url.hostname.toLowerCase()
+  const path = url.pathname.toLowerCase()
+  if (host.includes('sevenrooms.com')) {
+    const m = path.match(/\/(?:reservations|explore|experiences)\/([^/]+)/)
+    if (m) return m[1]
+  }
+  if (host.includes('opentable.')) {
+    const rid = url.searchParams.get('rid') ?? url.searchParams.get('restref')
+    if (rid) return `rid${rid}`
+    const m = path.match(/^\/(?:r\/)?([^/]+)/)
+    if (m) return m[1]
+  }
+  if (host.includes('resy.com')) {
+    const m = path.match(/\/venues\/([^/]+)/)
+    if (m) return m[1]
+  }
+  return path.replace(/\/$/, '')
 }
+
+/** Two addresses for the same venue on the same platform count once. */
+const platformOf = (host: string) => BOOKING_HOSTS.find((h) => hostMatches(host, [h])) ?? host
+export const pageKey = (address: string) => `${platformOf(new URL(address).hostname.toLowerCase())}:${venueSlug(address)}`
 
 /**
  * A link to the venue's booking page, if there is one. Booking platforms win, found in links,
@@ -159,7 +188,8 @@ export function findBookingLink(html: string, pageUrl: string): BookingLink | un
     addPlatform(url.toString())
     const label = `${$(el).text()} ${url.pathname}`
     const looksLikeBooking = /\b(book(ings?)?|reserv(e|ations?))\b/i.test(label) || /book|reserv/i.test(url.pathname)
-    if (!ownPage && sameSite(url, base) && looksLikeBooking && !WALK_IN.test(label) && !NOT_BOOKING_A_TABLE.test(label)) ownPage = url.toString()
+    const aPage = url.pathname.length > 1 && !/contact/i.test(url.pathname)
+    if (!ownPage && aPage && sameSite(url, base) && looksLikeBooking && !WALK_IN.test(label) && !NOT_BOOKING_A_TABLE.test(label)) ownPage = url.toString()
   })
   // Booking frames and widgets: <iframe src>, script addresses, and addresses written into the page's code.
   $('iframe[src], script[src]').each((_, el) => {
@@ -169,7 +199,7 @@ export function findBookingLink(html: string, pageUrl: string): BookingLink | un
       /* not an address */
     }
   })
-  const code = html.replace(/\\\//g, '/')
+  const code = html.replace(/\\\//g, '/').replace(/&quot;|&#34;|&#x22;/gi, '"')
   for (const match of code.matchAll(/https?:\/\/[^\s"'<>\\)]+/g)) addPlatform(match[0])
   // SevenRooms' widget names the venue in its set-up call; its booking page is /reservations/<venue>.
   for (const match of code.matchAll(/SevenroomsWidget\.init\(\s*\{[^}]*?venueId\s*:\s*['"]([\w-]+)['"]/gi)) {

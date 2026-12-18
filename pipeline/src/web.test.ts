@@ -108,6 +108,30 @@ describe('findBookingLink', () => {
     expect(findBookingLink(page('<a href="https://resy.com/cities/ldn/candle?party_size=2">Book</a>'), HOME)?.kind).toBe('platform')
   })
 
+  it('counts the two ways SevenRooms writes one venue as one page', () => {
+    const html = page('<a href="https://www.sevenrooms.com/reservations/kittyfishers">Book</a><a href="https://www.sevenrooms.com/explore/kittyfishers/reservations/create/search">Reserve</a>')
+    expect(findBookingLink(html, HOME)?.kind).toBe('platform')
+  })
+
+  it('skips mailing-list pages, unfilled code templates and other cities', () => {
+    const html = page(
+      '<a href="https://www.sevenrooms.com/explore/candle/subscription?embed=1">Join</a>' +
+        '<script>var u = "https://www.sevenrooms.com/reservations/${venue}?default_date=$DATE"</script>' +
+        '<a href="https://resy.com/cities/new-york-ny/venues/candle-nyc">New York</a>',
+    )
+    expect(findBookingLink(html, HOME)).toBeUndefined()
+  })
+
+  it('opens the booking page on no fixed date or tab', () => {
+    expect(findBookingLink(page('<a href="https://www.sevenrooms.com/explore/candle/reservations/create/search?date=2025-10-22&searchTab=group_bookings">Book</a>'), HOME)?.url).toBe(
+      'https://www.sevenrooms.com/explore/candle/reservations/create/search',
+    )
+  })
+
+  it("doesn't take a contact page or the homepage as the booking page", () => {
+    expect(findBookingLink(page('<a href="/contact-us/">Bookings</a><a href="/#book">Book</a>'), HOME)).toBeUndefined()
+  })
+
   it('drops tracking tags from booking links', () => {
     expect(findBookingLink(page('<a href="https://www.sevenrooms.com/reservations/candle?utm_source=site&venue=x">Book</a>'), HOME)?.url).toBe(
       'https://www.sevenrooms.com/reservations/candle?venue=x',
