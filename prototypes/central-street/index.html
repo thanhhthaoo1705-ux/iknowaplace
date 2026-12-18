@@ -1987,6 +1987,7 @@ class Component extends DCLogic {
       // The place panel takes focus when opened from the List view, so the keyboard goes straight into it (Esc or Back returns to the card).
       selRef: (el) => { if (el && el !== this.selEl) { this.selEl = el; if (this.state.view === 'list') el.focus({ preventScroll: true }); } else if (!el) this.selEl = null; },
       // Street | List (owner, 18 Dec 2026): the list holds the street's places in the street's order (Anywhere: all of them, nothing to uncover).
+      backLabel: isList ? 'Back to the list' : 'Back to the street', // the panel's close button names the view it returns to
       isList, isWalk: s.stage === 'street' && !isList, canStreet: !s.glOff, streetOn: isList ? 'false' : 'true', listOn: isList ? 'true' : 'false',
       toggleView: () => { if (isList && s.glOff) return; this.setView(isList ? 'street' : 'list'); },
       oneView: s.glOff ? 'true' : 'false', viewSay: s.glOff ? 'List view' : isList ? 'List view. Switch to the street' : 'Street view. Switch to the list',

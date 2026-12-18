@@ -372,7 +372,7 @@ The 3D street's companion: the same places as a grid of cards, for visitors who 
 - **Grid:** 3 columns on desktop, 2 on tablets (under 1024px), 1 on phones (under 640px); up to 1200px wide.
 - **Card:** one photo (4:3; candle-glow placeholder until the live Google photo loads, cropped to fit, never stretched) with a round ♡ button on its top-right corner; the Insider's pick ribbon (oxblood and gold, as on the place page) and a gold name for picks, or a quiet "Suggested by AI" line for AI-recommended places; the name (Bodoni Moda, turns coral on hover or focus); "Soho · Restaurant · ££"; the "why it's on the list" line, cut to two lines.
 - **Opening a place:** a card opens the same place panel as the street. Switching view keeps an open place open when the other view has it (the street may not have uncovered it yet in Anywhere).
-- **Keyboard:** Tab reaches the switch, every card and every ♡; Enter opens a card and moves focus into the panel; Esc or "Back to the street" closes it and returns focus to the same card, at the same scroll position. The walking keys do nothing while the list is showing.
+- **Keyboard:** Tab reaches the switch, every card and every ♡; Enter opens a card and moves focus into the panel; Esc or the panel's "Back to the list ×" button (it reads "Back to the street ×" when opened from the street) closes it and returns focus to the same card, at the same scroll position. The walking keys do nothing while the list is showing.
 - **Performance:** the 3D street stops drawing while the list covers it.
 - **Cost:** one Google photo per card, loaded only as the card scrolls into view (about £0.16 per typical list visitor; see Budget after launch).
 
