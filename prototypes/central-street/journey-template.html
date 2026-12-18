@@ -31,8 +31,8 @@ input[type=range]{accent-color:#FF5A36}
 /* Place panel photo slots: candle-glow placeholder until live Google photos load */
 /* Street | List switch and the List view (owner, 18 Dec 2026): same places, filters, saves and place panel as the street */
 /* the cream thumb slides between two equal halves (owner, 18 Dec 2026) */
-/* Saved, the view switch and Filter: 25% smaller than first drawn (owner, 18 Dec 2026) */
-.hdr-r{zoom:.75;margin-top:5px}
+/* Saved, the view switch and Filter: 25% smaller than first drawn, then 15% bigger again (owner, 18 Dec 2026): 0.75 x 1.15 */
+.hdr-r{zoom:.8625;margin-top:3px}
 .vsw{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid rgba(201,211,227,.4);border-radius:999px;padding:2px;background:rgba(10,14,25,.55);cursor:pointer}
 .vsw-thumb{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:#F3F1EC;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .vsw[data-list="true"] .vsw-thumb{transform:translateX(100%)}
