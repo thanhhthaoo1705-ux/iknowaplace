@@ -6,7 +6,7 @@
 <title>iknowaplace — film → first question test</title>
 <!--
   Test page (18 Dec 2026): how the entry film hands over to "What's the occasion?".
-  Version A: the film ends on the Find a place button (and end line); a click dissolves into the question.
+  Version A: the film ends on the Find a place button (no end line; owner, 18 Dec 2026); a click dissolves into the question.
   Version B: no button; the final frame holds about 1 s, then dissolves into the question on its own.
   Both use the same dissolve, so the only difference is the button. Serve from the repo root:
   python3 -m http.server 8000, then open http://localhost:8000/prototypes/entry-transition/
@@ -40,15 +40,15 @@
   .hidden{opacity:0;pointer-events:none}
 
   /* Version A only: the button and end line, as on the site today. */
-  .ending{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px;width:max-content;opacity:0;transform:translate(-50%,calc(-30px + 12px));transition:opacity 1s ease-out,transform 1s ease-out;pointer-events:none}
-  .ending.on{opacity:1;transform:translate(-50%,-30px);pointer-events:auto}
-  .find{height:60px;display:inline-flex;align-items:center;padding:0 36px;border-radius:999px;border:0;background:#f4b860;color:#1a1410;font-size:18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.55),0 0 28px 6px rgba(244,184,96,.55);animation:glow 2.6s ease-in-out infinite;transition:transform .2s}
-  .find:hover{transform:scale(1.05)}
-  @keyframes glow{50%{box-shadow:0 8px 24px rgba(0,0,0,.55),0 0 40px 12px rgba(244,184,96,.7)}}
-  .endline{margin:0;max-width:min(36rem,calc(100vw - 2rem));border-radius:16px;background:rgba(0,0,0,.55);padding:10px 20px;text-align:center;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:20px;color:#efe6d8;backdrop-filter:blur(3px)}
+  .ending{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px;width:max-content;opacity:0;transform:translate(-50%,calc(-28px + 12px));transition:opacity 1s ease-out,transform 1s ease-out;pointer-events:none}
+  .ending.on{opacity:1;transform:translate(-50%,-28px);pointer-events:auto}
+  /* Same type and size as the journey's "Find a place" (Hanken Grotesk, bold, spaced, 56 px), filled in the
+     action coral like "Book a table", so it reads over the warm film; navy text; a soft shadow, no glow. */
+  .find{min-height:56px;display:inline-flex;align-items:center;padding:0 40px;border-radius:999px;border:1px solid #FF5A36;background:#FF5A36;color:#0a0e19;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;font-weight:700;letter-spacing:.08em;box-shadow:0 10px 28px rgba(10,14,25,.45);transition:background .2s,color .2s}
+  .find:hover,.find:focus-visible{background:#0a0e19;color:#FF5A36}
 
   /* Reduced motion: the still, with the button near the bottom. */
-  .still-end{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:96px 16px 40px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent)}
+  .still-end{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:96px 16px 120px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent)}
 
   /* "What's the occasion?" as in the journey prototype. */
   #occ{position:fixed;inset:0;display:flex;flex-direction:column;pointer-events:none}
@@ -179,8 +179,7 @@ addEventListener('resize', fitFrame);
 
 function endingHTML(still) {
   return `<div class="${still ? 'still-end' : 'ending'}" id="ending"${still ? '' : ` style="left:${FILMS[filmId].button.left}%;top:${FILMS[filmId].button.top}%"`}>
-    <button class="find" id="find">Find a place</button>
-    <p class="endline">Candlelit tables in London,<br> picked by someone who lives for a good vibe.</p></div>`;
+    <button class="find" id="find">Find a place</button></div>`;
 }
 
 function setup() {
@@ -194,8 +193,7 @@ function setup() {
   if (reduce) {
     // Nothing plays, so nothing ends: the still keeps its button in both versions.
     frame.insertAdjacentHTML('beforeend', `<img class="on" src="${f.still}" alt="">`);
-    $('#hint').classList.add('hidden');
-    $('#film').insertAdjacentHTML('beforeend', '');
+    $('#hint').style.display = 'none';
     frame.insertAdjacentHTML('beforeend', endingHTML(true));
     $('#find').onclick = dissolve;
     return;
@@ -208,7 +206,7 @@ function setup() {
     frame.appendChild(v); return v;
   });
   if (version === 'a') { frame.insertAdjacentHTML('beforeend', endingHTML(false)); $('#find').onclick = dissolve; }
-  $('#hint').classList.remove('hidden');
+  $('#hint').style.display = ''; $('#hint').classList.remove('hidden');
   playAct(0);
 }
 
