@@ -19,7 +19,7 @@ const NOT_OWN_WEBSITE = [
 ]
 
 /** Booking platforms whose links count as "book a table" links. */
-const BOOKING_HOSTS = ['opentable.', 'sevenrooms.com', 'resy.com', 'designmynight.com', 'quandoo.', 'bookatable.', 'thefork.', 'exploretock.com', 'tock.com', 'resdiary.com', 'tablein.com', 'collinsbookings.com']
+const BOOKING_HOSTS = ['opentable.', 'sevenrooms.com', 'resy.com', 'designmynight.com', 'quandoo.', 'bookatable.', 'thefork.', 'exploretock.com', 'tock.com', 'resdiary.com', 'tablein.com', 'collinsbookings.com', 'formitable.com', 'eatapp.co', 'tableagent.com']
 
 const hostMatches = (host: string, patterns: string[]) =>
   patterns.some((p) => (p.endsWith('.') ? host.includes(p) : host === p || host.endsWith(`.${p}`)))
@@ -73,20 +73,73 @@ export function pickPages(html: string, pageUrl: string, max = 2): string[] {
 
 export type BookingLink = {
   url: string
-  /** 'platform' = a booking platform (trusted); 'own-page' = the site's own page (owner confirms in review). */
-  kind: 'platform' | 'own-page'
+  /**
+   * 'platform' = one booking platform page (trusted, added automatically);
+   * 'own-page' = the site's own booking page (owner confirms in review);
+   * 'unsure' = several different booking pages, e.g. a group site listing every branch (owner picks in review).
+   */
+  kind: 'platform' | 'own-page' | 'unsure'
+  /** For 'unsure': every booking page found. */
+  options?: string[]
 }
 
 const WALK_IN = /first[- ]come|walk[- ]?ins?|no[- ]book|don'?t take (bookings|reservations)/i
 
+/** Booking platforms that are also guides (reviews, listings, what's on). */
+const GUIDE_AND_BOOKING_HOSTS = ['designmynight.com', 'thefork.', 'quandoo.', 'bookatable.']
+
+/** Files and loader scripts on a booking platform are not pages a visitor can book on. */
+const NOT_A_PAGE = /\.(js|css|png|jpe?g|gif|svg|webp|ico|woff2?|json)$/i
+const NOT_A_PAGE_PATH = /\/(static|assets|cdn|scripts?)\/|\/widget\/reservation\/loader|\/embed\.js/i
+
 /**
- * A link to the venue's booking page, if there is one. Booking platforms win; otherwise a
- * "book"/"reserve" page on the venue's own site, unless it's about walk-ins.
+ * A booking platform address a visitor can actually book on, or undefined. OpenTable widgets only
+ * carry the restaurant's number (rid), so they become OpenTable's standard booking page for it.
+ * A platform's bare homepage is not a booking link.
+ */
+export function bookingPageUrl(address: string): string | undefined {
+  let url: URL
+  try {
+    url = new URL(address.replace(/&amp;/g, '&'))
+  } catch {
+    return undefined
+  }
+  if (!/^https?:$/.test(url.protocol)) return undefined
+  const host = url.hostname.toLowerCase()
+  if (!hostMatches(host, BOOKING_HOSTS)) return undefined
+  const rid = url.searchParams.get('rid')
+  if (host.includes('opentable.') && rid && /^\d+$/.test(rid) && (NOT_A_PAGE_PATH.test(url.pathname) || url.pathname.includes('/widget/'))) {
+    return `https://www.opentable.co.uk/restref/client/?rid=${rid}`
+  }
+  if (NOT_A_PAGE.test(url.pathname) || NOT_A_PAGE_PATH.test(url.pathname)) return undefined
+  if ((url.pathname === '/' || url.pathname === '') && !url.search) return undefined
+  // These sites are also guides: only their booking pages count, not reviews or listings.
+  if (hostMatches(host, GUIDE_AND_BOOKING_HOSTS) && !/book|reserv|availability|widget|venue-?id/i.test(url.pathname + url.search)) return undefined
+  url.hash = ''
+  return url.toString()
+}
+
+/** Two addresses for the same booking page (ignoring www, a trailing slash and tracking tags) count once. */
+const pageKey = (address: string) => {
+  const url = new URL(address)
+  const rid = url.searchParams.get('rid')
+  return `${url.hostname.replace(/^www\./, '').replace(/opentable\.(com|co\.uk)/, 'opentable')}${url.pathname.replace(/\/$/, '').toLowerCase()}${rid ? `?rid=${rid}` : ''}`
+}
+
+/**
+ * A link to the venue's booking page, if there is one. Booking platforms win, found in links,
+ * embedded booking frames, widget scripts or the page's own code; otherwise a "book"/"reserve"
+ * page on the venue's own site, unless it's about walk-ins. Several different platform pages
+ * (a group site listing all its branches) are not guessed between: they come back as 'unsure'.
  */
 export function findBookingLink(html: string, pageUrl: string): BookingLink | undefined {
   const $ = cheerio.load(html)
   const base = new URL(pageUrl)
-  let platform: string | undefined
+  const platform: string[] = []
+  const addPlatform = (address: string | undefined) => {
+    const page = address && bookingPageUrl(address)
+    if (page && !platform.some((p) => pageKey(p) === pageKey(page))) platform.push(page)
+  }
   let ownPage: string | undefined
   $('a[href]').each((_, el) => {
     const href = $(el).attr('href')?.trim() ?? ''
@@ -97,13 +150,28 @@ export function findBookingLink(html: string, pageUrl: string): BookingLink | un
       return
     }
     if (!/^https?:$/.test(url.protocol)) return
-    const host = url.hostname.toLowerCase()
-    if (!platform && hostMatches(host, BOOKING_HOSTS)) platform = url.toString()
+    addPlatform(url.toString())
     const label = `${$(el).text()} ${url.pathname}`
     const looksLikeBooking = /\b(book(ings?)?|reserv(e|ations?))\b/i.test(label) || /book|reserv/i.test(url.pathname)
     if (!ownPage && sameSite(url, base) && looksLikeBooking && !WALK_IN.test(label)) ownPage = url.toString()
   })
-  if (platform) return { url: platform, kind: 'platform' }
+  // Booking frames and widgets: <iframe src>, script addresses, and addresses written into the page's code.
+  $('iframe[src], script[src]').each((_, el) => {
+    try {
+      addPlatform(new URL($(el).attr('src') ?? '', base).toString())
+    } catch {
+      /* not an address */
+    }
+  })
+  const code = html.replace(/\\\//g, '/')
+  for (const match of code.matchAll(/https?:\/\/[^\s"'<>\\)]+/g)) addPlatform(match[0])
+  // SevenRooms' widget names the venue in its set-up call; its booking page is /reservations/<venue>.
+  for (const match of code.matchAll(/SevenroomsWidget\.init\(\s*\{[^}]*?venueId\s*:\s*['"]([\w-]+)['"]/gi)) {
+    addPlatform(`https://www.sevenrooms.com/reservations/${match[1]}`)
+  }
+
+  if (platform.length === 1) return { url: platform[0], kind: 'platform' }
+  if (platform.length > 1) return { url: platform[0], kind: 'unsure', options: platform }
   if (ownPage) return { url: ownPage, kind: 'own-page' }
   return undefined
 }

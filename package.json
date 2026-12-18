@@ -19,6 +19,7 @@
     "pipeline:taste": "node pipeline/src/taste.ts",
     "pipeline:merge": "node pipeline/src/merge.ts",
     "pipeline:place-ids": "node pipeline/src/place-ids.ts",
+    "pipeline:booking": "node pipeline/src/booking.ts",
     "convert-animation": "swift scripts/convert-animation.swift"
   },
   "dependencies": {

@@ -14,8 +14,8 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { basename, dirname, resolve } from 'node:path'
 import readXlsxFile from 'read-excel-file/node'
 import type { Place } from '../../src/data/types.ts'
-import { convertPicks, makeId, type Problem } from '../../scripts/convert-picks/convert.ts'
-import { AI_PLACES_FILE, PLACES_FILE } from './config.ts'
+import { convertPicks, makeId, withFoundBookings, type FoundBooking, type Problem } from '../../scripts/convert-picks/convert.ts'
+import { AI_PLACES_FILE, FOUND_BOOKINGS_FILE, PLACES_FILE } from './config.ts'
 import { DECISIONS, REVIEW_COLUMNS, reportFile, reviewFiles, statsFileFor, type Decision, type ReviewColumnKey } from './review.ts'
 import { renderRunReport, type ReviewOutcome, type RunStats } from './run-report.ts'
 
@@ -164,7 +164,9 @@ async function main() {
   // the merge only reads the sheets, it doesn't check the place again.
   const previous: Place[] = existsSync(AI_PLACES_FILE) ? JSON.parse(await readFile(AI_PLACES_FILE, 'utf8')) : []
   const before = new Map(previous.map((p) => [p.id, p]))
-  const merged = places.map((p) => ({
+  // Booking links found later on the venues' own websites (npm run pipeline:booking), where the sheet has none.
+  const found: Record<string, FoundBooking> = existsSync(FOUND_BOOKINGS_FILE) ? JSON.parse(await readFile(FOUND_BOOKINGS_FILE, 'utf8')) : {}
+  const merged = withFoundBookings(places, found).map((p) => ({
     ...p,
     addedOn: before.get(p.id)?.addedOn ?? p.addedOn,
     lastChecked: before.get(p.id)?.lastChecked ?? p.lastChecked,

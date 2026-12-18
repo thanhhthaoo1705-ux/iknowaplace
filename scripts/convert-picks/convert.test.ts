@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { bookingLabelFor, convertPicks, makeId, suggest } from './convert.ts'
+import { bookingLabelFor, convertPicks, makeId, suggest, withFoundBookings } from './convert.ts'
+import type { Place } from '../../src/data/types.ts'
 
 // The real sheet's header row.
 const HEADER = [
@@ -63,6 +64,27 @@ describe('bookingLabelFor', () => {
     expect(bookingLabelFor('https://book.example', 'https://example.com')).toBe('Book a table on their site')
     expect(bookingLabelFor(undefined, 'https://example.com')).toBe('Visit website')
     expect(bookingLabelFor(undefined, undefined)).toBeUndefined()
+  })
+})
+
+describe('withFoundBookings', () => {
+  const base = { name: 'Candle Room', placeType: 'wine-bar', zone: 'Central', neighbourhood: 'Soho', shortDescription: '', occasions: ['date-night'], priceBand: '££', websiteUrl: 'https://candle.example' } as unknown as Place
+  const found = { 'candle-room': { url: 'https://www.sevenrooms.com/reservations/candle', foundOn: '2026-12-18', via: 'homepage' } }
+
+  it('adds a found booking link where the sheet has none', () => {
+    const [place] = withFoundBookings([{ ...base, id: 'candle-room', bookingLabel: 'Visit website' }], found)
+    expect(place.bookingUrl).toBe('https://www.sevenrooms.com/reservations/candle')
+    expect(place.bookingLabel).toBe('Book a table on their site')
+  })
+
+  it("never replaces a booking link the owner entered", () => {
+    const own = { ...base, id: 'candle-room', bookingUrl: 'https://candle.example/book', bookingLabel: 'Book a table on their site' as const }
+    expect(withFoundBookings([own], found)[0].bookingUrl).toBe('https://candle.example/book')
+  })
+
+  it('leaves places with nothing found as they are', () => {
+    const other = { ...base, id: 'other', bookingLabel: 'Visit website' as const }
+    expect(withFoundBookings([other], found)[0]).toBe(other)
   })
 })
 
