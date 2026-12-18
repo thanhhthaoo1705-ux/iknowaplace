@@ -88,6 +88,11 @@ const WALK_IN = /first[- ]come|walk[- ]?ins?|no[- ]book|don'?t take (bookings|re
 /** Booking platforms that are also guides (reviews, listings, what's on). */
 const GUIDE_AND_BOOKING_HOSTS = ['designmynight.com', 'thefork.', 'quandoo.', 'bookatable.']
 
+/** Pages for groups, events, private hire or gift vouchers: not "book a table" pages. */
+// Whole words only, so a setting like party_size=2 doesn't count.
+const NOT_BOOKING_A_TABLE = /\b(groups?|private|events?|hire|party|parties|functions?|gifts?|vouchers?|christmas|masterclass(es)?|tastings?)\b/i
+const TRACKING = /^(utm_|ot_source|corrid|gclid|fbclid)/i
+
 /** Files and loader scripts on a booking platform are not pages a visitor can book on. */
 const NOT_A_PAGE = /\.(js|css|png|jpe?g|gif|svg|webp|ico|woff2?|json)$/i
 const NOT_A_PAGE_PATH = /\/(static|assets|cdn|scripts?)\/|\/widget\/reservation\/loader|\/embed\.js/i
@@ -107,22 +112,23 @@ export function bookingPageUrl(address: string): string | undefined {
   if (!/^https?:$/.test(url.protocol)) return undefined
   const host = url.hostname.toLowerCase()
   if (!hostMatches(host, BOOKING_HOSTS)) return undefined
-  const rid = url.searchParams.get('rid')
-  if (host.includes('opentable.') && rid && /^\d+$/.test(rid) && (NOT_A_PAGE_PATH.test(url.pathname) || url.pathname.includes('/widget/'))) {
-    return `https://www.opentable.co.uk/restref/client/?rid=${rid}`
-  }
+  // OpenTable links carry the restaurant's number (rid or restref): every form of it becomes its standard booking page.
+  const rid = url.searchParams.get('rid') ?? url.searchParams.get('restref')
+  if (host.includes('opentable.') && rid && /^\d+$/.test(rid)) return `https://www.opentable.co.uk/restref/client/?rid=${rid}`
+  if (NOT_BOOKING_A_TABLE.test(url.pathname + url.search)) return undefined
   if (NOT_A_PAGE.test(url.pathname) || NOT_A_PAGE_PATH.test(url.pathname)) return undefined
   if ((url.pathname === '/' || url.pathname === '') && !url.search) return undefined
   // These sites are also guides: only their booking pages count, not reviews or listings.
   if (hostMatches(host, GUIDE_AND_BOOKING_HOSTS) && !/book|reserv|availability|widget|venue-?id/i.test(url.pathname + url.search)) return undefined
   url.hash = ''
+  for (const key of [...url.searchParams.keys()]) if (TRACKING.test(key)) url.searchParams.delete(key)
   return url.toString()
 }
 
 /** Two addresses for the same booking page (ignoring www, a trailing slash and tracking tags) count once. */
 const pageKey = (address: string) => {
   const url = new URL(address)
-  const rid = url.searchParams.get('rid')
+  const rid = url.searchParams.get('rid') ?? url.searchParams.get('restref')
   return `${url.hostname.replace(/^www\./, '').replace(/opentable\.(com|co\.uk)/, 'opentable')}${url.pathname.replace(/\/$/, '').toLowerCase()}${rid ? `?rid=${rid}` : ''}`
 }
 
@@ -153,7 +159,7 @@ export function findBookingLink(html: string, pageUrl: string): BookingLink | un
     addPlatform(url.toString())
     const label = `${$(el).text()} ${url.pathname}`
     const looksLikeBooking = /\b(book(ings?)?|reserv(e|ations?))\b/i.test(label) || /book|reserv/i.test(url.pathname)
-    if (!ownPage && sameSite(url, base) && looksLikeBooking && !WALK_IN.test(label)) ownPage = url.toString()
+    if (!ownPage && sameSite(url, base) && looksLikeBooking && !WALK_IN.test(label) && !NOT_BOOKING_A_TABLE.test(label)) ownPage = url.toString()
   })
   // Booking frames and widgets: <iframe src>, script addresses, and addresses written into the page's code.
   $('iframe[src], script[src]').each((_, el) => {
