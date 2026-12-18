@@ -269,7 +269,7 @@ The layout and journey stay; the **look** changes: typography, colours, textures
 
 ### 3. After that (see the full list in the last chat)
 - **Deploy.** Hosting not yet chosen: **Vercel** (recommended) or Netlify. The single-page app needs a rewrite rule so refreshing `/place/…` works. Suggested: deploy early to a private link so the owner can test on their phone during the design work.
-- **Launch-day Google settings** (also in project memory): add the live domain to the `iknowaplace-browser` key; raise the budget from £5 to **£20**; daily limits ≈ **140 photos** and **300 place requests**; write the date to drop back to £5 (launch + 3 months) into `docs/PRODUCT.md`.
+- **Launch-day Google settings** (also in project memory): add the live domain to the `iknowaplace-browser` key; raise the budget from £5 to **£70** (raised from £20 by the owner, 18 Dec); daily limits ≈ **320 photos** and ≈ **80 hours lookups** (work out the Place Details number from the code: it also counts free photo-list calls); write the date to drop back to £5 (launch + 3 months) into `docs/PRODUCT.md`.
 - Owner tests on phone and desktop.
 - Link preview (Open Graph image and title), accessibility and speed check (Lighthouse), gentle page transitions.
 - **README** (screenshots, architecture, the pipeline, the cost cap, how Claude Code was used, key decisions, accuracy results) and tidy the docs.
@@ -294,7 +294,7 @@ The layout and journey stay; the **look** changes: typography, colours, textures
 - Choice A for the pipeline: **no automatic inclusion**; every AI pass is reviewed. "Special occasion" was tightened, and "just me" needs website evidence (a code check).
 - **Google photos only**: the owner has no own photos. Generic drawings were rejected because they can't show a specific place; an AI picture made from Google photos is forbidden by Google's terms.
 - Photos per place: **1 on the card, 4 in total per place**, plus the quote card.
-- **Budget after launch:** £20 a month for 3 months, then £5 (an owner exception, noted in CLAUDE.md).
+- **Budget after launch:** £70 a month for 3 months, then £5 (an owner exception, raised from £20 on 18 Dec, noted in CLAUDE.md).
 - Removed: Gremio de Brixton (closed), The Black Duke (no Google listing of its own; quality over quantity), Dalloway Terrace, The Ivy Chelsea Garden and The Churchill Arms (not candlelit).
 
 ## Gotchas
