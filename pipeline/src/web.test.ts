@@ -91,6 +91,29 @@ describe('findBookingLink', () => {
     expect(findBookingLink(html, HOME)?.kind).toBe('platform')
   })
 
+  it('treats every OpenTable link with the same restaurant number as one booking page', () => {
+    const html = page(
+      '<a href="https://www.opentable.co.uk/restref/client/?restref=4275&lang=en-GB&corrid=abc">Book</a>' +
+        '<a href="https://www.opentable.co.uk/clos-maggiore-reservations-london?restref=4275&ot_source=Restaurant%20website">Reserve</a>',
+    )
+    expect(findBookingLink(html, HOME)).toEqual({ url: 'https://www.opentable.co.uk/restref/client/?rid=4275', kind: 'platform' })
+  })
+
+  it('skips pages for groups, events, private hire and vouchers', () => {
+    const html = page('<a href="/group-bookings.htm">Group bookings</a><a href="https://www.sevenrooms.com/events/candle/private-dining">Private dining</a>')
+    expect(findBookingLink(html, HOME)).toBeUndefined()
+  })
+
+  it("keeps a booking link that only sets the party size", () => {
+    expect(findBookingLink(page('<a href="https://resy.com/cities/ldn/candle?party_size=2">Book</a>'), HOME)?.kind).toBe('platform')
+  })
+
+  it('drops tracking tags from booking links', () => {
+    expect(findBookingLink(page('<a href="https://www.sevenrooms.com/reservations/candle?utm_source=site&venue=x">Book</a>'), HOME)?.url).toBe(
+      'https://www.sevenrooms.com/reservations/candle?venue=x',
+    )
+  })
+
   it("doesn't guess between several booking pages (a group site with many branches)", () => {
     const html = page('<a href="https://www.sevenrooms.com/reservations/candle-soho">Soho</a><a href="https://www.sevenrooms.com/reservations/candle-city">City</a>')
     expect(findBookingLink(html, HOME)).toEqual({
