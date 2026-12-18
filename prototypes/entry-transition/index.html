@@ -42,10 +42,10 @@
   /* Version A only: the button and end line, as on the site today. */
   .ending{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px;width:max-content;opacity:0;transform:translate(-50%,calc(-28px + 12px));transition:opacity 1s ease-out,transform 1s ease-out;pointer-events:none}
   .ending.on{opacity:1;transform:translate(-50%,-28px);pointer-events:auto}
-  /* Same type and size as the journey's "Find a place" (Hanken Grotesk, bold, spaced, 56 px), filled in the
-     action coral like "Book a table", so it reads over the warm film; navy text; a soft shadow, no glow. */
-  .find{min-height:56px;display:inline-flex;align-items:center;padding:0 40px;border-radius:999px;border:1px solid #FF5A36;background:#FF5A36;color:#0a0e19;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;font-weight:700;letter-spacing:.08em;box-shadow:0 10px 28px rgba(10,14,25,.45);transition:background .2s,color .2s}
-  .find:hover,.find:focus-visible{background:#0a0e19;color:#FF5A36}
+  /* Cream like the view switch's thumb and The idea's "Find a place" (owner, 18 Dec 2026): #F3F1EC with navy
+     text in Hanken Grotesk bold capitals, letter-spaced as on the pill; 56 px tall as the main action; soft shadow. */
+  .find{min-height:56px;display:inline-flex;align-items:center;padding:0 40px;border-radius:999px;border:0;background:#F3F1EC;color:#0a0e19;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 28px rgba(10,14,25,.45);transition:color .2s}
+  .find:hover,.find:focus-visible{color:#FF5A36}
 
   /* Reduced motion: the still, with the button near the bottom. */
   .still-end{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:96px 16px 120px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent)}
