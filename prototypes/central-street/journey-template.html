@@ -31,6 +31,8 @@ input[type=range]{accent-color:#FF5A36}
 /* Place panel photo slots: candle-glow placeholder until live Google photos load */
 /* Street | List switch and the List view (owner, 18 Dec 2026): same places, filters, saves and place panel as the street */
 /* the cream thumb slides between two equal halves (owner, 18 Dec 2026) */
+/* Saved, the view switch and Filter: 25% smaller than first drawn (owner, 18 Dec 2026) */
+.hdr-r{zoom:.75;margin-top:5px}
 .vsw{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid rgba(201,211,227,.4);border-radius:999px;padding:2px;background:rgba(10,14,25,.55);cursor:pointer}
 .vsw-thumb{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:#F3F1EC;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .vsw[data-list="true"] .vsw-thumb{transform:translateX(100%)}
@@ -94,10 +96,11 @@ input[type=range]{accent-color:#FF5A36}
 
 <sc-if value="{{isList}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position:absolute;inset:0;background:#0a0e19"></div></sc-if><!-- the List view covers the street, which stops drawing meanwhile -->
 <div class="hud" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between">
-<header style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 3.5vw 0">
-<a href="#the-idea" onClick="{{openIdea}}" aria-label="iknowaplace: the idea" style="font-family:'La Belle Aurore',cursive;font-size:clamp(34px,3.4vw,52px);line-height:1;text-decoration:none">iknowaplace</a>
+<!-- Three equal-weight columns, so the step label ("Friends' night out · North London") always sits in the middle of the line (owner, 18 Dec 2026). -->
+<header style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:16px;padding:26px 3.5vw 0">
+<a href="#the-idea" onClick="{{openIdea}}" aria-label="iknowaplace: the idea" style="justify-self:start;font-family:'La Belle Aurore',cursive;font-size:clamp(34px,3.4vw,52px);line-height:1;text-decoration:none">iknowaplace</a>
 <div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C9D3E3;text-align:center;line-height:1.9;padding-top:8px">{{stepLabel}}</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:14px">
+<div class="hdr-r" style="justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:14px">
 <a href="#" style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:10px 0;display:flex;align-items:center;gap:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FF5A36" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>Saved ({{savedCount}})</a>
 <sc-if value="{{isStreet}}" hint-placeholder-val="{{ true }}">
 <button class="vsw" data-list="{{listOn}}" data-one="{{oneView}}" onClick="{{toggleView}}" aria-label="{{viewSay}}"><span class="vsw-thumb" aria-hidden="true"></span><!-- one button: a click anywhere on the pill switches view (owner, 18 Dec 2026) -->
