@@ -404,6 +404,7 @@ const NOF = { pick: false, nbs: [], prices: [], types: [], cuisines: [], done: [
 // A question with one option or none is skipped. Returns the tidied answers and the questions to ask.
 // A neighbourhood name inside a sentence: "Wine bar in the City", though the label on its own is "The City" (owner, 17 Dec 2026).
 const inName = (nb) => nb.replace(/^The /, 'the ');
+const VIEW_KEY = 'iknowaplace.view';
 function cascade(pool, f) {
   const uniq = (a) => Array.from(new Set(a)).sort(), out = Object.assign({}, f), qs = [];
   // "Insider's picks only" (owner, 17 Dec 2026): a switch above the questions, offered when the street has picks and other places.
@@ -445,6 +446,22 @@ class Component extends DCLogic {
     this.t = 0; this.tt = 0; this.yaw = 0; this.cyaw = 0; this.mx = 0; this.my = 0; this.cmx = 0; this.cmy = 0; this.lightUp = 0;
     this.shops = []; this.wins = []; this.mapTags = {};
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    // Street | List (owner, 18 Dec 2026): the visitor's last choice is remembered on their device; without one, Street,
+    // or List when they ask for reduced motion. lsel = the place open from the List view (by name).
+    let v = null; try { v = window.localStorage.getItem(VIEW_KEY); } catch (e) {}
+    this.state.view = v === 'street' || v === 'list' ? v : this.reduce ? 'list' : 'street';
+    this.state.lsel = null;
+  }
+  setView(v) {
+    const s = this.state; if (v === s.view) return;
+    try { window.localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+    // An open place stays open across the switch when the other view has it (the street may not have uncovered it yet).
+    if (v === 'list') this.setState({ view: v, lsel: s.sel != null && this.places && this.places[s.sel] ? this.places[s.sel].n : null, sel: null, hover: null });
+    else { const i = s.lsel && this.places ? this.places.findIndex((p) => p.n === s.lsel) : -1; this.setState({ view: v, lsel: null, sel: i >= 0 ? i : null }); }
+  }
+  closeSel() {
+    this.setState({ sel: null, lsel: null });
+    const f = this.selFrom; this.selFrom = null; if (f && f.isConnected && f.focus) setTimeout(() => f.focus({ preventScroll: true }), 0); // back to the card it came from
   }
   forOcc(occ) { return PLACES.filter((p) => p.o.includes(occ)); }
   zonePlaces(area, occ) { const all = this.forOcc(occ || this.state.occ); return !area || area.kind === 'all' ? all : all.filter((p) => inZone(p, area.name)); }
@@ -1803,7 +1820,7 @@ class Component extends DCLogic {
     this.shuf = Math.floor(Math.random() * 4294967296); // a new street order on every visit (see mix)
     if (!this.renderer || this.anim) return;
     const T = window.THREE, cam = this.camera, list = this.areaPlaces(area, NOF);
-    this.setState({ stage: 'dive', area, sel: null, active: -1, hover: null, hoverArea: null, filter: false, fa: NOF, fd: NOF, fmsg: '' });
+    this.setState({ stage: 'dive', area, sel: null, lsel: null, active: -1, hover: null, hoverArea: null, filter: false, fa: NOF, fd: NOF, fmsg: '' });
     // Zoom the map into the chosen zone (Anywhere: Westminster), then fade into its street.
     const v = this.mapV, z0 = v.z, p0 = v.p.slice(), a0 = v.at.slice(), tg = area.kind === 'zone' ? MAP.zones[area.name] : MAP.anywhere;
     this.mapDive = true; this.mapDiveK = 0;
@@ -1820,12 +1837,13 @@ class Component extends DCLogic {
   closeIdea() { this.setState({ idea: false }); const f = this.ideaFrom; if (f && f.isConnected && f.focus) setTimeout(() => f.focus(), 0); }
   // "Find a place" and the sign-off: a new search from "What's the occasion?" (from a street, the map fades back in first).
   ideaFind() {
-    const s = this.state; this.setState({ idea: false, sel: null, hover: null, filter: false });
+    const s = this.state; this.setState({ idea: false, sel: null, lsel: null, hover: null, filter: false });
     if (s.stage === 'street') this.toMap('occ'); else this.setState({ stage: 'occ', hoverArea: null });
   }
   toMap(to = 'area') {
+    if (!this.renderer) { this.setState({ noGL: true, glOff: false, lsel: null }); return; } // no 3D: back to the notice
     if (this.anim) return;
-    this.setState({ sel: null, hover: null });
+    this.setState({ sel: null, lsel: null, hover: null });
     // Back to "Where to?": the map reappears zoomed into the street's zone and glides back out (mapFrame).
     this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.5, update: (k) => this.setFade(k), done: () => {
       this.scene = 'city'; this.rp.scene = this.city; this.setState({ stage: to, hoverArea: null });
@@ -1880,12 +1898,14 @@ class Component extends DCLogic {
       if (this.rangeEl && document.activeElement !== this.rangeEl) this.rangeEl.value = String(Math.round(this.tt * 1000));
     }
     const fin = this.scene === 'street' && !this.reduce; this.dofPass.enabled = fin && !!this.paintMats; this.gradePass.enabled = this.scene === 'street'; this.gradePass.uniforms.time.value = time; this.gradePass.uniforms.amount.value = 1;
-    if (streetOn || this.anim) this.composer.render(); // on the map steps the picture covers the 3D canvas, so it needn't draw
+    if ((streetOn && !(s.view === 'list' && s.stage === 'street' && this.listEl)) || this.anim) this.composer.render(); // the List view covers the street, so it needn't draw; on the map steps the picture covers the 3D canvas, so it needn't draw
   }
   renderVals() {
     const s = this.state, occ = OCCS.find((o) => o[0] === s.occ), forOcc = this.forOcc(s.occ);
     const list = this.places || [], idx = s.hover != null ? s.hover : s.active, ip = idx != null && idx >= 0 ? list[idx] : null;
-    const sel = s.sel != null && list[s.sel] ? list[s.sel] : list[0] || PLACES[0], isSaved = s.saved.includes(sel.n);
+    const isList = s.stage === 'street' && s.view === 'list';
+    const lp = isList && s.lsel ? PLACES.find((p) => p.n === s.lsel) : null;
+    const sel = lp || (s.sel != null && list[s.sel] ? list[s.sel] : list[0] || PLACES[0]), isSaved = s.saved.includes(sel.n);
     const zoneItems = [{ label: 'Anywhere in London', teaser: 'the whole city', key: null, pick: () => this.dive({ kind: 'all', name: 'London' }) }]
       .concat(ZONES.filter((z) => forOcc.some((p) => inZone(p, z))).map((z) => ({ label: ZTITLE[z], teaser: this.teaser(z), key: z, pick: () => this.dive({ kind: 'zone', name: z }) })))
       .map((z) => Object.assign(z, { color: s.hoverArea === (z.key || '*') ? '#FF5A36' : '#F3F1EC', hover: () => this.setState({ hoverArea: z.key || '*' }), unhover: () => this.setState({ hoverArea: null }) }));
@@ -1917,7 +1937,7 @@ class Component extends DCLogic {
     return {
       canvasRef: (el) => { this.canvas = el; }, rangeRef: (el) => { this.rangeEl = el; }, fadeRef: (el) => { this.fadeEl = el; }, irisRef: (el) => { this.irisEl = el; }, mapRef: (el) => this.mapSetup(el), panelRef: (el) => { this.panelEl = el; },
       sceneLabel: s.stage === 'street' ? 'A candlelit street in ' + this.areaTitle(s.area) + ', with a lit window for each place.' : 'London at night, seen from above.',
-      isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showMore: s.stage === 'street' && s.sel == null && !!s.atEnd && !!this.anyFull && this.anyShown < this.anyFull.length, showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
+      isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showMore: s.stage === 'street' && !isList && s.sel == null && !!s.atEnd && !!this.anyFull && this.anyShown < this.anyFull.length, showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
       count3: String(s.count).padStart(3, '0'), ready: s.count >= 100, enter: () => this.setState({ stage: 'occ' }),
       stepLabel: steps[s.stage], savedCount: s.saved.length,
       occItems: OCCS.map(([id, label, hint], i) => ({ num: '0' + (i + 1), label, hint, pick: () => this.setState({ occ: id, stage: 'area', hoverArea: null }) })),
@@ -1927,9 +1947,9 @@ class Component extends DCLogic {
       showFilter: s.filter && s.stage === 'street', filterGroups, showPick: cas.showPick, pickOn: cf.pick ? 'true' : 'false', pickRest: 'only (' + cas.nPicks + ')', // "Insider's pick" wears the place page's ribbon; "only (n)" is plain text; the switch is oxblood with a gold knob when on (owner, 17 Dec 2026).
       pickTrack: cf.pick ? '#7A1E26' : 'rgba(201,211,227,.18)', pickEdge: cf.pick ? '#D9B66E' : 'rgba(201,211,227,.4)', pickInk: cf.pick ? '#E8C985' : '#F3F1EC', pickKnob: cf.pick ? '20px' : '2px', togglePick: () => setD('pick', { pick: !cf.pick }), filterMsg: s.fmsg, filterSay: s.fsay || '', filterOpen: s.filter ? 'true' : 'false',
       filterLabel: nActive ? 'Filter · ' + nActive : 'Filter', filterBg: nActive ? '#FF5A36' : 'rgba(10,14,25,.55)', filterFg: nActive ? '#0a0e19' : '#FF5A36',
-      openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', fsay: '', sel: null }), closeFilter: () => this.setState({ filter: false }),
+      openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', fsay: '', sel: null, lsel: null }), closeFilter: () => this.setState({ filter: false }),
       clearFilter: () => this.setState({ fd: NOF, fmsg: '', fsay: '' }),
-      applyFilter: () => { const l = this.areaPlaces(s.area, cf); if (!l.length) { this.setState({ fmsg: 'Nothing candlelit matches all of that. Try removing a filter.' }); return; } this.setState({ fa: cf, filter: false, fsay: '', sel: null, hover: null, active: -1 }); this.relight(l); },
+      applyFilter: () => { const l = this.areaPlaces(s.area, cf); if (!l.length) { this.setState({ fmsg: 'Nothing candlelit matches all of that. Try removing a filter.' }); return; } this.setState({ fa: cf, filter: false, fsay: '', sel: null, lsel: null, hover: null, active: -1 }); if (this.renderer) this.relight(l); if (this.listEl) this.listEl.scrollTop = 0; },
       backToMap: () => this.toMap(),
       showIdea: !!s.idea, openIdea: (e) => this.openIdea(e), closeIdea: () => this.closeIdea(), ideaFind: () => this.ideaFind(),
       ideaRef: (el) => { if (el && el !== this.ideaEl) { this.ideaEl = el; el.focus({ preventScroll: true }); } else if (!el) this.ideaEl = null; },
@@ -1955,15 +1975,28 @@ class Component extends DCLogic {
       onKey: (e) => {
         if (s.idea) { if (e.key === 'Escape') { e.preventDefault(); this.closeIdea(); } return; }
         if (s.stage !== 'street') return;
-        const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, walk = s.sel == null && e.target === e.currentTarget;
+        const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, walk = !isList && s.sel == null && e.target === e.currentTarget;
         if (walk && (k === 'ArrowUp' || k === 'w')) { e.preventDefault(); this.tt = clamp(this.tt + 0.012 * this.walkScale() * this.facing()); }
         else if (walk && (k === 'ArrowDown' || k === 's')) { e.preventDefault(); this.tt = clamp(this.tt - 0.012 * this.walkScale() * this.facing()); }
         else if (walk && (k === 'ArrowLeft' || k === 'a')) { e.preventDefault(); this.yaw += Math.PI / 8; }
         else if (walk && (k === 'ArrowRight' || k === 'd')) { e.preventDefault(); this.yaw -= Math.PI / 8; }
-        else if (e.key === 'Enter' && s.sel == null && e.target === e.currentTarget) open(s.active);
-        else if (e.key === 'Escape') this.setState({ sel: null });
+        else if (e.key === 'Enter' && !isList && s.sel == null && e.target === e.currentTarget) open(s.active);
+        else if (e.key === 'Escape' && (s.sel != null || s.lsel)) this.closeSel();
       },
-      hasSel: s.sel != null && s.stage === 'street', sel, close: () => this.setState({ sel: null }),
+      hasSel: s.stage === 'street' && (isList ? !!lp : s.sel != null), sel, close: () => this.closeSel(),
+      // The place panel takes focus when opened from the List view, so the keyboard goes straight into it (Esc or Back returns to the card).
+      selRef: (el) => { if (el && el !== this.selEl) { this.selEl = el; if (this.state.view === 'list') el.focus({ preventScroll: true }); } else if (!el) this.selEl = null; },
+      // Street | List (owner, 18 Dec 2026): the list holds the street's places in the street's order (Anywhere: all of them, nothing to uncover).
+      isList, isWalk: s.stage === 'street' && !isList, canStreet: !s.glOff, streetOn: isList ? 'false' : 'true', listOn: isList ? 'true' : 'false',
+      viewStreet: () => this.setView('street'), viewList: () => this.setView('list'),
+      listRef: (el) => { this.listEl = el; },
+      listTitle: this.areaTitle(s.area), listSub: 'Candles on · ' + occ[1].toLowerCase(),
+      listItems: isList ? this.areaPlaces(s.area).map((p) => { const sv = s.saved.includes(p.n); return {
+        n: p.n, d: p.d, pick: !!p.f, ai: !p.f && !!p.ai, nameColor: p.f ? '#E9CF95' : '#F3F1EC', meta: p.nb + ' · ' + p.t + ' · ' + p.p,
+        open: (e) => { this.selFrom = e && e.currentTarget; this.setState({ lsel: p.n, filter: false }); },
+        saved: sv ? 'true' : 'false', heart: sv ? '#FF5A36' : 'none', saveLabel: (sv ? 'Remove ' : 'Save ') + p.n + (sv ? ' from saved' : ''),
+        save: () => this.setState({ saved: sv ? s.saved.filter((x) => x !== p.n) : s.saved.concat(p.n) }) }; }) : [],
+      noGLList: () => this.setState({ noGL: false, glOff: true, stage: 'street', view: 'list', area: { kind: 'all', name: 'London' }, fa: NOF, fd: NOF, sel: null, lsel: null }),
       // Insider's picks carry the street sign's colours: an oxblood ribbon tag with gold lettering and a gold name. AI-found places say so in a quiet line under the buttons; other places have no label. Orange stays for actions only.
       selPick: !!sel.f, selAI: !sel.f && !!sel.ai, selNameColor: sel.f ? '#E9CF95' : '#F3F1EC',
       savedPressed: isSaved ? 'true' : 'false', heartFill: isSaved ? '#FF5A36' : 'none', saveLabel: isSaved ? 'Saved' : 'Save',
