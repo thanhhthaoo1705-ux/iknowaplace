@@ -1989,7 +1989,7 @@ class Component extends DCLogic {
       // Street | List (owner, 18 Dec 2026): the list holds the street's places in the street's order (Anywhere: all of them, nothing to uncover).
       isList, isWalk: s.stage === 'street' && !isList, canStreet: !s.glOff, streetOn: isList ? 'false' : 'true', listOn: isList ? 'true' : 'false',
       toggleView: () => { if (isList && s.glOff) return; this.setView(isList ? 'street' : 'list'); },
-      viewSay: s.glOff ? 'List view' : isList ? 'List view. Switch to the street' : 'Street view. Switch to the list',
+      oneView: s.glOff ? 'true' : 'false', viewSay: s.glOff ? 'List view' : isList ? 'List view. Switch to the street' : 'Street view. Switch to the list',
       listRef: (el) => { this.listEl = el; },
       listTitle: this.areaTitle(s.area), listSub: 'Candles on · ' + occ[1].toLowerCase(),
       listItems: isList ? this.areaPlaces(s.area).map((p) => { const sv = s.saved.includes(p.n); return {
