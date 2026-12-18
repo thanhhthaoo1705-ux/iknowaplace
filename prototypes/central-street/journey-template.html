@@ -43,6 +43,7 @@ input[type=range]{accent-color:#FF5A36}
 @media (max-width:639px){.lgrid{grid-template-columns:minmax(0,1fr)}}
 .lcard{display:flex;flex-direction:column;gap:10px;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left}
 .lcard .lname{transition:color .2s}.lcard:hover .lname,.lcard:focus-visible .lname{color:#FF5A36}
+.lgrid li[data-photo="false"] .lcard{padding-right:56px}
 .lwhy{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ph-slot{display:flex;align-items:flex-end;padding:10px 12px;box-sizing:border-box;flex-shrink:0;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 50% 62%,rgba(255,190,110,.55),rgba(160,70,30,.28) 34%,rgba(10,14,25,0) 72%),#141B2D;color:#8C96AB;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 /* "The idea" page (About section; spec in docs/PRODUCT.md). Desktop copies the owner's mockup (1280 x 800, updated 17 Dec 2026)
@@ -159,9 +160,9 @@ input[type=range]{accent-color:#FF5A36}
 <p style="margin:0 0 34px;font-size:15px;color:#C9D3E3">{{listSub}}</p>
 <ul class="lgrid">
 <sc-for list="{{listItems}}" as="c" hint-placeholder-count="6">
-<li style="position:relative">
+<li style="position:relative" data-photo="{{photoOn}}">
 <button class="lcard" onClick="{{c.open}}">
-<span class="ph-slot" aria-hidden="true" style="width:100%;aspect-ratio:4/3">[Photo via Google]</span>
+<sc-if value="{{gOn}}" hint-placeholder-val="{{ true }}"><span class="ph-slot" aria-hidden="true" style="width:100%;aspect-ratio:4/3">[Photo via Google]</span></sc-if>
 <sc-if value="{{c.pick}}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:3px 24px 3px 12px;background:linear-gradient(180deg,#4A0F16,#7A1E26 30%,#9A3038 50%,#7A1E26 72%,#3E0C12);border-top:2px solid #D9B66E;border-bottom:2px solid #D9B66E;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%);font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:14px;color:#E8C985">Insider's pick<span aria-hidden="true" style="font-family:'Hanken Grotesk',sans-serif;font-style:normal;font-size:10px">♥</span></span></sc-if>
 <span class="lname" style="font-family:'Bodoni Moda',serif;font-size:28px;line-height:1.05;color:{{c.nameColor}}">{{c.n}}</span>
 <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C9D3E3">{{c.meta}}</span>
@@ -172,7 +173,7 @@ input[type=range]{accent-color:#FF5A36}
 </li>
 </sc-for>
 </ul>
-<p style="margin:56px 0 0;font-size:11px;color:#8C96AB">Photos via Google · Map data © OpenStreetMap contributors</p>
+<p style="margin:56px 0 0;font-size:11px;color:#8C96AB">{{listCredit}}</p>
 </div>
 </div>
 </sc-if>
@@ -257,18 +258,18 @@ input[type=range]{accent-color:#FF5A36}
 <div><div style="color:#8C96AB">Where</div>{{sel.nb}} · {{sel.z}}</div>
 <div><div style="color:#8C96AB">What</div>{{sel.t}} · {{sel.c}}</div>
 <div><div style="color:#8C96AB">Price</div>{{sel.p}}</div>
-<div><div style="color:#8C96AB">Opening hours</div>[Live hours via Google]</div>
+<sc-if value="{{gOn}}" hint-placeholder-val="{{ true }}"><div><div style="color:#8C96AB">Opening hours</div>[Live hours via Google]</div></sc-if>
 </div>
 <!-- Photos: one main photo above the note, two below it. In the live site these are Google photos (attributed in the footer); here, candle-glow placeholders. -->
-<div class="ph-slot" role="img" aria-label="Photo of {{sel.n}}" style="aspect-ratio:4/3">[Photo via Google]</div>
+<sc-if value="{{gOn}}" hint-placeholder-val="{{ true }}"><div class="ph-slot" role="img" aria-label="Photo of {{sel.n}}" style="aspect-ratio:4/3">[Photo via Google]</div></sc-if>
 <div style="background:#F3F1EC;color:#141B2D;padding:22px 22px 18px;transform:rotate(-1.5deg);box-shadow:0 20px 40px rgba(0,0,0,.5)">
 <div style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#3F6A5E;margin-bottom:8px">Why it's on the list</div>
 <p style="margin:0;font-family:'La Belle Aurore',cursive;font-size:20px;line-height:1.5">{{sel.d}}</p>
 </div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-if value="{{gOn}}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <div class="ph-slot" role="img" aria-label="More of {{sel.n}}, photo 1" style="aspect-ratio:1">[Photo]</div>
 <div class="ph-slot" role="img" aria-label="More of {{sel.n}}, photo 2" style="aspect-ratio:1">[Photo]</div>
-</div>
+</div></sc-if>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
 <!-- One button (owner, 18 Dec 2026): "Book a table" goes to their booking page (their own site or a booking platform such as OpenTable); without one, to the place on Google Maps, and a small line says so. -->
 <div style="display:flex;flex-direction:column;gap:6px">
@@ -281,7 +282,7 @@ input[type=range]{accent-color:#FF5A36}
 <p style="margin:4px 0 0;color:#C9D3E3;font-style:italic">This place was suggested by AI</p>
 </sc-if>
 <button class="p-sign" onClick="{{openIdea}}" aria-label="Whatever the occasion, iknowaplace. Read the idea" style="margin-top:auto"><span style="display:block;font-family:'Bodoni Moda',serif;font-size:11px;line-height:1.5">Whatever the occasion,</span><span class="p-logo" style="display:block;margin-top:4px;font-family:'La Belle Aurore',cursive;font-size:28px;line-height:1.1;color:#E9CF95">iknowaplace</span></button>
-<p style="margin:0;font-size:11px;color:#8C96AB">Photos and hours via Google · Map data © OpenStreetMap contributors</p>
+<p style="margin:0;font-size:11px;color:#8C96AB">{{panelCredit}}</p>
 </aside>
 </div>
 </sc-if>
@@ -2280,6 +2281,7 @@ class Component extends DCLogic {
       },
       onLeave: () => { this.dragging = false; this.pointerIn = false; this.mx = 0; },
       onKey: (e) => {
+        if (e.shiftKey && (e.key === 'G' || e.key === 'g')) { this.setState({ gOff: !s.gOff }); return; } // prototype only: preview "Google unavailable"
         if (s.idea) { if (e.key === 'Escape') { e.preventDefault(); this.closeIdea(); } return; }
         if (s.stage !== 'street') return;
         const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, walk = !isList && s.sel == null && e.target === e.currentTarget;
@@ -2294,6 +2296,11 @@ class Component extends DCLogic {
       // The place panel takes focus when opened from the List view, so the keyboard goes straight into it (Esc or Back returns to the card).
       selRef: (el) => { if (el && el !== this.selEl) { this.selEl = el; if (this.state.view === 'list') el.focus({ preventScroll: true }); } else if (!el) this.selEl = null; },
       // Street | List (owner, 18 Dec 2026): the list holds the street's places in the street's order (Anywhere: all of them, nothing to uncover).
+      // Google unavailable (budget cap, daily limit or the visitor's allowance; owner, 18 Dec 2026): photos and hours are left out, not
+      // replaced by placeholders, and the credit line drops Google. Preview it in the prototype with Shift + G.
+      gOn: !s.gOff, photoOn: s.gOff ? 'false' : 'true',
+      panelCredit: (s.gOff ? '' : 'Photos and hours via Google · ') + 'Map data © OpenStreetMap contributors',
+      listCredit: (s.gOff ? '' : 'Photos via Google · ') + 'Map data © OpenStreetMap contributors',
       backLabel: isList ? 'Back to the list' : 'Back to the street', // the panel's close button names the view it returns to
       isList, isWalk: s.stage === 'street' && !isList, canStreet: !s.glOff, streetOn: isList ? 'false' : 'true', listOn: isList ? 'true' : 'false',
       toggleView: () => { if (isList && s.glOff) return; this.setView(isList ? 'street' : 'list'); },
