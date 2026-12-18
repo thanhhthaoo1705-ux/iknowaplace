@@ -1993,6 +1993,8 @@ class Component extends DCLogic {
       gOn: !s.gOff, photoOn: s.gOff ? 'false' : 'true',
       panelCredit: (s.gOff ? '' : 'Photos and hours via Google · ') + 'Map data © OpenStreetMap contributors',
       listCredit: (s.gOff ? '' : 'Photos via Google · ') + 'Map data © OpenStreetMap contributors',
+      // The grey line at the bottom of the street; while a place is open it says how to leave it (owner, 18 Dec 2026).
+      walkHint: s.sel != null ? 'Click the street to step back' : 'Scroll to walk · point left or right to look around · click a lit window to step up',
       backLabel: isList ? 'Back to the list' : 'Back to the street', // the panel's close button names the view it returns to
       isList, isWalk: s.stage === 'street' && !isList, canStreet: !s.glOff, streetOn: isList ? 'false' : 'true', listOn: isList ? 'true' : 'false',
       toggleView: () => { if (isList && s.glOff) return; this.setView(isList ? 'street' : 'list'); },
