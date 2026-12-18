@@ -1,8 +1,20 @@
 # iknowaplace — handoff
 
-Last updated: 17 Dec 2026
+Last updated: 18 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
+
+## 17–18 Dec 2026: "The idea" (About) finished and built into the journey
+
+- **Where it lives (locked):** its own page, opened only from the **logo** (top left) and a gold **sign-off** ("Whatever the occasion… iknowaplace") at the end of every place panel. No header/footer link, nothing next to ♡ Saved. Ways out: **← Back** / Escape returns to exactly where you were; the sign-off and the white **"Find a place →"** pill go to "What's the occasion?" (from a street, the map fades back in first). All in `docs/PRODUCT.md` → About section.
+- **Photos (final):** two Higgsfield (Nano Banana Pro) "phone snapshot in a dim wine bar" pictures, after the owner's references (Sasa's honest photography; bottle candles thick with wax): a brass candelabra (`t1v5-a`, portrait) and a table for two just left behind (`t3v3-b`, landscape). **No shopfront** (dropped by the owner). Light blur on both (2.0 px on the candelabra, 1.75 px on the table). Runs, prompts, costs (9 runs, 52 credits; 1,306 left) and lessons in `docs/site-visuals/about/BOARD.md`; web copies in `docs/site-visuals/about/web/`. Full-size outputs and third-party refs stay local (git-ignored).
+- **Higgsfield lessons:** when editing one picture, send **only that picture** as the reference (a second reference takes over the framing). Colour and blur changes are free on the Mac: `swift docs/site-visuals/about/tools/{cool,match_colour,blur}.swift`.
+- **Copy:** the owner's edits are in PRODUCT.md (only line 1 and "Whatever the occasion…" trail off with `…`).
+- **Mockups** ("iknowaplace — About section mockups" canvas): desktop and phone updated by the owner and **locked** again.
+- **Journey prototype:** "The idea" is built into `prototypes/central-street/journey-template.html` (logo + place-panel sign-off; desktop positions copied from the mockup and scaled with the screen; phone layout under 760px) and is on the Journey canvas. Photos uploaded to that canvas and mapped in `tools/build_canvas.py`. The local `index.html` test page has no HUD, so test "The idea" on the canvas.
+- **Step labels:** "Step 1 of 2 · the occasion", "Step 2 of 2 · the area".
+- **Border places** (sheet "Zone 2" / `alsoInZone` / prototype `z2`) appear in both zones' results and streets, once in Anywhere (checked 18 Dec).
+- **Next for The idea:** build it into the real site (`src/`) when the redesign gets there.
 
 ## 17 Dec 2026: filter changes (street Filter panel + site filters)
 
@@ -48,7 +60,7 @@ Commits `4c75593` to `78d892c`, all pushed (17 Dec). Canvas: latest publish `179
 - **Round 4 finished and merged:** the owner kept 15 of 64 and rejected 49; details under "Where things stand" below. Zone fixes: il trillo → West; Augustine Kitchen → Battersea, South (it had been mislabelled "World's End").
 - **Reviewing a round:** when the owner says "open next 10", open Google searches (name + area + London), not the venues' websites (saved in memory). The AI sometimes gives a housing-estate name as the area (e.g. Clifton Estate, Tappesfield Estate): fix it to the real neighbourhood before merging.
 - **Excel lock file:** `pipeline:merge` and `fix-dropdowns.py` refuse while a `~$<sheet>.xlsx` lock file exists. If Excel has no workbook open (`osascript -e 'tell application "Microsoft Excel" to get name of every workbook'` → `missing value`), the lock file is stale and can be deleted.
-- **About section, "The idea"** was locked by the owner in another session: look, copy, desktop and phone layouts, and the logo rule are in `docs/PRODUCT.md`; mockups are on the "iknowaplace — About section mockups" canvas. Not built in the app yet.
+- **About section, "The idea"** was locked by the owner in another session: look, copy, desktop and phone layouts, and the logo rule are in `docs/PRODUCT.md`; mockups are on the "iknowaplace — About section mockups" canvas. (Superseded: see 17–18 Dec above.)
 - **Background jobs stop when Claude Code restarts** (e.g. after installing a plugin). `pipeline:qualify` resumes where it stopped; run it with `caffeinate -i` so the Mac doesn't sleep.
 - **context-mode plugin** installed for Claude Code (user-level, 16 Dec): it shortens large tool output and indexes the rest for `ctx_search`. Remove with `claude plugin marketplace remove context-mode`.
 
