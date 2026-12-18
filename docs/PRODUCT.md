@@ -33,7 +33,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me.
 3. **Where?** Neighbourhoods grouped by zone, plus **Anywhere in London**. No place counts are shown (owner, 14 Dec 2026: never show our own data numbers in the UI; the filter is the one exception, 17 Dec 2026). Neighbourhoods with fewer than 3 places are hidden.
 4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type). In the 3D redesign this is the **List view**, one of two ways to browse an area alongside the candlelit street (see List view below).
-5. **Detail page:** more photos, live hours, why it's on the list, ♡ save and "Book a table on their site ↗".
+5. **Detail page:** more photos, live hours, why it's on the list, ♡ save and "Book a table ↗" (see Booking links).
 6. **Saved:** ♡'d places, kept in localStorage.
 
 Occasion and area can be changed from the results page without starting again.
@@ -52,7 +52,7 @@ Occasion and area can be changed from the results page without starting again.
   - name, label (see Labels below), neighbourhood, type, cuisine and price band
   - the occasions it suits, plus a short "why it's on the list" description (which can mention a garden, rooftop or counter seats when it matters)
   - live open-now status, hours and Google rating
-  - ♡ save and the booking/website button
+  - ♡ save and the "Book a table ↗" button
   - "Hours & photos via Google" attribution
 - **Saved:** list of ♡'d places, remove with undo, and an empty state linking back to the start.
 - **Labels (locked 29 Nov 2026):** three cases, shown on cards and the detail page:
@@ -93,7 +93,7 @@ Occasion and area can be changed from the results page without starting again.
 
 ## Booking links
 - Outbound links only, to the place's own site or the booking platform it uses. No booking or availability inside the app.
-- Button labels: "Book a table on their site ↗" for places that take bookings, or "Visit website ↗" otherwise. Places with no link get no button.
+- **One button, "Book a table ↗" (owner, 18 Dec 2026; replaces "Book a table on their site ↗" / "Visit website ↗"):** it opens the place's booking page (their own site or a booking platform such as OpenTable or SevenRooms). A place with no booking link opens the place on **Google Maps** instead (a plain Maps link with its Place ID: free, no key, nothing copied), and a small line under the button says "Opens their Google Maps page", so the label stays honest. Every place gets the button.
 - Only state "Walk-ins only" if it has been verified.
 - Never use wording that implies availability (e.g. "Book now", "Available tonight").
 
