@@ -29,6 +29,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 input[type=range]{accent-color:#FF5A36}
 .scroll::-webkit-scrollbar{width:0}
 /* Place panel photo slots: candle-glow placeholder until live Google photos load */
+/* Street | List switch and the List view (owner, 18 Dec 2026): same places, filters, saves and place panel as the street */
+.vsw{display:flex;border:1px solid rgba(201,211,227,.4);border-radius:999px;padding:2px;background:rgba(10,14,25,.55)}
+.vsw button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:none;color:#C9D3E3;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.vsw button[aria-pressed="true"]{background:#F3F1EC;color:#0a0e19}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;list-style:none;margin:0;padding:0}
+@media (max-width:1023px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:639px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.lcard{display:flex;flex-direction:column;gap:10px;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left}
+.lcard .lname{transition:color .2s}.lcard:hover .lname,.lcard:focus-visible .lname{color:#FF5A36}
+.lwhy{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ph-slot{display:flex;align-items:flex-end;padding:10px 12px;box-sizing:border-box;flex-shrink:0;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 50% 62%,rgba(255,190,110,.55),rgba(160,70,30,.28) 34%,rgba(10,14,25,0) 72%),#141B2D;color:#8C96AB;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 /* "The idea" page (About section; spec in docs/PRODUCT.md). Desktop copies the owner's mockup (1280 x 800, updated 17 Dec 2026)
    and scales with the screen; under 760px it becomes the phone layout (photos first). */
@@ -74,12 +84,19 @@ input[type=range]{accent-color:#FF5A36}
 <div ref="{{fadeRef}}" aria-hidden="true" style="position:absolute;inset:0;background:#05070d;opacity:0;pointer-events:none"></div>
 <div ref="{{irisRef}}" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;visibility:hidden"></div><!-- camera-lens close/open when Anywhere uncovers more (owner, 14 Dec) -->
 
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position:absolute;inset:0;background:#0a0e19"></div></sc-if><!-- the List view covers the street, which stops drawing meanwhile -->
 <div class="hud" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between">
 <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 3.5vw 0">
 <a href="#the-idea" onClick="{{openIdea}}" aria-label="iknowaplace: the idea" style="font-family:'La Belle Aurore',cursive;font-size:clamp(34px,3.4vw,52px);line-height:1;text-decoration:none">iknowaplace</a>
 <div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C9D3E3;text-align:center;line-height:1.9;padding-top:8px">{{stepLabel}}</div>
-<div style="display:flex;align-items:center;gap:14px">
+<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:14px">
 <a href="#" style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:10px 0;display:flex;align-items:center;gap:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FF5A36" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>Saved ({{savedCount}})</a>
+<sc-if value="{{isStreet}}" hint-placeholder-val="{{ true }}">
+<div class="vsw" role="group" aria-label="View">
+<sc-if value="{{canStreet}}" hint-placeholder-val="{{ true }}"><button onClick="{{viewStreet}}" aria-pressed="{{streetOn}}">Street</button></sc-if>
+<button onClick="{{viewList}}" aria-pressed="{{listOn}}">List</button>
+</div>
+</sc-if>
 <sc-if value="{{isStreet}}" hint-placeholder-val="{{ true }}">
 <button onClick="{{openFilter}}" aria-expanded="{{filterOpen}}" style="background:{{filterBg}};color:{{filterFg}};border:1px solid rgba(255,90,54,.7);border-radius:999px;min-height:40px;padding:0 14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"></path></svg>{{filterLabel}}</button>
 </sc-if>
@@ -130,7 +147,32 @@ input[type=range]{accent-color:#FF5A36}
 </div>
 </sc-if>
 
-<sc-if value="{{isStreet}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+<div ref="{{listRef}}" class="scroll" style="flex:1;min-height:0;overflow:auto;pointer-events:auto">
+<div style="max-width:1200px;margin:0 auto;padding:22px 3.5vw 80px">
+<h1 style="margin:0 0 6px;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(36px,4vw,60px);line-height:1">{{listTitle}}</h1>
+<p style="margin:0 0 34px;font-size:15px;color:#C9D3E3">{{listSub}}</p>
+<ul class="lgrid">
+<sc-for list="{{listItems}}" as="c" hint-placeholder-count="6">
+<li style="position:relative">
+<button class="lcard" onClick="{{c.open}}">
+<span class="ph-slot" aria-hidden="true" style="width:100%;aspect-ratio:4/3">[Photo via Google]</span>
+<sc-if value="{{c.pick}}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:3px 24px 3px 12px;background:linear-gradient(180deg,#4A0F16,#7A1E26 30%,#9A3038 50%,#7A1E26 72%,#3E0C12);border-top:2px solid #D9B66E;border-bottom:2px solid #D9B66E;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%);font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:14px;color:#E8C985">Insider's pick<span aria-hidden="true" style="font-family:'Hanken Grotesk',sans-serif;font-style:normal;font-size:10px">♥</span></span></sc-if>
+<span class="lname" style="font-family:'Bodoni Moda',serif;font-size:28px;line-height:1.05;color:{{c.nameColor}}">{{c.n}}</span>
+<span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C9D3E3">{{c.meta}}</span>
+<span class="lwhy" style="font-size:15px;line-height:1.5;color:#C9D3E3">{{c.d}}</span>
+<sc-if value="{{c.ai}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-style:italic;color:#8C96AB">Suggested by AI</span></sc-if>
+</button>
+<button onClick="{{c.save}}" aria-pressed="{{c.saved}}" aria-label="{{c.saveLabel}}" style="position:absolute;top:10px;right:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(201,211,227,.4);background:rgba(10,14,25,.6)"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{c.heart}}" stroke="#F3F1EC" stroke-width="1.5" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg></button>
+</li>
+</sc-for>
+</ul>
+<p style="margin:56px 0 0;font-size:11px;color:#8C96AB">Photos via Google · Map data © OpenStreetMap contributors</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isWalk}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 3.5vw 26px">
 <div class="rise" style="max-width:520px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end">
 <sc-if value="{{infoFull}}" hint-placeholder-val="{{ true }}">
@@ -171,7 +213,7 @@ input[type=range]{accent-color:#FF5A36}
 </sc-if>
 
 <sc-if value="{{noGL}}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0e19;font-size:16px">This device can't show the 3D city. <a href="Main.dc.html" style="margin-left:8px">See every place →</a></div>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0e19;font-size:16px">This device can't show the 3D city. <button onClick="{{noGLList}}" style="margin-left:8px;min-height:44px;padding:0 6px;background:none;border:0;color:#F3F1EC;text-decoration:underline;font-size:16px">See every place as a list →</button></div>
 </sc-if>
 
 <sc-if value="{{showFilter}}" hint-placeholder-val="{{ false }}">
@@ -200,7 +242,7 @@ input[type=range]{accent-color:#FF5A36}
 <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
 <div>
 <div onClick="{{close}}" aria-hidden="true" style="position:absolute;inset:0;background:transparent;cursor:pointer"></div>
-<aside class="slidein" aria-label="{{sel.n}}" style="position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);box-sizing:border-box;background:rgba(10,14,25,.9);backdrop-filter:blur(10px);border-left:1px solid rgba(201,211,227,.2);padding:32px 34px;display:flex;flex-direction:column;gap:22px;overflow:auto">
+<aside ref="{{selRef}}" tabindex="-1" class="slidein" aria-label="{{sel.n}}" style="position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);box-sizing:border-box;outline:none;background:rgba(10,14,25,.9);backdrop-filter:blur(10px);border-left:1px solid rgba(201,211,227,.2);padding:32px 34px;display:flex;flex-direction:column;gap:22px;overflow:auto">
 <button onClick="{{close}}" style="align-self:flex-end;min-height:44px;padding:0 14px;background:none;border:1px solid rgba(201,211,227,.4);border-radius:999px;font-size:13px">Back to the street ×</button>
 <sc-if value="{{selPick}}" hint-placeholder-val="{{ true }}">
 <div style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 32px 6px 16px;background:linear-gradient(180deg,#4A0F16,#7A1E26 30%,#9A3038 50%,#7A1E26 72%,#3E0C12);border-top:2px solid #D9B66E;border-bottom:2px solid #D9B66E;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%);font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:17px;color:#E8C985">Insider's pick<span aria-hidden="true" style="font-family:'Hanken Grotesk',sans-serif;font-style:normal;font-size:12px">♥</span></div>
@@ -660,6 +702,7 @@ const NOF = { pick: false, nbs: [], prices: [], types: [], cuisines: [], done: [
 // A question with one option or none is skipped. Returns the tidied answers and the questions to ask.
 // A neighbourhood name inside a sentence: "Wine bar in the City", though the label on its own is "The City" (owner, 17 Dec 2026).
 const inName = (nb) => nb.replace(/^The /, 'the ');
+const VIEW_KEY = 'iknowaplace.view';
 function cascade(pool, f) {
   const uniq = (a) => Array.from(new Set(a)).sort(), out = Object.assign({}, f), qs = [];
   // "Insider's picks only" (owner, 17 Dec 2026): a switch above the questions, offered when the street has picks and other places.
@@ -701,6 +744,22 @@ class Component extends DCLogic {
     this.t = 0; this.tt = 0; this.yaw = 0; this.cyaw = 0; this.mx = 0; this.my = 0; this.cmx = 0; this.cmy = 0; this.lightUp = 0;
     this.shops = []; this.wins = []; this.mapTags = {};
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    // Street | List (owner, 18 Dec 2026): the visitor's last choice is remembered on their device; without one, Street,
+    // or List when they ask for reduced motion. lsel = the place open from the List view (by name).
+    let v = null; try { v = window.localStorage.getItem(VIEW_KEY); } catch (e) {}
+    this.state.view = v === 'street' || v === 'list' ? v : this.reduce ? 'list' : 'street';
+    this.state.lsel = null;
+  }
+  setView(v) {
+    const s = this.state; if (v === s.view) return;
+    try { window.localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+    // An open place stays open across the switch when the other view has it (the street may not have uncovered it yet).
+    if (v === 'list') this.setState({ view: v, lsel: s.sel != null && this.places && this.places[s.sel] ? this.places[s.sel].n : null, sel: null, hover: null });
+    else { const i = s.lsel && this.places ? this.places.findIndex((p) => p.n === s.lsel) : -1; this.setState({ view: v, lsel: null, sel: i >= 0 ? i : null }); }
+  }
+  closeSel() {
+    this.setState({ sel: null, lsel: null });
+    const f = this.selFrom; this.selFrom = null; if (f && f.isConnected && f.focus) setTimeout(() => f.focus({ preventScroll: true }), 0); // back to the card it came from
   }
   forOcc(occ) { return PLACES.filter((p) => p.o.includes(occ)); }
   zonePlaces(area, occ) { const all = this.forOcc(occ || this.state.occ); return !area || area.kind === 'all' ? all : all.filter((p) => inZone(p, area.name)); }
@@ -2059,7 +2118,7 @@ class Component extends DCLogic {
     this.shuf = Math.floor(Math.random() * 4294967296); // a new street order on every visit (see mix)
     if (!this.renderer || this.anim) return;
     const T = window.THREE, cam = this.camera, list = this.areaPlaces(area, NOF);
-    this.setState({ stage: 'dive', area, sel: null, active: -1, hover: null, hoverArea: null, filter: false, fa: NOF, fd: NOF, fmsg: '' });
+    this.setState({ stage: 'dive', area, sel: null, lsel: null, active: -1, hover: null, hoverArea: null, filter: false, fa: NOF, fd: NOF, fmsg: '' });
     // Zoom the map into the chosen zone (Anywhere: Westminster), then fade into its street.
     const v = this.mapV, z0 = v.z, p0 = v.p.slice(), a0 = v.at.slice(), tg = area.kind === 'zone' ? MAP.zones[area.name] : MAP.anywhere;
     this.mapDive = true; this.mapDiveK = 0;
@@ -2076,12 +2135,13 @@ class Component extends DCLogic {
   closeIdea() { this.setState({ idea: false }); const f = this.ideaFrom; if (f && f.isConnected && f.focus) setTimeout(() => f.focus(), 0); }
   // "Find a place" and the sign-off: a new search from "What's the occasion?" (from a street, the map fades back in first).
   ideaFind() {
-    const s = this.state; this.setState({ idea: false, sel: null, hover: null, filter: false });
+    const s = this.state; this.setState({ idea: false, sel: null, lsel: null, hover: null, filter: false });
     if (s.stage === 'street') this.toMap('occ'); else this.setState({ stage: 'occ', hoverArea: null });
   }
   toMap(to = 'area') {
+    if (!this.renderer) { this.setState({ noGL: true, glOff: false, lsel: null }); return; } // no 3D: back to the notice
     if (this.anim) return;
-    this.setState({ sel: null, hover: null });
+    this.setState({ sel: null, lsel: null, hover: null });
     // Back to "Where to?": the map reappears zoomed into the street's zone and glides back out (mapFrame).
     this.anim = { t: 0, dur: this.reduce ? 0.01 : 0.5, update: (k) => this.setFade(k), done: () => {
       this.scene = 'city'; this.rp.scene = this.city; this.setState({ stage: to, hoverArea: null });
@@ -2136,12 +2196,14 @@ class Component extends DCLogic {
       if (this.rangeEl && document.activeElement !== this.rangeEl) this.rangeEl.value = String(Math.round(this.tt * 1000));
     }
     const fin = this.scene === 'street' && !this.reduce; this.dofPass.enabled = fin && !!this.paintMats; this.gradePass.enabled = this.scene === 'street'; this.gradePass.uniforms.time.value = time; this.gradePass.uniforms.amount.value = 1;
-    if (streetOn || this.anim) this.composer.render(); // on the map steps the picture covers the 3D canvas, so it needn't draw
+    if ((streetOn && !(s.view === 'list' && s.stage === 'street' && this.listEl)) || this.anim) this.composer.render(); // the List view covers the street, so it needn't draw; on the map steps the picture covers the 3D canvas, so it needn't draw
   }
   renderVals() {
     const s = this.state, occ = OCCS.find((o) => o[0] === s.occ), forOcc = this.forOcc(s.occ);
     const list = this.places || [], idx = s.hover != null ? s.hover : s.active, ip = idx != null && idx >= 0 ? list[idx] : null;
-    const sel = s.sel != null && list[s.sel] ? list[s.sel] : list[0] || PLACES[0], isSaved = s.saved.includes(sel.n);
+    const isList = s.stage === 'street' && s.view === 'list';
+    const lp = isList && s.lsel ? PLACES.find((p) => p.n === s.lsel) : null;
+    const sel = lp || (s.sel != null && list[s.sel] ? list[s.sel] : list[0] || PLACES[0]), isSaved = s.saved.includes(sel.n);
     const zoneItems = [{ label: 'Anywhere in London', teaser: 'the whole city', key: null, pick: () => this.dive({ kind: 'all', name: 'London' }) }]
       .concat(ZONES.filter((z) => forOcc.some((p) => inZone(p, z))).map((z) => ({ label: ZTITLE[z], teaser: this.teaser(z), key: z, pick: () => this.dive({ kind: 'zone', name: z }) })))
       .map((z) => Object.assign(z, { color: s.hoverArea === (z.key || '*') ? '#FF5A36' : '#F3F1EC', hover: () => this.setState({ hoverArea: z.key || '*' }), unhover: () => this.setState({ hoverArea: null }) }));
@@ -2173,7 +2235,7 @@ class Component extends DCLogic {
     return {
       canvasRef: (el) => { this.canvas = el; }, rangeRef: (el) => { this.rangeEl = el; }, fadeRef: (el) => { this.fadeEl = el; }, irisRef: (el) => { this.irisEl = el; }, mapRef: (el) => this.mapSetup(el), panelRef: (el) => { this.panelEl = el; },
       sceneLabel: s.stage === 'street' ? 'A candlelit street in ' + this.areaTitle(s.area) + ', with a lit window for each place.' : 'London at night, seen from above.',
-      isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showMore: s.stage === 'street' && s.sel == null && !!s.atEnd && !!this.anyFull && this.anyShown < this.anyFull.length, showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
+      isLoad: s.stage === 'load' && !s.noGL, isOcc: s.stage === 'occ', isArea: s.stage === 'area', isDive: s.stage === 'dive', isStreet: s.stage === 'street', showMore: s.stage === 'street' && !isList && s.sel == null && !!s.atEnd && !!this.anyFull && this.anyShown < this.anyFull.length, showTicker: s.stage === 'occ' || s.stage === 'area', tickerText: TICK + TICK, noGL: s.noGL,
       count3: String(s.count).padStart(3, '0'), ready: s.count >= 100, enter: () => this.setState({ stage: 'occ' }),
       stepLabel: steps[s.stage], savedCount: s.saved.length,
       occItems: OCCS.map(([id, label, hint], i) => ({ num: '0' + (i + 1), label, hint, pick: () => this.setState({ occ: id, stage: 'area', hoverArea: null }) })),
@@ -2183,9 +2245,9 @@ class Component extends DCLogic {
       showFilter: s.filter && s.stage === 'street', filterGroups, showPick: cas.showPick, pickOn: cf.pick ? 'true' : 'false', pickRest: 'only (' + cas.nPicks + ')', // "Insider's pick" wears the place page's ribbon; "only (n)" is plain text; the switch is oxblood with a gold knob when on (owner, 17 Dec 2026).
       pickTrack: cf.pick ? '#7A1E26' : 'rgba(201,211,227,.18)', pickEdge: cf.pick ? '#D9B66E' : 'rgba(201,211,227,.4)', pickInk: cf.pick ? '#E8C985' : '#F3F1EC', pickKnob: cf.pick ? '20px' : '2px', togglePick: () => setD('pick', { pick: !cf.pick }), filterMsg: s.fmsg, filterSay: s.fsay || '', filterOpen: s.filter ? 'true' : 'false',
       filterLabel: nActive ? 'Filter · ' + nActive : 'Filter', filterBg: nActive ? '#FF5A36' : 'rgba(10,14,25,.55)', filterFg: nActive ? '#0a0e19' : '#FF5A36',
-      openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', fsay: '', sel: null }), closeFilter: () => this.setState({ filter: false }),
+      openFilter: () => this.setState({ filter: !s.filter, fd: s.fa, fmsg: '', fsay: '', sel: null, lsel: null }), closeFilter: () => this.setState({ filter: false }),
       clearFilter: () => this.setState({ fd: NOF, fmsg: '', fsay: '' }),
-      applyFilter: () => { const l = this.areaPlaces(s.area, cf); if (!l.length) { this.setState({ fmsg: 'Nothing candlelit matches all of that. Try removing a filter.' }); return; } this.setState({ fa: cf, filter: false, fsay: '', sel: null, hover: null, active: -1 }); this.relight(l); },
+      applyFilter: () => { const l = this.areaPlaces(s.area, cf); if (!l.length) { this.setState({ fmsg: 'Nothing candlelit matches all of that. Try removing a filter.' }); return; } this.setState({ fa: cf, filter: false, fsay: '', sel: null, lsel: null, hover: null, active: -1 }); if (this.renderer) this.relight(l); if (this.listEl) this.listEl.scrollTop = 0; },
       backToMap: () => this.toMap(),
       showIdea: !!s.idea, openIdea: (e) => this.openIdea(e), closeIdea: () => this.closeIdea(), ideaFind: () => this.ideaFind(),
       ideaRef: (el) => { if (el && el !== this.ideaEl) { this.ideaEl = el; el.focus({ preventScroll: true }); } else if (!el) this.ideaEl = null; },
@@ -2211,15 +2273,28 @@ class Component extends DCLogic {
       onKey: (e) => {
         if (s.idea) { if (e.key === 'Escape') { e.preventDefault(); this.closeIdea(); } return; }
         if (s.stage !== 'street') return;
-        const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, walk = s.sel == null && e.target === e.currentTarget;
+        const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, walk = !isList && s.sel == null && e.target === e.currentTarget;
         if (walk && (k === 'ArrowUp' || k === 'w')) { e.preventDefault(); this.tt = clamp(this.tt + 0.012 * this.walkScale() * this.facing()); }
         else if (walk && (k === 'ArrowDown' || k === 's')) { e.preventDefault(); this.tt = clamp(this.tt - 0.012 * this.walkScale() * this.facing()); }
         else if (walk && (k === 'ArrowLeft' || k === 'a')) { e.preventDefault(); this.yaw += Math.PI / 8; }
         else if (walk && (k === 'ArrowRight' || k === 'd')) { e.preventDefault(); this.yaw -= Math.PI / 8; }
-        else if (e.key === 'Enter' && s.sel == null && e.target === e.currentTarget) open(s.active);
-        else if (e.key === 'Escape') this.setState({ sel: null });
+        else if (e.key === 'Enter' && !isList && s.sel == null && e.target === e.currentTarget) open(s.active);
+        else if (e.key === 'Escape' && (s.sel != null || s.lsel)) this.closeSel();
       },
-      hasSel: s.sel != null && s.stage === 'street', sel, close: () => this.setState({ sel: null }),
+      hasSel: s.stage === 'street' && (isList ? !!lp : s.sel != null), sel, close: () => this.closeSel(),
+      // The place panel takes focus when opened from the List view, so the keyboard goes straight into it (Esc or Back returns to the card).
+      selRef: (el) => { if (el && el !== this.selEl) { this.selEl = el; if (this.state.view === 'list') el.focus({ preventScroll: true }); } else if (!el) this.selEl = null; },
+      // Street | List (owner, 18 Dec 2026): the list holds the street's places in the street's order (Anywhere: all of them, nothing to uncover).
+      isList, isWalk: s.stage === 'street' && !isList, canStreet: !s.glOff, streetOn: isList ? 'false' : 'true', listOn: isList ? 'true' : 'false',
+      viewStreet: () => this.setView('street'), viewList: () => this.setView('list'),
+      listRef: (el) => { this.listEl = el; },
+      listTitle: this.areaTitle(s.area), listSub: 'Candles on · ' + occ[1].toLowerCase(),
+      listItems: isList ? this.areaPlaces(s.area).map((p) => { const sv = s.saved.includes(p.n); return {
+        n: p.n, d: p.d, pick: !!p.f, ai: !p.f && !!p.ai, nameColor: p.f ? '#E9CF95' : '#F3F1EC', meta: p.nb + ' · ' + p.t + ' · ' + p.p,
+        open: (e) => { this.selFrom = e && e.currentTarget; this.setState({ lsel: p.n, filter: false }); },
+        saved: sv ? 'true' : 'false', heart: sv ? '#FF5A36' : 'none', saveLabel: (sv ? 'Remove ' : 'Save ') + p.n + (sv ? ' from saved' : ''),
+        save: () => this.setState({ saved: sv ? s.saved.filter((x) => x !== p.n) : s.saved.concat(p.n) }) }; }) : [],
+      noGLList: () => this.setState({ noGL: false, glOff: true, stage: 'street', view: 'list', area: { kind: 'all', name: 'London' }, fa: NOF, fd: NOF, sel: null, lsel: null }),
       // Insider's picks carry the street sign's colours: an oxblood ribbon tag with gold lettering and a gold name. AI-found places say so in a quiet line under the buttons; other places have no label. Orange stays for actions only.
       selPick: !!sel.f, selAI: !sel.f && !!sel.ai, selNameColor: sel.f ? '#E9CF95' : '#F3F1EC',
       savedPressed: isSaved ? 'true' : 'false', heartFill: isSaved ? '#FF5A36' : 'none', saveLabel: isSaved ? 'Saved' : 'Save',
