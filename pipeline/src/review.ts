@@ -195,7 +195,7 @@ export function toReviewRow(item: Item, spotCheck = false, thin: ThinSpot[] = []
     priceBand: a.priceBand?.value ?? '',
     website: item.evidence.website || item.candidate.website || '',
     booking: booking?.kind === 'platform' ? booking.url : '',
-    bookingToCheck: booking?.kind === 'own-page' ? booking.url : '',
+    bookingToCheck: booking && booking.kind !== 'platform' ? (booking.options ?? [booking.url]).join(' ') : '',
     // A "fail" description says why it doesn't fit, so it isn't offered as the site's line.
     note: a.verdict === 'fail' ? '' : (a.shortDescription ?? ''),
     favourite: '',

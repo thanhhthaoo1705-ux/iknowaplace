@@ -3,15 +3,18 @@
 //
 // Nothing is written if any row has an error, so a bad edit can't break the site.
 
-import { mkdir, writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import readXlsxFile from 'read-excel-file/node'
-import { convertPicks, type Problem } from './convert.ts'
+import { convertPicks, withFoundBookings, type FoundBooking, type Problem } from './convert.ts'
 
 const root = resolve(import.meta.dirname, '../..')
 const SHEET_FILE = resolve(root, 'data/insider-picks.xlsx')
 const PLACES_FILE = resolve(root, 'src/data/places.json')
 const ANSWER_KEY_FILE = resolve(root, 'pipeline/answer-key.json')
+/** Booking links found on venues' own websites by `npm run pipeline:booking`; used only where the sheet has none. */
+const FOUND_BOOKINGS_FILE = resolve(root, 'pipeline/booking-links.json')
 
 const describe = (p: Problem) => `  Row ${p.row}, ${p.name || 'header'}: ${p.message}`
 
@@ -46,7 +49,8 @@ if (errors.length > 0) {
   process.exit(1)
 }
 
-await writeJson(PLACES_FILE, places)
+const found: Record<string, FoundBooking> = existsSync(FOUND_BOOKINGS_FILE) ? JSON.parse(await readFile(FOUND_BOOKINGS_FILE, 'utf8')) : {}
+await writeJson(PLACES_FILE, withFoundBookings(places, found))
 await writeJson(ANSWER_KEY_FILE, answerKey)
 const rejected = answerKey.filter((entry) => !entry.passesRule).length
 console.log(`\n✓ ${places.length} places → src/data/places.json`)

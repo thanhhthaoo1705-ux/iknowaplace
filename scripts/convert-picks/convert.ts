@@ -102,6 +102,21 @@ export function bookingLabelFor(bookingUrl?: string, websiteUrl?: string): Booki
   return undefined
 }
 
+/** A booking link the pipeline found on a venue's own website (`npm run pipeline:booking`). */
+export type FoundBooking = { url: string; foundOn: string; via: string }
+
+/**
+ * Adds the booking links the pipeline found to places whose sheet row has none. A link the
+ * owner entered in the sheet always wins and is never replaced.
+ */
+export function withFoundBookings<P extends Place>(places: P[], found: Record<string, FoundBooking>): P[] {
+  return places.map((place) => {
+    const link = found[place.id]
+    if (place.bookingUrl || !link) return place
+    return { ...place, bookingUrl: link.url, bookingLabel: bookingLabelFor(link.url, place.websiteUrl) }
+  })
+}
+
 /** Finds an allowed value that differs only in case, spaces or underscores. */
 export function suggest(value: string, allowed: readonly string[]): string | undefined {
   const simplify = (s: string) => s.toLowerCase().replace(/[\s_]+/g, '-')

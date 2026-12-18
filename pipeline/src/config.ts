@@ -7,6 +7,8 @@ export const CACHE_DIR = resolve(ROOT, 'pipeline/cache')
 export const PLACES_FILE = resolve(ROOT, 'src/data/places.json')
 export const AI_PLACES_FILE = resolve(ROOT, 'src/data/ai-places.json')
 export const ANSWER_KEY_FILE = resolve(ROOT, 'pipeline/answer-key.json')
+/** Booking links found on venues' own websites (npm run pipeline:booking); the converters use them where the sheets have none. */
+export const FOUND_BOOKINGS_FILE = resolve(ROOT, 'pipeline/booking-links.json')
 
 /** Sent with every request so site owners can see what's visiting. No personal details. */
 export const USER_AGENT = 'iknowaplace-pipeline/0.1 (London restaurant guide; polite, rate-limited)'

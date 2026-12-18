@@ -70,6 +70,43 @@ describe('findBookingLink', () => {
   it('finds nothing when there is no booking link', () => {
     expect(findBookingLink(page('<a href="/menus">Menus</a>'), HOME)).toBeUndefined()
   })
+
+  it('finds a booking frame embedded in the page', () => {
+    const html = page('<iframe src="https://booking.resdiary.com/widget/Standard/CandleRoom/1234"></iframe>')
+    expect(findBookingLink(html, HOME)).toEqual({ url: 'https://booking.resdiary.com/widget/Standard/CandleRoom/1234', kind: 'platform' })
+  })
+
+  it("turns SevenRooms' widget set-up into the venue's booking page", () => {
+    const html = page('<script src="https://www.sevenrooms.com/widget/embed.js"></script><script>SevenroomsWidget.init({ venueId: "candleroom", triggerId: "b" })</script>')
+    expect(findBookingLink(html, HOME)).toEqual({ url: 'https://www.sevenrooms.com/reservations/candleroom', kind: 'platform' })
+  })
+
+  it("turns an OpenTable widget's restaurant number into OpenTable's booking page", () => {
+    const html = page('<script src="//www.opentable.co.uk/widget/reservation/loader?rid=98765&type=standard"></script>')
+    expect(findBookingLink(html, HOME)).toEqual({ url: 'https://www.opentable.co.uk/restref/client/?rid=98765', kind: 'platform' })
+  })
+
+  it('counts the same booking page written twice only once', () => {
+    const html = page('<a href="https://www.sevenrooms.com/reservations/candle">Book</a><a href="https://sevenrooms.com/reservations/candle/?utm_source=site">Reserve</a>')
+    expect(findBookingLink(html, HOME)?.kind).toBe('platform')
+  })
+
+  it("doesn't guess between several booking pages (a group site with many branches)", () => {
+    const html = page('<a href="https://www.sevenrooms.com/reservations/candle-soho">Soho</a><a href="https://www.sevenrooms.com/reservations/candle-city">City</a>')
+    expect(findBookingLink(html, HOME)).toEqual({
+      url: 'https://www.sevenrooms.com/reservations/candle-soho',
+      kind: 'unsure',
+      options: ['https://www.sevenrooms.com/reservations/candle-soho', 'https://www.sevenrooms.com/reservations/candle-city'],
+    })
+  })
+
+  it("ignores platform homepages, widget scripts and guide pages that aren't booking pages", () => {
+    const html = page(
+      '<a href="https://www.opentable.co.uk/">OpenTable</a><script src="https://www.sevenrooms.com/widget/embed.js"></script>' +
+        '<a href="https://www.designmynight.com/london/bars/soho/candle-room">As seen on DesignMyNight</a>',
+    )
+    expect(findBookingLink(html, HOME)).toBeUndefined()
+  })
 })
 
 describe('extractText', () => {
