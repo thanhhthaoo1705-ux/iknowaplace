@@ -117,9 +117,12 @@
 <script>
 // ---- Settings ----------------------------------------------------------------------------------
 const FILMS = {
-  letter:    { folder: '../../public/animation/desktop',   acts: 3, button: { left: 50, under: 83.5 }, still: '../../public/animation/desktop/still.jpg' }, // just below the napkin, which ends 83.5% down (owner, 18 Dec 2026)
-  miniature: { folder: '../../public/animation/miniature', acts: 2, button: { left: 50, top: 50 },   still: '../../public/animation/miniature/still.jpg' },
+  letter:    { folder: '../../public/animation/desktop',   acts: 3, still: '../../public/animation/desktop/still.jpg' },
+  miniature: { folder: '../../public/animation/miniature', acts: 2, still: '../../public/animation/miniature/still.jpg' },
 };
+// Find a place sits in the same place in both films (owner, 18 Dec 2026): just below the letter's napkin, whose
+// bottom edge is 83.5% down the frame.
+const BUTTON = { left: 50, under: 83.5 };
 const HOLD_MS = 1000;      // version B: how long the final frame holds before the dissolve
 const DISSOLVE_MS = 1200;  // matches #film's CSS transition
 const ACT_LOCK_MS = 1000;  // scrolling is ignored for 1 s after each act starts
@@ -185,7 +188,7 @@ addEventListener('resize', fitFrame);
 function placeEnding() {
   const end = document.getElementById('ending');
   if (!end || end.classList.contains('still-end')) return;
-  const spot = FILMS[filmId].button, half = 28, gap = 20;
+  const spot = BUTTON, half = 28, gap = 20;
   const w = frame.offsetWidth, h = w * 9 / 16, top = (innerHeight - h) / 2; // the frame's place before any tilt
   const letterboxed = top > half * 2 + gap * 2 && h < 500;
   let y = letterboxed ? top + h + gap + half : spot.under != null ? top + (spot.under / 100) * h + 14 + half : top + (spot.top / 100) * h;
