@@ -94,8 +94,8 @@ input[type=range]{accent-color:#FF5A36}
 <a href="#" style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:10px 0;display:flex;align-items:center;gap:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FF5A36" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>Saved ({{savedCount}})</a>
 <sc-if value="{{isStreet}}" hint-placeholder-val="{{ true }}">
 <button class="vsw" onClick="{{toggleView}}" aria-label="{{viewSay}}"><!-- one button: a click anywhere on the pill switches view (owner, 18 Dec 2026) -->
-<sc-if value="{{canStreet}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" data-on="{{streetOn}}">Street</span></sc-if>
-<span aria-hidden="true" data-on="{{listOn}}">List</span>
+<sc-if value="{{canStreet}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" data-on="{{streetOn}}">Street view</span></sc-if>
+<span aria-hidden="true" data-on="{{listOn}}">List view</span>
 </button>
 </sc-if>
 <sc-if value="{{isStreet}}" hint-placeholder-val="{{ true }}">
