@@ -340,9 +340,9 @@ A short brand story for visitors (not a "How it works" page). Mockups: the desig
   > iknowaplace is a love letter to London's candlelit corners, written by someone with a soft spot for dim lights and a good evening out…
   > the cosy neighbourhood restaurants, the little wine bars and the places you'll want to linger a little longer
   > from tall, wax-dripping candles to tiny tealights barely bigger than a coin, no flame is too small
-  > Whatever the occasion, iknowaplace
+  > Whatever the occasion… iknowaplace
 
-  Only the first line trails off with `…` (one character, no leading dots); the other lines and the sign-off have none (owner's edit, 17 Dec 2026).
+  Only the first line and the sign-off's "Whatever the occasion…" trail off with `…` (one character, no leading dots); the other two lines have none (owner's edits, 17–18 Dec 2026).
 - **Desktop (locked, "Option 1"):** "The idea" at the top left; the text in the left column at 18px Bodoni Moda, line height 1.6, alternating left / right / left alignment, with the sign-off ("Whatever the occasion," above the gold logo) right-aligned at the bottom of the column; photos on the right.
 - **Phone (locked):** both photos first (taper indented right, shopfront left), then the text with the desktop's rhythm and plenty of air: 16px, line height 1.7, 40px between lines, the same left / right / left alignment, the sign-off right-aligned.
 - **Where it lives (owner, 17 Dec 2026):** its own page, `/the-idea`. It is not linked from the header or footer, and not placed next to ♡ Saved. Two ways in:
