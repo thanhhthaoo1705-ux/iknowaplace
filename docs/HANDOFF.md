@@ -4,9 +4,9 @@ Last updated: 18 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## 18 Dec 2026: List view, place-panel photos, Google budget £70
+## 18 Dec 2026: List view, booking links, place panel and street polish, Google budget £70
 
-Commits `d31a317` to `41da707`, all pushed (18 Dec). Canvas: latest update `1797592832-d74c`. Design rules are in `docs/PRODUCT.md` ("List view (locked 18 Dec 2026)", "Photos per place", "Budget after launch").
+Commits `d31a317` to `81e1973`, all pushed (18 Dec). Canvas: latest update `1797609660-bb71`. Design rules are in `docs/PRODUCT.md` ("List view (locked 18 Dec 2026)", "Photos per place", "Budget after launch").
 
 - **Place panel photos:** one main photo (4:3) above "Why it's on the list", two smaller square photos below it: **3 Google photos per place** (was 4). In the prototype they are candle-glow placeholders (`.ph-slot`) labelled "[Photo via Google]". Photos are cropped to fit (`object-fit: cover`), never stretched.
 - **Google budget after launch: £70 a month for 3 months, then £5** (owner, raised from £20). Recorded in CLAUDE.md, PRODUCT.md and the launch-day steps below. Estimates: about 19 list-view or 23 street-view visitors a day; at launch set about 320 photos a day and about 80 hours lookups a day (work out the Place Details limit from the code, as it also counts the free photo-list calls).
@@ -21,6 +21,14 @@ Commits `d31a317` to `41da707`, all pushed (18 Dec). Canvas: latest update `1797
 - **Booking links re-checked (`npm run pipeline:booking`, new):** every place with a website but no booking link (159) was checked politely. **80 links added**, so **152 of 239** places now have one (was 72). Found links live in `pipeline/booking-links.json`; `convert-picks` and `pipeline:merge` add them only where the sheet's "Booking link" is blank (the sheets are untouched). Report: `pipeline/reports/2026-12-18-booking-links.md`. **Owner to check** (paste any that are right into the sheet): 2 shared links (the three Bubalas; Diogenes the Dog + The Last Tuesday Society), 18 venues' own booking pages, 11 group sites without a clear branch. Not opened in a browser: the platform pages weren't read (no scraping aggregators).
 - **Google unavailable (decided):** photos and hours are left out, not replaced (no placeholder, no "Hours aren't available" message, no book-cover card); the credit line drops Google. Preview in the prototype with **Shift + G**. `src/` still uses the old fallbacks (`BookCover`, `LiveDetails`' message): change in the port.
 - **Booking button (decided):** one "Book a table ↗" button: the booking page, else the place on Google Maps (`https://www.google.com/maps/search/?api=1&query=<name, area, London>&query_place_id=<id>`) (no note under the button). Built in the prototype (`sync_places.py` now adds `b` booking link and `gid` Place ID); `src/` still shows the old two labels (`BookingLabel` in `src/data/types.ts`): change it in the port.
+- **Place panel polish (owner):** the "Whatever the occasion, iknowaplace" sign-off is 30% smaller (11px line, 28px logo). Book a table and Save are 20% smaller (40px tall, 13px text; classes `.pacts` / `.pbtn`); Save is as wide as its words. The close button reads "Back to the list ×" when opened from List view.
+- **Street polish (owner):**
+  - "Uncover more candlelit places" sits 76% down the screen (was 56%).
+  - **Header:** a three-column grid, so the step label ("Friends' night out · East London") is always in the middle of the line; Saved, the view switch and Filter are at 0.86 of their first size (`.hdr-r{zoom:.8625}`; first 25% smaller, then 15% bigger).
+  - **Hover panel:** the orange hint line is gone; the pointed-at place's name is orange `#FF5A36`.
+  - **Grey line at the bottom** (`walkHint`): "Scroll to walk · point left or right to look around · click a lit window to step up"; while a place is open, "Click the street to step back".
+- **Photo sources (discussed, not decided):** OpenTable and other booking platforms can't supply photos (their rights; no scraping aggregators). Recommended: the owner's own photos for Insider's picks (the `ownPhotoUrl` / `ownPhotoCredit` fields exist), venue press photos with written permission, Google for the rest. Reverses the 29 Nov "Google photos only" decision if taken up.
+- **Owner to do:** check the booking-link report's lists (shared links, own booking pages, group sites) and paste the right ones into the sheets; check the board on a phone (header, List view, panel).
 - **Next for the List view:** chunk 3, building it into the real site (`src/`) during the journey port: `Results.tsx` becomes the List view (drop "N places"), `PlaceCard.tsx` restyled, the site's price filter changed to the street's multi-select "Price range" (`listing.ts` + tests), and a view preference in `src/state/` with a test.
 
 ## 17–18 Dec 2026: "The idea" (About) finished and built into the journey
