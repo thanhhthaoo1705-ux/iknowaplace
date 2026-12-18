@@ -23,7 +23,7 @@ import type { FoundBooking } from '../../scripts/convert-picks/convert.ts'
 import { AI_PLACES_FILE, CACHE_DIR, FOUND_BOOKINGS_FILE, PLACES_FILE } from './config.ts'
 import { PoliteFetcher } from './fetcher.ts'
 import { REPORTS_DIR } from './review.ts'
-import { findBookingLink, isOwnWebsite, type BookingLink } from './web.ts'
+import { findBookingLink, isOwnWebsite, pageKey, venueSlug, type BookingLink } from './web.ts'
 
 export type BookingCheck = {
   id: string
@@ -31,7 +31,7 @@ export type BookingCheck = {
   website: string
   checkedOn: string
   /** What was found, if anything, and on which page. */
-  result?: BookingLink & { via: 'homepage' | 'booking page' }
+  result?: BookingLink & { via: 'homepage' | 'booking page' | 'branch name' }
   /** Why the site couldn't be read, if so. */
   problem?: string
 }
@@ -54,11 +54,41 @@ export async function checkSite(fetcher: Pick<PoliteFetcher, 'get'>, website: st
   return { result: { ...first, via: 'homepage' } }
 }
 
-/** The booking links to add automatically: one clear platform page each. */
+const compact = (text: string) => text.normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase()
+
+/**
+ * On a group site with several booking pages, the branch's own page is the one whose venue name
+ * contains the place's full name (Humble Grape Fleet Street → humblegrapefleetstreet). Only an
+ * exact, single match counts; otherwise the owner picks.
+ */
+export function pickBranch(name: string, options: string[]): string | undefined {
+  const want = compact(name)
+  const matches = options.filter((o) => compact(venueSlug(o)).includes(want))
+  const venues = new Set(matches.map(pageKey))
+  return venues.size === 1 ? matches[0] : undefined
+}
+
+/** Resolves group sites by branch name, where it can. */
+export function resolveBranch(check: BookingCheck): BookingCheck {
+  const r = check.result
+  if (r?.kind !== 'unsure') return check
+  const url = pickBranch(check.name, r.options ?? [r.url])
+  return url ? { ...check, result: { url, kind: 'platform', via: 'branch name' } } : check
+}
+
+/** Booking pages found for more than one place (e.g. three branches sharing one site): never added automatically. */
+export function sharedLinks(checks: BookingCheck[]): Map<string, BookingCheck[]> {
+  const byPage = new Map<string, BookingCheck[]>()
+  for (const c of checks) if (c.result?.kind === 'platform') byPage.set(pageKey(c.result.url), [...(byPage.get(pageKey(c.result.url)) ?? []), c])
+  return new Map([...byPage].filter(([, list]) => list.length > 1))
+}
+
+/** The booking links to add automatically: one clear platform page each, not shared with another place. */
 export function foundBookings(checks: BookingCheck[]): Record<string, FoundBooking> {
   const out: Record<string, FoundBooking> = {}
+  const shared = new Set([...sharedLinks(checks).values()].flat().map((c) => c.id))
   for (const c of checks) {
-    if (c.result?.kind === 'platform') out[c.id] = { url: c.result.url, foundOn: c.checkedOn, via: c.result.via }
+    if (c.result?.kind === 'platform' && !shared.has(c.id)) out[c.id] = { url: c.result.url, foundOn: c.checkedOn, via: c.result.via }
   }
   return out
 }
@@ -66,7 +96,9 @@ export function foundBookings(checks: BookingCheck[]): Record<string, FoundBooki
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 
 export function renderReport(checks: BookingCheck[], date: string): string {
-  const added = checks.filter((c) => c.result?.kind === 'platform')
+  const sharedGroups = [...sharedLinks(checks).values()]
+  const sharedIds = new Set(sharedGroups.flat().map((c) => c.id))
+  const added = checks.filter((c) => c.result?.kind === 'platform' && !sharedIds.has(c.id))
   const own = checks.filter((c) => c.result?.kind === 'own-page')
   const unsure = checks.filter((c) => c.result?.kind === 'unsure')
   const none = checks.filter((c) => !c.result && !c.problem)
@@ -79,6 +111,7 @@ export function renderReport(checks: BookingCheck[], date: string): string {
     `| Outcome | Places |`,
     `|---|---|`,
     `| Booking platform page found, added automatically | ${added.length} |`,
+    `| Same booking page found for several places (e.g. branches): owner to check | ${sharedIds.size} |`,
     `| Only the venue's own booking page: owner to check | ${own.length} |`,
     `| Several booking pages (e.g. a group site): owner to pick | ${unsure.length} |`,
     `| No booking link on the site | ${none.length} |`,
@@ -89,6 +122,10 @@ export function renderReport(checks: BookingCheck[], date: string): string {
     '## Added automatically',
     '',
     ...added.map((c) => `- ${c.name}: ${c.result!.url} (${host(c.result!.url)}, found on the ${c.result!.via})`),
+    '',
+    '## Same booking page found for several places (is it right for each?)',
+    '',
+    ...sharedGroups.map((list) => `- ${list.map((c) => c.name).join(', ')}: ${list[0].result!.url}`),
     '',
     "## The venue's own booking page (check it takes table bookings, not just groups or events)",
     '',
@@ -139,7 +176,7 @@ async function main() {
   }
   await Promise.all(Array.from({ length: WORKERS }, worker))
 
-  const checks = targets.map((p) => cache[p.id]).filter((c): c is BookingCheck => !!c)
+  const checks = targets.map((p) => cache[p.id]).filter((c): c is BookingCheck => !!c).map(resolveBranch)
   const found = foundBookings(checks)
   await writeFile(FOUND_BOOKINGS_FILE, JSON.stringify(found, null, 2) + '\n')
   await mkdir(REPORTS_DIR, { recursive: true })

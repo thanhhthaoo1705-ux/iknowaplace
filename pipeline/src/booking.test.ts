@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkSite, foundBookings, type BookingCheck } from './booking.ts'
+import { checkSite, foundBookings, pickBranch, resolveBranch, type BookingCheck } from './booking.ts'
 
 const HOME = 'https://www.candleroom.co.uk/'
 const page = (body: string) => `<html><body>${body}</body></html>`
@@ -52,5 +52,31 @@ describe('foundBookings', () => {
       check('d'),
     ])
     expect(found).toEqual({ a: { url: 'https://www.sevenrooms.com/reservations/a', foundOn: '2026-12-18', via: 'homepage' } })
+  })
+})
+
+describe('pickBranch', () => {
+  const group = [
+    'https://www.sevenrooms.com/reservations/humblegrapebattersea',
+    'https://www.sevenrooms.com/explore/humblegrapefleetstreet/reservations/create/search/',
+    'https://www.sevenrooms.com/reservations/humblegrapefleetstreet',
+  ]
+  it("picks the branch whose booking page carries the place's full name", () => {
+    expect(pickBranch('Humble Grape Fleet Street', group)).toBe('https://www.sevenrooms.com/explore/humblegrapefleetstreet/reservations/create/search/')
+  })
+  it('leaves it to the owner when no branch, or more than one, matches', () => {
+    expect(pickBranch('Humble Grape Bow Lane', group)).toBeUndefined()
+    expect(pickBranch('Humble Grape', group)).toBeUndefined()
+  })
+})
+
+describe('shared booking pages', () => {
+  it('never adds one booking page found for several places', () => {
+    const check = (id: string): BookingCheck => ({ id, name: id, website: HOME, checkedOn: '2026-12-18', result: { url: 'https://www.opentable.co.uk/restref/client/?rid=418572', kind: 'platform', via: 'homepage' } })
+    expect(foundBookings([check('bubala-soho'), check('bubala-spitalfields')])).toEqual({})
+  })
+  it('resolves a group site by branch name', () => {
+    const c: BookingCheck = { id: 'x', name: 'Chez Lui', website: HOME, checkedOn: '2026-12-18', result: { url: 'a', kind: 'unsure', via: 'homepage', options: ['https://www.sevenrooms.com/reservations/chezlui', 'https://www.sevenrooms.com/reservations/other'] } }
+    expect(resolveBranch(c).result).toEqual({ url: 'https://www.sevenrooms.com/reservations/chezlui', kind: 'platform', via: 'branch name' })
   })
 })
