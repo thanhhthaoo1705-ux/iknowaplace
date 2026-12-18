@@ -30,10 +30,14 @@ input[type=range]{accent-color:#FF5A36}
 .scroll::-webkit-scrollbar{width:0}
 /* Place panel photo slots: candle-glow placeholder until live Google photos load */
 /* Street | List switch and the List view (owner, 18 Dec 2026): same places, filters, saves and place panel as the street */
-.vsw{display:flex;border:1px solid rgba(201,211,227,.4);border-radius:999px;padding:2px;background:rgba(10,14,25,.55);cursor:pointer}
-.vsw span{display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;color:#C9D3E3;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
-.vsw span[data-on="true"]{background:#F3F1EC;color:#0a0e19}
-.vsw:hover span[data-on="false"]{color:#FF5A36}
+/* the cream thumb slides between two equal halves (owner, 18 Dec 2026) */
+.vsw{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid rgba(201,211,227,.4);border-radius:999px;padding:2px;background:rgba(10,14,25,.55);cursor:pointer}
+.vsw-thumb{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:#F3F1EC;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vsw[data-list="true"] .vsw-thumb{transform:translateX(100%)}
+.vsw[data-one="true"] .vsw-thumb{width:calc(100% - 4px);transform:none}
+.vsw-l{position:relative;display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;color:#C9D3E3;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:color .35s}
+.vsw-l[data-on="true"]{color:#0a0e19}
+.vsw:hover .vsw-l[data-on="false"]{color:#FF5A36}
 .lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;list-style:none;margin:0;padding:0}
 @media (max-width:1023px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:639px){.lgrid{grid-template-columns:minmax(0,1fr)}}
@@ -75,7 +79,7 @@ input[type=range]{accent-color:#FF5A36}
 .i-sign{order:5;align-self:flex-end;width:auto}.i-sign1{font-size:16px}.i-logo{margin-top:14px;font-size:46px}
 .i-find{order:6;align-self:flex-end;margin-top:-18px}
 }
-@media (prefers-reduced-motion: reduce){.rise,.slidein,.title,.tick,.flicker{animation:none}.sw,.sw *,.vsw span{transition:none}}
+@media (prefers-reduced-motion: reduce){.rise,.slidein,.title,.tick,.flicker{animation:none}.sw,.sw *,.vsw-thumb,.vsw-l{transition:none}}
 </style>
 </helmet>
 <div tabindex="0" onKeyDown="{{onKey}}" aria-label="iknowaplace. Choose an occasion, then a neighbourhood, then walk its street." style="position:relative;height:100vh;min-height:680px;overflow:hidden;background:#0a0e19;color:#F3F1EC;font-family:'Hanken Grotesk',system-ui,sans-serif;outline:none">
@@ -93,9 +97,9 @@ input[type=range]{accent-color:#FF5A36}
 <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:14px">
 <a href="#" style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:10px 0;display:flex;align-items:center;gap:8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FF5A36" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>Saved ({{savedCount}})</a>
 <sc-if value="{{isStreet}}" hint-placeholder-val="{{ true }}">
-<button class="vsw" onClick="{{toggleView}}" aria-label="{{viewSay}}"><!-- one button: a click anywhere on the pill switches view (owner, 18 Dec 2026) -->
-<sc-if value="{{canStreet}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" data-on="{{streetOn}}">Street view</span></sc-if>
-<span aria-hidden="true" data-on="{{listOn}}">List view</span>
+<button class="vsw" data-list="{{listOn}}" data-one="{{oneView}}" onClick="{{toggleView}}" aria-label="{{viewSay}}"><span class="vsw-thumb" aria-hidden="true"></span><!-- one button: a click anywhere on the pill switches view (owner, 18 Dec 2026) -->
+<sc-if value="{{canStreet}}" hint-placeholder-val="{{ true }}"><span class="vsw-l" aria-hidden="true" data-on="{{streetOn}}">Street view</span></sc-if>
+<span class="vsw-l" aria-hidden="true" data-on="{{listOn}}">List view</span>
 </button>
 </sc-if>
 <sc-if value="{{isStreet}}" hint-placeholder-val="{{ true }}">
@@ -2288,7 +2292,7 @@ class Component extends DCLogic {
       // Street | List (owner, 18 Dec 2026): the list holds the street's places in the street's order (Anywhere: all of them, nothing to uncover).
       isList, isWalk: s.stage === 'street' && !isList, canStreet: !s.glOff, streetOn: isList ? 'false' : 'true', listOn: isList ? 'true' : 'false',
       toggleView: () => { if (isList && s.glOff) return; this.setView(isList ? 'street' : 'list'); },
-      viewSay: s.glOff ? 'List view' : isList ? 'List view. Switch to the street' : 'Street view. Switch to the list',
+      oneView: s.glOff ? 'true' : 'false', viewSay: s.glOff ? 'List view' : isList ? 'List view. Switch to the street' : 'Street view. Switch to the list',
       listRef: (el) => { this.listEl = el; },
       listTitle: this.areaTitle(s.area), listSub: 'Candles on · ' + occ[1].toLowerCase(),
       listItems: isList ? this.areaPlaces(s.area).map((p) => { const sv = s.saved.includes(p.n); return {
