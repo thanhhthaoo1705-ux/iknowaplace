@@ -1,13 +1,17 @@
 // The street engine (ported unchanged from the prototype) with the few things the site needs on top:
 // - it starts on the site's own canvas and screens, with the site's places;
 // - the map zoom is drawn by the site's night map (nightMap.ts), so the street only takes over at its end;
-// - a street can also open straight from its web address (/street?occasion=…&zone=…).
+// - a street can also open straight from its web address (/street?occasion=…&zone=…);
+// - "Saved" (a link that went nowhere in the prototype) opens the visitor's saved places as a List view.
 import { Vector3 } from 'three'
 import { places } from '../../data/places'
-import { NOF, setPlaces, StreetEngine, type StreetArea } from './engine.js'
+import { NOF, setPlaces, StreetEngine, type SavedArea, type StreetArea, type StreetState, type StreetVals } from './engine.js'
 import { toShortPlace } from './places'
 
-setPlaces(places.map(toShortPlace))
+const SHORT = places.map(toShortPlace)
+setPlaces(SHORT)
+
+const SAVED: SavedArea = { kind: 'saved', name: 'Saved' }
 
 /** The walk starts here, metres along the street (ZS in the engine). */
 const ZS = 10
@@ -34,6 +38,11 @@ export class SiteStreet extends StreetEngine {
   /** Resolves once the 3D scene is set up (fonts loaded, renderer made). */
   readonly ready: Promise<void>
   private markReady: () => void = () => {}
+  /** Resolves once the engine has tried to set up 3D, whether or not the device could show it. */
+  readonly settled: Promise<void>
+  private markSettled: () => void = () => {}
+  /** The view the visitor had before opening Saved (Saved is list only), put back when they leave it. */
+  private beforeSaved: Pick<StreetState, 'view' | 'glOff'> | null = null
 
   constructor() {
     super()
@@ -42,11 +51,18 @@ export class SiteStreet extends StreetEngine {
     this.ready = new Promise((resolve) => {
       this.markReady = resolve
     })
+    this.settled = new Promise((resolve) => {
+      this.markSettled = resolve
+    })
   }
 
   init(T: unknown) {
-    super.init(T)
-    this.markReady()
+    try {
+      super.init(T)
+      this.markReady()
+    } finally {
+      this.markSettled()
+    }
   }
 
   /** Starts the engine on the site's canvas, its dark fade and the camera-lens ring. */
@@ -125,6 +141,58 @@ export class SiteStreet extends StreetEngine {
       e.rp.scene = e.city
     }
     this.setState({ stage: to, sel: null, lsel: null, hover: null, filter: false })
+  }
+
+  /** Whether the Saved list is on show. */
+  get onSaved() {
+    return this.state.stage === 'street' && this.state.area?.kind === 'saved'
+  }
+
+  /**
+   * Opens the visitor's saved places as a List view: the street's own list cards, place panel and filter.
+   * Call it once `settled` has resolved, so a device without 3D doesn't swap the list for its notice.
+   */
+  showSaved() {
+    if (this.onSaved) return
+    const e = this as unknown as Internals
+    e.anim = null
+    this.setFade(0)
+    if (this.scene === 'street') {
+      this.scene = 'city'
+      e.rp.scene = e.city
+    }
+    this.beforeSaved = { view: this.state.view, glOff: this.state.glOff }
+    this.setState({ stage: 'street', view: 'list', glOff: true, noGL: false, area: SAVED, fa: NOF, fd: NOF, sel: null, lsel: null, active: -1, hover: null, filter: false, fmsg: '' })
+  }
+
+  /** On leaving Saved, the visitor's own view comes back (unless the change itself sets it). */
+  setState(patch: Partial<StreetState>) {
+    super.setState(patch)
+    const before = this.beforeSaved
+    if (!before || this.onSaved) return
+    this.beforeSaved = null
+    const back: Partial<StreetState> = {}
+    if (!('view' in patch)) back.view = before.view
+    if (!('glOff' in patch)) back.glOff = before.glOff
+    super.setState(back)
+  }
+
+  /** Saved holds the saved places of every occasion, in the order they were saved. */
+  zonePlaces(area: StreetArea | SavedArea | null, occ?: string) {
+    if (area?.kind !== 'saved') return super.zonePlaces(area, occ)
+    const saved = this.state.saved
+    return SHORT.filter((p) => saved.includes(p.n)).sort((a, b) => saved.indexOf(a.n) - saved.indexOf(b.n))
+  }
+
+  areaTitle(area: StreetArea | SavedArea | null) {
+    return area?.kind === 'saved' ? 'Saved' : super.areaTitle(area)
+  }
+
+  renderVals(): StreetVals {
+    const v = super.renderVals()
+    if (!this.onSaved) return v
+    const none = !this.state.saved.length
+    return { ...v, stepLabel: '', listSub: none ? 'Nothing saved yet. Tap ♡ on any place to keep it here.' : 'The places you’ve kept' }
   }
 
   /** The visitor's saved places (the site keeps them by id; the engine by name). */
