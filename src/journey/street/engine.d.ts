@@ -1,0 +1,203 @@
+// Types for engine.js, the 3D street ported from the prototype by scripts/port-street.mjs.
+// Only what the site uses is described here; the engine itself is plain JavaScript.
+
+/** A place in the prototype's short form (see toShortPlace in places.ts). */
+export interface ShortPlace {
+  /** The site's id for the place (not used by the engine; lets the site map back to its own data). */
+  id: string
+  n: string
+  nb: string
+  z: string
+  z2: string
+  t: string
+  g: string
+  c: string
+  p: string
+  o: string[]
+  d: string
+  f: boolean
+  ai: boolean
+  b: string
+  gid: string
+}
+
+/** Where a street is: one zone, or Anywhere in London. */
+export type StreetArea = { kind: 'zone'; name: string } | { kind: 'all'; name: 'London' }
+
+export interface StreetFilter {
+  pick: boolean
+  nbs: string[]
+  prices: string[]
+  types: string[]
+  cuisines: string[]
+  done: string[]
+}
+
+export interface StreetState {
+  stage: 'load' | 'occ' | 'area' | 'dive' | 'street'
+  occ: string
+  area: StreetArea | null
+  active: number
+  clock: string
+  hover: number | null
+  sel: number | null
+  lsel: string | null
+  saved: string[]
+  noGL: boolean
+  glOff?: boolean
+  gOff?: boolean
+  idea: boolean
+  filter: boolean
+  fa: StreetFilter
+  fd: StreetFilter
+  fmsg: string
+  fsay?: string
+  view: 'street' | 'list'
+  atEnd?: boolean
+}
+
+type Handler<E = unknown> = (e: E) => void
+/** The parts of a pointer event the engine reads (a React event will do). */
+interface PointerLike {
+  currentTarget: Element
+  clientX: number
+  clientY: number
+}
+interface KeyLike {
+  key: string
+  shiftKey: boolean
+  target: EventTarget
+  currentTarget: EventTarget
+  preventDefault(): void
+}
+
+/** What renderVals() hands the on-screen controls (the prototype's template values). */
+export interface StreetVals {
+  sceneLabel: string
+  isDive: boolean
+  isStreet: boolean
+  isList: boolean
+  isWalk: boolean
+  showMore: boolean
+  noGL: boolean
+  stepLabel: string
+  areaName: string
+  areaSub: string
+  occLabel: string
+  // view switch and filter button
+  listOn: 'true' | 'false'
+  streetOn: 'true' | 'false'
+  oneView: 'true' | 'false'
+  canStreet: boolean
+  viewSay: string
+  toggleView: () => void
+  filterOpen: 'true' | 'false'
+  filterBg: string
+  filterFg: string
+  filterLabel: string
+  openFilter: () => void
+  // filter panel
+  showFilter: boolean
+  closeFilter: () => void
+  showPick: boolean
+  pickOn: 'true' | 'false'
+  togglePick: () => void
+  pickRest: string
+  pickEdge: string
+  pickTrack: string
+  pickKnob: string
+  pickInk: string
+  filterGroups: {
+    title: string
+    titleColor: string
+    opts: { label: string; pick: () => void; pressed: 'true' | 'false'; bg: string; fg: string; border: string }[]
+  }[]
+  filterSay: string
+  filterMsg: string
+  clearFilter: () => void
+  applyFilter: () => void
+  // walking
+  backToMap: () => void
+  infoFull: boolean
+  infoEyebrow: string
+  infoName: string
+  infoMeta: string
+  walkHint: string
+  uncover: () => void
+  onWheel: Handler<{ deltaY: number }>
+  onDown: Handler<PointerLike>
+  onMove: Handler<PointerLike>
+  onUp: Handler<PointerLike>
+  onLeave: () => void
+  onKey: Handler<KeyLike>
+  // list view
+  listTitle: string
+  listSub: string
+  listItems: {
+    n: string
+    d: string
+    pick: boolean
+    ai: boolean
+    nameColor: string
+    meta: string
+    open: Handler<{ currentTarget: EventTarget | null }>
+  }[]
+  listCredit: string
+  gOn: boolean
+  photoOn: 'true' | 'false'
+  noGLList: () => void
+  // place panel
+  hasSel: boolean
+  sel: ShortPlace
+  close: () => void
+  backLabel: string
+  selPick: boolean
+  selAI: boolean
+  selNameColor: string
+  bookHref: string
+  panelCredit: string
+  // "The idea"
+  showIdea: boolean
+  openIdea: Handler<{ preventDefault?: () => void } | undefined>
+  closeIdea: () => void
+  ideaFind: () => void
+  // refs: the place panel and "The idea" take focus when they open; the List view scrolls back up after filtering
+  selRef: (el: HTMLElement | null) => void
+  ideaRef: (el: HTMLElement | null) => void
+  listRef: (el: HTMLElement | null) => void
+}
+
+export declare function setPlaces(list: ShortPlace[]): void
+
+export declare class StreetEngine {
+  state: StreetState
+  version: number
+  reduce: boolean
+  scene?: 'city' | 'street'
+  renderer?: unknown
+  anim: unknown
+  shuf: number
+  canvas: HTMLCanvasElement | null
+  fadeEl: HTMLElement | null
+  irisEl: HTMLElement | null
+  listEl: HTMLElement | null
+  selEl: HTMLElement | null
+  ideaEl: HTMLElement | null
+  places?: ShortPlace[]
+  setState(patch: Partial<StreetState>): void
+  subscribe(listener: () => void): () => void
+  boot(): Promise<void>
+  init(T: unknown): void
+  componentWillUnmount(): void
+  areaPlaces(area: StreetArea | null, filter?: StreetFilter): ShortPlace[]
+  buildStreet(list: ShortPlace[], keep?: boolean): void
+  setFade(v: number): void
+  toMap(to?: 'area' | 'occ'): void
+  closeSel(): void
+  frame(T: unknown): void
+  renderVals(): StreetVals
+}
+
+export declare const OCCS: [string, string, string][]
+export declare const ZTITLE: Record<string, string>
+export declare const NOF: StreetFilter
