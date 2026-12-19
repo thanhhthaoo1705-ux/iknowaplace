@@ -16,7 +16,7 @@ The owner asked to move everything from the journey prototype (the Journey canva
 5. **Done (19 Dec):** tests for the street's filter cascade, street order and view key (`src/journey/street/engine.test.ts`, testing the ported engine's own `cascade` and `mix`).
 6. "The idea": done with stage 3 (the logo is now a link once the street engine has loaded).
 7. **Done (19 Dec):** tidy up. The old pages (`/results`, `/place/:id`, the old Saved page) and `ClassicLayout` are gone, with the eight components only they used. **Saved** (`/saved`) is now the street's List view of the visitor's saved places (`showSaved` in `siteStreet.ts`; the prototype's Saved link went nowhere): checked in Chrome empty and with places, opening a place, ← Map, street → Saved → Back to the street, phone. On phones the Street | List switch and Filter take their own row under "Saved" (it slid under the logo on Saved). The not-found page is in the journey look. `README.md` written.
-   - **Open:** the old footer line about AI ("Every place is chosen by hand…") went with `ClassicLayout`; the prototype has none (it says "Suggested by AI" per place). Owner to confirm or place it.
+   - **Decided (owner, 19 Dec):** no footer line, as in the prototype; AI-found places say "Suggested by AI" on their card and panel (CLAUDE.md updated).
 
 - **Website:** not deployed yet (no host chosen). The owner wants it online: Vercel recommended (free; connects to the GitHub repo and redeploys on every push). Needs the owner's account; then the Google browser key gets restricted to the site's address.
 - **Test pages:** `prototypes/entry-transition/` (versions A/B) stays as the record of the test.
