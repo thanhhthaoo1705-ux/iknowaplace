@@ -86,7 +86,7 @@ class StreetBase {
 }
 `
 const tail = `
-export { OCCS, ZTITLE, NOF, inZone, cascade };
+export { OCCS, ZTITLE, NOF, inZone, cascade, mix, VIEW_KEY };
 `
 writeFileSync(join(outDir, 'engine.js'), head + js + tail)
 writeFileSync(join(outDir, 'pictures.json'), JSON.stringify(pictures, null, 1) + '\n')
