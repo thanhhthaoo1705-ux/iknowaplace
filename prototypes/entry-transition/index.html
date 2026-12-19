@@ -37,9 +37,10 @@
   .logo{position:fixed;top:26px;left:3.5vw;z-index:5;font-family:'La Belle Aurore',cursive;font-size:clamp(34px,3.4vw,52px);line-height:1;text-decoration:none;color:#F3F1EC;text-shadow:0 1px 12px rgba(0,0,0,.5)}
   .skip{position:fixed;top:30px;right:3.5vw;z-index:5;font-size:14px;font-weight:600;text-decoration:none;padding:8px 0;text-shadow:0 1px 10px rgba(0,0,0,.7);transition:opacity .4s}
   /* "Scroll ↓" shows through every act, the last included, and goes when the film reaches its end (owner,
-     19 Dec 2026). Cream capitals like the step label; the arrow bobs gently (still with reduced motion). */
-  .hint{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:8px 12px;color:#F3F1EC;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7);transition:opacity .5s}
-  .hint .arr{font-size:16px;letter-spacing:0;animation:bob 1.8s ease-in-out infinite}
+     19 Dec 2026). One line, bottom centre near the edge (like the "Skip" on the owner's reference site).
+     Cream capitals like the step label; the arrow bobs gently (still with reduced motion). */
+  .hint{position:fixed;bottom:clamp(24px,4.5vh,64px);left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;white-space:nowrap;background:none;border:0;padding:8px 12px;color:#F3F1EC;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7);transition:opacity .5s}
+  .hint .arr{font-size:14px;letter-spacing:0;animation:bob 1.8s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(5px)}}
   @media (prefers-reduced-motion:reduce){.hint .arr{animation:none}}
   .hidden{opacity:0;pointer-events:none}
@@ -76,8 +77,9 @@
   @media (max-width:640px){#occ header{grid-template-columns:1fr auto}.step{grid-column:1;grid-row:2;padding-top:58px}.opt{flex-wrap:wrap;gap:4px 14px}.opt .h{flex-basis:100%;padding-left:36px;font-size:13px}.saved{display:none}}
 
   /* The test bar (not part of the design). */
-  #bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.15);font-size:12px;backdrop-filter:blur(6px);max-width:calc(100vw - 16px)}
-  #bar b{font-weight:600;color:#C9D3E3;margin:0 2px 0 6px}
+  #bar{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:8px;border-radius:12px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.15);font-size:12px;backdrop-filter:blur(6px)}
+  @media (max-width:640px){#bar{top:84px;transform:none;flex-direction:row;flex-wrap:wrap;left:10px;justify-content:center}}
+  #bar b{font-weight:600;color:#C9D3E3;margin:4px 2px 0}
   #bar button{background:none;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 9px;font-size:12px}
   #bar button[aria-pressed=true]{background:#F3F1EC;color:#0a0e19;border-color:#F3F1EC}
   #toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:21;background:rgba(0,0,0,.8);padding:14px 20px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
