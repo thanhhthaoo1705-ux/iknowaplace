@@ -15,7 +15,7 @@ export default function NotFound() {
       <p className="max-w-md text-[15px] text-mist">The link may be old, or the place may no longer be on the list.</p>
       <Link
         to="/occasion"
-        className={`inline-flex min-h-12 items-center rounded-full bg-cream px-10 text-sm font-bold tracking-[0.14em] text-navy uppercase transition-colors hover:text-coral ${focus}`}
+        className={`inline-flex min-h-12 items-center rounded-full bg-cream px-10 text-sm font-bold tracking-[0.14em] text-navy uppercase ${focus}`}
       >
         Find a place
       </Link>
