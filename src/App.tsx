@@ -8,6 +8,7 @@ import NotFound from './screens/NotFound'
 import Occasion from './screens/Occasion'
 import Results from './screens/Results'
 import Saved from './screens/Saved'
+import Street from './screens/Street'
 import WhereTo from './screens/WhereTo'
 import { rememberVisit } from './state/history'
 import { useSavedIds } from './state/saved'
@@ -63,6 +64,7 @@ export default function App() {
           <Route path="/" element={null} />
           <Route path="/occasion" element={<Occasion />} />
           <Route path="/where" element={<WhereTo />} />
+          <Route path="/street" element={<Street />} />
         </Route>
         <Route element={<ClassicLayout />}>
           <Route path="/results" element={<Results />} />

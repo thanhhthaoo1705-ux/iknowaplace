@@ -2,18 +2,17 @@
 // closer when it opens. A panel lists Anywhere in London and the zones with places for the occasion, each with
 // its top neighbourhoods; the zones are also labelled on the map. Pointing at one (in the panel or on the map)
 // colours it coral and lights a glow under it on the map. Choosing one zooms the map into it, with its name
-// large in italics, then fades.
-// Until the 3D streets are ported (stage 3 in docs/HANDOFF.md), the zoom ends on that area's results page.
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { Link, Navigate, useNavigate, useOutletContext, useSearchParams } from 'react-router'
+// large in italics (drawn by the stage), then drops down into that area's 3D street.
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, Navigate, useOutletContext, useSearchParams } from 'react-router'
 import { places } from '../data/places'
 import { OCCASION_LABELS, type Zone } from '../data/vocabulary'
 import { usePrefersReducedMotion } from '../entry/motion'
 import type { JourneyContext } from '../journey/JourneyStage'
-import { ANYWHERE_POINT, DIVE_SECS, ZONE_POINTS } from '../journey/mapView'
+import { ANYWHERE_POINT, ZONE_POINTS } from '../journey/mapView'
 import type { AreaKey } from '../journey/nightMap'
-import { ANYWHERE, NO_FILTERS, type Area } from '../listing/listing'
-import { areaLabel, paramsToQuery, resultsPath } from '../listing/url'
+import { ANYWHERE, type Area } from '../listing/listing'
+import { areaLabel, paramsToQuery } from '../listing/url'
 import { whereChoices, zoneTeaser } from '../listing/where'
 
 interface Choice {
@@ -24,13 +23,9 @@ interface Choice {
   point: readonly [number, number]
 }
 
-/** The screen fades to dark over the last part of the zoom (as in the prototype: from 72% of the way). */
-const FADE_FROM = 0.72
-
 export default function WhereTo() {
-  const { map } = useOutletContext<JourneyContext>()
+  const { map, dive } = useOutletContext<JourneyContext>()
   const [params] = useSearchParams()
-  const navigate = useNavigate()
   const reduce = usePrefersReducedMotion()
   const { occasion } = paramsToQuery(params)
   const [hover, setHover] = useState<AreaKey | null>(null)
@@ -54,10 +49,10 @@ export default function WhereTo() {
   }, [occasion])
 
   const pick = (choice: Choice) => {
-    if (chosen || !occasion || !map) return
+    if (chosen || !occasion) return
     setChosen(choice)
     setHover(null)
-    map.diveInto(choice.point, () => navigate(resultsPath({ occasion, area: choice.area, filters: NO_FILTERS })))
+    dive(choice.area, choice.point, occasion)
   }
   const pickRef = useRef(pick)
   useEffect(() => {
@@ -147,33 +142,6 @@ export default function WhereTo() {
       </div>
       </div>
 
-      {chosen && !reduce && (
-        <>
-          {/* The screen darkens over the end of the zoom. */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-20 bg-[#05070d] opacity-0 animate-[fade-in_var(--d)_var(--delay)_both]"
-            style={
-              {
-                '--d': `${DIVE_SECS * (1 - FADE_FROM)}s`,
-                '--delay': `${DIVE_SECS * FADE_FROM}s`,
-              } as CSSProperties
-            }
-          />
-          {/* The chosen area's name, large in italics, while the map zooms in. */}
-          <div
-            role="status"
-            className="pointer-events-none fixed inset-0 z-30 flex flex-col items-center justify-center text-center"
-          >
-            <p className="mx-auto w-min font-[family-name:var(--font-bodoni)] text-[clamp(70px,11vw,170px)] leading-[.95] italic [text-shadow:0_4px_40px_rgba(0,0,0,.7)] animate-[rise_.9s_cubic-bezier(.2,.8,.2,1)_both]">
-              {chosen.title}
-            </p>
-            <p className="mt-[18px] text-xs font-bold tracking-[0.24em] text-mist uppercase animate-[rise_.9s_.15s_cubic-bezier(.2,.8,.2,1)_both]">
-              Candles on · {OCCASION_LABELS[occasion].toLowerCase()}
-            </p>
-          </div>
-        </>
-      )}
     </div>
   )
 }
