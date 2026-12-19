@@ -23,6 +23,8 @@ export interface ShortPlace {
 
 /** Where a street is: one zone, or Anywhere in London. */
 export type StreetArea = { kind: 'zone'; name: string } | { kind: 'all'; name: 'London' }
+/** The site's Saved list, shown as a List view (site only: the prototype's Saved link went nowhere). */
+export type SavedArea = { kind: 'saved'; name: 'Saved' }
 
 export interface StreetFilter {
   pick: boolean
@@ -36,7 +38,7 @@ export interface StreetFilter {
 export interface StreetState {
   stage: 'load' | 'occ' | 'area' | 'dive' | 'street'
   occ: string
-  area: StreetArea | null
+  area: StreetArea | SavedArea | null
   active: number
   clock: string
   hover: number | null
@@ -189,7 +191,10 @@ export declare class StreetEngine {
   boot(): Promise<void>
   init(T: unknown): void
   componentWillUnmount(): void
-  areaPlaces(area: StreetArea | null, filter?: StreetFilter): ShortPlace[]
+  areaPlaces(area: StreetArea | SavedArea | null, filter?: StreetFilter): ShortPlace[]
+  zonePlaces(area: StreetArea | SavedArea | null, occ?: string): ShortPlace[]
+  areaTitle(area: StreetArea | SavedArea | null): string
+  toMap(to?: 'area' | 'occ'): void
   buildStreet(list: ShortPlace[], keep?: boolean): void
   setFade(v: number): void
   toMap(to?: 'area' | 'occ'): void

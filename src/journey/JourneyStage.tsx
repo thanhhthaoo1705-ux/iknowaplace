@@ -69,9 +69,11 @@ export default function JourneyStage() {
     }
   }, [reduce])
   // On a street the map keeps its zoom, so going back to "Where to?" glides out from the street's area.
+  // (Saved covers the map, so it leaves the map as it is too.)
+  const listPage = pathname === '/street' || pathname === '/saved'
   useEffect(() => {
-    if (pathname !== '/street') map?.setMode(pathname === '/where' ? 'area' : 'occ')
-  }, [map, pathname])
+    if (!listPage) map?.setMode(pathname === '/where' ? 'area' : 'occ')
+  }, [map, pathname, listPage])
 
   const onFilm = pathname === '/'
   const filmShown = onFilm || leaving
@@ -126,7 +128,7 @@ export default function JourneyStage() {
       stage = s.stage
       if (stage === 'area' && where.current !== '/where') navigate(`/where?occasion=${s.occ}`)
       else if (stage === 'occ' && where.current !== '/occasion') navigate('/occasion')
-      else if (stage === 'street' && where.current !== '/street' && s.area) navigate(streetPath(s.occ, s.area))
+      else if (stage === 'street' && where.current !== '/street' && s.area && s.area.kind !== 'saved') navigate(streetPath(s.occ, s.area))
     })
   }, [street, navigate])
 
@@ -210,10 +212,12 @@ export default function JourneyStage() {
       {vals?.isList && <div aria-hidden="true" className="absolute inset-0 bg-navy" />}
 
       {!onFilm && (
-        <div className={`absolute inset-0 flex flex-col ${pathname === '/street' ? 'hud' : ''}`}>
+        <div className={`absolute inset-0 flex flex-col ${listPage ? 'hud' : ''}`}>
           <header className="grid min-h-20 grid-cols-[1fr_auto_1fr] items-start gap-4 px-[3.5vw] pt-[26px] max-sm:grid-cols-[1fr_auto]">
             {/* The logo's place; the logo itself is drawn below so it never moves. */}
             <span />
+            {/* The middle column stays (empty on Saved), so the controls keep to the right. */}
+            {!step && <span />}
             {step && (
               <p
                 key={step}
@@ -235,9 +239,9 @@ export default function JourneyStage() {
               {vals && <StreetHeaderControls vals={vals} />}
             </div>
           </header>
-          <main id="main" className={`relative min-h-0 flex-1 ${pathname === '/street' ? 'overflow-hidden' : 'overflow-y-auto'}`}>
+          <main id="main" className={`relative min-h-0 flex-1 ${listPage ? 'overflow-hidden' : 'overflow-y-auto'}`}>
             <Outlet context={{ map, street, dive } satisfies JourneyContext} />
-            {vals && pathname === '/street' && <StreetMain vals={vals} listRef={listRef} />}
+            {vals && listPage && <StreetMain vals={vals} listRef={listRef} />}
             {vals?.isDive && (
               <div className="pointer-events-none absolute inset-0 flex flex-col">
                 <DiveTitle vals={vals} />

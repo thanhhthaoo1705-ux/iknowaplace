@@ -95,7 +95,8 @@ function Ribbon({ size, children }: { size: 'sm' | 'md' | 'lg'; children?: React
 export function StreetHeaderControls({ vals }: { vals: StreetVals }) {
   if (!vals.isStreet) return null
   return (
-    <span className="street-hud flex items-center gap-[14px]" style={{ zoom: 0.8625 }}>
+    // On a phone they take a row of their own under "Saved", clear of the logo.
+    <span className="street-hud flex items-center gap-[14px] max-sm:basis-full max-sm:justify-end" style={{ zoom: 0.8625 }}>
       <button type="button" className="vsw" data-list={vals.listOn} data-one={vals.oneView} onClick={vals.toggleView} aria-label={vals.viewSay}>
         <span className="vsw-thumb" aria-hidden="true" />
         {vals.canStreet && (
@@ -107,31 +108,34 @@ export function StreetHeaderControls({ vals }: { vals: StreetVals }) {
           List view
         </span>
       </button>
-      <button
-        type="button"
-        onClick={vals.openFilter}
-        aria-expanded={vals.filterOpen === 'true'}
-        style={{
-          background: vals.filterBg,
-          color: vals.filterFg,
-          border: '1px solid rgba(255,90,54,.7)',
-          borderRadius: 999,
-          minHeight: 40,
-          padding: '0 14px',
-          fontSize: 11,
-          fontWeight: 700,
-          letterSpacing: '.14em',
-          textTransform: 'uppercase',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-        }}
-      >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M3 6h18M6 12h12M10 18h4" />
-        </svg>
-        {vals.filterLabel}
-      </button>
+      {/* An empty Saved list has nothing to filter. */}
+      {!(vals.isList && !vals.listItems.length) && (
+        <button
+          type="button"
+          onClick={vals.openFilter}
+          aria-expanded={vals.filterOpen === 'true'}
+          style={{
+            background: vals.filterBg,
+            color: vals.filterFg,
+            border: '1px solid rgba(255,90,54,.7)',
+            borderRadius: 999,
+            minHeight: 40,
+            padding: '0 14px',
+            fontSize: 11,
+            fontWeight: 700,
+            letterSpacing: '.14em',
+            textTransform: 'uppercase',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+          }}
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M3 6h18M6 12h12M10 18h4" />
+          </svg>
+          {vals.filterLabel}
+        </button>
+      )}
     </span>
   )
 }
@@ -180,7 +184,7 @@ export function StreetMain({ vals, listRef }: { vals: StreetVals; listRef: (el: 
                 <ListCard key={c.n} card={c} google={vals.gOn && googleEnabled} saved={saved} />
               ))}
             </ul>
-            <p style={{ margin: '56px 0 0', fontSize: 11, color: '#8C96AB' }}>{(vals.gOn && googleEnabled ? 'Photos via Google · ' : '') + 'Map data © OpenStreetMap contributors'}</p>
+            <p style={{ margin: '56px 0 0', fontSize: 11, color: '#8C96AB' }}>{(vals.gOn && googleEnabled && vals.listItems.length ? 'Photos via Google · ' : '') + 'Map data © OpenStreetMap contributors'}</p>
           </div>
         </div>
       )}

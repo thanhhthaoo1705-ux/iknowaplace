@@ -43,25 +43,14 @@ Occasion and area can be changed from the results page without starting again.
 - **Occasion:** five large options; tapping one moves on.
 - **Where to?** (the 3D redesign; built into the site 19 Dec 2026): a panel over the night map lists Anywhere in London ("the whole city") and the zones with places for the occasion, each with its three neighbourhoods with the most places (no counts), plus "← <occasion>" to go back. The zones are also labelled on the map (see The zone map). Choosing one zooms into it and fades into its street; the neighbourhood is then picked with the street's filter. On a narrow screen, a map label that can't fit beside the panel is hidden (the panel lists every zone).
 - **The street** (`/street?occasion=…&zone=…`, no zone = Anywhere; built into the site 19 Dec 2026): the 3D candlelit street exactly as in the prototype (its engine is copied unchanged by `scripts/port-street.mjs`; pictures as WebP copies by `scripts/street-pictures.mjs`), with its Street | List switch, filter, place panel and "The idea". A link opens the street directly, dropping down into it as after the map's zoom.
-- **Results:**
-  - a summary line ("Date night · Soho") with Change links
-  - a **Filters** button (showing how many are on, e.g. "Filters · 2") that opens the filter options, topped by the **Insider's pick switch** (the cards' "Insider's pick" label, then "only (n)", then a switch; owner, 17 Dec 2026; kept in the address as `picks=1`, and offered as "Not only Insider's picks" in the empty state); the options offer only what's available in the current results, each with a count in brackets, e.g. "Chinatown (1)" (owner, 17 Dec 2026: counts appear in the filter and nowhere else). (The "· 2" on the button counts the user's own choices, not places, so it stays.) The list shows straight away, with filters closed
-  - cards: photo, name, neighbourhood · type · price band, a short "why it's on the list" line, the place's label (see Labels below), and ♡
-  - an empty state that names the limiting filter and offers one-tap loosening (e.g. "Any price", "Anywhere in London")
-- **Place detail:**
-  - photos with photographer credit
-  - name, label (see Labels below), neighbourhood, type, cuisine and price band
-  - the occasions it suits, plus a short "why it's on the list" description (which can mention a garden, rooftop or counter seats when it matters)
-  - live open-now status, hours and Google rating
-  - ♡ save and the "Book a table ↗" button
-  - "Hours & photos via Google" attribution
-- **Saved:** list of ♡'d places, remove with undo, and an empty state linking back to the start.
+- **Results and Place detail** (the first, pre-3D pages, specified here until 19 Dec 2026): replaced by the street's List view (see List view below) and its place panel; removed from the site with `ClassicLayout` on 19 Dec 2026.
+- **Saved** (`/saved`; 19 Dec 2026): the prototype's "Saved" link went nowhere, so on the site it opens the visitor's saved places as a List view: the street's own cards, place panel and filter, titled "Saved" with "The places you've kept", in the order they were saved, from every occasion. Empty: "Nothing saved yet. Tap ♡ on any place to keep it here." (no Filter). "← Map" goes to "Where to?". A saved place that has closed quietly drops out. On a phone the Street | List switch and Filter sit on their own row under "Saved", clear of the logo.
 - **Labels (locked 29 Nov 2026):** three cases, shown on cards and the detail page:
   - **"Insider's pick"**: the owner's favourites (37 at launch, chosen 29 Nov 2026; about 1 in 4 places). Marked with the "Insider's pick?" yes/no column in `data/insider-picks.xlsx`, and in `pipeline/review.xlsx` for AI-found places; blank means no. On an AI-found place it **replaces** "AI-recommended": the owner has personally vouched for it.
   - **"AI-recommended"**: other places found and tagged by the pipeline.
   - **no label**: every other hand-chosen place.
   - In the repo, "Insider picks" still names the sheet, the `insider` source and the answer key; only the on-site label is reserved for favourites.
-- **Footer / About line:** "Every place is chosen by hand, apart from those marked AI-recommended, which are found and tagged with AI help and spot-checked. Insider's picks are my favourites." Plus OpenStreetMap and Google attribution.
+- **Footer / About line:** "Every place is chosen by hand, apart from those marked AI-recommended, which are found and tagged with AI help and spot-checked. Insider's picks are my favourites." Plus OpenStreetMap and Google attribution. **Open (19 Dec 2026):** the 3D journey, like its prototype, has no footer: each AI-found place says "Suggested by AI" on its card and in its panel instead, and credits sit under the List view and in the panel. Waiting for the owner to confirm, or to choose a place for this line.
 
 ## Photos and live details (Google)
 - Photos, opening hours, open-now status and rating are **loaded live from Google** using each place's stored Google Place ID. They are never copied into our own files.
