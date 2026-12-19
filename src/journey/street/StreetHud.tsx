@@ -373,12 +373,12 @@ export function StreetOverlays({
                 </div>
               )}
             </div>
-            <PanelPhoto key={sel.n} photo={main} alt={`Photo of ${sel.n}`} style={{ aspectRatio: '4/3' }} onResult={onMain} />
+            <PanelPhoto key={`main ${sel.n}`} photo={main} alt={`Photo of ${sel.n}`} style={{ aspectRatio: '4/3' }} onResult={onMain} />
             <div style={{ background: '#F3F1EC', color: '#141B2D', padding: '22px 22px 18px', transform: 'rotate(-1.5deg)', boxShadow: '0 20px 40px rgba(0,0,0,.5)' }}>
               <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: '#3F6A5E', marginBottom: 8 }}>Why it's on the list</div>
               <p style={{ margin: 0, fontFamily: HAND, fontSize: 20, lineHeight: 1.5 }}>{sel.d}</p>
             </div>
-            {details && <PanelSquares key={sel.n} photos={photos.slice(1, 3)} name={sel.n} />}
+            {details && <PanelSquares key={`squares ${sel.n}`} photos={photos.slice(1, 3)} name={sel.n} />}
             <div className="pacts">
               <a href={vals.bookHref} target="_blank" rel="noopener" className="pbtn" style={{ background: '#FF5A36', color: '#0a0e19', border: '1px solid #FF5A36' }}>
                 Book a table ↗
