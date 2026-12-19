@@ -9,7 +9,7 @@ import { places } from '../../data/places'
 import { toggleSaved, useSavedIds } from '../../state/saved'
 import type { StreetVals } from './engine.js'
 import { CardPhoto, PanelPhoto, PanelSquares } from './LiveGoogle'
-import { todaysHours, usePlaceDetails } from './liveDetails'
+import { usePlacePhotos } from './liveDetails'
 
 const HEART = 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'
 const BODONI = "'Bodoni Moda',serif"
@@ -240,14 +240,13 @@ export function StreetOverlays({
   const sel = vals.sel
   const isSaved = saved.includes(sel.id)
   // Live from Google, only while a place is open (see LiveGoogle.tsx for what's left out when it's missing).
-  const details = usePlaceDetails(vals.hasSel && vals.gOn ? sel.gid : '')
-  const hours = todaysHours(details)
-  const photos = details?.photos ?? []
+  const photoList = usePlacePhotos(vals.hasSel && vals.gOn ? sel.gid : '')
+  const photos = photoList ?? []
   const [mainShown, setMainShown] = useState<{ name: string; shown: boolean }>()
-  const main = details === undefined ? undefined : (photos[0] ?? null)
-  const google = !!hours || (!!main && mainShown?.name === main.name && mainShown.shown)
+  const main = photoList === undefined ? undefined : (photos[0] ?? null)
+  const google = !!main && mainShown?.name === main.name && mainShown.shown
   const onMain = useCallback((shown: boolean) => main && setMainShown({ name: main.name, shown }), [main])
-  const panelCredit = (google ? 'Photos and hours: Google Maps · ' : '') + 'Map data © OpenStreetMap contributors'
+  const panelCredit = (google ? 'Photos: Google Maps · ' : '') + 'Map data © OpenStreetMap contributors'
   return (
     <div className="street-hud">
       {vals.noGL && (
@@ -366,19 +365,13 @@ export function StreetOverlays({
                 <div style={{ color: '#8C96AB' }}>Price</div>
                 {sel.p}
               </div>
-              {hours && (
-                <div>
-                  <div style={{ color: '#8C96AB' }}>Opening hours</div>
-                  {hours}
-                </div>
-              )}
             </div>
             <PanelPhoto key={`main ${sel.n}`} photo={main} alt={`Photo of ${sel.n}`} style={{ aspectRatio: '4/3' }} onResult={onMain} />
             <div style={{ background: '#F3F1EC', color: '#141B2D', padding: '22px 22px 18px', transform: 'rotate(-1.5deg)', boxShadow: '0 20px 40px rgba(0,0,0,.5)' }}>
               <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: '#3F6A5E', marginBottom: 8 }}>Why it's on the list</div>
               <p style={{ margin: 0, fontFamily: HAND, fontSize: 20, lineHeight: 1.5 }}>{sel.d}</p>
             </div>
-            {details && <PanelSquares key={`squares ${sel.n}`} photos={photos.slice(1, 3)} name={sel.n} />}
+            {photoList && <PanelSquares key={`squares ${sel.n}`} photos={photos.slice(1, 3)} name={sel.n} />}
             <div className="pacts">
               <a href={vals.bookHref} target="_blank" rel="noopener" className="pbtn" style={{ background: '#FF5A36', color: '#0a0e19', border: '1px solid #FF5A36' }}>
                 Book a table ↗

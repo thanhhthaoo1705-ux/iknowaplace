@@ -17,7 +17,7 @@ The entry rule is short: **low, warm light, and romantic or intimate.** Cafés, 
 1. **A short film** opens the site. One of two AI-made films plays at random: a letter by the fire, or a stop-motion London in miniature. Scroll moves it on, and "Find a place" dissolves it into the first question.
 2. **"What's the occasion?"** Date night, special occasion, friends' night out, family, or just me. It is asked over a night map of London.
 3. **"Where to?"** Choose Central, North, East, South or West London, or Anywhere. The map zooms into the area you pick.
-4. **The street.** The camera drops into a candlelit 3D street for that area. Every lit window is a place: point at it to see its name, or click it to open its panel. The panel shows why it's on the list, live opening hours and photos from Google, and one "Book a table ↗" button. The button opens the place's own booking page, or Google Maps if it has none.
+4. **The street.** The camera drops into a candlelit 3D street for that area. Every lit window is a place: point at it to see its name, or click it to open its panel. The panel shows why it's on the list, live photos from Google, and one "Book a table ↗" button. The button opens the place's own booking page, or Google Maps if it has none.
 5. **List view.** The same places as cards, for anyone who would rather scroll. Filter by neighbourhood, price, type and cuisine.
 6. **♡ Saved.** Your places stay on your device, with no account.
 
@@ -28,7 +28,7 @@ It works with a keyboard, on phones, and with reduced motion (a still instead of
 - **Insider's picks:** chosen by hand, from places the owner knows and loves.
 - **AI-recommended:** found and checked by the offline pipeline below, then kept or rejected by the owner, one by one. Each one says "Suggested by AI" on its card and panel.
 
-The site never shows facts it can't verify: no prices beyond a price band, no menus or dishes, no availability. Opening hours come only live from Google, with credit.
+The site never shows facts it can't verify: no prices beyond a price band, no menus or dishes, no availability. No opening hours either: these places are booked ahead, and the booking page has them.
 
 ---
 
@@ -38,7 +38,7 @@ The site never shows facts it can't verify: no prices beyond a price band, no me
 React 19 + TypeScript + Vite        the site (static, no backend)
 Tailwind CSS v4                      styling
 three.js                             the 3D street
-Google Places API (New)              live photos and hours, fetched in the browser
+Google Places API (New)              live photos, fetched in the browser
 OpenStreetMap + Gemini               the offline pipeline that finds and checks places
 Vitest + oxlint                      tests and lint
 ```
@@ -56,7 +56,7 @@ Vitest + oxlint                      tests and lint
   - `node scripts/port-street.mjs` regenerates `src/journey/street/engine.js` (generated, do not edit) and its list of pictures.
   - `node scripts/street-pictures.mjs` turns the prototype's building fronts, signs and paintings into WebP for the web (401 MB → 42 MB).
   - The engine loads only after the film, so the film never waits for three.js.
-- **Google content** is fetched live in the browser with a key restricted to the site's address. Only Place IDs are stored. Each card loads one photo, lazily. If Google is unavailable or over its daily limit, photos and hours are simply left out.
+- **Google content** is fetched live in the browser with a key restricted to the site's address. Only Place IDs are stored. Each card loads one photo, lazily. If Google is unavailable or over its daily limit, photos are simply left out.
 - **Costs have hard caps.** `infra/billing-cap/` is a small Cloud Run function that unlinks Google billing when the monthly budget is reached.
 
 ### The pipeline (`pipeline/`)
@@ -90,7 +90,7 @@ cp .env.example .env    # add keys (all optional for the site, see below)
 npm run dev             # http://localhost:5173
 ```
 
-Without `VITE_GOOGLE_BROWSER_KEY` the site still works, just without photos and live hours.
+Without `VITE_GOOGLE_BROWSER_KEY` the site still works, just without photos.
 
 | Command | What it does |
 |---|---|
@@ -110,7 +110,7 @@ Keys live in a git-ignored `.env`, and none are committed. The browser key is pu
 ## Credits
 
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
-- Photos and opening hours: Google Maps, credited on screen next to each photo.
+- Photos: Google Maps, with each photographer credited under their photo.
 - Entry films and the street's painted buildings and backdrops: made by the owner with [Higgsfield](https://higgsfield.ai) (AI image and video).
 - Fonts: Bodoni Moda, Hanken Grotesk and La Belle Aurore (SIL Open Font License).
 - Built with [Claude Code](https://claude.com/claude-code).

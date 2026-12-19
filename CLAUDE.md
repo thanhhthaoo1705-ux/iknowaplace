@@ -16,7 +16,7 @@
 - **v1 (core):** follow the Plan in `docs/PRODUCT.md`:
   - entry scroll animation → occasion → neighbourhood → Airbnb-style results list with filters → place detail → outbound booking link
   - ♡ saved places in localStorage
-  - live Google photos and hours in our own design
+  - live Google photos in our own design (no opening hours: owner, 19 Dec 2026)
   - an offline AI pipeline that finds, qualifies and tags places to fill gaps (about 120–150 in total)
   - tests, deployment and a README
 - **v1.1 (stretch):** monthly scheduled pipeline run (GitHub Actions) that opens a pull request for approval, "Welcome back" home and motion polish. Don't start these before v1 works.
@@ -29,7 +29,7 @@
 ## Architecture
 - React + TypeScript + Vite; Tailwind CSS if useful.
 - **The website is static, with no backend in v1.** Place data comes from `places.json`; user state is in localStorage.
-- Google photos, hours and rating are fetched live in the browser with a Google browser key restricted to the site's domain and the APIs used. Set a daily limit, and show a candle-glow fallback image when it's reached. Load one photo per card, lazily.
+- Google photos are fetched live in the browser with a Google browser key restricted to the site's domain and the APIs used. Set a daily limit, and show a candle-glow fallback image when it's reached. Load one photo per card, lazily.
 - **The offline pipeline** is a separate script. It discovers places via OpenStreetMap, looks up Google Place IDs, reads venue websites politely (respecting robots.txt, rate-limited), uses AI to check the entry rule and tag places into the locked vocabulary with confidence scores and evidence, and writes `places.json` plus a run report to `pipeline/reports/`.
 - Keep place data, listing logic, pipeline and UI components separate. Use explicit types.
 - On-site filtering and sorting are deterministic. AI use is disclosed on each AI-found place ("Suggested by AI" on its card and panel), with no footer line; the "Insider's pick" label marks only the owner's hand-chosen favourites.
@@ -40,7 +40,7 @@
 - Build the working flow first, then add scroll and motion effects. Respect `prefers-reduced-motion`.
 - Prioritise mobile usability, accessible controls, keyboard navigation and clear feedback.
 - Write automated tests for listing logic (filters and sorting), the Insider picks sheet converter and pipeline helpers.
-- Never show unverified facts: no exact prices, menus, dishes, dietary claims or availability. Hours are shown only live from Google, attributed.
+- Never show unverified facts: no exact prices, menus, dishes, dietary claims or availability. No opening hours or ratings: the booking link has them.
 - Booking links are outbound only: one "Book a table ↗" button opens the booking page, or the place on Google Maps when there's no booking link. Never use "Book now".
 - Images: our own photos, free-licence images with credit, or live Google photos with attribution.
 - Never hardcode secrets or commit API keys. Pipeline keys live in a git-ignored `.env` (and GitHub secrets for scheduled runs).
@@ -52,7 +52,7 @@
 On a public URL, a user can:
 - choose an occasion and a neighbourhood (or anywhere)
 - browse real candlelit places as cards with photos, and filter by price, cuisine and type
-- open a place with live hours, see why it's on the list, and follow its booking link
+- open a place with live photos, see why it's on the list, and follow its booking link
 - ♡ save places
 - refresh without losing saved places, on desktop and mobile
 

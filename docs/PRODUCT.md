@@ -33,7 +33,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me.
 3. **Where?** Neighbourhoods grouped by zone, plus **Anywhere in London**. No place counts are shown (owner, 14 Dec 2026: never show our own data numbers in the UI; the filter is the one exception, 17 Dec 2026). Neighbourhoods with fewer than 3 places are hidden.
 4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type). In the 3D redesign this is the **List view**, one of two ways to browse an area alongside the candlelit street (see List view below).
-5. **Detail page:** more photos, live hours, why it's on the list, ♡ save and "Book a table ↗" (see Booking links).
+5. **Detail page:** more photos, why it's on the list, ♡ save and "Book a table ↗" (see Booking links).
 6. **Saved:** ♡'d places, kept in localStorage.
 
 Occasion and area can be changed from the results page without starting again.
@@ -53,6 +53,7 @@ Occasion and area can be changed from the results page without starting again.
 - **Footer / About line:** "Every place is chosen by hand, apart from those marked AI-recommended, which are found and tagged with AI help and spot-checked. Insider's picks are my favourites." Plus OpenStreetMap and Google attribution. **Dropped (owner, 19 Dec 2026):** the 3D journey, like its prototype, has no footer. Each AI-found place says "Suggested by AI" on its card and in its panel instead, and credits sit under the List view and in the panel.
 
 ## Photos and live details (Google)
+- **No opening hours or ratings (owner, 19 Dec 2026):** these places are hard to get into on the day, so today's hours don't help anyone plan; the booking page (or Google Maps) has the hours. The place panel asks Google only for the photo list (free) and the photos, so the budget goes on photos. The hours notes below are kept as history.
 - Photos, opening hours, open-now status and rating are **loaded live from Google** using each place's stored Google Place ID. They are never copied into our own files.
 - **Our own design:** Google's data is shown inside the iknowaplace layout, not Google's ready-made component. Required attribution is part of the design. **Photo credits (owner, 19 Dec 2026):** each photo has a quiet line under it, just "© <photographer>" (small, grey, plain case; the name links to their Google profile where a link can go, underlined only on hover). "Google Maps" is named once at the foot of each place panel ("Photos and hours: Google Maps · Map data © OpenStreetMap contributors") and of each List view ("Photos: Google Maps · …"); Google allows one attribution per container, but the photographer's name must stay next to each photo.
 - Uses a Google **browser key**, restricted to the site's domain and to the specific Google APIs used. No backend is needed.
@@ -373,7 +374,7 @@ The 3D street's companion: the same places as a grid of cards, for visitors who 
 - The list changes correctly when the occasion, area or filters change, and the empty state offers loosening.
 - Filters only ever offer options that exist in the current results, with correct counts in brackets; no place counts appear anywhere else in the UI.
 - Saved places persist after a browser refresh on the same device and browser.
-- Cards and detail pages show live Google photos and hours, and fall back gracefully when the daily limit is reached.
+- Cards and detail pages show live Google photos (no hours since 19 Dec 2026), and fall back gracefully when the daily limit is reached.
 - The pipeline adds 20–40 gap-filling places (about 120–150 in total) and a run report, and the AI's agreement with the answer key is documented.
 - Listing logic, the sheet converter and pipeline helpers have automated tests.
 - No unverified facts, prices, menus or availability are shown.

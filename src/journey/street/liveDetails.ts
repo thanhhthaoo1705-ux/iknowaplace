@@ -1,27 +1,20 @@
-// A place's live Google details for the street's place panel (photos, hours), kept in memory for the visit.
+// A place's live Google photos for the street's place panel, kept in memory for the visit.
+// Opening hours aren't shown (owner, 19 Dec 2026: these places are booked ahead, and the booking page
+// has the hours), so the panel asks only for the photo list, which is free.
 import { useEffect, useState } from 'react'
-import { googleEnabled, londonDayIndex, placeDetails, splitDay, type PlaceDetails } from '../../google/places'
+import { cardPhotos, googleEnabled, type GooglePhoto } from '../../google/places'
 
-/** A place's photos and hours: undefined while loading, null when Google has nothing for it. */
-export function usePlaceDetails(placeId: string): PlaceDetails | null | undefined {
-  const [answer, setAnswer] = useState<{ id: string; details: PlaceDetails | null }>()
+/** A place's photos: undefined while loading, null when Google has none for it. */
+export function usePlacePhotos(placeId: string): GooglePhoto[] | null | undefined {
+  const [answer, setAnswer] = useState<{ id: string; photos: GooglePhoto[] | null }>()
   useEffect(() => {
     if (!placeId || !googleEnabled) return
     let current = true
-    placeDetails(placeId).then((details) => current && setAnswer({ id: placeId, details: details ?? null }))
+    cardPhotos(placeId).then((photos) => current && setAnswer({ id: placeId, photos: photos.length ? photos : null }))
     return () => {
       current = false
     }
   }, [placeId])
   if (!placeId || !googleEnabled) return null
-  return answer?.id === placeId ? answer.details : undefined
+  return answer?.id === placeId ? answer.photos : undefined
 }
-
-/** Today's opening hours, e.g. "Friday · 5:00 – 11:00 PM" (London's day). */
-export function todaysHours(details: PlaceDetails | null | undefined): string | null {
-  const line = details?.weekHours?.[londonDayIndex()]
-  if (!line) return null
-  const { day, hours } = splitDay(line)
-  return hours ? `${day} · ${hours}` : line
-}
-
