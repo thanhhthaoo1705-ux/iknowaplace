@@ -1,12 +1,12 @@
-// Live photos, opening hours and rating from Google Places API (New), fetched in the browser.
+// Live photos from Google Places API (New), fetched in the browser. (Opening hours and ratings are
+// not shown: owner, 19 Dec 2026.)
 //
 // Nothing from Google is ever saved: answers are kept in memory for this visit only, so the
 // same place isn't requested twice. Every request can fail (daily limit reached, billing cap,
 // no key, offline); callers then show the candle-glow image instead.
 //
 // What each request costs (see docs/PRODUCT.md, "Photos and live details"):
-// - photo list for a card: Place Details with only "photos" → free, unlimited
-// - detail page: Place Details with hours + rating → 1,000 free a month
+// - photo list for a place: Place Details with only "photos" → free, unlimited
 // - each photo shown: 1,000 free a month
 
 import { KEYS, readItem, writeItem } from '../state/storage'
@@ -20,7 +20,7 @@ const KEY: string | undefined = import.meta.env.VITE_GOOGLE_BROWSER_KEY
  */
 export const VISITOR_PHOTOS_PER_DAY = 40
 
-/** One width for every photo, so a card's photo can be reused as the detail page's big photo. */
+/** One width for every photo, so a card's photo can be reused as the panel's big photo. */
 export const PHOTO_WIDTH = 1000
 
 export type GooglePhoto = {
@@ -34,12 +34,6 @@ export type GooglePhoto = {
 
 export type PlaceDetails = {
   photos: GooglePhoto[]
-  openNow?: boolean
-  /** One line per day, Monday first, e.g. "Monday: 5:00 – 11:00 PM". */
-  weekHours?: string[]
-  rating?: number
-  ratingCount?: number
-  mapsUrl?: string
 }
 
 // ---------- Pure helpers (tested) ----------
@@ -67,14 +61,7 @@ export function readAllowance(raw: string | null, today: string): Allowance {
 }
 
 type RawPhoto = { name?: string; widthPx?: number; heightPx?: number; authorAttributions?: { displayName?: string; uri?: string }[] }
-type RawPlace = {
-  photos?: RawPhoto[]
-  currentOpeningHours?: { openNow?: boolean; weekdayDescriptions?: string[] }
-  regularOpeningHours?: { openNow?: boolean; weekdayDescriptions?: string[] }
-  rating?: number
-  userRatingCount?: number
-  googleMapsUri?: string
-}
+type RawPlace = { photos?: RawPhoto[] }
 
 /** Turns Google's answer into the few fields the site uses, skipping anything malformed. */
 export function readPlace(raw: unknown): PlaceDetails {
@@ -90,33 +77,7 @@ export function readPlace(raw: unknown): PlaceDetails {
         ...(a ? { author: { name: a.displayName!, ...(a.uri ? { url: a.uri } : {}) } } : {}),
       }
     })
-  const hours = r.currentOpeningHours ?? r.regularOpeningHours
-  return {
-    photos,
-    ...(typeof hours?.openNow === 'boolean' ? { openNow: hours.openNow } : {}),
-    ...(hours?.weekdayDescriptions?.length === 7 ? { weekHours: hours.weekdayDescriptions } : {}),
-    ...(typeof r.rating === 'number' ? { rating: r.rating } : {}),
-    ...(typeof r.userRatingCount === 'number' ? { ratingCount: r.userRatingCount } : {}),
-    ...(r.googleMapsUri ? { mapsUrl: r.googleMapsUri } : {}),
-  }
-}
-
-/** Today's position in Google's Monday-first week, in London time (the places are in London). */
-export function londonDayIndex(now = new Date()): number {
-  const day = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'Europe/London' }).format(now)
-  return ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].indexOf(day)
-}
-
-/** "Monday: 5:00 – 11:00 PM" → { day: "Monday", hours: "5:00 – 11:00 PM" }. */
-export function splitDay(line: string): { day: string; hours: string } {
-  const i = line.indexOf(':')
-  return i === -1 ? { day: '', hours: line } : { day: line.slice(0, i), hours: line.slice(i + 1).trim() }
-}
-
-/** "4.6 · 1,234 reviews" */
-export function ratingText(rating: number, count?: number): string {
-  const reviews = count === undefined ? '' : ` · ${count.toLocaleString('en-GB')} review${count === 1 ? '' : 's'}`
-  return `${rating.toFixed(1)}${reviews}`
+  return { photos }
 }
 
 // ---------- Network (one request per place per visit) ----------
@@ -125,14 +86,12 @@ export const googleEnabled = Boolean(KEY)
 
 /**
  * Set when Google refuses (limit reached, billing off): stop asking for the rest of the visit.
- * Photos and place details have separate daily limits, so running out of photos still leaves
- * the opening hours (and the other way round).
+ * Photo lists and photos have separate daily limits, so each has its own switch.
  */
 let detailsRefused = false
 let photosRefused = false
 const cardCache = new Map<string, Promise<GooglePhoto[]>>()
 const imageCache = new Map<string, Promise<string | undefined>>()
-const detailCache = new Map<string, Promise<PlaceDetails | undefined>>()
 
 async function getPlace(placeId: string, fields: string): Promise<PlaceDetails | undefined> {
   if (!KEY || detailsRefused) return undefined
@@ -176,21 +135,8 @@ export function photoImage(photo: GooglePhoto): Promise<string | undefined> {
   return imageCache.get(photo.name)!
 }
 
-/** The photo list for a card (free). Reuses the detail page's answer if it's already loaded. */
+/** A place's photo list (free), for its card and its panel. */
 export function cardPhotos(placeId: string): Promise<GooglePhoto[]> {
-  const detail = detailCache.get(placeId)
-  if (detail) return detail.then((d) => d?.photos ?? [])
   if (!cardCache.has(placeId)) cardCache.set(placeId, getPlace(placeId, 'photos').then((d) => d?.photos ?? []))
   return cardCache.get(placeId)!
-}
-
-/** Photos, hours and rating for the detail page. */
-export function placeDetails(placeId: string): Promise<PlaceDetails | undefined> {
-  if (!detailCache.has(placeId)) {
-    detailCache.set(
-      placeId,
-      getPlace(placeId, 'photos,currentOpeningHours,regularOpeningHours,rating,userRatingCount,googleMapsUri'),
-    )
-  }
-  return detailCache.get(placeId)!
 }
