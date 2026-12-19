@@ -1,0 +1,116 @@
+# <img src="public/favicon.svg" alt="" width="22"> iknowaplace
+
+**A London guide to candlelit, romantic and intimate restaurants, wine bars, cocktail bars and pubs.**
+
+You pick the occasion and a part of London. Then you walk down a painted, candlelit street where every lit window is a place worth booking.
+
+> Live site: not deployed yet (planned on Vercel).
+
+This is a portfolio project. It shows one person designing a product end to end and building it with AI and [Claude Code](https://claude.com/claude-code): the product decisions, the 3D site, the offline AI pipeline that finds and checks places, and the tests.
+
+---
+
+## The product
+
+The entry rule is short: **low, warm light, and romantic or intimate.** Cafés, brunch spots and activities are out of scope.
+
+1. **A short film** opens the site. One of two AI-made films plays at random: a letter by the fire, or a stop-motion London in miniature. Scroll moves it on, and "Find a place" dissolves it into the first question.
+2. **"What's the occasion?"** Date night, special occasion, friends' night out, family, or just me. It is asked over a night map of London.
+3. **"Where to?"** Choose Central, North, East, South or West London, or Anywhere. The map zooms into the area you pick.
+4. **The street.** The camera drops into a candlelit 3D street for that area. Every lit window is a place: point at it to see its name, or click it to open its panel. The panel shows why it's on the list, live opening hours and photos from Google, and one "Book a table ↗" button. The button opens the place's own booking page, or Google Maps if it has none.
+5. **List view.** The same places as cards, for anyone who would rather scroll. Filter by neighbourhood, price, type and cuisine.
+6. **♡ Saved.** Your places stay on your device, with no account.
+
+It works with a keyboard, on phones, and with reduced motion (a still instead of the film, and the List view instead of the walk). On devices that can't show 3D, it falls back to the list.
+
+### Where the places come from
+
+- **Insider's picks:** chosen by hand, from places the owner knows and loves.
+- **AI-recommended:** found and checked by the offline pipeline below, then kept or rejected by the owner, one by one. Each one says "Suggested by AI" on its card and panel.
+
+The site never shows facts it can't verify: no prices beyond a price band, no menus or dishes, no availability. Opening hours come only live from Google, with credit.
+
+---
+
+## How it's built
+
+```
+React 19 + TypeScript + Vite        the site (static, no backend)
+Tailwind CSS v4                      styling
+three.js                             the 3D street
+Google Places API (New)              live photos and hours, fetched in the browser
+OpenStreetMap + Gemini               the offline pipeline that finds and checks places
+Vitest + oxlint                      tests and lint
+```
+
+### The site (`src/`)
+
+- **Static.** Place data is two generated JSON files in `src/data/`. Saved places and the List/Street preference live in `localStorage`.
+- **`src/journey/`** is the whole journey on one stage that stays on screen:
+  - the night map (`nightMap.ts`);
+  - the street (`street/`);
+  - the screens that ask the questions (`src/screens/`).
+  
+  The film dissolves into the map, the map glides between the questions and dives into an area, and the street takes over at the bottom. Each step has its own address, so Back, Forward, refresh and shared links all work.
+- **The 3D street** was designed and tuned as a prototype first (`prototypes/central-street/`). A port script copies its engine into the site unchanged. That way the site behaves exactly like the prototype that was signed off. The React layer only draws the on-screen controls from the engine's state.
+  - `node scripts/port-street.mjs` regenerates `src/journey/street/engine.js` (generated, do not edit) and its list of pictures.
+  - `node scripts/street-pictures.mjs` turns the prototype's building fronts, signs and paintings into WebP for the web (401 MB → 42 MB).
+  - The engine loads only after the film, so the film never waits for three.js.
+- **Google content** is fetched live in the browser with a key restricted to the site's address. Only Place IDs are stored. Each card loads one photo, lazily. If Google is unavailable or over its daily limit, photos and hours are simply left out.
+- **Costs have hard caps.** `infra/billing-cap/` is a small Cloud Run function that unlinks Google billing when the monthly budget is reached.
+
+### The pipeline (`pipeline/`)
+
+An offline script, run by hand (a monthly scheduled run is planned). It is not part of the website.
+
+1. **Discover** candidate restaurants, bars and pubs from OpenStreetMap, aimed at the areas and occasions the site is thin on.
+2. **Match** each one to its Google Place ID (ID-only search, free).
+3. **Gather evidence** from each venue's own website: a few pages and up to five photos. It respects robots.txt, waits between requests, and never reads aggregators such as Google Maps, Time Out or TripAdvisor.
+4. **Qualify and tag.** Gemini (`gemini-3.5-flash-lite`, free tier) decides whether the place meets the entry rule. It gives a confidence score and the evidence it used, scores the room's character against the owner's taste, and tags the place into the site's fixed vocabulary.
+5. **Review.** Every pass and every confident "unsure" goes into a spreadsheet with dropdowns for the owner. A merge script turns the owner's decisions into `src/data/ai-places.json`, using the same checks as the hand-made list.
+6. **Report.** Each run writes a report to `pipeline/reports/`.
+
+**How accurate is the AI?** It was tested against the owner's own answer key: 98 places they had already judged by hand. See [`docs/accuracy-report.md`](docs/accuracy-report.md). With photos, it wrongly passed 1 of 9 places that don't belong, and placed 84% of place types correctly. That is why nothing goes on the site without the owner's review. Later "taste" rounds tuned the character score with the owner's own scores (`pipeline/reports/taste-*.md`).
+
+Only public venue-website text and photos are sent to Gemini. Gemini's free tier may use what it's sent to improve Google's products.
+
+### Product decisions
+
+[`docs/PRODUCT.md`](docs/PRODUCT.md) is the source of truth: the journey, the fixed vocabulary, the data fields, the listing rules, the pipeline and the plan. Each decision is dated. [`docs/HANDOFF.md`](docs/HANDOFF.md) has the current state of the work.
+
+---
+
+## Run it locally
+
+You need Node 22.18 or later (the scripts run TypeScript directly).
+
+```bash
+npm install
+cp .env.example .env    # add keys (all optional for the site, see below)
+npm run dev             # http://localhost:5173
+```
+
+Without `VITE_GOOGLE_BROWSER_KEY` the site still works, just without photos and live hours.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the site locally |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm test` | Run the tests (listing and street logic, sheet converter, pipeline helpers) |
+| `npm run lint` | Lint with oxlint |
+| `npm run convert-picks` | Turn the owner's Insider picks sheet into `src/data/places.json` |
+| `npm run pipeline:discover` … `pipeline:merge` | The pipeline steps (see `docs/PRODUCT.md`) |
+| `npm run pipeline:accuracy` | Re-run the answer-key test and write the accuracy report |
+| `npm run convert-animation` | Convert the entry films for the web (macOS) |
+
+Keys live in a git-ignored `.env`, and none are committed. The browser key is public by nature, so it is locked to the site's address and to Places API (New).
+
+---
+
+## Credits
+
+- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- Photos and opening hours: Google Maps, credited on screen next to each photo.
+- Entry films and the street's painted buildings and backdrops: made by the owner with [Higgsfield](https://higgsfield.ai) (AI image and video).
+- Fonts: Bodoni Moda, Hanken Grotesk and La Belle Aurore (SIL Open Font License).
+- Built with [Claude Code](https://claude.com/claude-code).
