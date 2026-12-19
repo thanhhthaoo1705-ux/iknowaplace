@@ -1,8 +1,38 @@
 // The night map behind the journey's questions: the painting of London at night from above, tiny stars
 // twinkling in the sky and city lights twinkling on the streets (owner, 14 Dec 2026). Ported from the
-// journey prototype (prototypes/central-street/journey-template.html, mapSetup/mapFrame).
-// Plain DOM and canvas, no React: the component in NightMap.tsx creates one and destroys it.
-import { glideStart, glideStep, MAP, OCCASION_VIEW, placeMap, type Glide, type MapView } from './mapView'
+// journey prototype (prototypes/central-street/journey-template.html, mapSetup/mapFrame/dive).
+// - "What's the occasion?" (mode 'occ'): the whole city, flying slowly west to east and back.
+// - "Where to?" (mode 'area'): glides closer; the zones are labelled on the map (the zone in italic serif,
+//   its neighbourhoods in small coral capitals), kept clear of the question panel. Pointing at a zone
+//   underlines it in coral and lights a soft glow under it; Anywhere lights a wide glow over Westminster.
+// - Choosing an area zooms into it (dive).
+// Plain DOM and canvas, no React: JourneyStage creates one and destroys it.
+import {
+  ANYWHERE_POINT,
+  AREA_VIEW,
+  DIVE_SECS,
+  diveView,
+  easeView,
+  glideStart,
+  glideStep,
+  MAP,
+  OCCASION_VIEW,
+  placeMap,
+  ZONE_POINTS,
+  type Glide,
+  type MapView,
+} from './mapView'
+
+/** A zone, or '*' for Anywhere in London. */
+export type AreaKey = keyof typeof ZONE_POINTS | '*'
+
+export interface ZoneLabel {
+  zone: keyof typeof ZONE_POINTS
+  /** e.g. "Central London", for screen readers. */
+  title: string
+  /** Its top neighbourhoods, "Soho · Mayfair · Covent Garden". */
+  sub: string
+}
 
 interface Star {
   x: number
@@ -23,15 +53,33 @@ interface Glint {
   ph: number
 }
 
+interface Dive {
+  from: MapView
+  point: readonly [number, number]
+  t: number
+  done: () => void
+}
+
 const TAU = Math.PI * 2
 
 export class NightMap {
+  private el: HTMLElement
+  private labelsEl: HTMLElement
+  private reduce: boolean
   private img: HTMLImageElement
   private canvas: HTMLCanvasElement
+  private glow: HTMLDivElement
   private stars: Star[]
   private glints: Glint[] = []
   private glide: Glide = glideStart()
   private view: MapView
+  private mode: 'occ' | 'area' = 'occ'
+  private tags = new Map<keyof typeof ZONE_POINTS, HTMLButtonElement>()
+  private hover: AreaKey | null = null
+  private panel: HTMLElement | null = null
+  private dive: Dive | null = null
+  /** 0 → 1 while diving: stars, lights and labels fade out. */
+  private diveK = 0
   private pointer: [number, number] = [0, 0]
   private eased: [number, number] = [0, 0]
   private frame = 0
@@ -40,11 +88,17 @@ export class NightMap {
     this.pointer = [e.clientX / window.innerWidth - 0.5, e.clientY / window.innerHeight - 0.5]
   }
 
-  private el: HTMLElement
-  private reduce: boolean
+  /** Pick and hover handlers for the labels on the map (set by the "Where to?" screen). */
+  private onPick: (zone: keyof typeof ZONE_POINTS) => void = () => {}
+  private onHover: (key: AreaKey | null) => void = () => {}
 
-  constructor(el: HTMLElement, reduce: boolean) {
+  /**
+   * `el` holds the painting, glow and sky (under the page); `labelsEl` holds the zone labels (above the page,
+   * so they can be clicked; it lets clicks through everywhere else).
+   */
+  constructor(el: HTMLElement, labelsEl: HTMLElement, reduce: boolean) {
     this.el = el
+    this.labelsEl = labelsEl
     this.reduce = reduce
     const img = (this.img = new Image())
     img.src = MAP.src
@@ -53,9 +107,13 @@ export class NightMap {
     img.decoding = 'async'
     img.style.cssText = `position:absolute;left:0;top:0;width:${MAP.w}px;height:${MAP.h}px;max-width:none;transform-origin:0 0;will-change:transform;user-select:none`
     img.onload = () => this.findGlints()
+    // A soft coral light under the zone pointed at.
+    const glow = (this.glow = document.createElement('div'))
+    glow.style.cssText =
+      'position:absolute;left:0;top:0;width:360px;height:220px;margin:-110px 0 0 -180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,90,.34),rgba(255,110,70,.12) 55%,rgba(255,110,70,0));mix-blend-mode:screen;opacity:0;transition:opacity .35s;pointer-events:none'
     const canvas = (this.canvas = document.createElement('canvas'))
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
-    el.append(img, canvas)
+    el.append(img, glow, canvas)
 
     // Stars live on the painting, above the horizon, thinning towards the mist.
     this.stars = Array.from({ length: 120 }, () => {
@@ -81,7 +139,75 @@ export class NightMap {
     cancelAnimationFrame(this.frame)
     window.removeEventListener('pointermove', this.onPointer)
     this.img.remove()
+    this.glow.remove()
     this.canvas.remove()
+    this.tags.forEach((b) => b.remove())
+  }
+
+  /** Which step the map is behind. Switching glides there (at once with reduced motion). */
+  setMode(mode: 'occ' | 'area') {
+    if (mode === this.mode && !this.dive) return
+    this.mode = mode
+    this.dive = null
+    this.diveK = 0
+    if (this.reduce) this.view = this.target()
+  }
+
+  /** What happens when a label on the map is pointed at or clicked (pass nothing to clear). */
+  setHandlers(h?: { onHover: (key: AreaKey | null) => void; onPick: (zone: keyof typeof ZONE_POINTS) => void }) {
+    this.onHover = h?.onHover ?? (() => {})
+    this.onPick = h?.onPick ?? (() => {})
+  }
+
+  /** The panel the labels must keep clear of (null when there is none). */
+  setPanel(panel: HTMLElement | null) {
+    this.panel = panel
+  }
+
+  /** Lights the glow and underline for a zone, or Anywhere ('*'), or nothing. */
+  setHover(key: AreaKey | null) {
+    this.hover = key
+  }
+
+  /** The zone labels to show on "Where to?" (only zones with places for the occasion). */
+  setLabels(labels: ZoneLabel[]) {
+    this.tags.forEach((b) => b.remove())
+    this.tags.clear()
+    for (const l of labels) {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.style.cssText =
+        'position:absolute;left:0;top:0;transform:translate(-50%,-50%);background:none;border:0;padding:6px 10px;text-align:center;white-space:nowrap;pointer-events:none;cursor:pointer;color:#F3F1EC;opacity:0;transition:opacity .5s'
+      const name = document.createElement('span')
+      name.style.cssText =
+        "display:inline-block;font-family:var(--font-bodoni);font-style:italic;font-size:clamp(24px,2.3vw,36px);line-height:1.1;border-bottom:2px solid transparent;transition:border-color .2s;text-shadow:0 2px 16px rgba(5,7,13,.95),0 0 4px rgba(5,7,13,.8)"
+      name.textContent = l.zone
+      const sub = document.createElement('span')
+      sub.style.cssText =
+        "display:block;margin-top:6px;font-family:var(--font-hanken);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#FF8A66;text-shadow:0 1px 10px rgba(5,7,13,.95),0 0 3px rgba(5,7,13,.9)"
+      sub.textContent = l.sub
+      b.append(name, sub)
+      b.setAttribute('aria-label', `${l.title}, ${l.sub}`)
+      // The same choices are in the panel; the labels are a second way in for pointer users.
+      b.tabIndex = -1
+      b.onmouseenter = () => this.onHover(l.zone)
+      b.onmouseleave = () => this.onHover(null)
+      b.onclick = () => this.onPick(l.zone)
+      this.labelsEl.appendChild(b)
+      this.tags.set(l.zone, b)
+    }
+  }
+
+  /** Zooms into an area (a point on the painting), then calls `done`. */
+  diveInto(point: readonly [number, number], done: () => void) {
+    if (this.dive) return
+    this.dive = { from: { z: this.view.z, p: [...this.view.p], at: [...this.view.at] }, point, t: 0, done }
+  }
+
+  private target(): MapView {
+    if (this.mode === 'area') return AREA_VIEW
+    const v = OCCASION_VIEW
+    return { z: v.z, p: [this.reduce ? v.p[0] : this.glide.x, v.p[1]], at: [...v.at] }
   }
 
   // City lights: in each small cell of a small copy of the painting, the brightest warm pixel (a street
@@ -143,13 +269,27 @@ export class NightMap {
     const H = this.el.clientHeight
     if (!W || !H) return
 
-    if (!this.reduce) {
-      this.glide = glideStep(this.glide, dt)
-      this.view.p[0] = this.glide.x
-      // A little drift with the pointer gives the view some life.
-      const k = Math.min(1, dt * 3)
-      this.eased = [this.eased[0] + (this.pointer[0] - this.eased[0]) * k, this.eased[1] + (this.pointer[1] - this.eased[1]) * k]
+    if (this.dive) {
+      // Zooming into the chosen area; with reduced motion it jumps straight there.
+      const d = this.dive
+      d.t += this.reduce ? DIVE_SECS : dt
+      const k = Math.min(1, d.t / DIVE_SECS)
+      this.diveK = k
+      this.view = diveView(d.from, d.point, k)
+      if (k >= 1) {
+        const done = d.done
+        d.done = () => {}
+        done()
+      }
+    } else {
+      if (this.mode === 'occ' && !this.reduce) this.glide = glideStep(this.glide, dt)
+      if (!this.reduce) this.view = easeView(this.view, this.target(), dt)
     }
+    // A little drift with the pointer gives the view some life (not while diving).
+    const still = this.reduce || this.dive
+    const k = Math.min(1, dt * 3)
+    const goal = still ? [0, 0] : this.pointer
+    this.eased = [this.eased[0] + (goal[0] - this.eased[0]) * k, this.eased[1] + (goal[1] - this.eased[1]) * k]
     const m = placeMap(W, H, this.view, [this.eased[0] * 16, this.eased[1] * 9])
     this.img.style.transform = `translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px) scale(${m.scale.toFixed(4)})`
     const at = (x: number, y: number): [number, number] => [m.x + x * MAP.w * m.scale, m.y + y * MAP.h * m.scale]
@@ -164,13 +304,14 @@ export class NightMap {
     if (!g) return
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
     g.clearRect(0, 0, W, H)
+    const fadeOut = this.dive ? Math.max(0, 1 - this.diveK * 2) : 1
 
     // Stars: each breathes at its own pace (a slow sway times a quicker flicker); still when motion is reduced.
     for (const st of this.stars) {
       const [x, y] = at(st.x, st.y)
       if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue
       const tw = this.reduce ? 1 : 0.55 + 0.45 * Math.sin(time * st.speed + st.ph) * Math.sin(time * st.speed * 2.3 + st.ph * 1.7)
-      const a = Math.max(0, st.base * tw * st.fade)
+      const a = Math.max(0, st.base * tw * st.fade * fadeOut)
       g.fillStyle = st.warm ? `rgba(255,226,190,${a})` : `rgba(226,232,255,${a})`
       g.beginPath()
       g.arc(x, y, st.r, 0, TAU)
@@ -183,7 +324,7 @@ export class NightMap {
       const [x, y] = at(gl.x, gl.y)
       if (x < -6 || x > W + 6 || y < -6 || y > H + 6) continue
       const w = this.reduce ? 0.5 : Math.pow(0.5 + 0.5 * Math.sin(time * gl.speed + gl.ph), 2)
-      const a = 0.12 + 0.88 * w
+      const a = (0.12 + 0.88 * w) * fadeOut
       const r = gl.r * Math.max(1, m.scale * 1.2)
       g.fillStyle = `rgba(255,214,160,${(a * 0.3).toFixed(3)})`
       g.beginPath()
@@ -195,5 +336,35 @@ export class NightMap {
       g.fill()
     }
     g.globalCompositeOperation = 'source-over'
+
+    // Labels: only on "Where to?", kept clear of the question panel and inside the screen.
+    const showTags = this.mode === 'area' && !this.dive
+    const er = this.labelsEl.getBoundingClientRect()
+    const pr = this.panel?.isConnected ? this.panel.getBoundingClientRect() : null
+    const left = pr && pr.width ? pr.right - er.left + 28 : 24
+    this.tags.forEach((b, zone) => {
+      const [x, y] = at(ZONE_POINTS[zone][0], ZONE_POINTS[zone][1])
+      const half = b.offsetWidth / 2
+      const X = Math.min(W - half - 16, Math.max(left + half, x))
+      // No label may overlap the panel: one that can't fit beside it (e.g. on a phone) is hidden; the panel
+      // lists every zone anyway.
+      const fits = X - half >= left - 1
+      b.style.left = `${X.toFixed(1)}px`
+      b.style.top = `${y.toFixed(1)}px`
+      b.style.opacity = showTags && fits ? '1' : '0'
+      b.style.pointerEvents = showTags && fits ? 'auto' : 'none'
+      const name = b.firstChild as HTMLElement
+      name.style.borderBottomColor = this.hover === zone ? '#FF5A36' : 'transparent'
+    })
+
+    // The glow: under the zone pointed at, or wider over Westminster for Anywhere in London.
+    const point = this.hover === '*' ? ANYWHERE_POINT : this.hover ? ZONE_POINTS[this.hover] : null
+    if (point && showTags) {
+      const [x, y] = at(point[0], point[1])
+      this.glow.style.left = `${x}px`
+      this.glow.style.top = `${y}px`
+      this.glow.style.transform = `scale(${this.hover === '*' ? 2.2 : 1})`
+      this.glow.style.opacity = '1'
+    } else this.glow.style.opacity = '0'
   }
 }

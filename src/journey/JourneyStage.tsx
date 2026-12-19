@@ -5,6 +5,7 @@
 // - The film lies on top at "/". Find a place (or Skip) dissolves it over about 1.2 s; the address changes
 //   to "/occasion" part-way, and the question rises while the film is still fading.
 // - The logo stays in the same spot throughout.
+// - "Where to?" ("/where") is on the same stage: the map glides closer and labels the zones.
 import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { hand } from '../components/entry/Overlays'
@@ -23,16 +24,13 @@ const QUESTION_AT = 0.55
 /** The step label at the top centre, per address. */
 const STEP_LABELS: Record<string, string> = {
   '/occasion': 'Step 1 of 2 · the occasion',
+  '/where': 'Step 2 of 2 · the area',
 }
 
-function MapLayer({ reduce }: { reduce: boolean }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!ref.current) return
-    const map = new NightMap(ref.current, reduce)
-    return () => map.destroy()
-  }, [reduce])
-  return <div ref={ref} aria-hidden="true" className="absolute inset-0 overflow-hidden bg-navy" />
+/** What the stage shares with its screens (read with useOutletContext). */
+export interface JourneyContext {
+  /** The night map, once it exists. */
+  map: NightMap | null
 }
 
 export default function JourneyStage() {
@@ -44,6 +42,21 @@ export default function JourneyStage() {
   const [leaving, setLeaving] = useState(false)
   const timers = useRef<number[]>([])
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), [])
+
+  // The night map: the painting, glow and sky under the page; the zone labels above it.
+  const mapEl = useRef<HTMLDivElement>(null)
+  const labelsEl = useRef<HTMLDivElement>(null)
+  const [map, setMap] = useState<NightMap | null>(null)
+  useEffect(() => {
+    if (!mapEl.current || !labelsEl.current) return
+    const m = new NightMap(mapEl.current, labelsEl.current, reduce)
+    setMap(m)
+    return () => {
+      m.destroy()
+      setMap(null)
+    }
+  }, [reduce])
+  useEffect(() => map?.setMode(pathname === '/where' ? 'area' : 'occ'), [map, pathname])
 
   const onFilm = pathname === '/'
   const filmShown = onFilm || leaving
@@ -65,7 +78,7 @@ export default function JourneyStage() {
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-navy font-[family-name:var(--font-hanken)] text-cream">
-      <MapLayer reduce={reduce} />
+      <div ref={mapEl} aria-hidden="true" className="absolute inset-0 overflow-hidden bg-navy" />
 
       {!onFilm && (
         <div className="absolute inset-0 flex flex-col">
@@ -91,10 +104,11 @@ export default function JourneyStage() {
             </Link>
           </header>
           <main id="main" className="min-h-0 flex-1 overflow-y-auto">
-            <Outlet />
+            <Outlet context={{ map } satisfies JourneyContext} />
           </main>
         </div>
       )}
+      <div ref={labelsEl} className="pointer-events-none absolute inset-0 z-10" />
 
       {filmShown && (
         <div
