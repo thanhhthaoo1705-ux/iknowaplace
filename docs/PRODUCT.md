@@ -50,7 +50,7 @@ Occasion and area can be changed from the results page without starting again.
   - **"AI-recommended"**: other places found and tagged by the pipeline.
   - **no label**: every other hand-chosen place.
   - In the repo, "Insider picks" still names the sheet, the `insider` source and the answer key; only the on-site label is reserved for favourites.
-- **Footer / About line:** "Every place is chosen by hand, apart from those marked AI-recommended, which are found and tagged with AI help and spot-checked. Insider's picks are my favourites." Plus OpenStreetMap and Google attribution. **Open (19 Dec 2026):** the 3D journey, like its prototype, has no footer: each AI-found place says "Suggested by AI" on its card and in its panel instead, and credits sit under the List view and in the panel. Waiting for the owner to confirm, or to choose a place for this line.
+- **Footer / About line:** "Every place is chosen by hand, apart from those marked AI-recommended, which are found and tagged with AI help and spot-checked. Insider's picks are my favourites." Plus OpenStreetMap and Google attribution. **Dropped (owner, 19 Dec 2026):** the 3D journey, like its prototype, has no footer. Each AI-found place says "Suggested by AI" on its card and in its panel instead, and credits sit under the List view and in the panel.
 
 ## Photos and live details (Google)
 - Photos, opening hours, open-now status and rating are **loaded live from Google** using each place's stored Google Place ID. They are never copied into our own files.
