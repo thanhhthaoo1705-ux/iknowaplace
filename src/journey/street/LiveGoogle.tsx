@@ -11,11 +11,7 @@ import { useInView } from '../../google/useInView'
 /** One photo slot in the place panel: candle glow while loading, gone if there's no photo. */
 export function PanelPhoto({ photo, alt, style, onResult }: { photo: Photo | null | undefined; alt: string; style: CSSProperties; onResult?: (shown: boolean) => void }) {
   if (photo === null) return null
-  return (
-    <div className="ph-slot" style={{ ...style, padding: 0, position: 'relative' }}>
-      {photo && <GooglePhoto photo={photo} alt={alt} className="h-full w-full" hideWhenNone onResult={onResult} />}
-    </div>
-  )
+  return <GooglePhoto photo={photo} alt={alt} className="ph-slot" style={{ ...style, padding: 0 }} hideWhenNone onResult={onResult} />
 }
 
 /**
@@ -31,17 +27,15 @@ export function PanelSquares({ photos, name }: { photos: (Photo | null)[]; name:
   return (
     <div ref={row} style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 10 }}>
       {left.map((p, i) => (
-        <div key={p.name} className="ph-slot" style={{ aspectRatio: '1', padding: 0, position: 'relative' }}>
-          {near && (
-            <GooglePhoto
-              photo={p}
-              alt={`More of ${name}, photo ${i + 1}`}
-              className="h-full w-full"
-              hideWhenNone
-              onResult={(shown) => !shown && setGone((g) => ({ ...g, [p.name]: true }))}
-            />
-          )}
-        </div>
+        <GooglePhoto
+          key={p.name}
+          photo={near ? p : undefined}
+          alt={`More of ${name}, photo ${i + 1}`}
+          className="ph-slot"
+          style={{ aspectRatio: '1', padding: 0 }}
+          hideWhenNone
+          onResult={(shown) => !shown && setGone((g) => ({ ...g, [p.name]: true }))}
+        />
       ))}
     </div>
   )
@@ -69,8 +63,8 @@ export function CardPhoto({ placeId, onNone }: { placeId: string; onNone: () => 
   }, [none, onNone])
   if (none) return null
   return (
-    <span ref={slot} className="ph-slot" aria-hidden="true" style={{ width: '100%', aspectRatio: '4/3', padding: 0, position: 'relative' }}>
-      {photo?.photo && <GooglePhoto photo={photo.photo} alt="" className="h-full w-full" hideWhenNone plainCredit onResult={(shown) => !shown && onNone()} />}
+    <span ref={slot} aria-hidden="true" style={{ display: 'block', width: '100%' }}>
+      <GooglePhoto photo={photo?.photo} alt="" className="ph-slot" style={{ width: '100%', aspectRatio: '4/3', padding: 0 }} hideWhenNone plainCredit onResult={(shown) => !shown && onNone()} />
     </span>
   )
 }
