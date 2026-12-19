@@ -36,7 +36,12 @@
   /* Film overlays: logo (stays put into the question screen), skip link, scroll hint, the ending. */
   .logo{position:fixed;top:26px;left:3.5vw;z-index:5;font-family:'La Belle Aurore',cursive;font-size:clamp(34px,3.4vw,52px);line-height:1;text-decoration:none;color:#F3F1EC;text-shadow:0 1px 12px rgba(0,0,0,.5)}
   .skip{position:fixed;top:30px;right:3.5vw;z-index:5;font-size:14px;font-weight:600;text-decoration:none;padding:8px 0;text-shadow:0 1px 10px rgba(0,0,0,.7);transition:opacity .4s}
-  .hint{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:5;background:none;border:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 10px rgba(0,0,0,.7);transition:opacity .5s}
+  /* "Scroll ↓" shows through every act, the last included, and goes when the film reaches its end (owner,
+     19 Dec 2026). Cream capitals like the step label; the arrow bobs gently (still with reduced motion). */
+  .hint{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:8px 12px;color:#F3F1EC;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7);transition:opacity .5s}
+  .hint .arr{font-size:16px;letter-spacing:0;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(5px)}}
+  @media (prefers-reduced-motion:reduce){.hint .arr{animation:none}}
   .hidden{opacity:0;pointer-events:none}
 
   /* Version A only: the button and end line, as on the site today. */
@@ -97,7 +102,7 @@
 
 <div id="film">
   <div class="frame" id="frame"></div>
-  <button class="hint" id="hint">Scroll ↓</button>
+  <button class="hint" id="hint" aria-label="Scroll to play the next part">Scroll<span class="arr" aria-hidden="true">↓</span></button>
   <a href="#" class="skip" id="skip">Skip to places →</a>
 </div>
 <a href="#" class="logo" aria-label="iknowaplace">iknowaplace</a>
@@ -237,7 +242,6 @@ function playAct(i) {
   act = i; lockUntil = performance.now() + ACT_LOCK_MS;
   videos.forEach((v, j) => { v.classList.toggle('on', j === i); if (j !== i) v.pause(); });
   videos[i].currentTime = 0; videos[i].play().catch(() => {});
-  if (i === videos.length - 1) $('#hint').classList.add('hidden');
 }
 
 // Each scroll, swipe, ↓ key or tap on "Scroll ↓" plays the next act; during the last act it jumps to the end.
@@ -251,6 +255,7 @@ function advance() {
 
 function atEnd() {
   if (ended) return; ended = true;
+  $('#hint').classList.add('hidden');
   if (version === 'a') { placeEnding(); $('#ending').classList.add('on'); }
   else holdTimer = setTimeout(dissolve, HOLD_MS);
 }
