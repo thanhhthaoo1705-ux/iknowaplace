@@ -201,3 +201,20 @@ export declare class StreetEngine {
 export declare const OCCS: [string, string, string][]
 export declare const ZTITLE: Record<string, string>
 export declare const NOF: StreetFilter
+
+/** The filter's step-by-step questions: tidies the answers and says which questions to ask. */
+export declare function cascade(
+  pool: ShortPlace[],
+  f: StreetFilter,
+): {
+  f: StreetFilter
+  qs: { key: 'nbs' | 'types' | 'cuisines' | 'prices'; title: string; vals: string[]; n: Record<string, number>; all: number }[]
+  nOpen: number
+  showPick: boolean
+  nPicks: number
+  pickAll: number
+}
+/** A street's order for one visit: two Insider's picks first, then two others and one pick, repeating. */
+export declare function mix(list: ShortPlace[], seed: number): ShortPlace[]
+/** Where the Street | List choice is kept on the visitor's device. */
+export declare const VIEW_KEY: string
