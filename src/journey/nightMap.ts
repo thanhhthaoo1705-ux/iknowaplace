@@ -58,6 +58,8 @@ interface Dive {
   point: readonly [number, number]
   t: number
   done: () => void
+  /** Told how far the zoom has gone, 0 → 1, every frame. */
+  progress?: (k: number) => void
 }
 
 const TAU = Math.PI * 2
@@ -198,10 +200,10 @@ export class NightMap {
     }
   }
 
-  /** Zooms into an area (a point on the painting), then calls `done`. */
-  diveInto(point: readonly [number, number], done: () => void) {
+  /** Zooms into an area (a point on the painting), then calls `done`; `progress` hears how far it has gone (0 → 1). */
+  diveInto(point: readonly [number, number], done: () => void, progress?: (k: number) => void) {
     if (this.dive) return
-    this.dive = { from: { z: this.view.z, p: [...this.view.p], at: [...this.view.at] }, point, t: 0, done }
+    this.dive = { from: { z: this.view.z, p: [...this.view.p], at: [...this.view.at] }, point, t: 0, done, progress }
   }
 
   private target(): MapView {
@@ -267,7 +269,7 @@ export class NightMap {
     const time = now / 1000
     const W = this.el.clientWidth
     const H = this.el.clientHeight
-    if (!W || !H) return
+    if (!W || !H || this.el.style.visibility === 'hidden') return // hidden while a street is on screen
 
     if (this.dive) {
       // Zooming into the chosen area; with reduced motion it jumps straight there.
@@ -276,7 +278,9 @@ export class NightMap {
       const k = Math.min(1, d.t / DIVE_SECS)
       this.diveK = k
       this.view = diveView(d.from, d.point, k)
+      d.progress?.(k)
       if (k >= 1) {
+        d.progress = undefined
         const done = d.done
         d.done = () => {}
         done()

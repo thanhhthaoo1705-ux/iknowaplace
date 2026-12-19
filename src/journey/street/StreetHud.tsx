@@ -1,0 +1,469 @@
+// The street's on-screen controls, drawn from the engine's renderVals() exactly as the prototype's template
+// draws them (prototypes/central-street/journey-template.html, lines 98–315): the dive title, "← Map", the
+// pointed-at place, the walk hint, "Uncover more candlelit places", the Street | List switch, the List view,
+// the filter, the place panel, "The idea" and the no-3D notice.
+// Saving uses the site's own saved list (by id, kept on the visitor's device) instead of the prototype's sample.
+import type { CSSProperties, ReactNode } from 'react'
+import { places } from '../../data/places'
+import { toggleSaved, useSavedIds } from '../../state/saved'
+import type { StreetVals } from './engine.js'
+
+const HEART = 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'
+const BODONI = "'Bodoni Moda',serif"
+const HAND = "'La Belle Aurore',cursive"
+const RIBBON: CSSProperties = {
+  background: 'linear-gradient(180deg,#4A0F16,#7A1E26 30%,#9A3038 50%,#7A1E26 72%,#3E0C12)',
+  borderTop: '2px solid #D9B66E',
+  borderBottom: '2px solid #D9B66E',
+  fontFamily: BODONI,
+  fontStyle: 'italic',
+  fontWeight: 600,
+  color: '#E8C985',
+}
+
+const nameToId = new Map(places.map((p) => [p.name, p.id]))
+
+function Ribbon({ size, children }: { size: 'sm' | 'md' | 'lg'; children?: ReactNode }) {
+  const s = {
+    sm: { pad: '3px 24px 3px 12px', cut: 11, font: 14, heart: 10, gap: 6 },
+    md: { pad: '4px 26px 4px 12px', cut: 12, font: 15, heart: 11, gap: 7 },
+    lg: { pad: '6px 32px 6px 16px', cut: 14, font: 17, heart: 12, gap: 8 },
+  }[size]
+  return (
+    <span
+      style={{
+        ...RIBBON,
+        alignSelf: 'flex-start',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: s.gap,
+        padding: s.pad,
+        clipPath: `polygon(0 0,100% 0,calc(100% - ${s.cut}px) 50%,100% 100%,0 100%)`,
+        fontSize: s.font,
+      }}
+    >
+      Insider's pick
+      <span aria-hidden="true" style={{ fontFamily: "'Hanken Grotesk',sans-serif", fontStyle: 'normal', fontSize: s.heart }}>
+        ♥
+      </span>
+      {children}
+    </span>
+  )
+}
+
+/** Street | List switch and the Filter button, at the right of the header (street only). */
+export function StreetHeaderControls({ vals }: { vals: StreetVals }) {
+  if (!vals.isStreet) return null
+  return (
+    <span className="street-hud flex items-center gap-[14px]" style={{ zoom: 0.8625 }}>
+      <button type="button" className="vsw" data-list={vals.listOn} data-one={vals.oneView} onClick={vals.toggleView} aria-label={vals.viewSay}>
+        <span className="vsw-thumb" aria-hidden="true" />
+        {vals.canStreet && (
+          <span className="vsw-l" aria-hidden="true" data-on={vals.streetOn}>
+            Street view
+          </span>
+        )}
+        <span className="vsw-l" aria-hidden="true" data-on={vals.listOn}>
+          List view
+        </span>
+      </button>
+      <button
+        type="button"
+        onClick={vals.openFilter}
+        aria-expanded={vals.filterOpen === 'true'}
+        style={{
+          background: vals.filterBg,
+          color: vals.filterFg,
+          border: '1px solid rgba(255,90,54,.7)',
+          borderRadius: 999,
+          minHeight: 40,
+          padding: '0 14px',
+          fontSize: 11,
+          fontWeight: 700,
+          letterSpacing: '.14em',
+          textTransform: 'uppercase',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+        }}
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M3 6h18M6 12h12M10 18h4" />
+        </svg>
+        {vals.filterLabel}
+      </button>
+    </span>
+  )
+}
+
+/** The area's name, large, during the dive into it. */
+export function DiveTitle({ vals }: { vals: StreetVals }) {
+  if (!vals.isDive) return null
+  return (
+    <div role="status" className="pointer-events-none flex flex-1 flex-col items-center justify-center text-center">
+      <div
+        className="dive-title"
+        style={{ width: 'min-content', margin: '0 auto', fontFamily: BODONI, fontStyle: 'italic', fontSize: 'clamp(70px,11vw,170px)', lineHeight: 0.95, textShadow: '0 4px 40px rgba(0,0,0,.7)' }}
+      >
+        {vals.areaName}
+      </div>
+      <div className="dive-title" style={{ marginTop: 18, fontSize: 12, fontWeight: 700, letterSpacing: '.24em', textTransform: 'uppercase', color: '#C9D3E3' }}>
+        {vals.areaSub}
+      </div>
+    </div>
+  )
+}
+
+/** Under the header on a street: "← Map", the List view, and at the bottom the walk's info and hints. */
+export function StreetMain({ vals, listRef }: { vals: StreetVals; listRef: (el: HTMLDivElement | null) => void }) {
+  const saved = useSavedIds()
+  if (!vals.isStreet) return null
+  return (
+    <div className="street-hud hud flex h-full min-h-0 flex-col justify-between">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '10px 3.5vw 0' }}>
+        <button
+          type="button"
+          onClick={vals.backToMap}
+          style={{ background: 'rgba(10,14,25,.45)', border: '1px solid rgba(201,211,227,.3)', borderRadius: 999, minHeight: 40, padding: '0 14px', fontSize: 11, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase', color: '#C9D3E3' }}
+        >
+          ← Map
+        </button>
+      </div>
+
+      {vals.isList && (
+        <div ref={listRef} className="scroll" style={{ flex: 1, minHeight: 0, overflow: 'auto', pointerEvents: 'auto' }}>
+          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '22px 3.5vw 80px' }}>
+            <h1 style={{ margin: '0 0 6px', fontFamily: BODONI, fontWeight: 400, fontSize: 'clamp(36px,4vw,60px)', lineHeight: 1 }}>{vals.listTitle}</h1>
+            <p style={{ margin: '0 0 34px', fontSize: 15, color: '#C9D3E3' }}>{vals.listSub}</p>
+            <ul className="lgrid">
+              {vals.listItems.map((c) => {
+                const id = nameToId.get(c.n) ?? ''
+                const sv = saved.includes(id)
+                return (
+                  <li key={c.n} style={{ position: 'relative' }} data-photo={vals.photoOn}>
+                    <button type="button" className="lcard" onClick={(e) => c.open(e)}>
+                      {vals.gOn && (
+                        <span className="ph-slot" aria-hidden="true" style={{ width: '100%', aspectRatio: '4/3' }}>
+                          [Photo via Google]
+                        </span>
+                      )}
+                      {c.pick && <Ribbon size="sm" />}
+                      <span className="lname" style={{ fontFamily: BODONI, fontSize: 28, lineHeight: 1.05, color: c.nameColor }}>
+                        {c.n}
+                      </span>
+                      <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: '#C9D3E3' }}>{c.meta}</span>
+                      <span className="lwhy" style={{ fontSize: 15, lineHeight: 1.5, color: '#C9D3E3' }}>
+                        {c.d}
+                      </span>
+                      {c.ai && <span style={{ fontSize: 13, fontStyle: 'italic', color: '#8C96AB' }}>Suggested by AI</span>}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => id && toggleSaved(id)}
+                      aria-pressed={sv}
+                      aria-label={(sv ? 'Remove ' : 'Save ') + c.n + (sv ? ' from saved' : '')}
+                      style={{ position: 'absolute', top: 10, right: 10, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: '1px solid rgba(201,211,227,.4)', background: 'rgba(10,14,25,.6)' }}
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill={sv ? '#FF5A36' : 'none'} stroke="#F3F1EC" strokeWidth="1.5" aria-hidden="true">
+                        <path d={HEART} />
+                      </svg>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            <p style={{ margin: '56px 0 0', fontSize: 11, color: '#8C96AB' }}>{vals.listCredit}</p>
+          </div>
+        </div>
+      )}
+
+      {vals.isWalk && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, padding: '0 3.5vw 26px' }}>
+          <div className="s-rise" style={{ maxWidth: 520, minHeight: 150, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+            {vals.infoFull && (
+              <>
+                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: '#C9D3E3' }}>{vals.infoEyebrow}</div>
+                <div style={{ fontFamily: BODONI, fontSize: 'clamp(34px,3.6vw,56px)', lineHeight: 1.02, margin: '8px 0 10px', color: '#FF5A36', textShadow: '0 2px 24px rgba(0,0,0,.6)' }}>
+                  {vals.infoName}
+                </div>
+                <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: '#C9D3E3' }}>{vals.infoMeta}</div>
+              </>
+            )}
+          </div>
+          <div
+            style={{ position: 'absolute', left: '50%', bottom: 30, transform: 'translateX(-50%)', maxWidth: '90vw', textAlign: 'center', pointerEvents: 'none', fontSize: 11, fontWeight: 600, letterSpacing: '.2em', textTransform: 'uppercase', color: '#8C96AB' }}
+          >
+            {vals.walkHint}
+          </div>
+          {vals.showMore && (
+            <div style={{ position: 'absolute', left: '50%', top: '76%', transform: 'translate(-50%,-50%)' }}>
+              <div className="s-rise" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+                <button
+                  type="button"
+                  onClick={vals.uncover}
+                  style={{ minHeight: 54, padding: '0 32px', borderRadius: 999, border: '1px solid #FF5A36', background: 'rgba(10,14,25,.62)', backdropFilter: 'blur(6px)', color: '#FF5A36', fontSize: 15, fontWeight: 700, letterSpacing: '.06em', cursor: 'pointer' }}
+                >
+                  Uncover more candlelit places
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Over everything: the filter, the place panel, "The idea", and the notice when a device can't show 3D. */
+export function StreetOverlays({
+  vals,
+  selRef,
+  ideaRef,
+}: {
+  vals: StreetVals
+  selRef: (el: HTMLElement | null) => void
+  ideaRef: (el: HTMLElement | null) => void
+}) {
+  const saved = useSavedIds()
+  const sel = vals.sel
+  const isSaved = saved.includes(sel.id)
+  return (
+    <div className="street-hud">
+      {vals.noGL && (
+        <div style={{ position: 'absolute', inset: 0, zIndex: 35, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0a0e19', fontSize: 16 }}>
+          This device can't show the 3D city.{' '}
+          <button
+            type="button"
+            onClick={vals.noGLList}
+            style={{ marginLeft: 8, minHeight: 44, padding: '0 6px', background: 'none', border: 0, color: '#F3F1EC', textDecoration: 'underline', fontSize: 16 }}
+          >
+            See every place as a list →
+          </button>
+        </div>
+      )}
+
+      {vals.showFilter && (
+        <aside
+          className="slidein"
+          aria-label="Filter"
+          style={{ position: 'absolute', top: 0, right: 0, bottom: 0, zIndex: 35, width: 'min(420px,100%)', boxSizing: 'border-box', background: 'rgba(10,14,25,.93)', backdropFilter: 'blur(10px)', borderLeft: '1px solid rgba(201,211,227,.2)', padding: '30px 32px', display: 'flex', flexDirection: 'column', gap: 20, overflow: 'auto' }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <h2 style={{ margin: 0, fontFamily: BODONI, fontWeight: 400, fontSize: 40 }}>Filter</h2>
+            <button
+              type="button"
+              onClick={vals.closeFilter}
+              aria-label="Close the filter"
+              style={{ minHeight: 44, minWidth: 44, background: 'none', border: '1px solid rgba(201,211,227,.4)', borderRadius: 999, fontSize: 16 }}
+            >
+              ×
+            </button>
+          </div>
+          {vals.showPick && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={vals.pickOn === 'true'}
+              onClick={vals.togglePick}
+              style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', minHeight: 44, padding: 0, background: 'none', border: 0, color: '#F3F1EC', fontSize: 15, textAlign: 'left' }}
+            >
+              <Ribbon size="md" />
+              <span>{vals.pickRest}</span>
+              <span
+                className="sw"
+                aria-hidden="true"
+                style={{ position: 'relative', flex: 'none', marginLeft: 'auto', width: 42, height: 24, boxSizing: 'border-box', borderRadius: 999, border: `1px solid ${vals.pickEdge}`, background: vals.pickTrack, transition: 'background .2s' }}
+              >
+                <span style={{ position: 'absolute', top: 2, left: vals.pickKnob, width: 18, height: 18, borderRadius: 999, background: vals.pickInk, transition: 'left .2s' }} />
+              </span>
+            </button>
+          )}
+          {vals.filterGroups.map((fg) => (
+            <div key={fg.title} role="group" aria-label={fg.title}>
+              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: fg.titleColor, marginBottom: 10 }}>{fg.title}</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {fg.opts.map((op) => (
+                  <button
+                    key={op.label}
+                    type="button"
+                    onClick={op.pick}
+                    aria-pressed={op.pressed === 'true'}
+                    style={{ minHeight: 40, padding: '0 14px', borderRadius: 999, border: `1px solid ${op.border}`, background: op.bg, color: op.fg, fontSize: 13 }}
+                  >
+                    {op.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
+            {vals.filterSay}
+          </p>
+          <p aria-live="polite" style={{ margin: 0, minHeight: 20, fontSize: 13, color: '#FF8a66' }}>
+            {vals.filterMsg}
+          </p>
+          <div style={{ display: 'flex', gap: 10, marginTop: 'auto' }}>
+            <button type="button" onClick={vals.clearFilter} style={{ minHeight: 50, padding: '0 20px', borderRadius: 999, border: '1px solid #C9D3E3', background: 'none' }}>
+              Clear
+            </button>
+            <button type="button" onClick={vals.applyFilter} style={{ flex: 1, minHeight: 50, borderRadius: 999, border: 0, background: '#FF5A36', color: '#0a0e19', fontWeight: 700 }}>
+              Show places
+            </button>
+          </div>
+        </aside>
+      )}
+
+      {vals.hasSel && (
+        <div>
+          <div onClick={vals.close} aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 35, background: 'transparent', cursor: 'pointer' }} />
+          <aside
+            ref={selRef}
+            tabIndex={-1}
+            className="slidein"
+            aria-label={sel.n}
+            style={{ position: 'absolute', top: 0, right: 0, bottom: 0, zIndex: 35, width: 'min(460px,100%)', boxSizing: 'border-box', outline: 'none', background: 'rgba(10,14,25,.9)', backdropFilter: 'blur(10px)', borderLeft: '1px solid rgba(201,211,227,.2)', padding: '32px 34px', display: 'flex', flexDirection: 'column', gap: 22, overflow: 'auto' }}
+          >
+            <button
+              type="button"
+              onClick={vals.close}
+              style={{ alignSelf: 'flex-end', minHeight: 44, padding: '0 14px', background: 'none', border: '1px solid rgba(201,211,227,.4)', borderRadius: 999, fontSize: 13 }}
+            >
+              {vals.backLabel} ×
+            </button>
+            {vals.selPick && <Ribbon size="lg" />}
+            <h2 style={{ margin: '-8px 0 0', fontFamily: BODONI, fontWeight: 400, fontSize: 52, lineHeight: 0.98, color: vals.selNameColor }}>{sel.n}</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 14, fontSize: 11, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', lineHeight: 1.7 }}>
+              <div>
+                <div style={{ color: '#8C96AB' }}>Where</div>
+                {sel.nb} · {sel.z}
+              </div>
+              <div>
+                <div style={{ color: '#8C96AB' }}>What</div>
+                {sel.t} · {sel.c}
+              </div>
+              <div>
+                <div style={{ color: '#8C96AB' }}>Price</div>
+                {sel.p}
+              </div>
+              {vals.gOn && (
+                <div>
+                  <div style={{ color: '#8C96AB' }}>Opening hours</div>[Live hours via Google]
+                </div>
+              )}
+            </div>
+            {vals.gOn && (
+              <div className="ph-slot" role="img" aria-label={`Photo of ${sel.n}`} style={{ aspectRatio: '4/3' }}>
+                [Photo via Google]
+              </div>
+            )}
+            <div style={{ background: '#F3F1EC', color: '#141B2D', padding: '22px 22px 18px', transform: 'rotate(-1.5deg)', boxShadow: '0 20px 40px rgba(0,0,0,.5)' }}>
+              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: '#3F6A5E', marginBottom: 8 }}>Why it's on the list</div>
+              <p style={{ margin: 0, fontFamily: HAND, fontSize: 20, lineHeight: 1.5 }}>{sel.d}</p>
+            </div>
+            {vals.gOn && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 10 }}>
+                <div className="ph-slot" role="img" aria-label={`More of ${sel.n}, photo 1`} style={{ aspectRatio: '1' }}>
+                  [Photo]
+                </div>
+                <div className="ph-slot" role="img" aria-label={`More of ${sel.n}, photo 2`} style={{ aspectRatio: '1' }}>
+                  [Photo]
+                </div>
+              </div>
+            )}
+            <div className="pacts">
+              <a href={vals.bookHref} target="_blank" rel="noopener" className="pbtn" style={{ background: '#FF5A36', color: '#0a0e19', border: '1px solid #FF5A36' }}>
+                Book a table ↗
+              </a>
+              <button
+                type="button"
+                onClick={() => toggleSaved(sel.id)}
+                aria-pressed={isSaved}
+                className="pbtn"
+                style={{ border: '1px solid #C9D3E3', background: 'none', color: '#F3F1EC', fontWeight: 500 }}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill={isSaved ? '#FF5A36' : 'none'} stroke="#F3F1EC" strokeWidth="1.5" aria-hidden="true">
+                  <path d={HEART} />
+                </svg>
+                {isSaved ? 'Saved' : 'Save'}
+              </button>
+            </div>
+            {vals.selAI && <p style={{ margin: '4px 0 0', color: '#C9D3E3', fontStyle: 'italic' }}>This place was suggested by AI</p>}
+            <button type="button" className="p-sign" onClick={(e) => vals.openIdea(e)} aria-label="Whatever the occasion, iknowaplace. Read the idea" style={{ marginTop: 'auto' }}>
+              <span style={{ display: 'block', fontFamily: BODONI, fontSize: 11, lineHeight: 1.5 }}>Whatever the occasion,</span>
+              <span className="p-logo" style={{ display: 'block', marginTop: 4, fontFamily: HAND, fontSize: 28, lineHeight: 1.1, color: '#E9CF95' }}>
+                iknowaplace
+              </span>
+            </button>
+            <p style={{ margin: 0, fontSize: 11, color: '#8C96AB' }}>{vals.panelCredit}</p>
+          </aside>
+        </div>
+      )}
+
+      {vals.showIdea && <Idea vals={vals} ideaRef={ideaRef} />}
+    </div>
+  )
+}
+
+/** "The idea" (About section): opened by the logo or a place panel's sign-off; Back or Escape returns. */
+function Idea({ vals, ideaRef }: { vals: StreetVals; ideaRef: (el: HTMLElement | null) => void }) {
+  return (
+    <section className="idea s-rise" role="dialog" aria-modal="true" aria-labelledby="idea-h" tabIndex={-1} ref={ideaRef}>
+      <div
+        aria-hidden="true"
+        style={{ position: 'absolute', left: -160, top: -200, width: 720, height: 900, transform: 'rotate(-14deg) skewX(-16deg)', filter: 'blur(26px)', display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 44, pointerEvents: 'none' }}
+      >
+        <div style={{ background: 'rgba(201,211,227,.075)' }} />
+        <div style={{ background: 'rgba(201,211,227,.075)' }} />
+        <div style={{ background: 'rgba(201,211,227,.06)' }} />
+        <div style={{ background: 'rgba(201,211,227,.06)' }} />
+      </div>
+      <div
+        className="flicker"
+        aria-hidden="true"
+        style={{ position: 'fixed', right: -260, bottom: -320, width: 900, height: 900, borderRadius: '50%', background: 'radial-gradient(closest-side,rgba(233,207,149,.16),rgba(233,207,149,.05) 55%,rgba(233,207,149,0))', pointerEvents: 'none' }}
+      />
+      <div className="idea-in">
+        <button
+          type="button"
+          onClick={vals.closeIdea}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, padding: 0, background: 'none', border: 0, fontFamily: "'Hanken Grotesk',system-ui,sans-serif", fontSize: 14, fontWeight: 500, letterSpacing: '.04em' }}
+        >
+          <span aria-hidden="true" style={{ color: '#FF5A36' }}>
+            ←
+          </span>
+          Back
+        </button>
+        <div className="idea-stage">
+          <p className="i-label">
+            <span aria-hidden="true" style={{ width: 28, height: 1, background: '#FF5A36' }} />
+            The idea
+          </p>
+          <h2 id="idea-h" style={{ width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}>
+            About iknowaplace
+          </h2>
+          <p className="i-p i-p1">
+            <span className="i-inlogo">iknowaplace</span> is a love letter to London’s candlelit corners, written by someone with a soft spot for dim lights and a good evening out…
+          </p>
+          <p className="i-p i-p2">the cosy neighbourhood restaurants, the little wine bars and the places you’ll want to linger a little longer</p>
+          <p className="i-p i-p3">from tall, wax-dripping candles to tiny tealights barely bigger than a coin, no flame is too small</p>
+          <button type="button" className="i-sign" onClick={vals.ideaFind} aria-label="Whatever the occasion… iknowaplace. Find a place">
+            <span className="i-sign1">Whatever the occasion…</span>
+            <span className="i-logo">iknowaplace</span>
+          </button>
+          <button type="button" className="i-find" onClick={vals.ideaFind}>
+            Find a place{' '}
+            <span aria-hidden="true" style={{ color: '#FF5A36' }}>
+              →
+            </span>
+          </button>
+          <figure className="i-fig i-taper">
+            <img src="/journey/about/about-taper.jpg" alt="A brass candelabra of tall cream tapers, thick with dripped wax, on a worn green table in a dim wine bar" style={{ aspectRatio: '4/5' }} />
+          </figure>
+          <figure className="i-fig i-table">
+            <img src="/journey/about/about-table.jpg" alt="A candlelit table for two just left behind, wine glasses, bread and napkins, by leather chairs and dark panelling" style={{ aspectRatio: '3/2' }} />
+          </figure>
+        </div>
+      </div>
+    </section>
+  )
+}
