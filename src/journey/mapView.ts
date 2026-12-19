@@ -81,3 +81,49 @@ export function glideStep(g: Glide, dt: number, view = OCCASION_VIEW): Glide {
   const vel = g.vel + (dir * pace - g.vel) * Math.min(1, dt * EASE)
   return { x: g.x + vel * dt, dir, vel }
 }
+
+/** "Where to?" (owner, 14 Dec 2026): glides closer, with the city in the right two-thirds, clear of the panel. */
+export const AREA_VIEW: MapView = { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] }
+
+/** Where each zone's label sits on the painting. */
+export const ZONE_POINTS = {
+  Central: [0.456, 0.506],
+  North: [0.481, 0.406],
+  East: [0.631, 0.456],
+  South: [0.55, 0.678],
+  West: [0.3, 0.556],
+} as const satisfies Record<string, readonly [number, number]>
+
+/** Anywhere in London has no label; it zooms into Westminster at the river's bend (owner, 14 Dec 2026). */
+export const ANYWHERE_POINT = [0.49, 0.585] as const
+
+/** Moves a view part of the way towards another (for gliding between the steps); `dt` in seconds. */
+export function easeView(view: MapView, target: MapView, dt: number): MapView {
+  const e = Math.min(1, dt * 1.5)
+  const mix = (a: number, b: number) => a + (b - a) * e
+  return {
+    z: mix(view.z, target.z),
+    p: [mix(view.p[0], target.p[0]), mix(view.p[1], target.p[1])],
+    at: [mix(view.at[0], target.at[0]), mix(view.at[1], target.at[1])],
+  }
+}
+
+/** How long choosing an area zooms into it, in seconds. */
+export const DIVE_SECS = 2.2
+
+/** Eases in and out (slow, fast, slow). */
+export const easeInOutCubic = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2)
+
+/**
+ * The zoom into a chosen area, `k` from 0 (the view it started from) to 1: the zoom grows to 7, the aimed-at
+ * point moves to the area (arriving a little early) and comes to the screen's centre, just below the middle.
+ */
+export function diveView(from: MapView, point: readonly [number, number], k: number): MapView {
+  const e = easeInOutCubic(Math.min(1, Math.max(0, k)))
+  const move = Math.min(1, e * 1.3)
+  return {
+    z: from.z * Math.pow(7 / from.z, e),
+    p: [from.p[0] + (point[0] - from.p[0]) * move, from.p[1] + (point[1] - from.p[1]) * move],
+    at: [from.at[0] + (0.5 - from.at[0]) * e, from.at[1] + (0.55 - from.at[1]) * e],
+  }
+}

@@ -3,7 +3,7 @@ import { places as realPlaces } from '../data/places.ts'
 import type { Place } from '../data/types.ts'
 import { OCCASIONS } from '../data/vocabulary.ts'
 import { ANYWHERE, NO_FILTERS, listPlaces } from './listing.ts'
-import { MIN_PLACES_PER_NEIGHBOURHOOD, whereChoices } from './where.ts'
+import { MIN_PLACES_PER_NEIGHBOURHOOD, whereChoices, zoneTeaser } from './where.ts'
 
 function place(id: string, overrides: Partial<Place> = {}): Place {
   return {
@@ -78,3 +78,29 @@ describe('whereChoices on the real places', () => {
     }
   })
 })
+
+describe('zoneTeaser', () => {
+  const list: Place[] = [
+    place('a1', { neighbourhood: 'Soho' }),
+    place('a2', { neighbourhood: 'Soho' }),
+    place('b1', { neighbourhood: 'Mayfair' }),
+    place('b2', { neighbourhood: 'Mayfair' }),
+    place('c1', { neighbourhood: 'Covent Garden' }),
+    place('d1', { neighbourhood: 'Fitzrovia', occasions: ['family'] }),
+    place('e1', { neighbourhood: 'Clerkenwell', alsoInZone: 'North' }),
+    place('f1', { neighbourhood: 'Islington', zone: 'North' }),
+  ]
+
+  it('names the top three neighbourhoods for the occasion, most first, ties A–Z', () => {
+    expect(zoneTeaser(list, 'Central', 'date-night')).toBe('Mayfair · Soho · Clerkenwell')
+  })
+
+  it('leaves out places for other occasions', () => {
+    expect(zoneTeaser(list, 'Central', 'family')).toBe('Fitzrovia')
+  })
+
+  it('names a borderline neighbourhood only under its own zone', () => {
+    expect(zoneTeaser(list, 'North', 'date-night')).toBe('Islington')
+  })
+})
+

@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { glideStart, glideStep, MAP, OCCASION_VIEW, placeMap } from './mapView'
+import {
+  ANYWHERE_POINT,
+  AREA_VIEW,
+  diveView,
+  easeView,
+  glideStart,
+  glideStep,
+  MAP,
+  OCCASION_VIEW,
+  placeMap,
+  ZONE_POINTS,
+  type MapView,
+} from './mapView'
 
 describe('placeMap', () => {
   it.each([
@@ -46,5 +58,33 @@ describe('the glide over the city', () => {
     }
     // Three minutes at about 27 s each way: several turns.
     expect(turns).toBeGreaterThanOrEqual(5)
+  })
+})
+
+describe('moving between the steps', () => {
+  it('glides from the occasion view to "Where to?" and settles there', () => {
+    let v: MapView = { z: OCCASION_VIEW.z, p: [...OCCASION_VIEW.p], at: [...OCCASION_VIEW.at] }
+    for (let i = 0; i < 60 * 5; i++) v = easeView(v, AREA_VIEW, 1 / 60)
+    expect(v.z).toBeCloseTo(AREA_VIEW.z, 3)
+    expect(v.p[0]).toBeCloseTo(AREA_VIEW.p[0], 3)
+    expect(v.at[0]).toBeCloseTo(AREA_VIEW.at[0], 3)
+  })
+
+  it('the zoom into an area starts where the map was and ends close in on the area', () => {
+    const start = diveView(AREA_VIEW, ZONE_POINTS.East, 0)
+    expect(start).toEqual(AREA_VIEW)
+    const end = diveView(AREA_VIEW, ZONE_POINTS.East, 1)
+    expect(end.z).toBeCloseTo(7)
+    expect(end.p).toEqual([...ZONE_POINTS.East])
+    expect(end.at[0]).toBeCloseTo(0.5)
+  })
+
+  it('every zone and Anywhere sit on the painting, below the sky', () => {
+    for (const [x, y] of [...Object.values(ZONE_POINTS), ANYWHERE_POINT]) {
+      expect(x).toBeGreaterThan(0)
+      expect(x).toBeLessThan(1)
+      expect(y).toBeGreaterThan(MAP.horizon)
+      expect(y).toBeLessThan(1)
+    }
   })
 })

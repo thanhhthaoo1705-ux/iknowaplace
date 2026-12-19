@@ -8,7 +8,7 @@ import NotFound from './screens/NotFound'
 import Occasion from './screens/Occasion'
 import Results from './screens/Results'
 import Saved from './screens/Saved'
-import Where from './screens/Where'
+import WhereTo from './screens/WhereTo'
 import { rememberVisit } from './state/history'
 import { useSavedIds } from './state/saved'
 
@@ -57,13 +57,14 @@ export default function App() {
         Skip to content
       </a>
       <Routes>
-        {/* The entry film and the first question share one stage, so the film can dissolve into the map. */}
+        {/* The entry film and the questions share one stage, so the film dissolves into the map and the map
+            glides between the questions. */}
         <Route element={<JourneyStage />}>
           <Route path="/" element={null} />
           <Route path="/occasion" element={<Occasion />} />
+          <Route path="/where" element={<WhereTo />} />
         </Route>
         <Route element={<ClassicLayout />}>
-          <Route path="/where" element={<Where />} />
           <Route path="/results" element={<Results />} />
           <Route path="/place/:id" element={<Detail />} />
           <Route path="/saved" element={<Saved />} />
