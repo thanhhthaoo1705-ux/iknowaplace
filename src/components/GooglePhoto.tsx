@@ -9,6 +9,12 @@ type Props = {
   className?: string
   /** Shown when there's no photo after all (none on Google, allowance or limit reached). */
   fallback?: ReactNode
+  /** Leave the photo out altogether when there's none (the street's rule: nothing stands in for it). */
+  hideWhenNone?: boolean
+  /** Told once it's known whether a photo will show. */
+  onResult?: (shown: boolean) => void
+  /** Credit the photographer in plain text (inside a button, where a link can't go). */
+  plainCredit?: boolean
 }
 
 /**
@@ -35,13 +41,18 @@ function useImage(photo: Photo | null | undefined): string | null | undefined {
  * Mounted only where the photo is wanted (cards near the screen, an opened gallery),
  * because mounting it is what uses one photo from the allowance.
  */
-export default function GooglePhoto({ photo, alt, className = '', fallback }: Props) {
+export default function GooglePhoto({ photo, alt, className = '', fallback, hideWhenNone, onResult, plainCredit }: Props) {
   const src = useImage(photo)
   const [failed, setFailed] = useState<string>()
   const [loaded, setLoaded] = useState<string>()
   const showing = src && failed !== src
   const noPhoto = src === null || (src !== undefined && failed === src)
+  const known = noPhoto ? false : loaded && loaded === src ? true : undefined
+  useEffect(() => {
+    if (known !== undefined) onResult?.(known)
+  }, [known, onResult])
 
+  if (noPhoto && hideWhenNone) return null
   if (noPhoto && fallback) return <div className={`relative overflow-hidden ${className}`}>{fallback}</div>
 
   return (
@@ -64,7 +75,7 @@ export default function GooglePhoto({ photo, alt, className = '', fallback }: Pr
               {photo.author && (
                 <>
                   Photo:{' '}
-                  {photo.author.url ? (
+                  {photo.author.url && !plainCredit ? (
                     <a href={photo.author.url} target="_blank" rel="noopener noreferrer" className="relative z-10 underline underline-offset-2">
                       {photo.author.name}
                     </a>

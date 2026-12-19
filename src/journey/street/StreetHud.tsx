@@ -3,10 +3,13 @@
 // pointed-at place, the walk hint, "Uncover more candlelit places", the Street | List switch, the List view,
 // the filter, the place panel, "The idea" and the no-3D notice.
 // Saving uses the site's own saved list (by id, kept on the visitor's device) instead of the prototype's sample.
-import type { CSSProperties, ReactNode } from 'react'
+import { useCallback, useState, type CSSProperties, type ReactNode } from 'react'
+import { googleEnabled } from '../../google/places'
 import { places } from '../../data/places'
 import { toggleSaved, useSavedIds } from '../../state/saved'
 import type { StreetVals } from './engine.js'
+import { CardPhoto, PanelPhoto, PanelSquares } from './LiveGoogle'
+import { todaysHours, usePlaceDetails } from './liveDetails'
 
 const HEART = 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'
 const BODONI = "'Bodoni Moda',serif"
@@ -21,7 +24,44 @@ const RIBBON: CSSProperties = {
   color: '#E8C985',
 }
 
-const nameToId = new Map(places.map((p) => [p.name, p.id]))
+const byName = new Map(places.map((p) => [p.name, p]))
+
+/** A List view card: its Google photo (if there is one), the place's words, and ♡. */
+function ListCard({ card: c, google, saved }: { card: StreetVals['listItems'][number]; google: boolean; saved: string[] }) {
+  const place = byName.get(c.n)
+  const id = place?.id ?? ''
+  const sv = saved.includes(id)
+  const [photo, setPhoto] = useState(true)
+  const noPhoto = useCallback(() => setPhoto(false), [])
+  const hasPhoto = google && photo
+  return (
+    <li style={{ position: 'relative' }} data-photo={hasPhoto ? 'true' : 'false'}>
+      <button type="button" className="lcard" onClick={(e) => c.open(e)}>
+        {hasPhoto && <CardPhoto placeId={place?.googlePlaceId ?? ''} onNone={noPhoto} />}
+        {c.pick && <Ribbon size="sm" />}
+        <span className="lname" style={{ fontFamily: BODONI, fontSize: 28, lineHeight: 1.05, color: c.nameColor }}>
+          {c.n}
+        </span>
+        <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: '#C9D3E3' }}>{c.meta}</span>
+        <span className="lwhy" style={{ fontSize: 15, lineHeight: 1.5, color: '#C9D3E3' }}>
+          {c.d}
+        </span>
+        {c.ai && <span style={{ fontSize: 13, fontStyle: 'italic', color: '#8C96AB' }}>Suggested by AI</span>}
+      </button>
+      <button
+        type="button"
+        onClick={() => id && toggleSaved(id)}
+        aria-pressed={sv}
+        aria-label={(sv ? 'Remove ' : 'Save ') + c.n + (sv ? ' from saved' : '')}
+        style={{ position: 'absolute', top: 10, right: 10, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: '1px solid rgba(201,211,227,.4)', background: 'rgba(10,14,25,.6)' }}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill={sv ? '#FF5A36' : 'none'} stroke="#F3F1EC" strokeWidth="1.5" aria-hidden="true">
+          <path d={HEART} />
+        </svg>
+      </button>
+    </li>
+  )
+}
 
 function Ribbon({ size, children }: { size: 'sm' | 'md' | 'lg'; children?: ReactNode }) {
   const s = {
@@ -136,43 +176,11 @@ export function StreetMain({ vals, listRef }: { vals: StreetVals; listRef: (el: 
             <h1 style={{ margin: '0 0 6px', fontFamily: BODONI, fontWeight: 400, fontSize: 'clamp(36px,4vw,60px)', lineHeight: 1 }}>{vals.listTitle}</h1>
             <p style={{ margin: '0 0 34px', fontSize: 15, color: '#C9D3E3' }}>{vals.listSub}</p>
             <ul className="lgrid">
-              {vals.listItems.map((c) => {
-                const id = nameToId.get(c.n) ?? ''
-                const sv = saved.includes(id)
-                return (
-                  <li key={c.n} style={{ position: 'relative' }} data-photo={vals.photoOn}>
-                    <button type="button" className="lcard" onClick={(e) => c.open(e)}>
-                      {vals.gOn && (
-                        <span className="ph-slot" aria-hidden="true" style={{ width: '100%', aspectRatio: '4/3' }}>
-                          [Photo via Google]
-                        </span>
-                      )}
-                      {c.pick && <Ribbon size="sm" />}
-                      <span className="lname" style={{ fontFamily: BODONI, fontSize: 28, lineHeight: 1.05, color: c.nameColor }}>
-                        {c.n}
-                      </span>
-                      <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: '#C9D3E3' }}>{c.meta}</span>
-                      <span className="lwhy" style={{ fontSize: 15, lineHeight: 1.5, color: '#C9D3E3' }}>
-                        {c.d}
-                      </span>
-                      {c.ai && <span style={{ fontSize: 13, fontStyle: 'italic', color: '#8C96AB' }}>Suggested by AI</span>}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => id && toggleSaved(id)}
-                      aria-pressed={sv}
-                      aria-label={(sv ? 'Remove ' : 'Save ') + c.n + (sv ? ' from saved' : '')}
-                      style={{ position: 'absolute', top: 10, right: 10, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: '1px solid rgba(201,211,227,.4)', background: 'rgba(10,14,25,.6)' }}
-                    >
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill={sv ? '#FF5A36' : 'none'} stroke="#F3F1EC" strokeWidth="1.5" aria-hidden="true">
-                        <path d={HEART} />
-                      </svg>
-                    </button>
-                  </li>
-                )
-              })}
+              {vals.listItems.map((c) => (
+                <ListCard key={c.n} card={c} google={vals.gOn && googleEnabled} saved={saved} />
+              ))}
             </ul>
-            <p style={{ margin: '56px 0 0', fontSize: 11, color: '#8C96AB' }}>{vals.listCredit}</p>
+            <p style={{ margin: '56px 0 0', fontSize: 11, color: '#8C96AB' }}>{(vals.gOn && googleEnabled ? 'Photos via Google · ' : '') + 'Map data © OpenStreetMap contributors'}</p>
           </div>
         </div>
       )}
@@ -227,6 +235,15 @@ export function StreetOverlays({
   const saved = useSavedIds()
   const sel = vals.sel
   const isSaved = saved.includes(sel.id)
+  // Live from Google, only while a place is open (see LiveGoogle.tsx for what's left out when it's missing).
+  const details = usePlaceDetails(vals.hasSel && vals.gOn ? sel.gid : '')
+  const hours = todaysHours(details)
+  const photos = details?.photos ?? []
+  const [mainShown, setMainShown] = useState<{ name: string; shown: boolean }>()
+  const main = details === undefined ? undefined : (photos[0] ?? null)
+  const google = !!hours || (!!main && mainShown?.name === main.name && mainShown.shown)
+  const onMain = useCallback((shown: boolean) => main && setMainShown({ name: main.name, shown }), [main])
+  const panelCredit = (google ? 'Photos and hours via Google · ' : '') + 'Map data © OpenStreetMap contributors'
   return (
     <div className="street-hud">
       {vals.noGL && (
@@ -345,31 +362,19 @@ export function StreetOverlays({
                 <div style={{ color: '#8C96AB' }}>Price</div>
                 {sel.p}
               </div>
-              {vals.gOn && (
+              {hours && (
                 <div>
-                  <div style={{ color: '#8C96AB' }}>Opening hours</div>[Live hours via Google]
+                  <div style={{ color: '#8C96AB' }}>Opening hours</div>
+                  {hours}
                 </div>
               )}
             </div>
-            {vals.gOn && (
-              <div className="ph-slot" role="img" aria-label={`Photo of ${sel.n}`} style={{ aspectRatio: '4/3' }}>
-                [Photo via Google]
-              </div>
-            )}
+            <PanelPhoto key={sel.n} photo={main} alt={`Photo of ${sel.n}`} style={{ aspectRatio: '4/3' }} onResult={onMain} />
             <div style={{ background: '#F3F1EC', color: '#141B2D', padding: '22px 22px 18px', transform: 'rotate(-1.5deg)', boxShadow: '0 20px 40px rgba(0,0,0,.5)' }}>
               <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: '#3F6A5E', marginBottom: 8 }}>Why it's on the list</div>
               <p style={{ margin: 0, fontFamily: HAND, fontSize: 20, lineHeight: 1.5 }}>{sel.d}</p>
             </div>
-            {vals.gOn && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 10 }}>
-                <div className="ph-slot" role="img" aria-label={`More of ${sel.n}, photo 1`} style={{ aspectRatio: '1' }}>
-                  [Photo]
-                </div>
-                <div className="ph-slot" role="img" aria-label={`More of ${sel.n}, photo 2`} style={{ aspectRatio: '1' }}>
-                  [Photo]
-                </div>
-              </div>
-            )}
+            {details && <PanelSquares key={sel.n} photos={photos.slice(1, 3)} name={sel.n} />}
             <div className="pacts">
               <a href={vals.bookHref} target="_blank" rel="noopener" className="pbtn" style={{ background: '#FF5A36', color: '#0a0e19', border: '1px solid #FF5A36' }}>
                 Book a table ↗
@@ -394,7 +399,7 @@ export function StreetOverlays({
                 iknowaplace
               </span>
             </button>
-            <p style={{ margin: 0, fontSize: 11, color: '#8C96AB' }}>{vals.panelCredit}</p>
+            <p style={{ margin: 0, fontSize: 11, color: '#8C96AB' }}>{panelCredit}</p>
           </aside>
         </div>
       )}
