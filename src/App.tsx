@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router'
+import { Link, Outlet, Route, Routes } from 'react-router'
 import ScrollToTop from './components/ScrollToTop'
 import { textLink } from './components/styles'
+import JourneyStage from './journey/JourneyStage'
 import Detail from './screens/Detail'
-import Entry from './screens/Entry'
 import NotFound from './screens/NotFound'
 import Occasion from './screens/Occasion'
 import Results from './screens/Results'
@@ -12,53 +12,64 @@ import Where from './screens/Where'
 import { rememberVisit } from './state/history'
 import { useSavedIds } from './state/saved'
 
+/**
+ * The pages not yet ported to the journey's look (being moved across stage by stage; see docs/HANDOFF.md):
+ * the earlier layout with its header and footer.
+ */
+function ClassicLayout() {
+  const savedCount = useSavedIds().length
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4">
+      <header className="flex items-center justify-between py-4">
+        <Link
+          to="/"
+          className="rounded text-lg font-semibold text-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
+        >
+          iknowaplace
+        </Link>
+        <Link to="/saved" className={textLink}>
+          ♡ Saved{savedCount > 0 && <span> ({savedCount})</span>}
+        </Link>
+      </header>
+
+      <main id="main" className="flex-1 py-8">
+        <Outlet />
+      </main>
+
+      <footer className="space-y-1 py-6 text-sm opacity-70">
+        <p>
+          Every place is chosen by hand, apart from those marked AI-recommended, which are found and tagged with AI
+          help and spot-checked. Insider’s picks are my favourites.
+        </p>
+      </footer>
+    </div>
+  )
+}
+
 // One route (web address) per screen in the journey.
 export default function App() {
-  const savedCount = useSavedIds().length
-  // The entry film fills the whole screen, so it has no header, footer or page padding.
-  const isEntry = useLocation().pathname === '/'
   useEffect(() => rememberVisit(), [])
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4">
+    <>
       <ScrollToTop />
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:p-2">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-2">
         Skip to content
       </a>
-      {!isEntry && (
-        <header className="flex items-center justify-between py-4">
-          <Link
-            to="/"
-            className="rounded text-lg font-semibold text-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
-          >
-            iknowaplace
-          </Link>
-          <Link to="/saved" className={textLink}>
-            ♡ Saved{savedCount > 0 && <span> ({savedCount})</span>}
-          </Link>
-        </header>
-      )}
-
-      <main id="main" className={isEntry ? 'flex-1' : 'flex-1 py-8'}>
-        <Routes>
-          <Route path="/" element={<Entry />} />
+      <Routes>
+        {/* The entry film and the first question share one stage, so the film can dissolve into the map. */}
+        <Route element={<JourneyStage />}>
+          <Route path="/" element={null} />
           <Route path="/occasion" element={<Occasion />} />
+        </Route>
+        <Route element={<ClassicLayout />}>
           <Route path="/where" element={<Where />} />
           <Route path="/results" element={<Results />} />
           <Route path="/place/:id" element={<Detail />} />
           <Route path="/saved" element={<Saved />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-
-      {!isEntry && (
-        <footer className="space-y-1 py-6 text-sm opacity-70">
-          <p>
-            Every place is chosen by hand, apart from those marked AI-recommended, which are found and tagged with AI
-            help and spot-checked. Insider’s picks are my favourites.
-          </p>
-        </footer>
-      )}
-    </div>
+        </Route>
+      </Routes>
+    </>
   )
 }

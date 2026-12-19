@@ -1,10 +1,13 @@
 // The entry film. Act 1 plays on arrival; each scroll, swipe up, ↓ key (or the "Scroll ↓"
-// hint) plays the next act at normal speed. The hint stays on screen until the ending.
+// hint) plays the next act at normal speed. The hint stays on screen through every act.
+// On the last frame Find a place fades in; it (or Skip) calls onLeave, and the journey stage
+// dissolves the film into "What's the occasion?".
 // Desktop fills the screen; phones show the whole (landscape) picture, letterboxed, until
 // portrait phone clips exist.
-import { useEffect, useReducer, useRef } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import {
   acceptsAdvance,
+  endingPlacement,
   filmFinished,
   filmStart,
   filmStep,
@@ -12,13 +15,34 @@ import {
   type FilmEvent,
   type FilmState,
 } from '../../entry/animation'
-import { Ending, FilmDescription, ScrollHint, TopBar } from './Overlays'
+import { FilmDescription, FilmEnding, ScrollHint, SkipLink } from './Overlays'
 
 /** How far (in pixels) a finger must travel upwards to count as a swipe. */
 const SWIPE_PX = 30
 
-export default function Film({ animation, fit }: { animation: EntryAnimation; fit: 'cover' | 'contain' }) {
+/** The window's size, followed live. */
+function useWindowSize(): [number, number] {
+  const [size, setSize] = useState<[number, number]>(() => [window.innerWidth, window.innerHeight])
+  useEffect(() => {
+    const onResize = () => setSize([window.innerWidth, window.innerHeight])
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return size
+}
+
+export default function Film({
+  animation,
+  fit,
+  onLeave,
+}: {
+  animation: EntryAnimation
+  fit: 'cover' | 'contain'
+  onLeave: () => void
+}) {
   const { acts } = animation
+  const [width, height] = useWindowSize()
+  const placement = endingPlacement(width, height, fit)
   const section = useRef<HTMLElement>(null)
   const videos = useRef<(HTMLVideoElement | null)[]>([])
   const [state, dispatch] = useReducer((s: FilmState, e: FilmEvent) => filmStep(s, e, acts.length), filmStart)
@@ -88,12 +112,17 @@ export default function Film({ animation, fit }: { animation: EntryAnimation; fi
     }
   }, [])
 
+  // On a very wide screen the film's bottom is cropped; at the end it tilts up so the button fits under
+  // the napkin. With object-fit: cover, the crop is moved by the vertical object-position (50% = centred).
+  const overflow = width / (16 / 9) - height
+  const tilt = finished && placement.lift > 0 && overflow > 0 ? 50 + (placement.lift / overflow) * 100 : 50
+
   return (
-    // Full screen, edge to edge, escaping the page's side padding.
+    // Full screen, edge to edge.
     <section
       ref={section}
       aria-label="Welcome"
-      className="relative left-1/2 h-dvh w-screen -translate-x-1/2 overflow-hidden overscroll-none bg-black"
+      className="absolute inset-0 overflow-hidden overscroll-none bg-black"
     >
       {acts.map((act, i) => {
         // Load the act on screen and the next one, so it's ready when the visitor scrolls.
@@ -111,7 +140,8 @@ export default function Film({ animation, fit }: { animation: EntryAnimation; fi
             preload={load ? 'auto' : 'none'}
             aria-hidden="true"
             onEnded={i === actIndex ? () => dispatch('ended') : undefined}
-            className={`absolute inset-0 size-full transition-opacity duration-300 ${
+            style={{ objectPosition: `50% ${tilt}%` }}
+            className={`absolute inset-0 size-full transition-[opacity,object-position] [transition-duration:300ms,1000ms] ${
               fit === 'cover' ? 'object-cover' : 'object-contain'
             } ${actIndex === i ? 'opacity-100' : 'opacity-0'}`}
           />
@@ -119,9 +149,9 @@ export default function Film({ animation, fit }: { animation: EntryAnimation; fi
       })}
 
       <FilmDescription text={animation.description} />
-      <TopBar />
+      <SkipLink onClick={onLeave} />
       <ScrollHint visible={!finished} onClick={() => dispatch('advance')} />
-      <Ending reveal={finished ? 1 : 0} animate fit={fit} spot={animation.buttonSpot} />
+      <FilmEnding visible={finished} placement={placement} onClick={onLeave} />
     </section>
   )
 }
