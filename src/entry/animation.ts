@@ -10,12 +10,6 @@ export interface Act {
   firstFrame: string
 }
 
-/** A point on a picture, as percentages of its width and height (e.g. '50%'). */
-export interface Spot {
-  left: string
-  top: string
-}
-
 /** The reduced-motion picture, with the handwritten logo written on a blank sign in it. */
 export interface Still {
   src: string
@@ -32,8 +26,6 @@ export interface Still {
 export interface EntryAnimation {
   id: string
   acts: Act[]
-  /** Where the centre of the Find a place button sits on the last frame. */
-  buttonSpot: Spot
   /** What the film shows, for screen readers (the videos themselves are decorative). */
   description: string
   /** Shown instead of the film when the visitor's device asks for less motion. */
@@ -52,8 +44,6 @@ export const animations: EntryAnimation[] = [
   {
     id: 'the-letter',
     acts: acts('/animation/desktop', 3),
-    // The gap between the two napkins on the table.
-    buttonSpot: { left: '50%', top: '55.7%' },
     description:
       'A short illustrated film: a letter arrives at a London townhouse, opens into a pop-up paper street, and leads to a candlelit table for two.',
     still: {
@@ -68,8 +58,6 @@ export const animations: EntryAnimation[] = [
   {
     id: 'miniature',
     acts: acts('/animation/miniature', 2),
-    // Between the two laid tables, in the middle of the room.
-    buttonSpot: { left: '50%', top: '50%' },
     description:
       'A short stop-motion film: a map falls onto a candlelit desk and a miniature London rises from it and lights up; we fly down into its streets, a falling leaf covers the view, and it blows away to reveal a candlelit restaurant with a table waiting.',
     still: {
@@ -141,3 +129,51 @@ export const ADVANCE_COOLDOWN_MS = 1000
 export function acceptsAdvance(now: number, lastChangeAt: number): boolean {
   return now - lastChangeAt >= ADVANCE_COOLDOWN_MS
 }
+
+// ---------------------------------------------------------------------------------------
+// Where the Find a place button sits on the last frame
+
+/** The films' shape (width ÷ height). */
+export const FILM_RATIO = 16 / 9
+
+/**
+ * The button sits in the same place in both films (owner, 18 Dec 2026): just below the napkin in front
+ * of you on the letter's last frame, whose bottom edge is 83.5% of the way down the picture.
+ */
+export const BUTTON_UNDER = 0.835
+/** Gap between the napkin and the button's top edge, in pixels. */
+export const BUTTON_GAP = 14
+/** The button's height, in pixels. */
+export const BUTTON_HEIGHT = 56
+
+export interface EndingPlacement {
+  /** The button's centre, in screen pixels from the top left. */
+  x: number
+  y: number
+  /** How far (pixels) the film must tilt up so the button fits under the napkin; 0 when it fits already. */
+  lift: number
+}
+
+/**
+ * Where to put the button for a screen of `width` × `height` and a film shown `cover` (filling the screen)
+ * or `contain` (letterboxed). Three cases:
+ * - normally, just below the napkin;
+ * - a small letterboxed film (phones): in the dark band just under the film, so it doesn't cover the picture;
+ * - a very wide screen that crops the film's bottom: the film tilts up just enough (never past its own
+ *   bottom edge) for the button to fit under the napkin.
+ * The button is always kept a margin above the screen's bottom edge.
+ */
+export function endingPlacement(width: number, height: number, fit: 'cover' | 'contain'): EndingPlacement {
+  const half = BUTTON_HEIGHT / 2
+  const margin = 20
+  const frameW = fit === 'cover' ? Math.max(width, height * FILM_RATIO) : Math.min(width, height * FILM_RATIO)
+  const frameH = frameW / FILM_RATIO
+  const top = (height - frameH) / 2
+  const x = width / 2
+  const letterboxed = fit === 'contain' && frameH < 500 && top > 2 * (half + margin)
+  if (letterboxed) return { x, y: top + frameH + margin + half, lift: 0 }
+  const wanted = top + BUTTON_UNDER * frameH + BUTTON_GAP + half
+  const lift = Math.max(0, Math.min(wanted + half + margin - height, top + frameH - height))
+  return { x, y: Math.min(wanted - lift, height - half - margin), lift }
+}
+

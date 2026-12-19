@@ -9,6 +9,56 @@
   --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   /* Handwritten logo on the entry (one small file kept in the project; licence in public/fonts). */
   --font-hand: 'La Belle Aurore', 'Bradley Hand', cursive;
+
+  /* The journey's look (the 3D redesign; see "Design direction" in docs/PRODUCT.md). Fonts are files kept in
+     the project (licences in public/fonts), so visitors' browsers don't contact Google for them. */
+  --color-navy: #0a0e19;
+  --color-cream: #f3f1ec;
+  --color-coral: #ff5a36;
+  --color-mist: #c9d3e3;
+  --font-bodoni: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-hanken: 'Hanken Grotesk', system-ui, sans-serif;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/bodoni-moda.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/bodoni-moda-italic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('/fonts/hanken-grotesk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The journey's questions rise into place. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Reduced motion: the questions only fade in. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The entry's "Scroll ↓" arrow bobs gently (motion-safe only). */
+@keyframes bob {
+  50% { transform: translateY(5px); }
 }
 
 @font-face {
@@ -17,19 +67,6 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-}
-
-/* The entry's Find a place button: a candle glow that slowly breathes (motion-safe only). */
-@keyframes glow {
-  /* A dark drop shadow lifts it off the pale tablecloth; the warm glow breathes around it. */
-  0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 22px 4px rgba(244, 184, 96, 0.45); }
-  50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 44px 14px rgba(244, 184, 96, 0.8); }
-}
-
-/* The entry's "Scroll ↓" hint drifts gently downwards (only when motion is allowed: motion-safe). */
-@keyframes nudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
 }
 
 html,

@@ -8,6 +8,11 @@ import {
   filmStart,
   filmStep,
   pickAnimation,
+  endingPlacement,
+  BUTTON_UNDER,
+  BUTTON_GAP,
+  BUTTON_HEIGHT,
+  FILM_RATIO,
 } from './animation'
 
 describe('pickAnimation', () => {
@@ -59,9 +64,7 @@ describe('the configured films', () => {
     expect(new Set(folders).size).toBe(animations.length)
   })
 
-  it.each(animations)('$id: the button and the logo sit inside the picture', ({ buttonSpot, still }) => {
-    for (const v of [buttonSpot.left, buttonSpot.top]) expect(percent(v)).toBeGreaterThanOrEqual(0)
-    for (const v of [buttonSpot.left, buttonSpot.top]) expect(percent(v)).toBeLessThanOrEqual(100)
+  it.each(animations)('$id: the logo sits inside the picture', ({ still }) => {
     expect(percent(still.sign.left) + percent(still.sign.width)).toBeLessThanOrEqual(100)
     expect(percent(still.sign.top) + percent(still.sign.height)).toBeLessThanOrEqual(100)
   })
@@ -121,3 +124,42 @@ describe('acceptsAdvance', () => {
     expect(acceptsAdvance(1000 + ADVANCE_COOLDOWN_MS, 1000)).toBe(true)
   })
 })
+
+describe('endingPlacement: Find a place just below the napkin', () => {
+  // Where the napkin's bottom edge lands on screen for a film filling the screen (no tilt).
+  const napkinBottom = (width: number, height: number, fit: 'cover' | 'contain', lift = 0) => {
+    const frameW = fit === 'cover' ? Math.max(width, height * FILM_RATIO) : Math.min(width, height * FILM_RATIO)
+    const frameH = frameW / FILM_RATIO
+    return (height - frameH) / 2 + BUTTON_UNDER * frameH - lift
+  }
+  const buttonTop = (y: number) => y - BUTTON_HEIGHT / 2
+
+  it.each([
+    ['laptop', 1440, 900],
+    ['16:9 monitor', 1920, 1080],
+    ['iPad landscape', 1024, 768],
+  ])('%s: the button sits just under the napkin, centred, without tilting', (_name, w, h) => {
+    const p = endingPlacement(w, h, 'cover')
+    expect(p.lift).toBe(0)
+    expect(p.x).toBe(w / 2)
+    expect(buttonTop(p.y)).toBeCloseTo(napkinBottom(w, h, 'cover') + BUTTON_GAP)
+  })
+
+  it('a very wide screen tilts the film up so the button still fits under the napkin, on screen', () => {
+    const p = endingPlacement(2560, 1080, 'cover')
+    expect(p.lift).toBeGreaterThan(0)
+    expect(buttonTop(p.y)).toBeGreaterThanOrEqual(napkinBottom(2560, 1080, 'cover', p.lift) + BUTTON_GAP - 0.01)
+    expect(p.y + BUTTON_HEIGHT / 2).toBeLessThanOrEqual(1080)
+    // Never tilted past the film's own bottom edge (the frame is 1440 px tall here, 180 px cropped below).
+    expect(p.lift).toBeLessThanOrEqual(180)
+  })
+
+  it('a phone (small letterboxed film) puts the button in the dark band just under the film', () => {
+    const p = endingPlacement(390, 844, 'contain')
+    const filmBottom = (844 + 390 / FILM_RATIO) / 2
+    expect(p.lift).toBe(0)
+    expect(buttonTop(p.y)).toBeGreaterThan(filmBottom)
+    expect(p.y + BUTTON_HEIGHT / 2).toBeLessThan(844)
+  })
+})
+

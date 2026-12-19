@@ -51,7 +51,7 @@ export const PLACE_TYPE_LABELS: Record<PlaceType, string> = {
 export const OCCASION_LABELS: Record<Occasion, string> = {
   'date-night': 'Date night',
   'special-occasion': 'Special occasion',
-  'friends-night-out': "Friends' night out",
+  'friends-night-out': 'Friends’ night out',
   family: 'Family',
   'just-me': 'Just me',
 }

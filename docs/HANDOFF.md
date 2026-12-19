@@ -4,6 +4,21 @@ Last updated: 18 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
+## 19 Dec 2026: porting the journey into the site (`src/`), stage by stage
+
+The owner asked to move everything from the journey prototype (the Journey canvas, `prototypes/central-street/journey-template.html`) into the real site, plus the entry films with the 18–19 Dec updates. **Version A** chosen for the films' ending (the Find a place button). Plan, one stage at a time (lint, build, tests, commit, push after each):
+
+1. **Done (19 Dec):** film → "What's the occasion?" as one stage (`src/journey/JourneyStage.tsx`, a layout route for `/` and `/occasion`). The night map (`src/journey/nightMap.ts`; maths in `mapView.ts`, tested) is on screen under the film from the start; Find a place or Skip dissolves the film (1.2 s; 0.6 s with reduced motion), the address changes to `/occasion` part-way and the question rises. Cream Find a place in the same spot in both films (`endingPlacement` in `src/entry/animation.ts`, tested: under the napkin, under the film on phones, film tilts up on ultra-wide screens); one-line "SCROLL ↓" at the bottom centre through every act; end line dropped. The occasion screen is in the journey look. Fonts Bodoni Moda and Hanken Grotesk kept as files in `public/fonts` (OFL). Map painting in `public/journey/`. Checked in a real (headless) Chrome: full flow with the miniature, the letter on 2560 × 1080 (tilt), phone, Skip, Back, reduced motion.
+2. "Where to?" on the same stage (zone labels on the map, chips, Anywhere).
+3. The 3D streets (`three` is already a dependency). The 69 PNG fronts (380 MB) need WebP web copies, loaded per zone.
+4. The place panel (live Google photos and hours, Book a table ↗ with the Google Maps fallback, ♡, the Google-unavailable rule).
+5. List view + the step-by-step filter + multi-select price range (`listing.ts` + tests) + the view preference.
+6. "The idea" page (logo and sign-off). Until then the journey's logo is plain text, not a link.
+7. Tidy up: remove the old screens and `ClassicLayout` in `App.tsx`, README.
+
+- **Website:** not deployed yet (no host chosen). The owner wants it online: Vercel recommended (free; connects to the GitHub repo and redeploys on every push). Needs the owner's account; then the Google browser key gets restricted to the site's address.
+- **Test pages:** `prototypes/entry-transition/` (versions A/B) stays as the record of the test.
+
 ## 18 Dec 2026: List view, booking links, place panel and street polish, Google budget £70
 
 Commits `d31a317` to `81e1973`, all pushed (18 Dec). Canvas: latest update `1797609660-bb71`. Design rules are in `docs/PRODUCT.md` ("List view (locked 18 Dec 2026)", "Photos per place", "Budget after launch").
