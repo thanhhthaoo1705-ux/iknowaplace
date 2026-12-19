@@ -18,6 +18,7 @@ The owner asked to move everything from the journey prototype (the Journey canva
 7. **Done (19 Dec):** tidy up. The old pages (`/results`, `/place/:id`, the old Saved page) and `ClassicLayout` are gone, with the eight components only they used. **Saved** (`/saved`) is now the street's List view of the visitor's saved places (`showSaved` in `siteStreet.ts`; the prototype's Saved link went nowhere): checked in Chrome empty and with places, opening a place, ← Map, street → Saved → Back to the street, phone. On phones the Street | List switch and Filter take their own row under "Saved" (it slid under the logo on Saved). The not-found page is in the journey look. `README.md` written.
    - **Decided (owner, 19 Dec):** no footer line, as in the prototype; AI-found places say "Suggested by AI" on their card and panel (CLAUDE.md updated).
 
+- **Laptop first (owner, 19 Dec):** finish and polish the laptop version first; phone layout comes later. Phone notes so far: the header (step label on a second row; Street | List switch and Filter on their own row under Saved) is a stand-in, not designed.
 - **Website:** not deployed yet (no host chosen). The owner wants it online: Vercel recommended (free; connects to the GitHub repo and redeploys on every push). Needs the owner's account; then the Google browser key gets restricted to the site's address.
 - **Test pages:** `prototypes/entry-transition/` (versions A/B) stays as the record of the test.
 
