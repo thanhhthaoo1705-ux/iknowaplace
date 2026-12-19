@@ -184,7 +184,7 @@ export function StreetMain({ vals, listRef }: { vals: StreetVals; listRef: (el: 
                 <ListCard key={c.n} card={c} google={vals.gOn && googleEnabled} saved={saved} />
               ))}
             </ul>
-            <p style={{ margin: '56px 0 0', fontSize: 11, color: '#8C96AB' }}>{(vals.gOn && googleEnabled && vals.listItems.length ? 'Photos via Google · ' : '') + 'Map data © OpenStreetMap contributors'}</p>
+            <p style={{ margin: '56px 0 0', fontSize: 11, color: '#8C96AB' }}>{(vals.gOn && googleEnabled && vals.listItems.length ? 'Photos: Google Maps · ' : '') + 'Map data © OpenStreetMap contributors'}</p>
           </div>
         </div>
       )}
@@ -247,7 +247,7 @@ export function StreetOverlays({
   const main = details === undefined ? undefined : (photos[0] ?? null)
   const google = !!hours || (!!main && mainShown?.name === main.name && mainShown.shown)
   const onMain = useCallback((shown: boolean) => main && setMainShown({ name: main.name, shown }), [main])
-  const panelCredit = (google ? 'Photos and hours via Google · ' : '') + 'Map data © OpenStreetMap contributors'
+  const panelCredit = (google ? 'Photos and hours: Google Maps · ' : '') + 'Map data © OpenStreetMap contributors'
   return (
     <div className="street-hud">
       {vals.noGL && (
