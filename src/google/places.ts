@@ -123,19 +123,24 @@ export function ratingText(rating: number, count?: number): string {
 
 export const googleEnabled = Boolean(KEY)
 
-/** Set when Google refuses (limit reached, billing off): stop asking for the rest of the visit. */
-let refused = false
+/**
+ * Set when Google refuses (limit reached, billing off): stop asking for the rest of the visit.
+ * Photos and place details have separate daily limits, so running out of photos still leaves
+ * the opening hours (and the other way round).
+ */
+let detailsRefused = false
+let photosRefused = false
 const cardCache = new Map<string, Promise<GooglePhoto[]>>()
 const imageCache = new Map<string, Promise<string | undefined>>()
 const detailCache = new Map<string, Promise<PlaceDetails | undefined>>()
 
 async function getPlace(placeId: string, fields: string): Promise<PlaceDetails | undefined> {
-  if (!KEY || refused) return undefined
+  if (!KEY || detailsRefused) return undefined
   try {
     const response = await fetch(`${API}/places/${encodeURIComponent(placeId)}`, {
       headers: { 'X-Goog-Api-Key': KEY, 'X-Goog-FieldMask': fields },
     })
-    if (response.status === 429 || response.status === 403) refused = true
+    if (response.status === 429 || response.status === 403) detailsRefused = true
     if (!response.ok) return undefined
     return readPlace(await response.json())
   } catch {
@@ -153,10 +158,10 @@ function takeFromAllowance(): boolean {
 }
 
 async function fetchImageAddress(photo: GooglePhoto): Promise<string | undefined> {
-  if (!KEY || refused || !takeFromAllowance()) return undefined
+  if (!KEY || photosRefused || !takeFromAllowance()) return undefined
   try {
     const response = await fetch(photoUrl(photo))
-    if (response.status === 429 || response.status === 403) refused = true
+    if (response.status === 429 || response.status === 403) photosRefused = true
     if (!response.ok) return undefined
     const { photoUri } = (await response.json()) as { photoUri?: string }
     return typeof photoUri === 'string' && photoUri.startsWith('https://') ? photoUri : undefined
