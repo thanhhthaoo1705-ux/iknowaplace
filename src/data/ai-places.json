@@ -12,7 +12,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bistroaix.co.uk/",
@@ -37,7 +38,8 @@
     "shortDescription": "A dimly lit Shoreditch institution with playful cocktails and hidden rooms. Perfect for a moody date night or late-night drinks with friends.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.calloohcallaybar.com/",
@@ -134,7 +136,8 @@
     "shortDescription": "A dimly lit Hackney wine bar with exposed brick, flickering candles, and rich wooden interiors. An easygoing spot for a relaxed evening of wine.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.invinoveritas-e9.co.uk/",
@@ -157,7 +160,8 @@
     "shortDescription": "A dimly lit East London whisky den lined with dark wood and plush velvet booths. Perfect for settling in with serious cocktails after dark.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.mapmaison.com/",
@@ -183,7 +187,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.starhotelscollezione.com/en/our-hotels/the-gore-london/dining/190-queens-gate.html",
@@ -233,7 +238,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://3gorges.co.uk/",
@@ -257,7 +263,8 @@
     "shortDescription": "A cosy Crouch End spot with exposed brick, warm pendant lighting and an easygoing neighbourhood feel, perfect for sharing plates of Spanish tapas over a glass of sherry.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.baresteban.com/",
@@ -281,7 +288,8 @@
     "shortDescription": "A tiny, candlelit King's Cross hideaway pouring exceptional Rioja wines alongside traditional Basque pintxos. Perfect for an intimate date or a relaxed evening of wine tasting.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://barrioja.co.uk/",
@@ -305,7 +313,8 @@
     "shortDescription": "A dimly lit basement cocktail bar tucked beneath Hackney Central, playing records on a vintage sound system. Ideal for easygoing dates over bespoke drinks.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.behindthiswall.com/",
@@ -332,7 +341,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.bandhbuildings.com/",
@@ -355,7 +365,8 @@
     "shortDescription": "A low-lit neighbourhood bar in London Fields where glowing tabletop candles and session highballs create an intimate setting for casual dates or drinks with friends.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.circle13.uk/",
@@ -407,7 +418,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://corrochios.com/cantina/",
@@ -432,7 +444,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.deamicis.co.uk/",
@@ -456,7 +469,8 @@
     "shortDescription": "A dimly lit Hackney dive bar pouring drinks and serving tacos in a moody, red-hued room.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.e-z-8.com/",
@@ -503,7 +517,8 @@
     "shortDescription": "A subterranean King's Cross lounge bar with a dimly lit, retro-inspired interior. Perfect for lingering over expertly crafted cocktails.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.capitalalist.com/keystone-crescent-club-london/",
@@ -527,7 +542,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "http://www.aphroditerestaurant.co.uk/",
@@ -551,7 +567,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.banhbanh.com/",
@@ -577,7 +594,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.bellylondon.com/",
@@ -651,7 +669,8 @@
     "shortDescription": "A cosy Spitalfields local with dark red banquettes, warm lighting, and a relaxed neighbourhood feel for a casual pint.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£",
     "websiteUrl": "https://www.duke.london/",
@@ -675,7 +694,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.bottleandrye.com/",
@@ -700,7 +720,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://akoko.co.uk/",
@@ -725,7 +746,8 @@
     "shortDescription": "A dimly lit, neighbourhood cocktail bar with an easygoing vibe, warm wooden booths and Japanese snacks.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.brouhahabar.com/",
@@ -775,7 +797,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.rosewoodhotels.com/en/london/dining/scarfes-bar",
@@ -799,7 +822,8 @@
     "shortDescription": "A low-lit basement rum lounge on Portobello Road with mid-century charm, tropical touches and an intimate vibe for late-night cocktails.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://trailerh.com/",
@@ -824,7 +848,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.blackradishsw19.com/",
@@ -848,7 +873,8 @@
     "shortDescription": "Tucked inside a railway arch with warm table lamps and low light, this intimate spot is made for slow-paced cocktail dates.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.bluethroatbar.com/",
@@ -873,7 +899,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.brixldn.com/",
@@ -897,7 +924,8 @@
     "shortDescription": "A cosy neighbourhood pizza spot with dark wood interiors and flickering candlelight. Ideal for an easygoing date over sourdough slices and craft beer.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://crudough.com/",
@@ -923,7 +951,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.deraliye.com/",
@@ -948,7 +977,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://lesacrecoeurbistro.co.uk/",
@@ -974,7 +1004,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.les2garconsbistro.com/",
@@ -999,7 +1030,8 @@
     "shortDescription": "A small, intimate Dalston cocktail bar serving great drinks with a lively soundtrack. Perfect for an easygoing date.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.silkstockingsldn.co.uk/",
@@ -1048,7 +1080,8 @@
     "shortDescription": "A dark, atmospheric jazz club where you can catch live performances in an intimate, moody setting. Perfect for a date night immersed in music.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.vortexjazz.co.uk/",
@@ -1072,7 +1105,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://augustine-kitchen.co.uk/",
@@ -1097,7 +1131,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://appleyardgroup.co.uk/",
@@ -1122,7 +1157,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://balabaya.co.uk/",
@@ -1147,7 +1183,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://brookandbadger.com/",
@@ -1172,7 +1209,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.bubala.co.uk/kings-cross",
@@ -1197,7 +1235,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "http://www.canadawatercafe.com/",
@@ -1222,7 +1261,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.carmelrestaurant.co.uk/",
@@ -1272,7 +1312,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://casa-felicia.uk/",
@@ -1296,7 +1337,8 @@
     "shortDescription": "A low-key neighbourhood cocktail bar in Bethnal Green with a dark, moody interior and a soundtrack tuned for relaxed evenings out.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.satanswhiskers.com/",
@@ -1320,7 +1362,8 @@
     "shortDescription": "A welcoming neighbourhood spot focused on community and plant-based sharing plates.",
     "occasions": [
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.amrutha.co.uk/",
@@ -1343,7 +1386,8 @@
     "neighbourhood": "Shacklewell",
     "shortDescription": "An independent wine shop and bar specialising in organic and biodynamic bottles from small French producers.",
     "occasions": [
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://peopleswine.co.uk/",
@@ -1369,7 +1413,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.the-albion.co.uk/",
@@ -1393,7 +1438,8 @@
     "shortDescription": "A wonderfully eccentric absinthe parlour and cabinet of curiosities with moody lighting and a wildly imaginative backdrop. Perfect for an unforgettable date night off the beaten track.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://thelasttuesdaysociety.org/",
@@ -1442,7 +1488,8 @@
     "shortDescription": "A charming, candlelit railway arch wine bar in Bermondsey serving French natural wines and seasonal small plates. Perfect for an intimate date night.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.chezrapha.com/",
@@ -1467,7 +1514,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.disrepute.co.uk/",
@@ -1517,7 +1565,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://thebloomsburyclub.com/",
@@ -1569,7 +1618,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://re1996.com/",
@@ -1593,7 +1643,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "http://www.stjohnstavern.com/",
@@ -1617,7 +1668,8 @@
     "shortDescription": "A dimly lit, tucked-away Islington cocktail bar serving bespoke drinks with a warm, intimate atmosphere and live music.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "http://www.69colebrookerow.com/",
@@ -1641,7 +1693,8 @@
     "shortDescription": "A handsome Victorian back-street boozer complete with a magnificent listed bar and comforting Thai food. A proper neighbourhood local with plenty of historic charm.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.thepineapplepubnw5.com/",
@@ -1664,7 +1717,8 @@
     "shortDescription": "A tiny, candle-lit Shoreditch tasting room from the Umbrella Project, tucked away for exceptional independent cocktails in a warm, intimate den.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://theumbrellaproject.co.uk/",
@@ -1687,7 +1741,8 @@
     "shortDescription": "A charming Charlotte Street bistro serving French-German plates under a warm, candlelit glow. Ideal for an intimate dinner with good wine.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://elsabistro.co.uk/",
@@ -1712,7 +1767,8 @@
     "shortDescription": "A candlelit vegan restaurant tucked into railway arches in East London, featuring rustic eclectic decor and an intimate, laid-back vibe.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.loveshackldn.com/",
@@ -1736,7 +1792,8 @@
     "shortDescription": "An intimate neighbourhood French bistro in Notting Hill, perfect for sharing classic plates and wine.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.cepages.co.uk/",
@@ -1761,7 +1818,8 @@
     "shortDescription": "A chilled neighbourhood izakaya on Broadway Market serving sushi, ramen and seasonal Japanese comfort food in a relaxed setting.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.okko-uk.com/",
@@ -1811,7 +1869,8 @@
     "shortDescription": "A stylish plant-based spot on Portobello Road focusing on live-fire cooking and seasonal plates.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.holycarrot.co.uk/",
@@ -1836,7 +1895,8 @@
     "shortDescription": "The Finsbury Park sibling of Jolene Newington Green: simple seasonal plates and its own bakes, in a relaxed neighbourhood room.",
     "occasions": [
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://bigjobakery.com/",
@@ -1859,7 +1919,8 @@
     "shortDescription": "A small Lower Clapton spot for Asian-inspired small plates, made for sharing across a little table.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://luckyandjoy.co.uk/",
@@ -1881,7 +1942,8 @@
     "shortDescription": "A little French cave à manger in Kentish Town: wine, cheese and bistro classics in a room that feels like a corner of Paris.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.patronlondon.com/",
@@ -1930,7 +1992,8 @@
     "shortDescription": "A small Archway wine bar for an easygoing glass or two, the kind of local you wish was on your street.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.sioraibar.com/",
@@ -1952,7 +2015,8 @@
     "shortDescription": "A sleek seafood bistro and fishmonger where daily catches take centre stage for intimate dinners.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.theseathesea.net/",
@@ -1976,7 +2040,8 @@
     "shortDescription": "A Barnsbury pub turned South Indian restaurant, with bold, generous cooking in a warm, buzzy room.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.thetamilprince.com/",
@@ -1999,7 +2064,8 @@
     "neighbourhood": "Seven Dials",
     "shortDescription": "A tucked-away Italian between Soho and Covent Garden for pizza, charcuterie and wine with friends.",
     "occasions": [
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.baaria.co.uk/",
@@ -2023,7 +2089,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://everestinn.co.uk/blackheath/",
@@ -2047,7 +2114,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://fleurie.co.uk/",
@@ -2070,7 +2138,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.ilporcino.co.uk/",
@@ -2118,7 +2187,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.albinaltd.com/",
@@ -2141,7 +2211,8 @@
     "shortDescription": "An intimate East London spot serving inventive plant-based fine dining by candle-light. Perfect for a relaxed yet special evening out.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.e3vegan.com/",
@@ -2217,7 +2288,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.restaurantelusitania.co.uk/",
@@ -2241,7 +2313,8 @@
     "shortDescription": "A tiny neighbourhood spot in Stoke Newington serving modern Korean plates under soft pendant light. Unpretentious and effortlessly romantic.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.calonglondon.com/",
@@ -2265,7 +2338,8 @@
     "shortDescription": "A warm, candlelit Stoke Newington spot pairing Spanish tapas with the finest Scottish seafood. An intimate neighbourhood escape for sharing small plates.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.escocesa.co.uk/",
@@ -2290,7 +2364,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.kartuli.co.uk/",
@@ -2315,7 +2390,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.theblacklamb-restaurant.com/",
@@ -2339,7 +2415,8 @@
     "shortDescription": "An intimate Primrose Hill Italian kitchen and natural wine shop where fresh pasta meets low-lit neighbourhood charm.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://lume.london/",
@@ -2364,7 +2441,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.saleepepe.co.uk/",
@@ -2388,7 +2466,8 @@
     "shortDescription": "A legendary Dalston institution serving refined Anatolian charcoal-grilled dishes in a much-loved local dining room.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.mangal2.com/",
@@ -2412,7 +2491,8 @@
     "shortDescription": "A small independent neighbourhood spot run by partners, serving plant-based tasting menus in a relaxed setting.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.naifs.co.uk/",
@@ -2437,7 +2517,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://maremmarestaurant.com/",
@@ -2460,7 +2541,8 @@
     "shortDescription": "A Tuscan-inspired neighbourhood Italian restaurant in the heart of Chelsea.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.iltrillo.net/",

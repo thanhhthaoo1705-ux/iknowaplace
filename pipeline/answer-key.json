@@ -11,7 +11,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.andrewedmunds.com/",
@@ -46,7 +47,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.closmaggiore.com/",
@@ -65,7 +67,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://pouleaupot.co.uk/",
@@ -84,7 +87,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://sessionsartsclub.com/",
@@ -100,7 +104,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.sagerandwilde.com/",
@@ -152,7 +157,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.primeurn5.co.uk/",
@@ -170,7 +176,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.trullorestaurant.com/",
@@ -224,7 +231,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.sorellarestaurant.co.uk/",
@@ -260,7 +268,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://brunswickhouse.london/",
@@ -274,7 +283,9 @@
     "zone": "South",
     "placeType": "restaurant",
     "cuisineGroup": "French",
-    "occasions": [],
+    "occasions": [
+      "just-me"
+    ],
     "websiteUrl": "https://cassecroute.co.uk/",
     "note": "A charming little French bistro with gingham tablecloths and a daily handwritten menu. Intimate in size and character, but missing the low-lit atmosphere this guide is looking for."
   },
@@ -288,7 +299,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://discountsuitcompany.co.uk/",
@@ -302,7 +314,9 @@
     "zone": "East",
     "placeType": "restaurant",
     "cuisineGroup": "Spanish & Portuguese",
-    "occasions": [],
+    "occasions": [
+      "just-me"
+    ],
     "websiteUrl": "https://bratrestaurant.co.uk/",
     "note": "Wood-fired cooking, generous sharing dishes and a room built around the open kitchen. More of a convivial dining experience than a candlelit romantic escape."
   },
@@ -314,7 +328,9 @@
     "zone": "Central",
     "placeType": "restaurant",
     "cuisineGroup": "British & Irish",
-    "occasions": [],
+    "occasions": [
+      "just-me"
+    ],
     "websiteUrl": "https://flatironsteak.co.uk/restaurant/covent-garden/",
     "note": "An easygoing steak spot with exposed brick and beautiful oak tables. Great for a casual dinner, but not somewhere that stands out for its romantic atmosphere."
   },
@@ -329,7 +345,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.bistrofreddie.com/",
@@ -363,7 +380,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.wcbars.co.uk/",
@@ -416,7 +434,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.opentable.co.uk/r/paulette-london",
@@ -434,7 +453,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.clothrestaurants.com/",
@@ -452,7 +472,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://toulouselautrec.co.uk/",
@@ -469,7 +490,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.squaremeal.co.uk/restaurants/hanar_21962",
@@ -486,7 +508,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.camillerestaurant.co.uk/",
@@ -503,7 +526,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.soraya.london/",
@@ -553,7 +577,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://jazu.bar/",
@@ -586,7 +611,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://elliesbar.com/",
@@ -619,7 +645,8 @@
     "cuisineGroup": "Indian & South Asian",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.instagram.com/shankeys.hackney/",
@@ -653,7 +680,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://brunswickhouse.london/",
@@ -669,7 +697,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.hausulondon.co.uk/",
@@ -687,7 +716,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.lapalombe.co.uk/",
@@ -705,7 +735,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bottarga.london/",
@@ -740,7 +771,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://dallowayterrace.com/",
@@ -756,7 +788,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://bambi.bar/",
@@ -774,7 +807,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.nina.london/",
@@ -792,7 +826,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.kittyfishers.com/",
@@ -809,7 +844,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://littleduckpicklery.com/",
@@ -826,7 +862,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://ciroslondon.co.uk/",
@@ -844,7 +881,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.frenchsociety.co.uk/",
@@ -861,7 +899,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.maramia.com/",
@@ -931,7 +970,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://thersa.org/muse-bar",
@@ -947,7 +987,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/",
@@ -980,7 +1021,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.thewinemakersclub.co.uk/",
@@ -996,7 +1038,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://dreamery.london/",
@@ -1012,7 +1055,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.ducksoupsoho.co.uk/",
@@ -1029,7 +1073,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.bigmammagroup.com/italian-restaurants/carlotta",
@@ -1045,7 +1090,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://passionevino.co.uk/",
@@ -1063,7 +1109,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://thedoverrestaurant.com/",
@@ -1080,7 +1127,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://sune.restaurant/",
@@ -1098,7 +1146,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.instagram.com/cycene.bms/",
@@ -1116,7 +1165,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.belvedererestaurant.co.uk/",
@@ -1134,7 +1184,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://stemandstem.com/",
@@ -1150,7 +1201,8 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://bantof.com/",
@@ -1168,7 +1220,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.opentable.co.uk/r/doppo-london",
@@ -1186,7 +1239,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://litamarylebone.com/",
@@ -1204,7 +1258,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.loscarlondon.com/",
@@ -1220,7 +1275,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.vivatbacchus.co.uk/",
@@ -1237,7 +1293,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://stpancras.com/eat-drink/booking-office-1869",
@@ -1255,7 +1312,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.perilladining.co.uk/",
@@ -1272,7 +1330,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/london/restaurant/jolene",
@@ -1289,7 +1348,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.quandoo.co.uk/place/01-adana-restaurant-106352",
@@ -1305,7 +1365,8 @@
     "cuisineGroup": "American & burgers",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://oneclubrow.com/",
@@ -1321,7 +1382,8 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.opentable.co.uk/r/tavern-restaurant-london",
@@ -1339,7 +1401,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://galvinrestaurants.com/",
@@ -1356,7 +1419,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.campaniaandjones.com/",
@@ -1373,7 +1437,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://myneighboursthedumplings.com/",
@@ -1390,7 +1455,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://albers.london/",
@@ -1425,7 +1491,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.naughtypiglets.co.uk/",
@@ -1442,7 +1509,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://gremiodebrixton.com/",
@@ -1476,7 +1544,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.peckhambazaar.com/",
@@ -1510,7 +1579,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/bermondsey/restaurant/santo-remedio",
@@ -1545,7 +1615,8 @@
     "cuisineGroup": "French",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.auberge-restaurant.co.uk/",
@@ -1563,7 +1634,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://chezluibistrot.com/",
@@ -1581,7 +1653,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://barmargaux.co.uk/",
@@ -1599,7 +1672,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://milestonehotel.com/",
@@ -1616,7 +1690,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.theabingdon.co.uk/",
@@ -1633,7 +1708,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://lushandhush.com/",
@@ -1651,7 +1727,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://josephinebistro.com/",
@@ -1669,7 +1746,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://fiftycheyne.com/",
@@ -1687,7 +1765,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://ivycollection.com/restaurants-near-me/the-ivy-london/the-ivy-chelsea-garden/",
@@ -1705,7 +1784,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://maggie-jones.co.uk/",
@@ -1722,7 +1802,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.anniesrestaurant.co.uk/",
@@ -1757,7 +1838,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.instagram.com/tillysw12/",
@@ -1773,7 +1855,8 @@
     "cuisineGroup": "Southeast Asian",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://thehoxton.com/london/shepherds-bush/chets-restaurant/",
@@ -1807,7 +1890,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.evansandpeel.com/",
@@ -1825,7 +1909,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.ffionas.com/",
@@ -1862,7 +1947,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://lafamiglia.co.uk/",
@@ -1898,7 +1984,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.zephyr.london/",
@@ -1915,7 +2002,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.mazi.co.uk/",
@@ -1931,7 +2019,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.themitrehydepark.com/",
@@ -1947,7 +2036,8 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://strakers.london/",
@@ -1963,7 +2053,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.sobar-richmond.co.uk/",
@@ -1999,7 +2090,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://quovadissoho.co.uk",
@@ -2017,7 +2109,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://vesper.restaurant",
@@ -2033,7 +2126,8 @@
     "cuisineGroup": "Greek & Middle Eastern",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://kismet.london",
@@ -2050,7 +2144,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.rowleys.co.uk",
@@ -2102,7 +2197,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/fleet-street",
@@ -2118,7 +2214,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/liverpool-street",
@@ -2134,7 +2231,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/canary-wharf",
@@ -2167,7 +2265,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/islington",
@@ -2183,7 +2282,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/battersea",
@@ -2200,7 +2300,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bubala.co.uk/restaurant/spitalfields/",
@@ -2217,7 +2318,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bubala.co.uk/restaurant/soho/",
@@ -2234,7 +2336,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bubala.co.uk/restaurant/covent-garden/",
@@ -2250,7 +2353,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.wcbars.co.uk/",
@@ -2266,7 +2370,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.vivatbacchus.co.uk/london-bridge",
@@ -2282,7 +2387,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.passionevino.co.uk/",
@@ -2299,7 +2405,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://myneighboursthedumplings.com/",
@@ -2315,7 +2422,8 @@
     "cuisineGroup": "Italian & pizza",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://crudough.com/angel/",
@@ -2331,7 +2439,8 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.amrutha.co.uk/",
@@ -2346,7 +2455,8 @@
     "placeType": "wine-bar",
     "cuisineGroup": "Bar",
     "occasions": [
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://peopleswine.co.uk/",
@@ -2362,7 +2472,8 @@
     "cuisineGroup": "Italian & pizza",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "http://tomspasta.co.uk/",
@@ -2378,7 +2489,8 @@
     "cuisineGroup": "Japanese",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "http://www.mu-ldn.com/",
@@ -2395,7 +2507,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.74duke.com/",
@@ -2480,7 +2593,8 @@
     "cuisineGroup": "Japanese",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.uchihackney.com/",
@@ -2498,7 +2612,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.devonshiresoho.co.uk/",
@@ -2514,7 +2629,8 @@
     "cuisineGroup": "Italian & pizza",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://angelina.london/osteria/",
@@ -2547,7 +2663,8 @@
     "cuisineGroup": "Italian & pizza",
     "occasions": [
       "date-night",
-      "special-occasion"
+      "special-occasion",
+      "just-me"
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.angelina.london/",
@@ -2598,7 +2715,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.clothrestaurants.com/",
@@ -2614,7 +2732,8 @@
     "cuisineGroup": "Greek & Middle Eastern",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://kid.london/",
@@ -2631,7 +2750,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.simpsonsinthestrand.co.uk/",
@@ -2647,7 +2767,8 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
-      "special-occasion"
+      "special-occasion",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://silvarestaurant.co.uk/",
@@ -2664,7 +2785,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.opentable.co.uk/r/the-parakeet-london",
@@ -2681,7 +2803,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://theherow9.com/",
@@ -2697,7 +2820,8 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.comptonarms.co.uk/",
@@ -2715,7 +2839,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.thehorsesec1.com/",
