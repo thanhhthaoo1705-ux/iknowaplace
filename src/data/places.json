@@ -84,7 +84,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://pouleaupot.co.uk/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://booking.favouritetable.com/?SiteCode=1398",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -296,7 +297,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://brunswickhouse.london/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.sevenrooms.com/reservations/brunswickhouse",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -316,7 +318,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://discountsuitcompany.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://discountsuitcompany.co.uk/booking-enquiries/",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "bistro-freddie",
@@ -379,7 +382,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.wcbars.co.uk/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.opentable.co.uk/restref/client/?rid=205383",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -421,7 +425,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.lebeaujolais.london/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.lebeaujolais.london/booking",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "paulette",
@@ -442,7 +447,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.opentable.co.uk/r/paulette-london",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.opentable.co.uk/r/paulette-london",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -549,7 +555,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.soraya.london/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.soraya.london/book",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -777,7 +784,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bottarga.london/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://bottarga.london/reservations",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -840,7 +848,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.nina.london/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.nina.london/reservations",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -989,7 +998,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.mayflowerpub.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.mayflowerpub.co.uk/contact",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "muse-at-rsa-house",
@@ -1008,7 +1018,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://thersa.org/muse-bar",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://thersa.org/muse-bar",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "humble-grape-bow-lane",
@@ -1027,7 +1038,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.sevenrooms.com/reservations/humblegrapestmarylebow",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "diogenes-the-dog",
@@ -1046,7 +1058,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.diogenesthedog.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://bookings.designmynight.com/book?venue_id=5cab49a27864b545187baba3&source=partner",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "the-winemakers-club",
@@ -1424,7 +1437,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://guide.michelin.com/gb/en/greater-london/london/restaurant/jolene",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.opentable.co.uk/r/jolene-n16-london",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -1487,7 +1501,8 @@
     ],
     "priceBand": "££££",
     "websiteUrl": "https://galvinrestaurants.com/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.opentable.co.uk/restref/client/?rid=80356",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "campania-and-jones",
@@ -1802,7 +1817,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://josephinebistro.com/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.sevenrooms.com/explore/josephinebistro/reservations/create/search/",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "no-fifty-cheyne",
@@ -1908,7 +1924,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.instagram.com/tillysw12/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.opentable.co.uk/r/tillys-london",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "chets",
@@ -1947,7 +1964,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.evansandpeel.com/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.evansandpeel.com/",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -2118,7 +2136,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://strakers.london/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.sevenrooms.com/explore/strakerslondon/reservations/create/search/",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "so-bar",
@@ -2137,7 +2156,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.sobar-richmond.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://web.dojo.app/create_booking/vendor/tku3dUx4I5AZElQc7oefhj_iaj5nXtlQx6YZ--v3tI4_restaurant",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "jiaonest",
@@ -2430,7 +2450,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bubala.co.uk/restaurant/spitalfields/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://bubala.co.uk/restaurant/spitalfields/",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "bubala-soho",
@@ -2450,7 +2471,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bubala.co.uk/restaurant/soho/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://bubala.co.uk/restaurant/soho/",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "bubala-covent-garden",
@@ -2470,7 +2492,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://bubala.co.uk/restaurant/covent-garden/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://bubala.co.uk/restaurant/covent-garden/",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "wc-bloomsbury",
@@ -2489,7 +2512,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.wcbars.co.uk/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.opentable.co.uk/restref/client/?rid=205386",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -2550,7 +2574,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://myneighboursthedumplings.com/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.sevenrooms.com/explore/myneigboursthedumplingsvictoriapark/reservations/create/search/",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "crudough-angel",
@@ -2607,7 +2632,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://peopleswine.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://peopleswine.co.uk/pages/reservations-roman-road",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "toms-pasta",
@@ -2710,7 +2736,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.padella.co/shoreditch/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://web.dojo.app/create_booking/group/XLjAzPrGJTh9h5jUuHwvU0SCFIH2?vendor_id=restaurant_000000BqIdeCf61tOo26WyKoknHVZ",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -2730,7 +2757,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.padella.co/soho/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://web.dojo.app/create_booking/vendor/Gbzsvht-JlwuwLjO6nuUO-FvWWsj1wcZRbuK6qbdHkE_restaurant",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -2751,7 +2779,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.leosrestaurant.bar/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://live.tebi.co/ecom/reservations/135907_c983c39caedb6a5820d00feed7cfc2ca189aff6c0d7b7ef1ab5f610607db0997",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
