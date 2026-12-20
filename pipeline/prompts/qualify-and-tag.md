@@ -79,7 +79,7 @@ Use **only** the values listed. Never invent a new one.
 **Price band** ({{PRICE_BANDS}}): rough cost per person for a typical evening (a meal at a restaurant, or a couple of drinks and a snack at a bar or pub): £ up to £20 · ££ £20–40 · £££ £40–100 · ££££ £100+. If the website gives no clue, choose your best estimate and lower your confidence.
 
 **Occasions** ({{OCCASIONS}}): list every one that fits, at least one.
-- date-night: somewhere you'd take a date, first or fiftieth. Most places that pass. Not standing-room-only or rowdy places.
+- date-night: somewhere you'd take a date, first or fiftieth. Most places that pass. Not standing-room-only or rowdy places, and not casual ones (a BYOB canteen, a pizza-and-beer joint, a dive bar), even with low, warm light.
 - special-occasion: a clear step up from a usual date night: somewhere you'd choose for an anniversary or a milestone birthday, **and** it takes bookings. Any price, but the evening must feel marked: a room people talk about (historic, grand, theatrical or exceptionally romantic), or the website itself speaks of celebrations, anniversaries or special evenings. Being intimate, cosy or good for dates is **not** enough on its own. Most wine bars, cocktail bars, pubs and casual neighbourhood spots don't get this tag. When in doubt, leave it out.
 - friends-night-out: two or more friends, a catch-up or a group night. Almost any place that suits a date night.
 - family: dinner with family, from two people (a parent and a grown-up son or daughter) to a bigger group: somewhere you can talk, and it takes bookings. Not very loud, late-night or bar-only places.
