@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer } from './assess.ts'
+import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer, confirmsSolo } from './assess.ts'
 import { PROMPT_FILE } from './config.ts'
 
 const SITE = 'Candle Room. An intimate, candlelit wine bar in Soho. Small plates and natural wine. Walk-ins welcome at the bar.'
@@ -116,6 +116,31 @@ describe('checkAnswer', () => {
     expect(a.warnings[0]).toContain('Dropped "just me"')
     expect(a.confidence).toBe(0.9)
     expect(checkAnswer(goodAnswer, `${quiet} Grab a seat at the counter.`).occasions?.values).toContain('just-me')
+  })
+
+  it('does not read refused walk-ins or unrelated words as confirming "just me"', () => {
+    const no = [
+      'We do not accept walk-ins.',
+      "Sorry, we can't take walk-ins on Fridays.",
+      'Walk-ins are not accepted at this time.',
+      'Bookings essential. No walk-ins.',
+      'Order at the counter service window.',
+      'A solo guitarist plays on Sundays.',
+      'Make the evening your own.',
+      'Each restaurant has its own walk-in wine cellar.',
+      'No bookings via email or Instagram DM.',
+    ]
+    for (const text of no) expect(confirmsSolo(text), text).toBe(false)
+    const yes = [
+      'Walk-ins welcome at the bar.',
+      "We don't take bookings, walk-ins only.",
+      'NO RESERVATIONS in the evenings.',
+      'Grab a seat at the counter.',
+      'Twelve counter seats around the open kitchen.',
+      'Perfect for solo diners.',
+      'We hold back a few tables. We don\'t take large groups. Walk-ins always welcome.',
+    ]
+    for (const text of yes) expect(confirmsSolo(text), text).toBe(true)
   })
 
   it('corrects bars to the cuisine "Bar"', () => {

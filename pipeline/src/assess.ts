@@ -156,8 +156,23 @@ const BANNED = [
   { pattern: /\b(nestled|hidden gem|culinary journey|unforgettable|must[- ]visit)\b/i, why: 'uses a hype word' },
 ]
 
-/** Words on a website that confirm it suits someone on their own. */
-const SOLO_SIGNAL = /\bwalk[- ]?ins?\b|\bsolo\b|\bcounter\b|\bbar (seats?|seating|stools?)\b|\bseats? at the bar\b|\btable for one\b|\bdining alone\b|\bon your own\b/i
+/** Words on a website that confirm someone on their own can get a seat: walk-ins, bar or counter seats, solo diners. */
+const SOLO_SIGNAL =
+  /\bwalk[- ]?ins?\b(?![- ](wine )?(cellar|fridge|freezer|wardrobe|closet|cold ?room))|\bno (reservations|bookings)\b(?! (via|by|over|through))|\bfirst[- ]come,? first[- ]served\b|\bsolo (diners?|dining|guests?|drinkers?)\b|\b(dine|dining|eat|eating|drink|drinking|come|visit)\s+solo\b|\b(bar|counter) (seats?|seating|stools?|dining)\b|\bseats? at the (bar|counter)\b|\b(at|on) the (kitchen )?counter\b(?! service)|\btable for one\b|\bdining alone\b|\b(dine|dining|eat|eating|drink|drinking|come|pop in|drop in)\b[^.!?]{0,20}\bon your own\b/i
+/** Walk-ins welcomed outright: wins over refusal words in the same sentence ("we don't take bookings, walk-ins only"). */
+const WALK_IN_WELCOME = /\bwalk[- ]?ins? (are |always |very |most )*(welcome|accepted|only)\b|\bwalk[- ]?in only\b|\bno (reservations|bookings)\b(?! (via|by|over|through))|\bfirst[- ]come,? first[- ]served\b/i
+/** A sentence that turns walk-ins away ("we don't accept walk-ins", "walk-ins are not accepted"). */
+const WALK_IN_REFUSED = /\b(no|not|don'?t|do not|cannot|can'?t|unable to|never)\b[^.!?]{0,40}\bwalk[- ]?ins?\b|\bwalk[- ]?ins?\b[^.!?]{0,30}\b(not (accepted|available|possible|permitted)|unavailable)\b/i
+
+/**
+ * Does the website itself confirm someone on their own can get a seat? Checked sentence by
+ * sentence, so "we don't accept walk-ins" no longer counts as a yes.
+ */
+export function confirmsSolo(websiteText: string): boolean {
+  return websiteText
+    .split(/(?<=[.!?])\s+|\n+/)
+    .some((s) => WALK_IN_WELCOME.test(s) || (SOLO_SIGNAL.test(s) && !WALK_IN_REFUSED.test(s)))
+}
 
 function readTag<T extends string>(raw: unknown, allowed: readonly T[], name: string, warnings: string[]): Tag<T> | undefined {
   if (!raw || typeof raw !== 'object') return undefined
@@ -229,7 +244,7 @@ export function checkAnswer(raw: unknown, websiteText: string, photoCount = 0): 
     const invalid = values.filter((v) => !(OCCASIONS as readonly string[]).includes(v))
     if (invalid.length) warnings.push(`Occasion(s) ${invalid.join(', ')} aren't in the locked vocabulary, so were dropped.`)
     // "Just me" must be confirmed (PRODUCT.md): the website itself has to mention it.
-    if (valid.includes('just-me') && !SOLO_SIGNAL.test(websiteText)) {
+    if (valid.includes('just-me') && !confirmsSolo(websiteText)) {
       valid.splice(valid.indexOf('just-me'), 1)
       notes.push('Dropped "just me": the website never mentions walk-ins, solo diners or bar/counter seats.')
     }
