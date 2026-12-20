@@ -43,12 +43,19 @@ const SKIP_LINK = /\.(pdf|jpe?g|png|gif|webp|zip|docx?)(\?|$)|^(mailto|tel|javas
  * Up to `max` links on the same site worth reading after the homepage: an "about" type page
  * first (it says most about the atmosphere), then a menu page.
  */
+/**
+ * Anything a visitor can click to open a page: <a> links, and the link elements some site
+ * builders use instead (Cargo writes <media-item href="reservation">). Stylesheet <link>s and
+ * <base> are not pages.
+ */
+const LINKS = '[href]:not(link):not(base)'
+
 export function pickPages(html: string, pageUrl: string, max = 2): string[] {
   const $ = cheerio.load(html)
   const base = new URL(pageUrl)
   const about: string[] = []
   const menu: string[] = []
-  $('a[href]').each((_, el) => {
+  $(LINKS).each((_, el) => {
     const href = $(el).attr('href')?.trim() ?? ''
     if (!href || href.startsWith('#') || SKIP_LINK.test(href)) return
     let url: URL
@@ -154,6 +161,9 @@ export function venueSlug(address: string): string {
     const m = path.match(/\/venues\/([^/]+)/)
     if (m) return m[1]
   }
+  // DesignMyNight's booking pages all live at /book: the venue is the venue_id.
+  const venueId = url.searchParams.get('venue_id')
+  if (host.includes('designmynight.com') && venueId) return `venue${venueId}`
   return path.replace(/\/$/, '')
 }
 
@@ -176,7 +186,7 @@ export function findBookingLink(html: string, pageUrl: string): BookingLink | un
     if (page && !platform.some((p) => pageKey(p) === pageKey(page))) platform.push(page)
   }
   let ownPage: string | undefined
-  $('a[href]').each((_, el) => {
+  $(LINKS).each((_, el) => {
     const href = $(el).attr('href')?.trim() ?? ''
     let url: URL
     try {

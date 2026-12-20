@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractText, findBookingLink, isOwnWebsite, pickImages, pickPages, robotsRules } from './web.ts'
+import { extractText, findBookingLink, isOwnWebsite, pageKey, pickImages, pickPages, robotsRules } from './web.ts'
 
 const HOME = 'https://www.candleroom.co.uk/'
 
@@ -65,6 +65,11 @@ describe('findBookingLink', () => {
   it('ignores pages about walk-ins (no dishonest "Book a table" buttons)', () => {
     const html = page('<a href="/first-come-first-served/">Bookings</a><a href="/walk-ins">Book? Walk-ins only</a>')
     expect(findBookingLink(html, HOME)).toBeUndefined()
+  })
+
+  it('follows booking pages linked from site-builder elements, not just <a> (Cargo sites)', () => {
+    const html = page('<link rel="stylesheet" href="/reserve.css"><media-item class="linked" href="reservation"></media-item>')
+    expect(findBookingLink(html, HOME)).toEqual({ url: 'https://www.candleroom.co.uk/reservation', kind: 'own-page' })
   })
 
   it('finds nothing when there is no booking link', () => {
@@ -153,6 +158,15 @@ describe('findBookingLink', () => {
         '<a href="https://www.designmynight.com/london/bars/soho/candle-room">As seen on DesignMyNight</a>',
     )
     expect(findBookingLink(html, HOME)).toBeUndefined()
+  })
+})
+
+describe('pageKey', () => {
+  it('tells DesignMyNight venues apart by their venue_id (every booking page is /book)', () => {
+    const a = 'https://bookings.designmynight.com/book?venue_id=5cab49a27864b545187baba3&source=partner'
+    const b = 'https://bookings.designmynight.com/book?venue_id=546cb6f62b588ff241b8f47d&source=partner'
+    expect(pageKey(a)).not.toBe(pageKey(b))
+    expect(pageKey(a)).toBe(pageKey(a.replace('&source=partner', '')))
   })
 })
 
