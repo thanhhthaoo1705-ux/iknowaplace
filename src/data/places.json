@@ -170,7 +170,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.experimentalgroup.com/explore-experimental-cocktail-club",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.experimentalgroup.com/explore-experimental-cocktail-club",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "primeur",
@@ -277,7 +278,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.hollybushhampstead.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.hollybushhampstead.co.uk/",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "brunswick-house",
@@ -658,7 +660,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://elliesbar.com/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://elliesbar.com/",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -1161,7 +1164,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://passionevino.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.opentable.co.uk/r/passione-vino-shoreditch-london",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "the-dover",
@@ -1461,7 +1465,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://oneclubrow.com/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.sevenrooms.com/explore/oneclubrow/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -1630,7 +1635,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.littlecellars.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://booking.stampede.ai/v2/70dee79a-2f42-4c94-906c-55b6bc56a0a2/S3YVW6PLEAO3",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "peckham-bazaar",
@@ -1757,7 +1763,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://milestonehotel.com/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.opentable.co.uk/chenestons",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -1865,7 +1872,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://maggie-jones.co.uk/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://booking.favouritetable.com/?SiteCode=1399",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -2058,7 +2066,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.instagram.com/ruths.london/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.sevenrooms.com/explore/ruths/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -2121,7 +2130,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.themitrehydepark.com/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.themitrehydepark.com/",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "strakers",
@@ -2827,7 +2837,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.devonshiresoho.co.uk/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.devonshiresoho.co.uk/",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -2889,7 +2900,8 @@
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.angelina.london/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.sevenrooms.com/reservations/angelina",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
