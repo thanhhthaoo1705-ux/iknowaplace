@@ -380,7 +380,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://blanchettesoho.co.uk/",
@@ -535,7 +536,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://barlevan.co.uk/",
@@ -600,7 +602,8 @@
     "cuisineGroup": "African & Caribbean",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://impalasoho.com/",
@@ -718,7 +721,8 @@
     "cuisineGroup": "Spanish & Portuguese",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.theporthouse.co.uk/",
@@ -1403,7 +1407,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://rogueslondon.uk/",
@@ -1453,7 +1458,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.littlecellars.co.uk/",
@@ -1486,7 +1492,8 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.levanlondon.co.uk/",
@@ -1520,7 +1527,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.arabicalondon.com/",
@@ -1732,7 +1740,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://thisistowerhouse.com/",
@@ -2141,7 +2150,8 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/smithfield",

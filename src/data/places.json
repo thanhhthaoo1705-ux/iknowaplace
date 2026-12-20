@@ -383,7 +383,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://blanchettesoho.co.uk/",
@@ -566,7 +567,8 @@
     "shortDescription": "A little slice of Paris in Peckham, with natural wines, small plates and a wonderfully relaxed atmosphere. Equally suited to a spontaneous date or a glass of wine by yourself.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://barlevan.co.uk/",
@@ -644,7 +646,8 @@
     "shortDescription": "Industrial interiors meet the bold flavours of North African cooking. A date spot for people who prefer something a little edgier than the traditional romantic restaurant.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://impalasoho.com/",
@@ -766,7 +769,8 @@
     "shortDescription": "A dark, candlelit hideaway on the Strand. Order a few tapas, share a bottle of Spanish wine and forget you're in the middle of the West End.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.theporthouse.co.uk/",
@@ -1506,7 +1510,8 @@
     "occasions": [
       "date-night",
       "special-occasion",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://rogueslondon.uk/",
@@ -1545,7 +1550,8 @@
     "shortDescription": "A cosy Camberwell wine bar with Parisian-inspired small plates and plenty of interesting wines available by the glass. Ideal for a spontaneous midweek catch-up.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.littlecellars.co.uk/",
@@ -1583,7 +1589,8 @@
     "shortDescription": "Deep burgundy interiors, soft lighting, French-inspired cooking and a particularly good soundtrack. A lovely combination of Parisian bistro romance and Peckham cool.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://www.levanlondon.co.uk/",
@@ -1603,7 +1610,8 @@
     "occasions": [
       "date-night",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.arabicalondon.com/",
@@ -1809,7 +1817,8 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
-      "family"
+      "family",
+      "just-me"
     ],
     "priceBand": "£££",
     "websiteUrl": "https://thisistowerhouse.com/",
@@ -2073,7 +2082,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://jiaonest.life",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.sevenrooms.com/explore/jiaonestvenue/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
@@ -2271,7 +2281,8 @@
     "shortDescription": "Rustic and warm, with wooden wine crates, right beside Smithfield Market. It feels a world away from the streets outside.",
     "occasions": [
       "date-night",
-      "friends-night-out"
+      "friends-night-out",
+      "just-me"
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/smithfield",
