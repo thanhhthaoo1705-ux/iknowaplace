@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer, confirmsSolo } from './assess.ts'
+import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer, refusesSolo } from './assess.ts'
 import { PROMPT_FILE } from './config.ts'
 
 const SITE = 'Candle Room. An intimate, candlelit wine bar in Soho. Small plates and natural wine. Walk-ins welcome at the bar.'
@@ -104,43 +104,40 @@ describe('checkAnswer', () => {
   it('drops values outside the locked vocabulary', () => {
     const a = checkAnswer({ ...goodAnswer, placeType: { value: 'Wine Bar', confidence: 1, reason: '' }, occasions: { values: ['date-night', 'brunch'], confidence: 1, reason: '' } }, SITE)
     expect(a.placeType).toBeUndefined()
-    expect(a.occasions?.values).toEqual(['date-night'])
+    expect(a.occasions?.values).toEqual(['date-night', 'just-me'])
     expect(a.warnings.join(' ')).toMatch(/Place type "Wine Bar"/)
     expect(a.warnings.join(' ')).toMatch(/brunch/)
   })
 
-  it('keeps "just me" only when the website confirms it, without lowering confidence', () => {
+  it('adds "just me" to every place unless the website says it won\'t seat one person', () => {
     const quiet = 'An intimate, candlelit wine bar in Soho. Small plates and natural wine.'
-    const a = checkAnswer(goodAnswer, quiet)
-    expect(a.occasions?.values).toEqual(['date-night', 'friends-night-out'])
-    expect(a.warnings[0]).toContain('Dropped "just me"')
+    const noSolo = { ...goodAnswer, occasions: { values: ['date-night', 'friends-night-out'], confidence: 0.8, reason: '' } }
+    const a = checkAnswer(noSolo, quiet)
+    expect(a.occasions?.values).toEqual(['date-night', 'friends-night-out', 'just-me'])
+    expect(a.warnings).toEqual([])
     expect(a.confidence).toBe(0.9)
-    expect(checkAnswer(goodAnswer, `${quiet} Grab a seat at the counter.`).occasions?.values).toContain('just-me')
+    const refused = checkAnswer(goodAnswer, `${quiet} Bookings are for a minimum of two guests.`)
+    expect(refused.occasions?.values).toEqual(['date-night', 'friends-night-out'])
+    expect(refused.confidence).toBe(0.9)
   })
 
-  it('does not read refused walk-ins or unrelated words as confirming "just me"', () => {
-    const no = [
-      'We do not accept walk-ins.',
-      "Sorry, we can't take walk-ins on Fridays.",
-      'Walk-ins are not accepted at this time.',
-      'Bookings essential. No walk-ins.',
-      'Order at the counter service window.',
-      'A solo guitarist plays on Sundays.',
-      'Make the evening your own.',
-      'Each restaurant has its own walk-in wine cellar.',
-      'No bookings via email or Instagram DM.',
-    ]
-    for (const text of no) expect(confirmsSolo(text), text).toBe(false)
+  it('reads only a clear refusal as "won\'t seat one person"', () => {
     const yes = [
-      'Walk-ins welcome at the bar.',
-      "We don't take bookings, walk-ins only.",
-      'NO RESERVATIONS in the evenings.',
-      'Grab a seat at the counter.',
-      'Twelve counter seats around the open kitchen.',
-      'Perfect for solo diners.',
-      'We hold back a few tables. We don\'t take large groups. Walk-ins always welcome.',
+      'Bookings are for a minimum of two guests.',
+      'Minimum party size of 2.',
+      'Tables for 2 people or more.',
+      'The tasting menu is priced per couple.',
+      'Sorry, no solo bookings at weekends.',
     ]
-    for (const text of yes) expect(confirmsSolo(text), text).toBe(true)
+    for (const text of yes) expect(refusesSolo(text), text).toBe(true)
+    const no = [
+      'Walk-ins welcome at the bar.',
+      'A table for two by the fire.',
+      'Perfect for two people sharing.',
+      'We do not accept walk-ins.',
+      'Minimum spend applies for groups of 8 or more.',
+    ]
+    for (const text of no) expect(refusesSolo(text), text).toBe(false)
   })
 
   it('corrects bars to the cuisine "Bar"', () => {

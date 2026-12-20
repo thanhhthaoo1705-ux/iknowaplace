@@ -86,7 +86,7 @@ lines = [
     ("", body),
     ("Tagging rules", Font(name=F, bold=True, size=11)),
     ("• Occasions: every one the place suits (at least 1). See docs/PRODUCT.md for when each applies.", body),
-    ("• just-me only if walk-ins or 1-person bookings are confirmed.", body),
+    ("• just-me on every place, unless it's known not to seat one person (a minimum of two, or a menu priced per couple).", body),
     ("• Wine and cocktail bars: Cuisine group and label = Bar. Pubs: use their food's cuisine.", body),
     ("• Borderline neighbourhood: main zone in Zone, the other in Zone 2. Chains: one row per branch, named 'Brand Neighbourhood'.", body),
     ("• Pick places that have their own website (the AI is tested against these).", body),
