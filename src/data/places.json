@@ -698,7 +698,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.instagram.com/shankeys.hackney/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://www.exploretock.com/shankeys",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "the-hart",
