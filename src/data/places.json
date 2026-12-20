@@ -234,7 +234,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://noblerot.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://noblerot.co.uk/restaurant/lambs-conduit",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "sorella",
@@ -1567,7 +1568,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://albers.london/",
-    "bookingLabel": "Visit website"
+    "bookingUrl": "https://live.tebi.co/ecom/reservations/715413_8405addb96c5c9208b25cba25655ffa72e343f7f56d79d90cadca989077a51cc",
+    "bookingLabel": "Book a table on their site"
   },
   {
     "id": "rogues",
