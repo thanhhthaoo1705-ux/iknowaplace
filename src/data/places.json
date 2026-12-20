@@ -1223,7 +1223,8 @@
     ],
     "priceBand": "££££",
     "websiteUrl": "https://www.instagram.com/cycene.bms/",
-    "bookingLabel": "Visit website",
+    "bookingUrl": "https://www.sevenrooms.com/explore/cycene/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   },
   {
