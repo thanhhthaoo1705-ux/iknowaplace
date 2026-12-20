@@ -287,7 +287,8 @@
     ],
     "priceBand": "£££",
     "websiteUrl": "https://brunswickhouse.london/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "discount-suit-company",
@@ -366,7 +367,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.wcbars.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "blanchette",
@@ -1408,7 +1410,8 @@
     "priceBand": "££",
     "websiteUrl": "https://www.opentable.co.uk/r/tavern-restaurant-london",
     "bookingUrl": "https://www.opentable.co.uk/r/tavern-restaurant-london",
-    "bookingLabel": "Book a table on their site"
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   },
   {
     "id": "galvin-la-chapelle",
@@ -2386,7 +2389,8 @@
     ],
     "priceBand": "££",
     "websiteUrl": "https://www.wcbars.co.uk/",
-    "bookingLabel": "Visit website"
+    "bookingLabel": "Visit website",
+    "favourite": true
   },
   {
     "id": "vivat-bacchus-london-bridge",
@@ -2760,6 +2764,192 @@
     "priceBand": "££",
     "websiteUrl": "https://newcomerwines.com/",
     "bookingLabel": "Visit website",
+    "favourite": true
+  },
+  {
+    "id": "below-stone-nest",
+    "name": "Below Stone Nest",
+    "source": "insider",
+    "placeType": "cocktail-bar",
+    "cuisineGroup": "Bar",
+    "cuisineLabel": "Bar",
+    "zone": "Central",
+    "neighbourhood": "Soho",
+    "shortDescription": "A basement bar under a former Welsh chapel on Shaftesbury Avenue, with distressed walls, live music and a moody, Left Bank Paris feel. No bookings, so just turn up and find a dark corner.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.belowsoho.london/",
+    "bookingLabel": "Visit website",
+    "favourite": true
+  },
+  {
+    "id": "cloth-cornhill",
+    "name": "Cloth Cornhill",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Modern British",
+    "zone": "Central",
+    "neighbourhood": "The City",
+    "shortDescription": "The Cloth team have brought old Simpson's Tavern back to life down a narrow City alley: a pub downstairs and the old grill room upstairs. History in every wall, and lovely for a long, wine-led dinner.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.clothrestaurants.com/",
+    "bookingUrl": "https://www.clothrestaurants.com/book-cornhill",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "kid",
+    "name": "KiD",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "cuisineLabel": "Turkish grill",
+    "zone": "Central",
+    "neighbourhood": "Soho",
+    "shortDescription": "A Turkish grill on Frith Street from the chef behind Mangal II, built around wood fire and glowing embers. Lively but warm, and made for sharing a table.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://kid.london/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/kid/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "simpsons-in-the-strand",
+    "name": "Simpson's in the Strand",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Traditional British",
+    "zone": "Central",
+    "neighbourhood": "Covent Garden",
+    "shortDescription": "The grand old dining room on the Strand, restored and reopened in 2026 after years shut. Pure old-London theatre, and one for the big celebrations.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "family"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.simpsonsinthestrand.co.uk/",
+    "bookingUrl": "https://www.opentable.co.uk/r/grand-divan-london",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "silva",
+    "name": "Silva",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "cuisineLabel": "Mediterranean",
+    "zone": "Central",
+    "neighbourhood": "Mayfair",
+    "shortDescription": "A small Mediterranean restaurant tucked away on Bruton Place, a quiet Mayfair mews. Quietly elegant, and just right for a date.",
+    "occasions": [
+      "date-night",
+      "special-occasion"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://silvarestaurant.co.uk/",
+    "bookingUrl": "https://www.opentable.co.uk/r/silva-restaurant-reservations-greater-london?restref=387921",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "the-parakeet",
+    "name": "The Parakeet",
+    "source": "insider",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Gastropub",
+    "zone": "North",
+    "neighbourhood": "Kentish Town",
+    "shortDescription": "A handsome Victorian pub on Kentish Town Road, with a big bar up front and a dining room around a wood-fired open kitchen at the back. Warm, smoky and a proper treat for a pub.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.opentable.co.uk/r/the-parakeet-london",
+    "bookingUrl": "https://www.opentable.co.uk/r/the-parakeet-london",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "the-hero",
+    "name": "The Hero",
+    "source": "insider",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Gastropub",
+    "zone": "West",
+    "neighbourhood": "Maida Vale",
+    "shortDescription": "A grand old Maida Vale pub, from the people behind The Hart, with a relaxed bar downstairs and a more polished grill room upstairs. Easy to settle in for the whole evening.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://theherow9.com/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/thehero/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "compton-arms",
+    "name": "Compton Arms",
+    "source": "insider",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Pub dining",
+    "zone": "North",
+    "neighbourhood": "Highbury",
+    "shortDescription": "A tiny 18th-century cottage of a pub on a quiet Highbury side street, said to be one of the inspirations for George Orwell's ideal pub. Small, snug and very easy to love.",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.comptonarms.co.uk/",
+    "bookingUrl": "https://www.sevenrooms.com/reservations/thecomptonarms",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "the-horses",
+    "name": "The Horses",
+    "source": "insider",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Seafood pub",
+    "zone": "Central",
+    "alsoInZone": "North",
+    "neighbourhood": "Clerkenwell",
+    "shortDescription": "There's been a pub on this Clerkenwell street since the 1690s. Now it's a pub downstairs with cosy dining rooms above, from the people behind The Hart. Warm, old and made for a long dinner.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.thehorsesec1.com/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/thehorses/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
     "favourite": true
   }
 ]

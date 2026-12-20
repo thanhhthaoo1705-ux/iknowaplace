@@ -1,8 +1,16 @@
 # iknowaplace — handoff
 
-Last updated: 19 Dec 2026 (evening)
+Last updated: 20 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
+
+## 20 Dec 2026: the owner's new Insider's picks
+
+The owner sent 20 names to check, add and mark as Insider's picks. **248 places now (147 from the sheet + 101 AI-found), 80 Insider's picks (was 239 and 66).** Sheet backups in `data/backups/2026-12-20-*.xlsx`; Journey canvas updated (`1797800659-5dcb`).
+- **Already Insider's picks:** Bistro Freddie, Cloth (Smithfield), The Hart, Elsa (Elsa Bistro and Wine House, AI-found) and Goodbye Horses (AI-found).
+- **Marked as picks:** WC Clapham, WC Bloomsbury, Brunswick House, Tavern (Shoreditch; the owner wrote "tarvern") in `data/insider-picks.xlsx`; St John's Tavern (Archway, AI-found) in `pipeline/review-2026-12-13.xlsx`.
+- **Added as picks (sheet rows 154–162):** Below Stone Nest (Soho, cocktail bar, walk-in only, so `just-me` and no booking link), Cloth Cornhill (The City, the old Simpson's Tavern), KiD (Soho), Simpson's in the Strand (Covent Garden), Silva (Mayfair), The Parakeet (Kentish Town), The Hero (Maida Vale), Compton Arms (Highbury), The Horses (Clerkenwell, Zone 2 North like the other Clerkenwell pubs). Checked online as open (the newer openings date from Sep–Oct 2026); websites and booking links taken from the venues' own sites. Google Place IDs found for all 9. **Purple cells for the owner to confirm:** cuisine label, occasions, price band, button label and the note (written by Claude in the site's voice: rooms and history only, no dishes or prices). The Parakeet has no own website found, so its OpenTable page is used for both (as for Tavern).
+- **Not added, waiting for the owner:** Jazzlive at the Crypt (Camberwell; a ticketed Friday jazz club, so a music event rather than a restaurant or bar), "Jazz Wednesdays" (not a venue name: which place?) and Soho House (members only, so visitors can't book).
 
 ## 19 Dec 2026: porting the journey into the site (`src/`), stage by stage
 
@@ -330,7 +338,7 @@ The layout and journey stay; the **look** changes: typography, colours, textures
 
 ## Where things stand (v1 steps 1–6 done)
 - **Site:** the full journey works: entry → occasion → where → results (faceted filters) → detail → outbound links, plus ♡ Saved (localStorage). React 19 + TypeScript + Vite + Tailwind v4 + react-router.
-- **Places: 239** = 138 Insider picks (66 marked Insider's pick; `src/data/places.json`, from the sheet via `npm run convert-picks`) + 101 AI-recommended (`src/data/ai-places.json`, via `npm run pipeline:merge`, rounds 1–4). Newcomer Wines Dalston added as an Insider's pick on 16 Dec.
+- **Places: 248 since 20 Dec (80 Insider's picks; see the top). Before that, 239** = 138 Insider picks (66 marked Insider's pick; `src/data/places.json`, from the sheet via `npm run convert-picks`) + 101 AI-recommended (`src/data/ai-places.json`, via `npm run pipeline:merge`, rounds 1–4). Newcomer Wines Dalston added as an Insider's pick on 16 Dec.
 - **Round 4 done (15–16 Dec 2026):** 500 candidates, 377 judged by the AI (123 had no website text), 64 to review + 5 spot checks in `pipeline/review-2026-12-16.xlsx`. The owner kept 15 (one with fixed tags) and rejected 49; spot checks left blank (agree with the AI). Area fixes made before the merge: Naïfs → Peckham, Maremma → Brixton (the AI had used housing-estate names). il trillo (World's End, Chelsea) moved to West; Augustine Kitchen was mislabelled "World's End" but is at 63 Battersea Bridge Road, so it is now Battersea, South (owner, 16 Dec). Gemini 503 errors are retried by simply running `pipeline:qualify` again. For the next round: `discover --new-round`, then gather, qualify, review, and after the review merge, place-ids, sync_places + canvas, commit, push.
 - **AI taste rule:** `taste-v5` (14 Dec, adopted). Check changes with `npm run pipeline:qualify -- --reviewed --run <name>`, `-- --favourites --run <name>`, then `npm run pipeline:taste -- --run <name>`.
 - **Live Google data:** each place's Place ID is in `src/data/google-place-ids.json` (`npm run pipeline:place-ids`). Cards show 1 photo; the detail page shows 4 photos per place in total (the card's photo reused + 3 more on scroll; **to change to 3** when the journey is ported: 1 main above the note + 2 below, decided 18 Dec), today's hours with open now, the week, the rating, photographer credits and Google Maps attribution. The "why it's on the list" line is a **"blind date with a book" quote card** after the photos. With no photo, a **book cover** (the name on brown paper) appears instead.

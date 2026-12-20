@@ -2559,5 +2559,156 @@
     "priceBand": "££",
     "websiteUrl": "https://newcomerwines.com/",
     "note": "An Austrian-run wine shop by day and wine bar by night on Dalston Lane, with a list rewritten every week and a garden for cosy evenings. Walk in, ask what's new and settle in with some Speck."
+  },
+  {
+    "id": "below-stone-nest",
+    "name": "Below Stone Nest",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "cocktail-bar",
+    "cuisineGroup": "Bar",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.belowsoho.london/",
+    "note": "A basement bar under a former Welsh chapel on Shaftesbury Avenue, with distressed walls, live music and a moody, Left Bank Paris feel. No bookings, so just turn up and find a dark corner."
+  },
+  {
+    "id": "cloth-cornhill",
+    "name": "Cloth Cornhill",
+    "passesRule": true,
+    "neighbourhood": "The City",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.clothrestaurants.com/",
+    "note": "The Cloth team have brought old Simpson's Tavern back to life down a narrow City alley: a pub downstairs and the old grill room upstairs. History in every wall, and lovely for a long, wine-led dinner."
+  },
+  {
+    "id": "kid",
+    "name": "KiD",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://kid.london/",
+    "note": "A Turkish grill on Frith Street from the chef behind Mangal II, built around wood fire and glowing embers. Lively but warm, and made for sharing a table."
+  },
+  {
+    "id": "simpsons-in-the-strand",
+    "name": "Simpson's in the Strand",
+    "passesRule": true,
+    "neighbourhood": "Covent Garden",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "family"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.simpsonsinthestrand.co.uk/",
+    "note": "The grand old dining room on the Strand, restored and reopened in 2026 after years shut. Pure old-London theatre, and one for the big celebrations."
+  },
+  {
+    "id": "silva",
+    "name": "Silva",
+    "passesRule": true,
+    "neighbourhood": "Mayfair",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "date-night",
+      "special-occasion"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://silvarestaurant.co.uk/",
+    "note": "A small Mediterranean restaurant tucked away on Bruton Place, a quiet Mayfair mews. Quietly elegant, and just right for a date."
+  },
+  {
+    "id": "the-parakeet",
+    "name": "The Parakeet",
+    "passesRule": true,
+    "neighbourhood": "Kentish Town",
+    "zone": "North",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.opentable.co.uk/r/the-parakeet-london",
+    "note": "A handsome Victorian pub on Kentish Town Road, with a big bar up front and a dining room around a wood-fired open kitchen at the back. Warm, smoky and a proper treat for a pub."
+  },
+  {
+    "id": "the-hero",
+    "name": "The Hero",
+    "passesRule": true,
+    "neighbourhood": "Maida Vale",
+    "zone": "West",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://theherow9.com/",
+    "note": "A grand old Maida Vale pub, from the people behind The Hart, with a relaxed bar downstairs and a more polished grill room upstairs. Easy to settle in for the whole evening."
+  },
+  {
+    "id": "compton-arms",
+    "name": "Compton Arms",
+    "passesRule": true,
+    "neighbourhood": "Highbury",
+    "zone": "North",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "friends-night-out"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.comptonarms.co.uk/",
+    "note": "A tiny 18th-century cottage of a pub on a quiet Highbury side street, said to be one of the inspirations for George Orwell's ideal pub. Small, snug and very easy to love."
+  },
+  {
+    "id": "the-horses",
+    "name": "The Horses",
+    "passesRule": true,
+    "neighbourhood": "Clerkenwell",
+    "zone": "Central",
+    "alsoInZone": "North",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.thehorsesec1.com/",
+    "note": "There's been a pub on this Clerkenwell street since the 1690s. Now it's a pub downstairs with cosy dining rooms above, from the people behind The Hart. Warm, old and made for a long dinner."
   }
 ]

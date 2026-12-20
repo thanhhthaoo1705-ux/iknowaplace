@@ -1597,6 +1597,7 @@
     "priceBand": "££",
     "websiteUrl": "http://www.stjohnstavern.com/",
     "bookingLabel": "Visit website",
+    "favourite": true,
     "aiConfidence": 0.9,
     "aiEvidence": "“the magnificent Victorian St. John’s Tavern provides a superb backdrop for any event.”\nphoto 4: a candlelit round table nestled against deep red buttoned leather banquettes with patrons enjoying drinks\nphoto 5: a wooden dining table lit by a thick pillar candle, surrounded by hearty British dishes and wine",
     "osmId": "way/70609598",
