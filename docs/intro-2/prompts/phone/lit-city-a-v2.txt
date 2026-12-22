@@ -1,0 +1,7 @@
+This picture has a black band above and below a scene. Fill only the two black bands. Leave the scene in the middle exactly as it is, pixel for pixel: same size, same position, same crop. The map still runs off the right and bottom edges of the scene as it does now, so do not show the map's right edge or its bottom edge. Join the new parts to the scene seamlessly, with no visible seam or change in light, colour, grain or focus.
+
+Top band: the same dark wooden desk continuing a little further back, then a plain dark background that fades smoothly to near black. No furniture, shelves, boards, steps, walls with details or second table. Only soft darkness with a faint warm glow from the candle.
+
+Bottom band: the same desk top continuing towards the camera, the same fine, small wood grain as the desk near the candle (not wide floorboards), softly out of focus and fading into shadow at the bottom edge.
+
+Nothing new anywhere: no props, objects, papers or people. The candle stays the only light.
