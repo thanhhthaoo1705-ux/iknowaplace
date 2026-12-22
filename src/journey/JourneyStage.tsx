@@ -257,7 +257,7 @@ export default function JourneyStage() {
       )}
       <div ref={labelsEl} className="pointer-events-none absolute inset-0 z-10" />
 
-      {vals && !onFilm && <StreetOverlays vals={vals} selRef={selRef} ideaRef={ideaRef} />}
+      {vals && !onFilm && <StreetOverlays vals={vals} selRef={selRef} ideaRef={ideaRef} phone={!!street?.listOnly} />}
 
       {filmShown && (
         <div
