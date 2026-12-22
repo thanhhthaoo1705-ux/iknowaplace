@@ -10,6 +10,9 @@
 //        (every place the owner has kept or rejected, for the taste test: see taste.ts)
 //   npm run pipeline:qualify -- --favourites --run taste-v2
 //        (the owner's Insider's picks, from the answer key: every one should reach the sheet)
+//   npm run pipeline:qualify -- --site --run site-2026-12-22
+//        (every place on the site, human picks and AI-found, each with its booking link, so
+//        "takes bookings" can be judged; used to recheck occasions such as special occasion)
 //
 // Needs GEMINI_API_KEY in .env. Answers are saved in pipeline/cache/assessments/, and places
 // already assessed are skipped, so a run can be stopped and restarted.
@@ -19,7 +22,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { GoogleGenAI } from '@google/genai'
 import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer } from './assess.ts'
-import { AI_PAUSE_MS, ANSWER_KEY_FILE, CACHE_DIR, GEMINI_MODEL, MAX_EVIDENCE_CHARS, PROMPT_FILE, ROOT } from './config.ts'
+import { AI_PAUSE_MS, AI_PLACES_FILE, ANSWER_KEY_FILE, CACHE_DIR, GEMINI_MODEL, MAX_EVIDENCE_CHARS, PLACES_FILE, PROMPT_FILE, ROOT } from './config.ts'
 import { assessmentDir, assessmentFile, type SavedAssessment } from './assessments.ts'
 import { evidenceFile, type Evidence } from './gather.ts'
 import { readDecisions, readFavourites } from './taste.ts'
@@ -27,7 +30,7 @@ import { readDecisions, readFavourites } from './taste.ts'
 /** Thrown when the free tier's daily allowance for the model is used up: no point retrying. */
 export class DailyLimitError extends Error {}
 
-type Target = { key: string; name: string; neighbourhood?: string; osmType?: string; osmCuisine?: string }
+type Target = { key: string; name: string; neighbourhood?: string; osmType?: string; osmCuisine?: string; booking?: string }
 
 const args = process.argv.slice(2)
 const limitArg = args.indexOf('--limit')
@@ -38,6 +41,11 @@ const usePhotos = !args.includes('--no-photos')
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function targets(): Promise<Target[]> {
+  if (args.includes('--site')) {
+    if (runArg < 0) throw new Error('--site needs its own --run name, so the original answers are kept')
+    const read = async (file: string): Promise<SitePlace[]> => JSON.parse(await readFile(file, 'utf8'))
+    return [...(await read(PLACES_FILE)), ...(await read(AI_PLACES_FILE))].map(siteTarget)
+  }
   if (args.includes('--favourites')) {
     if (runArg < 0) throw new Error('--favourites needs its own --run name')
     return (await readFavourites()).map((k) => ({ key: k.key, name: k.name, neighbourhood: k.neighbourhood }))
@@ -60,6 +68,14 @@ async function targets(): Promise<Target[]> {
     osmType: c.amenity,
     osmCuisine: c.osmCuisine,
   }))
+}
+
+type SitePlace = { id: string; name: string; neighbourhood: string; source: string; osmId?: string; bookingUrl?: string }
+
+/** A site place as an AI target: its evidence key (human picks were gathered as answer-key places) and booking link. */
+export function siteTarget(p: SitePlace): Target {
+  const key = p.source === 'ai' && p.osmId ? p.osmId.replace('/', '-') : `key-${p.id}`
+  return { key, name: p.name, neighbourhood: p.neighbourhood, booking: p.bookingUrl ?? '' }
 }
 
 /** Calls Gemini, waiting and retrying when the free tier is busy or rate-limited. */

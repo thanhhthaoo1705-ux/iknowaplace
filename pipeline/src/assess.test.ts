@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ANSWER_SCHEMA, buildInstructions, buildMessage, checkAnswer, refusesSolo } from './assess.ts'
+import { ANSWER_SCHEMA, bookingFact, buildInstructions, buildMessage, checkAnswer, refusesSolo } from './assess.ts'
 import { PROMPT_FILE } from './config.ts'
 
 const SITE = 'Candle Room. An intimate, candlelit wine bar in Soho. Small plates and natural wine. Walk-ins welcome at the bar.'
@@ -46,6 +46,15 @@ describe('buildMessage', () => {
     const page = [{ url: 'https://x.example', title: 'X', text: 'hello' }]
     expect(buildMessage({ name: 'X' }, page, 1000, 3)).toContain('3 photo(s) from the venue')
     expect(buildMessage({ name: 'X' }, page, 1000)).toContain('No photos are available')
+  })
+
+  it('adds the booking fact only when one is given', () => {
+    const page = [{ url: 'https://x.example', title: 'X', text: 'hello' }]
+    expect(buildMessage({ name: 'X', booking: 'https://www.sevenrooms.com/x' }, page, 1000)).toContain(
+      'Booking: it takes bookings online (booking page: https://www.sevenrooms.com/x)',
+    )
+    expect(buildMessage({ name: 'X', booking: '' }, page, 1000)).toContain('no online booking page was found')
+    expect(buildMessage({ name: 'X' }, page, 1000)).not.toContain('Booking:')
   })
 
   it('stops adding website text at the limit', () => {
@@ -194,5 +203,12 @@ describe('checkAnswer: character (the owner\'s taste)', () => {
   it('asks the AI for the character score first', () => {
     expect(Object.keys(ANSWER_SCHEMA.properties)[0]).toBe('character')
     expect(ANSWER_SCHEMA.required).toContain('character')
+  })
+})
+
+describe('bookingFact', () => {
+  it('names the booking page, or says none was found', () => {
+    expect(bookingFact('https://book.example')).toBe('Booking: it takes bookings online (booking page: https://book.example)')
+    expect(bookingFact('')).toMatch(/^Booking: no online booking page was found/)
   })
 })

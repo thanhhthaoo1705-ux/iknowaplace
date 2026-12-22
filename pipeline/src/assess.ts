@@ -60,8 +60,19 @@ export function buildInstructions(promptFile: string): string {
 export type PageText = { url: string; title: string; text: string }
 
 /** What the AI is told about one place. The owner's own tags are never included. */
+/**
+ * What we know about booking, for the "takes bookings" part of special occasion and family.
+ * The link is checked by hand or by `pipeline:booking` (often a platform page the website
+ * never mentions), so the AI can't find it in the website text alone. '' means none found.
+ */
+export function bookingFact(bookingUrl: string): string {
+  return bookingUrl
+    ? `Booking: it takes bookings online (booking page: ${bookingUrl})`
+    : 'Booking: no online booking page was found (it may book by phone or email, or not at all)'
+}
+
 export function buildMessage(
-  place: { name: string; neighbourhood?: string; osmType?: string; osmCuisine?: string },
+  place: { name: string; neighbourhood?: string; osmType?: string; osmCuisine?: string; booking?: string },
   pages: PageText[],
   maxChars: number,
   photoCount = 0,
@@ -71,6 +82,7 @@ export function buildMessage(
     place.neighbourhood && `Area: ${place.neighbourhood}, London`,
     place.osmType && `OpenStreetMap says it's a: ${place.osmType}`,
     place.osmCuisine && `OpenStreetMap cuisine: ${place.osmCuisine}`,
+    place.booking !== undefined && bookingFact(place.booking),
   ].filter(Boolean)
   let budget = maxChars
   const sections: string[] = []
