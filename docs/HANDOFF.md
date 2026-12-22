@@ -349,7 +349,7 @@ The layout and journey stay; the **look** changes: typography, colours, textures
 - The current entry ("lighting the candle", `src/screens/Entry.tsx` + `src/entry/scroll.ts`) and the quote card (`src/components/QuoteCard.tsx`) are the starting point and may be restyled.
 
 ### 3. After that (see the full list in the last chat)
-- **Deploy.** Hosting not yet chosen: **Vercel** (recommended) or Netlify. The single-page app needs a rewrite rule so refreshing `/place/…` works. Suggested: deploy early to a private link so the owner can test on their phone during the design work.
+- **Deploy.** Hosting not yet chosen: **Vercel** (recommended) or Netlify. `vercel.json` (22 Dec 2026) already has the rewrite rule (refreshing `/street?…` or any page works) and the security headers, tested in Chrome with the built site: no blocked content, photos load. On Netlify these would need porting to `netlify.toml`. Suggested: deploy early to a private link so the owner can test on their phone during the design work.
 - **Launch-day Google settings** (also in project memory): add the live domain to the `iknowaplace-browser` key; raise the budget from £5 to **£70** (raised from £20 by the owner, 18 Dec); daily limits ≈ **320 photos**; the site no longer looks up hours (19 Dec), so Place Details calls are only the free photo lists: set that limit from the code (one per card or panel opened, once per visit); write the date to drop back to £5 (launch + 3 months) into `docs/PRODUCT.md`.
 - Owner tests on phone and desktop.
 - Link preview (Open Graph image and title), accessibility and speed check (Lighthouse), gentle page transitions.
