@@ -6,6 +6,13 @@ Last updated: 22 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
+## 22 Dec 2026: phone version started
+
+- **Phones get no 3D street (owner):** List view only; the 3D street is never built on a phone (`device.ts`, `SiteStreet(listOnly)`; PRODUCT.md → List view). Cause: the street's pictures crashed Chrome on the owner's iPhone already on "What's the occasion?" (it loads in the background there).
+- **Night map on phones:** it no longer leans towards a finger (mouse only), and keeps its size when the address bar slides in and out (`steadyH` in `nightMap.ts`).
+- **Testing on a real phone:** a second dev server with `--host --bypass-lock` on port 5174 (http://<laptop's Wi-Fi address>:5174). Google photos don't load there (the key accepts only `localhost:5173`), so list cards show no photo.
+- **Still to decide, one at a time:** what "no animations on phones" covers (entry film; map glide and zoom); the List view header on phones (fixed, about a quarter of the screen, cards scroll under it); "Book a table" at the very bottom of the place panel; "Where to?" covering the map; the band behind "Step 1 of 2"; logo → "The idea" from Saved (didn't open in a scripted test).
+
 ## 22 Dec 2026: six more Insider's picks
 
 The owner asked for Tamila, Dorian, KiD, Bottarga, Aces and Moi Soho as Insider's picks. **254 places now (153 human picks + 101 AI-found), 86 with the Insider's pick tag (70 human picks, 16 AI-found; was 248 and 80).** Sheet backup `data/backups/insider-picks-2026-12-22-before-six-picks.xlsx`; Journey canvas updated (`1797971920-1e04`, only its place list changed).
