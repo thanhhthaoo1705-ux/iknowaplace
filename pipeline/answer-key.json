@@ -2844,5 +2844,108 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.thehorsesec1.com/",
     "note": "There's been a pub on this Clerkenwell street since the 1690s. Now it's a pub downstairs with cosy dining rooms above, from the people behind The Hart. Warm, old and made for a long dinner."
+  },
+  {
+    "id": "tamila-soho",
+    "name": "Tamila Soho",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Indian & South Asian",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.tamila.uk/clapham-1",
+    "note": "The biggest Tamila yet, from the team behind The Tamil Prince: two floors on Poland Street with a basement bar downstairs. Easy for a long dinner, just as good for late drinks."
+  },
+  {
+    "id": "tamila-clapham",
+    "name": "Tamila Clapham",
+    "passesRule": true,
+    "neighbourhood": "Clapham",
+    "zone": "South",
+    "placeType": "restaurant",
+    "cuisineGroup": "Indian & South Asian",
+    "occasions": [
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.tamila.uk/clapham",
+    "note": "The first Tamila, a lively South Indian curry house on Northcote Road from the team behind The Tamil Prince. Relaxed, warm and a lot of fun with a group."
+  },
+  {
+    "id": "tamila-kings-cross",
+    "name": "Tamila King's Cross",
+    "passesRule": true,
+    "neighbourhood": "King's Cross",
+    "zone": "North",
+    "placeType": "restaurant",
+    "cuisineGroup": "Indian & South Asian",
+    "occasions": [
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.tamila.uk/kings-cross",
+    "note": "Moments from King's Cross station, the most laid-back of the Tamilas: a busy, happy South Indian curry house with pints on the go."
+  },
+  {
+    "id": "dorian",
+    "name": "Dorian",
+    "passesRule": true,
+    "neighbourhood": "Notting Hill",
+    "zone": "West",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://www.dorianrestaurant.com/",
+    "note": "A Talbot Road bistro for locals, with counter seats facing the wood-fired grill. Warm, buzzy and lovely for a long dinner for two."
+  },
+  {
+    "id": "aces-foodcraft",
+    "name": "Aces Foodcraft",
+    "passesRule": true,
+    "neighbourhood": "Fitzrovia",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "just-me"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://acesfoodcraft.co.uk/",
+    "note": "A small family-run restaurant on a quiet Fitzrovia square, from chef Alex Craciun and Aleksandra Jazevica. Candlelit tables and a chef's counter facing the kitchen make it feel like an occasion."
+  },
+  {
+    "id": "moi",
+    "name": "MOI",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Japanese",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://moirestaurant.com/",
+    "note": "A Japanese-inspired grill and sushi counter on Wardour Street, with ROOM86, a dark listening bar, tucked away below. Moody, buzzy and great for a night out."
   }
 ]
