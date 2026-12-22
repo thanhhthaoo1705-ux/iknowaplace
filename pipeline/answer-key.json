@@ -1200,6 +1200,7 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2801,6 +2802,7 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2941,6 +2943,7 @@
     "cuisineGroup": "Japanese",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
