@@ -161,3 +161,16 @@ On 3 Dec 2026 the owner restarted intro 2: they didn't like where it was going. 
 - Owner approved **Bytedance Video Upscale** for intro 2 (outside the original model list), 1080p, preset `aigc`, 30 fps, 1 credit per clip.
 - Jobs: b9576fe8 (act 1 - 01), 54ce5b39 (act 1 - 02), 40feacf2 (act 2 - 01), d35cc5d2 (act 2 - 02). Total 4 credits.
 - Output in `animation/ver 02 upscaled/` (1938×1080, same lengths and timing as the originals). Noticeably sharper: clock faces, windows, diners' faces.
+
+## Portrait phone version, test (22 Dec 2026)
+- Owner wants the entry films to fit an iPhone (9:16) instead of letterboxed 16:9. Owner approved **Higgsfield Reframe** (outside the original model list) for **one test run** first: miniature act 1 (the site's joined act 1, `public/animation/miniature/act1.mp4`, 4.07 s), 9:16, 720p, **21.75 credits**.
+- Estimates for the rest at 720p: miniature act 2 ~40; the letter's three acts ~106 (35.25 + 21.75 + 48.75). The whole set at 720p is about 167 credits.
+- Reframe test result (job output `animation/phone tests/miniature-act1-reframe-720p-v1.mp4`, 720×1280, 4.04 s, 21.75 credits): the model pulled the camera back so the whole map fits the phone's width, so the city is no bigger than letterboxed; a cab drives off the map onto the floor; first second's floor changes from stone to wood. Not taken further.
+- **Owner (22 Dec 2026): rebuild the miniature in 9:16 from the locked 16:9 keyframes** (Nano Banana Pro for portrait keyframes, Kling 4.0 for clips, same rules as before). Framing: **A, same view with more desk above and below** (owner chose A over a closer portrait view). Portrait keyframes in `frames/phone/`, prompts in `prompts/phone/`.
+
+| Date | Step | Model | Settings | Credits | Kept? |
+|---|---|---|---|---|---|
+| 22 Dec 2026 | Reframe test, miniature act 1 (site's act1.mp4) | Reframe (owner-approved exception) | 9:16, 720p, 4.07 s | 21.75 | no |
+| 22 Dec 2026 | Lit city, framing A v1 (`frames/phone/lit-city-a-v1.png`, edit of `frames/act1-owner-end-frame.jpg`; prompt `prompts/phone/lit-city-a-v1.txt`) | Nano Banana Pro (edit) | 2K, 9:16 | 2 | no (zoomed out past the original crop; a second board behind the map; floorboard-sized planks in front) |
+| 22 Dec 2026 | Lit city, framing A v2 (`frames/phone/lit-city-a-v2.png`, edit of `refs/phone/lit-city-padded-9x16.png`: the original at true size on a 9:16 canvas, black bands to fill; prompt `prompts/phone/lit-city-a-v2.txt`) | Nano Banana Pro (edit) | 2K, 9:16 | 2 | no (hard seams at both band edges; bottom band filled with a blurred copy of the city) |
+- **Stopped (owner, 22 Dec 2026): too much work for the gain.** Both films stay 16:9 and phones keep showing them letterboxed. Portrait phase total: 25.75 credits (Reframe 21.75 + two keyframes 4). The test files stay on the laptop only (`animation/phone tests/`, `frames/phone/`, `refs/phone/`), not in git.

@@ -11,7 +11,8 @@ Last updated: 22 Dec 2026
 - **Phones get no 3D street (owner):** List view only; the 3D street is never built on a phone (`device.ts`, `SiteStreet(listOnly)`; PRODUCT.md → List view). Cause: the street's pictures crashed Chrome on the owner's iPhone already on "What's the occasion?" (it loads in the background there).
 - **Night map on phones:** it no longer leans towards a finger (mouse only), and keeps its size when the address bar slides in and out (`steadyH` in `nightMap.ts`).
 - **Testing on a real phone:** a second dev server with `--host --bypass-lock` on port 5174 (http://<laptop's Wi-Fi address>:5174). Google photos don't load there (the key accepts only `localhost:5173`), so list cards show no photo.
-- **Still to decide, one at a time:** what "no animations on phones" covers (entry film; map glide and zoom); the List view header on phones (fixed, about a quarter of the screen, cards scroll under it); "Book a table" at the very bottom of the place panel; "Where to?" covering the map; the band behind "Step 1 of 2"; logo → "The idea" from Saved (didn't open in a scripted test).
+- **Entry films on phones (owner):** both films stay, letterboxed; portrait versions tried (Reframe test, two 9:16 keyframes, 25.75 credits) and dropped as too much work (`docs/intro-2/PRODUCTION.md`).
+- **Still to decide, one at a time:** the List view header on phones (fixed, about a quarter of the screen, cards scroll under it); "Book a table" at the very bottom of the place panel; "Where to?" covering the map; the band behind "Step 1 of 2"; logo → "The idea" from Saved (didn't open in a scripted test).
 
 ## 22 Dec 2026: six more Insider's picks
 
