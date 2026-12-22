@@ -86,7 +86,12 @@ export class NightMap {
   private eased: [number, number] = [0, 0]
   private frame = 0
   private last = 0
+  /** The tallest the screen has been at this width (see `tick`). */
+  private steadyH = 0
+  private steadyW = 0
   private readonly onPointer = (e: PointerEvent) => {
+    // Only a mouse leans the view: on a phone every touch and scroll would make the map lurch towards the finger.
+    if (e.pointerType !== 'mouse') return
     this.pointer = [e.clientX / window.innerWidth - 0.5, e.clientY / window.innerHeight - 0.5]
   }
 
@@ -114,7 +119,8 @@ export class NightMap {
     glow.style.cssText =
       'position:absolute;left:0;top:0;width:360px;height:220px;margin:-110px 0 0 -180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,90,.34),rgba(255,110,70,.12) 55%,rgba(255,110,70,0));mix-blend-mode:screen;opacity:0;transition:opacity .35s;pointer-events:none'
     const canvas = (this.canvas = document.createElement('canvas'))
-    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
+    // Its height is set in `tick` (the steady height), so the address bar sliding never resizes it.
+    canvas.style.cssText = 'position:absolute;left:0;top:0;width:100%;pointer-events:none'
     el.append(img, glow, canvas)
 
     // Stars live on the painting, above the horizon, thinning towards the mist.
@@ -294,26 +300,35 @@ export class NightMap {
     const k = Math.min(1, dt * 3)
     const goal = still ? [0, 0] : this.pointer
     this.eased = [this.eased[0] + (goal[0] - this.eased[0]) * k, this.eased[1] + (goal[1] - this.eased[1]) * k]
-    const m = placeMap(W, H, this.view, [this.eased[0] * 16, this.eased[1] * 9])
+    // Phone browsers grow and shrink the screen's height as the address bar slides in and out. On a tall screen
+    // the map is sized from the height, so it would jump each time: the map keeps the tallest height seen at
+    // this width instead (it just runs a little further under the bar).
+    if (W !== this.steadyW) {
+      this.steadyW = W
+      this.steadyH = H
+    } else this.steadyH = Math.max(this.steadyH, H)
+    const m = placeMap(W, this.steadyH, this.view, [this.eased[0] * 16, this.eased[1] * 9])
     this.img.style.transform = `translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px) scale(${m.scale.toFixed(4)})`
     const at = (x: number, y: number): [number, number] => [m.x + x * MAP.w * m.scale, m.y + y * MAP.h * m.scale]
 
     const cv = this.canvas
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+    // Sized to the steady height: resizing a canvas clears it, and phones flash a blank frame when that happens.
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(this.steadyH * dpr)) {
       cv.width = Math.round(W * dpr)
-      cv.height = Math.round(H * dpr)
+      cv.height = Math.round(this.steadyH * dpr)
+      cv.style.height = `${this.steadyH}px`
     }
     const g = cv.getContext('2d')
     if (!g) return
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
-    g.clearRect(0, 0, W, H)
+    g.clearRect(0, 0, W, this.steadyH)
     const fadeOut = this.dive ? Math.max(0, 1 - this.diveK * 2) : 1
 
     // Stars: each breathes at its own pace (a slow sway times a quicker flicker); still when motion is reduced.
     for (const st of this.stars) {
       const [x, y] = at(st.x, st.y)
-      if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue
+      if (x < -4 || x > W + 4 || y < -4 || y > this.steadyH + 4) continue
       const tw = this.reduce ? 1 : 0.55 + 0.45 * Math.sin(time * st.speed + st.ph) * Math.sin(time * st.speed * 2.3 + st.ph * 1.7)
       const a = Math.max(0, st.base * tw * st.fade * fadeOut)
       g.fillStyle = st.warm ? `rgba(255,226,190,${a})` : `rgba(226,232,255,${a})`
@@ -326,7 +341,7 @@ export class NightMap {
     g.globalCompositeOperation = 'lighter'
     for (const gl of this.glints) {
       const [x, y] = at(gl.x, gl.y)
-      if (x < -6 || x > W + 6 || y < -6 || y > H + 6) continue
+      if (x < -6 || x > W + 6 || y < -6 || y > this.steadyH + 6) continue
       const w = this.reduce ? 0.5 : Math.pow(0.5 + 0.5 * Math.sin(time * gl.speed + gl.ph), 2)
       const a = (0.12 + 0.88 * w) * fadeOut
       const r = gl.r * Math.max(1, m.scale * 1.2)
