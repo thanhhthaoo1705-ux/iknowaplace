@@ -43,11 +43,17 @@ export class SiteStreet extends StreetEngine {
   private markSettled: () => void = () => {}
   /** The view the visitor had before opening Saved (Saved is list only), put back when they leave it. */
   private beforeSaved: Pick<StreetState, 'view' | 'glOff'> | null = null
+  /**
+   * List view only, and the 3D street is never built (phones, see device.ts): no renderer, no street
+   * pictures. Choosing an area opens its List view; "← Map" goes back to the map.
+   */
+  readonly listOnly: boolean
 
-  constructor() {
+  constructor(listOnly = false) {
     super()
+    this.listOnly = listOnly
     // The prototype starts with a sample saved place; the site's saved places come from the visitor's device.
-    this.state = { ...this.state, saved: [] }
+    this.state = { ...this.state, saved: [], ...(listOnly ? { view: 'list', glOff: true } : {}) }
     this.ready = new Promise((resolve) => {
       this.markReady = resolve
     })
@@ -70,6 +76,10 @@ export class SiteStreet extends StreetEngine {
     this.canvas = canvas
     this.fadeEl = fade
     this.irisEl = iris
+    if (this.listOnly) {
+      this.markSettled() // nothing to set up: no 3D on this device
+      return
+    }
     // Signs and chalkboards are painted once their fonts load, over a first try in a stand-in font. In the
     // prototype the earlier screens have always loaded these fonts by then; a street opened from a link
     // hasn't, so load every face they use first (otherwise the two paintings show through each other).
@@ -96,6 +106,12 @@ export class SiteStreet extends StreetEngine {
 
   /** The prototype's dive, second half: build the street and drop down into it from above. */
   async enterStreet() {
+    if (this.listOnly) {
+      // No street to drop into: the area's List view instead.
+      this.setFade(0)
+      if (this.state.stage === 'dive') this.setState({ stage: 'street', view: 'list', glOff: true })
+      return
+    }
     this.setFade(1)
     await this.ready
     if (this.state.stage !== 'dive' || !this.renderer) return
@@ -141,6 +157,12 @@ export class SiteStreet extends StreetEngine {
       e.rp.scene = e.city
     }
     this.setState({ stage: to, sel: null, lsel: null, hover: null, filter: false })
+  }
+
+  /** "← Map". Without a renderer the engine shows its "no 3D" notice; list-only goes back to the map. */
+  toMap(to: 'area' | 'occ' = 'area') {
+    if (this.listOnly) this.leaveNow(to)
+    else super.toMap(to)
   }
 
   /** Whether the Saved list is on show. */

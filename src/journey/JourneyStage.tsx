@@ -18,6 +18,7 @@ import Entry from '../screens/Entry'
 import { useSavedIds } from '../state/saved'
 import type { Occasion } from '../data/vocabulary'
 import { NightMap } from './nightMap'
+import { isPhone } from './street/device'
 import { streetPath, toStreetArea } from './street/paths'
 import type { SiteStreet } from './street/siteStreet'
 import { DiveTitle, StreetHeaderControls, StreetMain, StreetOverlays } from './street/StreetHud'
@@ -79,7 +80,8 @@ export default function JourneyStage() {
   const filmShown = onFilm || leaving
   const dissolveMs = reduce ? DISSOLVE_REDUCED_MS : DISSOLVE_MS
 
-  // The 3D street: loaded (with three.js) once the film has gone, so it never slows the film down.
+  // The 3D street: loaded (with three.js) once the film has gone, so it never slows the film down. Phones get
+  // its List view only, with no 3D built (device.ts).
   const canvasEl = useRef<HTMLCanvasElement>(null)
   const fadeEl = useRef<HTMLDivElement>(null)
   const irisEl = useRef<HTMLDivElement>(null)
@@ -91,7 +93,7 @@ export default function JourneyStage() {
     let cancelled = false
     void import('./street/siteStreet').then(({ SiteStreet }) => {
       if (cancelled || !canvasEl.current || !fadeEl.current || !irisEl.current) return
-      engine = new SiteStreet()
+      engine = new SiteStreet(isPhone())
       engine.mount(canvasEl.current, fadeEl.current, irisEl.current)
       setStreet(engine)
     })

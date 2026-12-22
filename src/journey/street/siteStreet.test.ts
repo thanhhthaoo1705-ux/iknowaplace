@@ -38,3 +38,39 @@ describe('Saved list', () => {
     expect(s.state).toMatchObject({ view: 'street', glOff: false })
   })
 })
+
+describe('List view only (phones)', () => {
+  const central = { kind: 'zone', name: 'Central' } as const
+
+  it('starts on the List view, with no Street view to switch to', () => {
+    const s = new SiteStreet(true)
+    expect(s.state).toMatchObject({ view: 'list', glOff: true })
+    expect(s.renderVals().canStreet).toBe(false)
+  })
+
+  it('opens the chosen area as a list, with no 3D set up', async () => {
+    const s = new SiteStreet(true)
+    s.startDive(central, 'date-night')
+    await s.enterStreet()
+    expect(s.state).toMatchObject({ stage: 'street', view: 'list', glOff: true })
+    expect(s.renderer).toBeUndefined()
+    expect(s.renderVals().isList).toBe(true)
+    expect(s.renderVals().listItems.length).toBeGreaterThan(0)
+  })
+
+  it('goes back to the map from "← Map", not to the "no 3D" notice', async () => {
+    const s = new SiteStreet(true)
+    s.startDive(central, 'date-night')
+    await s.enterStreet()
+    s.toMap()
+    expect(s.state.stage).toBe('area')
+    expect(s.state.noGL).toBe(false)
+  })
+
+  it('stays list only after leaving Saved', () => {
+    const s = new SiteStreet(true)
+    s.showSaved()
+    s.setState({ stage: 'area' })
+    expect(s.state).toMatchObject({ view: 'list', glOff: true })
+  })
+})
