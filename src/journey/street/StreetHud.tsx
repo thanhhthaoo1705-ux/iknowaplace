@@ -275,15 +275,20 @@ export function StreetMain({ vals, listRef, phone = false, savedCount = 0 }: { v
   )
 }
 
+const PHONE_BOOK_BAR: CSSProperties = { position: 'sticky', bottom: -32, zIndex: 2, margin: '0 -34px', padding: '12px 34px calc(14px + env(safe-area-inset-bottom))', background: 'rgba(10,14,25,.97)', borderTop: '1px solid rgba(201,211,227,.14)' }
+
 /** Over everything: the filter, the place panel, "The idea", and the notice when a device can't show 3D. */
 export function StreetOverlays({
   vals,
   selRef,
   ideaRef,
+  phone = false,
 }: {
   vals: StreetVals
   selRef: (el: HTMLElement | null) => void
   ideaRef: (el: HTMLElement | null) => void
+  /** Phones: the place panel's Book / Save row stays pinned at the bottom until it's scrolled to. */
+  phone?: boolean
 }) {
   const saved = useSavedIds()
   const sel = vals.sel
@@ -421,7 +426,9 @@ export function StreetOverlays({
               <p style={{ margin: 0, fontFamily: HAND, fontSize: 20, lineHeight: 1.5 }}>{sel.d}</p>
             </div>
             {photoList && <PanelSquares key={`squares ${sel.n}`} photos={photos.slice(1, 3)} name={sel.n} />}
-            <div className="pacts">
+            {/* On a phone the row is sticky: pinned at the bottom of the screen in a slim bar from the moment the
+                panel opens, settling into its own place once scrolled to (owner, 22 Dec 2026). */}
+            <div className="pacts" style={phone ? PHONE_BOOK_BAR : undefined}>
               <a href={vals.bookHref} target="_blank" rel="noopener" className="pbtn" style={{ background: '#FF5A36', color: '#0a0e19', border: '1px solid #FF5A36' }}>
                 Book a table ↗
               </a>
