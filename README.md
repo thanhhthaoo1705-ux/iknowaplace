@@ -74,6 +74,15 @@ An offline script, run by hand (a monthly scheduled run is planned). It is not p
 
 Only public venue-website text and photos are sent to Gemini. Gemini's free tier may use what it's sent to improve Google's products.
 
+### Security
+
+The site has no server, database or accounts, so there is little to attack. What there is:
+
+- **Security headers** (`vercel.json`). A Content-Security-Policy lets scripts, styles, fonts and videos come only from the site itself, and outside connections go only to the Google Places API and Google's photo server. An injected script or tracker would be refused by the browser. The site can't be framed by another site (clickjacking). The referrer policy still sends the site's own address, because the Google browser key checks it.
+- **The Google browser key is public by design.** It is restricted to the site's addresses and to the Places API only. Daily limits, a 40-photo allowance per visitor and the billing cap (above) bound the cost.
+- **No secrets in the repo.** Keys live in a git-ignored `.env`; GitHub secret scanning and push protection are on.
+- **No personal data in spreadsheets.** A pre-commit hook (`.githooks/pre-commit`) strips the "last modified by" name Excel writes into `.xlsx` files.
+
 ### Product decisions
 
 [`docs/PRODUCT.md`](docs/PRODUCT.md) is the source of truth: the journey, the fixed vocabulary, the data fields, the listing rules, the pipeline and the plan. Each decision is dated. [`docs/HANDOFF.md`](docs/HANDOFF.md) has the current state of the work.
