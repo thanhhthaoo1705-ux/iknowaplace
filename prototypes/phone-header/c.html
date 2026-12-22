@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>C · Bottom pill</title><link rel="stylesheet" href="shared.css"><style>
+.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 22px; padding-top: calc(18px + env(safe-area-inset-top)); }
+.pill { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10; display: flex; align-items: stretch; background: rgba(18,23,38,.94); border: 1px solid rgba(201,211,227,.22); border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.pill > * { white-space: nowrap; text-transform: inherit; letter-spacing: inherit; font-weight: inherit; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px; text-decoration: none; }
+.pill > * + * { border-left: 1px solid rgba(201,211,227,.18); }
+.pill .f { color: var(--coral); }
+.optname { text-align: center; color: var(--mist); padding-bottom: 110px; }</style></head><body>
+<header class="top"><a class="logo" href="#">iknowaplace</a></header>
+<main class="intro"><p class="step caps">Date night · Central London</p><h1>Central London</h1><p class="sub">Candles on · date night</p></main>
+<nav class="pill caps" aria-label="List controls"><a href="#">← Map</a><button class="f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A36" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg> Filter</button><a href="#"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FF5A36" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>2</a></nav>
+<ul class="cards"></ul>
+<p class="optname caps"><a href="index.html">Option C · Bottom pill · all options</a></p>
+<script src="shared.js"></script></body></html>

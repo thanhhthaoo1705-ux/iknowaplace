@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>B · Hides on scroll</title><link rel="stylesheet" href="shared.css"><style>
+.bar { position: fixed; inset: 0 0 auto; z-index: 10; padding: 14px 20px 14px; padding-top: calc(14px + env(safe-area-inset-top)); background: rgba(10,14,25,.96); box-shadow: 0 1px 0 rgba(201,211,227,.14); transition: transform .3s ease; }
+.going-down .bar { transform: translateY(-100%); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.row + .row { margin-top: 10px; }
+.intro { padding-top: 150px; }
+.optname { text-align: center; color: var(--mist); padding-bottom: 40px; }</style></head><body>
+<header class="bar"><div class="row"><a class="logo" href="#">iknowaplace</a><a class="saved caps" href="#"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FF5A36" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Saved (2)</a></div><div class="row"><a class="map caps" href="#">← Map</a><button class="filter caps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A36" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg> Filter</button></div></header>
+<main class="intro"><p class="step caps">Date night · Central London</p><h1>Central London</h1><p class="sub">Candles on · date night</p></main>
+<ul class="cards"></ul>
+<p class="optname caps"><a href="index.html">Option B · Hides on scroll · all options</a></p>
+<script src="shared.js"></script></body></html>

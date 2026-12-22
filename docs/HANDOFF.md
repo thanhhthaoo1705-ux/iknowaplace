@@ -12,7 +12,8 @@ Last updated: 22 Dec 2026
 - **Night map on phones:** it no longer leans towards a finger (mouse only), and keeps its size when the address bar slides in and out (`steadyH` in `nightMap.ts`).
 - **Testing on a real phone:** a second dev server with `--host --bypass-lock` on port 5174 (http://<laptop's Wi-Fi address>:5174). Google photos don't load there (the key accepts only `localhost:5173`), so list cards show no photo.
 - **Entry films on phones (owner):** both films stay, letterboxed; portrait versions tried (Reframe test, two 9:16 keyframes, 25.75 credits) and dropped as too much work (`docs/intro-2/PRODUCTION.md`).
-- **Still to decide, one at a time:** the List view header on phones (fixed, about a quarter of the screen, cards scroll under it); "Book a table" at the very bottom of the place panel; "Where to?" covering the map; the band behind "Step 1 of 2"; logo → "The idea" from Saved (didn't open in a scripted test).
+- **Phone List view header (owner): bottom pill** (option C of three, sketches in `prototypes/phone-header/`): the logo and step line scroll away at the top of the list; ← Map, Filter and ♡ Saved sit in a floating pill at the bottom (`PhonePill` in `StreetHud.tsx`, `phoneList` in `JourneyStage.tsx`). Laptops unchanged.
+- **Still to decide, one at a time:** "Book a table" at the very bottom of the place panel; "Where to?" covering the map; the band behind "Step 1 of 2"; logo → "The idea" from Saved (didn't open in a scripted test).
 
 ## 22 Dec 2026: six more Insider's picks
 
