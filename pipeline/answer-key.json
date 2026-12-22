@@ -248,6 +248,7 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -344,6 +345,7 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -380,6 +382,7 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -524,6 +527,7 @@
     "cuisineGroup": "Greek & Middle Eastern",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -661,6 +665,7 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -751,6 +756,7 @@
     "cuisineGroup": "Spanish & Portuguese",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -951,6 +957,7 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -986,6 +993,7 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1125,7 +1133,6 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1181,7 +1188,6 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1365,6 +1371,7 @@
     "cuisineGroup": "American & burgers",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1382,6 +1389,7 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1472,7 +1480,6 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1651,7 +1658,6 @@
     "cuisineGroup": "French",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1689,6 +1695,7 @@
     "cuisineGroup": "Modern & global",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1801,6 +1808,7 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1907,7 +1915,6 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1927,6 +1934,7 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1983,7 +1991,6 @@
     "cuisineGroup": "Greek & Middle Eastern",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2070,7 +2077,6 @@
     "cuisineGroup": "Chinese",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2197,6 +2203,7 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2353,6 +2360,7 @@
     "cuisineGroup": "Bar",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2489,6 +2497,7 @@
     "cuisineGroup": "Japanese",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2575,7 +2584,6 @@
     "cuisineGroup": "Italian & pizza",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2821,6 +2829,7 @@
     "cuisineGroup": "British & Irish",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],

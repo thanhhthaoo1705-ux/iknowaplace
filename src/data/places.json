@@ -272,6 +272,7 @@
     "shortDescription": "Tucked away up a hill in Hampstead, this historic pub feels more countryside than London. Find yourself a spot by the fireplace, preferably after a long winter walk.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -336,6 +337,7 @@
     "shortDescription": "Cream walls, white tablecloths and candle wax dripping down old wine bottles. Pair that with a bottle from the all-French wine list and you've got the makings of a lovely evening.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -380,6 +382,7 @@
     "shortDescription": "Who knew an old Victorian public toilet could be this romantic? Think original tiles, candlelit booths, wine and charcuterie, all tucked beneath the streets of Clapham.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -552,6 +555,7 @@
     "shortDescription": "Burgundy curtains, glass chandeliers and candles everywhere. Persian-inspired sharing plates in a particularly seductive setting, perfect for an excuse to dress up.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -717,6 +721,7 @@
     "shortDescription": "Four floors of cosy pub interiors, narrow staircases, wooden panelling and fireplaces. Somewhere to retreat to when London is cold and all you want is good food and good company.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -805,6 +810,7 @@
     "shortDescription": "A dark, candlelit hideaway on the Strand. Order a few tapas, share a bottle of Spanish wine and forget you're in the middle of the West End.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -997,6 +1003,7 @@
     "shortDescription": "A historic riverside pub tucked away along the cobbled streets of Rotherhithe. Candlelit dinner with a view of the Thames is a pretty hard combination to beat.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1038,6 +1045,7 @@
     "shortDescription": "Wine beneath the ancient stone arches of an eleventh-century church crypt. With candles and bottles from independent winemakers, it's a wonderfully unexpected escape from the City above.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1201,7 +1209,6 @@
     "shortDescription": "A canalside neighbourhood restaurant that glows with candlelight in the evening. Seasonal plates, good wine and a little buzz in the air without any unnecessary formality.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1267,7 +1274,6 @@
     "shortDescription": "A restaurant, wine bar and florist all tucked into a cobbled City street. You can even arrange for a bouquet to accompany your dinner date.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1461,6 +1467,7 @@
     "shortDescription": "Tucked above a Shoreditch pub, this New York-inspired dining room brings a little downtown glamour to East London. Made for martinis and late dinners.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1482,6 +1489,7 @@
     "shortDescription": "Gothic-inspired interiors, sheepskin-covered seats and flickering candles. A particularly lovely hideaway for anyone drawn to a darker, more dramatic kind of romance.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1589,7 +1597,6 @@
     "shortDescription": "Creative British small plates and natural wines on Hackney Road. One for when you fancy something a little unconventional rather than the classic dinner date.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1735,7 +1742,6 @@
     "shortDescription": "Exposed brick, copper accents and warm lighting give this French restaurant a slightly industrial edge. A lovely alternative to the more traditional Kensington dining rooms.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1780,6 +1786,7 @@
     "shortDescription": "Deep red booths, candlelit tables and Art Deco touches. Exactly the sort of neighbourhood restaurant you'd want to retreat to on a cold London evening.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1889,6 +1896,7 @@
     "shortDescription": "Ornate mirrors, little cherubs, fairy lights and flickering candles. A wonderfully eccentric neighbourhood restaurant, especially lovely after a stroll along the Thames.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1993,7 +2001,6 @@
     "shortDescription": "An independent Kensington institution serving proper British comfort food. Somewhere that feels personal and full of character, rather than another polished London restaurant.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2016,6 +2023,7 @@
     "shortDescription": "Wood-panelled interiors, fireplaces and an elegant oak bar inside a handsome Belgravia townhouse. Best enjoyed downstairs by the fire with a glass of something nice.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2083,7 +2091,6 @@
     "shortDescription": "A little escape to Greece in the middle of Notting Hill. Contemporary Greek sharing plates and a setting that gets moodier as the evening unfolds.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2186,7 +2193,6 @@
     "shortDescription": "A tiny, homely room in Haggerston where the chef-owner cooks the fiery Chongqing food she grew up with.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2339,6 +2345,7 @@
     "shortDescription": "Soaring stone ceilings and sandstone arches by Sir Christopher Wren, down a quiet passage off Fleet Street. A hideaway that feels a world away from the City.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2522,6 +2529,7 @@
     "shortDescription": "Another former Victorian public toilet turned candlelit wine bar, tucked off Lamb's Conduit Street.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2683,6 +2691,7 @@
     "shortDescription": "From the team behind Brilliant Corners: cocktails, natural wine and Japanese-inspired cooking over a robata grill, with live music Wednesday to Sunday.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -2788,7 +2797,6 @@
     "shortDescription": "A Sardinian bar and restaurant on Chatsworth Road. Walk in for a long aperitivo at the bar, or book the dining room for something to celebrate.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -3088,6 +3096,7 @@
     "shortDescription": "A tiny 18th-century cottage of a pub on a quiet Highbury side street, said to be one of the inspirations for George Orwell's ideal pub. Small, snug and very easy to love.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
