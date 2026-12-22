@@ -181,6 +181,9 @@ export default function JourneyStage() {
   const step = inStreet ? vals.stepLabel : STEP_LABELS[pathname]
   const rise = reduce ? 'animate-[fade-in_.6s_both]' : 'animate-[rise_.9s_cubic-bezier(.2,.8,.2,1)_both]'
   const streetShown = street?.scene === 'street'
+  // Phones (List view only): the top scrolls away with the list and the controls sit in a pill at the bottom
+  // (owner, 22 Dec 2026), so the pinned header and logo step aside.
+  const phoneList = listPage && !!street?.listOnly && !!vals?.isList
   const logoClass = `absolute top-[26px] left-[3.5vw] z-30 text-[clamp(34px,3.4vw,52px)] leading-none ${hand} [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]`
 
   return (
@@ -215,7 +218,7 @@ export default function JourneyStage() {
 
       {!onFilm && (
         <div className={`absolute inset-0 flex flex-col ${listPage ? 'hud' : ''}`}>
-          <header className="grid min-h-20 grid-cols-[1fr_auto_1fr] items-start gap-4 px-[3.5vw] pt-[26px] max-sm:grid-cols-[1fr_auto]">
+          <header hidden={phoneList} className="grid min-h-20 grid-cols-[1fr_auto_1fr] items-start gap-4 px-[3.5vw] pt-[26px] max-sm:grid-cols-[1fr_auto]">
             {/* The logo's place; the logo itself is drawn below so it never moves. */}
             <span />
             {/* The middle column stays (empty on Saved), so the controls keep to the right. */}
@@ -243,7 +246,7 @@ export default function JourneyStage() {
           </header>
           <main id="main" className={`relative min-h-0 flex-1 ${listPage ? 'overflow-hidden' : 'overflow-y-auto'}`}>
             <Outlet context={{ map, street, dive } satisfies JourneyContext} />
-            {vals && listPage && <StreetMain vals={vals} listRef={listRef} />}
+            {vals && listPage && <StreetMain vals={vals} listRef={listRef} phone={phoneList} savedCount={savedCount} />}
             {vals?.isDive && (
               <div className="pointer-events-none absolute inset-0 flex flex-col">
                 <DiveTitle vals={vals} />
@@ -267,6 +270,7 @@ export default function JourneyStage() {
       )}
 
       {showLogo &&
+        !phoneList &&
         (vals && !filmShown ? (
           // The logo opens "The idea" (the About section).
           <a href="#the-idea" onClick={(e) => vals.openIdea(e)} aria-label="iknowaplace: the idea" className={`${logoClass} text-cream no-underline hover:text-coral focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral`}>

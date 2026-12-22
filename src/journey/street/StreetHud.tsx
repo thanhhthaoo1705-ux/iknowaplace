@@ -4,6 +4,8 @@
 // the filter, the place panel, "The idea" and the no-3D notice.
 // Saving uses the site's own saved list (by id, kept on the visitor's device) instead of the prototype's sample.
 import { useCallback, useState, type CSSProperties, type ReactNode } from 'react'
+import { Link } from 'react-router'
+import { hand } from '../../components/entry/Overlays'
 import { googleEnabled } from '../../google/places'
 import { places } from '../../data/places'
 import { toggleSaved, useSavedIds } from '../../state/saved'
@@ -158,13 +160,50 @@ export function DiveTitle({ vals }: { vals: StreetVals }) {
   )
 }
 
-/** Under the header on a street: "← Map", the List view, and at the bottom the walk's info and hints. */
-export function StreetMain({ vals, listRef }: { vals: StreetVals; listRef: (el: HTMLDivElement | null) => void }) {
+const PILL_ITEM: CSSProperties = { font: 'inherit', textTransform: 'inherit', letterSpacing: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 52, padding: '0 18px', whiteSpace: 'nowrap', color: '#F3F1EC', textDecoration: 'none' }
+
+/**
+ * Phones: ← Map, Filter and ♡ Saved in a pill at the bottom, in thumb reach (owner, 22 Dec 2026; sketch C in
+ * prototypes/phone-header/). The filter and place panel open above it.
+ */
+function PhonePill({ vals, savedCount }: { vals: StreetVals; savedCount: number }) {
+  const canFilter = !(vals.isList && !vals.listItems.length) // an empty Saved list has nothing to filter
+  return (
+    <nav
+      aria-label="List controls"
+      style={{ position: 'absolute', left: '50%', bottom: 'calc(16px + env(safe-area-inset-bottom))', transform: 'translateX(-50%)', zIndex: 5, display: 'flex', alignItems: 'stretch', background: 'rgba(18,23,38,.94)', border: '1px solid rgba(201,211,227,.22)', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.45)', fontSize: 11, fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase', pointerEvents: 'auto' }}
+    >
+      <button type="button" onClick={vals.backToMap} style={PILL_ITEM}>
+        ← Map
+      </button>
+      {canFilter && (
+        <button type="button" onClick={vals.openFilter} aria-expanded={vals.filterOpen === 'true'} style={{ ...PILL_ITEM, color: '#FF5A36', borderLeft: '1px solid rgba(201,211,227,.18)' }}>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M3 6h18M6 12h12M10 18h4" />
+          </svg>
+          {vals.filterLabel}
+        </button>
+      )}
+      <Link to="/saved" aria-label={`Saved (${savedCount})`} style={{ ...PILL_ITEM, borderLeft: '1px solid rgba(201,211,227,.18)' }}>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#FF5A36" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+        </svg>
+        {savedCount}
+      </Link>
+    </nav>
+  )
+}
+
+/**
+ * Under the header on a street: "← Map", the List view, and at the bottom the walk's info and hints. On a phone
+ * (`phone`) the logo and step line scroll away at the top of the list, and the controls sit in a pill at the bottom.
+ */
+export function StreetMain({ vals, listRef, phone = false, savedCount = 0 }: { vals: StreetVals; listRef: (el: HTMLDivElement | null) => void; phone?: boolean; savedCount?: number }) {
   const saved = useSavedIds()
   if (!vals.isStreet) return null
   return (
     <div className="street-hud hud flex h-full min-h-0 flex-col justify-between">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '10px 3.5vw 0' }}>
+      <div style={{ display: phone ? 'none' : 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '10px 3.5vw 0' }}>
         <button
           type="button"
           onClick={vals.backToMap}
@@ -176,7 +215,16 @@ export function StreetMain({ vals, listRef }: { vals: StreetVals; listRef: (el: 
 
       {vals.isList && (
         <div ref={listRef} className="scroll" style={{ flex: 1, minHeight: 0, overflow: 'auto', pointerEvents: 'auto' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '22px 3.5vw 80px' }}>
+          <div style={{ maxWidth: 1200, margin: '0 auto', padding: phone ? '26px 20px 130px' : '22px 3.5vw 80px' }}>
+            {phone && (
+              <>
+                <a href="#the-idea" onClick={(e) => vals.openIdea(e)} aria-label="iknowaplace: the idea" className={hand} style={{ display: 'inline-block', fontSize: 34, lineHeight: 1, color: '#F3F1EC', textDecoration: 'none' }}>
+                  iknowaplace
+                </a>
+                {vals.stepLabel && <p style={{ margin: '26px 0 0', fontSize: 11, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: '#C9D3E3' }}>{vals.stepLabel}</p>}
+                <div style={{ height: vals.stepLabel ? 14 : 26 }} />
+              </>
+            )}
             <h1 style={{ margin: '0 0 6px', fontFamily: BODONI, fontWeight: 400, fontSize: 'clamp(36px,4vw,60px)', lineHeight: 1 }}>{vals.listTitle}</h1>
             <p style={{ margin: '0 0 34px', fontSize: 15, color: '#C9D3E3' }}>{vals.listSub}</p>
             <ul className="lgrid">
@@ -188,6 +236,7 @@ export function StreetMain({ vals, listRef }: { vals: StreetVals; listRef: (el: 
           </div>
         </div>
       )}
+      {phone && vals.isList && <PhonePill vals={vals} savedCount={savedCount} />}
 
       {vals.isWalk && (
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, padding: '0 3.5vw 26px' }}>
