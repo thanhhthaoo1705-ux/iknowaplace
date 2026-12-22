@@ -1,0 +1,18 @@
+#!/bin/sh
+# Before each commit: remove the "last modified by" name that Excel writes into
+# spreadsheets, so it never reaches the public repo. See scripts/strip-xlsx-author.py.
+# Switched on once per clone with: git config core.hooksPath .githooks
+
+files=$(git diff --cached --name-only --diff-filter=ACM -- '*.xlsx')
+[ -z "$files" ] && exit 0
+
+# Only clean files whose staged copy is the same as the working copy, so a sheet
+# with extra unstaged edits is never committed by accident.
+for file in $files; do
+  if git diff --quiet -- "$file"; then
+    python3 scripts/strip-xlsx-author.py "$file" && git add -- "$file"
+  else
+    echo "pre-commit: $file has unstaged changes; stage them (git add) and commit again." >&2
+    exit 1
+  fi
+done

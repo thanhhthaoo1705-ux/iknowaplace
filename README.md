@@ -87,6 +87,7 @@ You need Node 22.18 or later (the scripts run TypeScript directly).
 ```bash
 npm install
 cp .env.example .env    # add keys (all optional for the site, see below)
+git config core.hooksPath .githooks   # strips Excel's author name from spreadsheets on commit
 npm run dev             # http://localhost:5173
 ```
 
