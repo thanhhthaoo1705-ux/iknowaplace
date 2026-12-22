@@ -627,6 +627,7 @@
     "shortDescription": "A dimly lit Dalston music venue and Japanese restaurant with glowing orb lights, great for moody date nights and sharing small plates.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -956,7 +957,6 @@
     "shortDescription": "A darkly lit, moody modern Turkish dining room in Cockfosters with warm glowing lighting, ideal for a relaxed date night or celebratory dinner.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1009,7 +1009,6 @@
     "shortDescription": "A charming neighbourhood French bistro with rich red panelling and warm candlelight, perfect for a cosy date night or relaxed catch-up over classic country dishes.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1062,6 +1061,7 @@
     "shortDescription": "A cosy country house style Chelsea pub with warm lighting, dark panelled walls and a buzzy atmosphere for comforting meals or drinks.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1112,6 +1112,7 @@
     "shortDescription": "A candlelit neighbourhood French bistro with an intimate feel, perfect for a quiet date over regional dishes.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -1470,7 +1471,6 @@
     "shortDescription": "A subterranean Soho speakeasy tucked behind an unmarked red door, offering low lighting, candlelight and serious cocktails in a moody, intimate room.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1521,7 +1521,6 @@
     "shortDescription": "Descend beneath Soho into this sultry basement cocktail bar, complete with velvet banquettes and low-lit corners. A glamorous escape for late-night drinks and deep conversation.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
@@ -1652,6 +1651,7 @@
     "shortDescription": "A magnificent Victorian corner pub with dark wood panelling, candlelit red banquettes, and an exceptional Sunday roast.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2205,7 +2205,6 @@
     "shortDescription": "A warm, candlelit east London haven serving home-cooked Ukrainian classics in a charmingly rustic dining room.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2281,7 +2280,6 @@
     "shortDescription": "A candlelit private dining space and vibrant sharing plates offer a taste of Sri Lanka in Spitalfields.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2308,7 +2306,6 @@
     "shortDescription": "A Portuguese restaurant on Wandsworth Road that may offer an intimate dinner setting, though the room itself remains unseen.",
     "occasions": [
       "date-night",
-      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2385,6 +2382,7 @@
     "shortDescription": "A charming Georgian spot set in a former Victorian shop with preserved tiles, warm lighting and shared plates. Perfect for a cosy neighbourhood date night.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "family",
       "just-me"
@@ -2514,6 +2512,7 @@
     "shortDescription": "A small independent neighbourhood spot run by partners, serving plant-based tasting menus in a relaxed setting.",
     "occasions": [
       "date-night",
+      "special-occasion",
       "friends-night-out",
       "just-me"
     ],
