@@ -1,8 +1,15 @@
 # iknowaplace — handoff
 
-Last updated: 20 Dec 2026
+Last updated: 22 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
+
+## 22 Dec 2026: six more Insider's picks
+
+The owner asked for Tamila, Dorian, KiD, Bottarga, Aces and Moi Soho as Insider's picks. **254 places now (153 from the sheet + 101 AI-found), 86 Insider's picks (was 248 and 80).** Sheet backup `data/backups/insider-picks-2026-12-22-before-six-picks.xlsx`; Journey canvas updated (`1797971920-1e04`, only its place list changed).
+- **Already picks:** KiD (Soho) and Bottarga (Chelsea).
+- **Added as picks (sheet rows 163–168), one row per branch:** Tamila Soho (Poland Street), Tamila Clapham (Northcote Road), Tamila King's Cross (Caledonian Road) (owner chose all three branches), Dorian (Notting Hill), Aces Foodcraft (Fitzrovia; the owner confirmed it and sent its SevenRooms link) and MOI (Wardour Street, Soho). Websites and SevenRooms links from the venues' own sites; Google Place IDs found and checked (right branch, all operational). Price bands from Google's ranges: Dorian and Aces Foodcraft ££££ (Google: £100+), MOI £££, the Tamilas ££.
+- **Purple cells for the owner to confirm:** cuisine, occasions, price, button label and the note. **Tamila Clapham and King's Cross have no "date night"**: their own sites call them relaxed / "fast, casual" curry houses, and casual places are out of date night (20 Dec rule). Tamila Soho (two floors, basement bar) has it.
 
 ## 20 Dec 2026: the owner's new Insider's picks
 

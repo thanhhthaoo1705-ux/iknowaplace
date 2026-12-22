@@ -3117,5 +3117,132 @@
     "bookingUrl": "https://www.sevenrooms.com/explore/thehorses/reservations/create/search/",
     "bookingLabel": "Book a table on their site",
     "favourite": true
+  },
+  {
+    "id": "tamila-soho",
+    "name": "Tamila Soho",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Indian & South Asian",
+    "cuisineLabel": "South Indian",
+    "zone": "Central",
+    "neighbourhood": "Soho",
+    "shortDescription": "The biggest Tamila yet, from the team behind The Tamil Prince: two floors on Poland Street with a basement bar downstairs. Easy for a long dinner, just as good for late drinks.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.tamila.uk/clapham-1",
+    "bookingUrl": "https://www.sevenrooms.com/explore/tamilasoho/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "tamila-clapham",
+    "name": "Tamila Clapham",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Indian & South Asian",
+    "cuisineLabel": "South Indian",
+    "zone": "South",
+    "neighbourhood": "Clapham",
+    "shortDescription": "The first Tamila, a lively South Indian curry house on Northcote Road from the team behind The Tamil Prince. Relaxed, warm and a lot of fun with a group.",
+    "occasions": [
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.tamila.uk/clapham",
+    "bookingUrl": "https://www.sevenrooms.com/explore/tamilaclapham/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "tamila-kings-cross",
+    "name": "Tamila King's Cross",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Indian & South Asian",
+    "cuisineLabel": "South Indian",
+    "zone": "North",
+    "neighbourhood": "King's Cross",
+    "shortDescription": "Moments from King's Cross station, the most laid-back of the Tamilas: a busy, happy South Indian curry house with pints on the go.",
+    "occasions": [
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.tamila.uk/kings-cross",
+    "bookingUrl": "https://www.sevenrooms.com/explore/tamilakingscross/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "dorian",
+    "name": "Dorian",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Modern British",
+    "zone": "West",
+    "neighbourhood": "Notting Hill",
+    "shortDescription": "A Talbot Road bistro for locals, with counter seats facing the wood-fired grill. Warm, buzzy and lovely for a long dinner for two.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://www.dorianrestaurant.com/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/dorianrestaurant/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "aces-foodcraft",
+    "name": "Aces Foodcraft",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "cuisineLabel": "British-Japanese",
+    "zone": "Central",
+    "neighbourhood": "Fitzrovia",
+    "shortDescription": "A small family-run restaurant on a quiet Fitzrovia square, from chef Alex Craciun and Aleksandra Jazevica. Candlelit tables and a chef's counter facing the kitchen make it feel like an occasion.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "just-me"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://acesfoodcraft.co.uk/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/acesfoodcraft/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "moi",
+    "name": "MOI",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Japanese",
+    "cuisineLabel": "Japanese grill & sushi",
+    "zone": "Central",
+    "neighbourhood": "Soho",
+    "shortDescription": "A Japanese-inspired grill and sushi counter on Wardour Street, with ROOM86, a dark listening bar, tucked away below. Moody, buzzy and great for a night out.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://moirestaurant.com/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/moirestaurant/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   }
 ]
