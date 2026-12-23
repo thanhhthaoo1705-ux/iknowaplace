@@ -3165,5 +3165,27 @@
     "websiteUrl": "https://julslondon.com/",
     "bookingUrl": "https://www.sevenrooms.com/explore/julslondon/reservations/create/search/",
     "bookingLabel": "Book a table on their site"
+  },
+  {
+    "id": "nettle",
+    "name": "Nettle",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Modern British grill",
+    "zone": "Central",
+    "neighbourhood": "Covent Garden",
+    "shortDescription": "Will Devlin's rooftop dining room on top of The Conduit, looking out over Covent Garden's rooftops. Fire-cooked, farm-led British food and natural wines for a dinner that feels well above the bustle below.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.nettle-restaurant.co.uk/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/nettle/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   }
 ]
