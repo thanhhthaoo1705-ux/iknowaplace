@@ -36,13 +36,17 @@ export function ScrollHint({ visible, onClick }: { visible: boolean; onClick: ()
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       aria-label="Scroll to play the next part"
-      className={`absolute bottom-[clamp(24px,4.5vh,64px)] left-1/2 z-20 flex -translate-x-1/2 items-center gap-[10px] px-[14px] py-[10px] font-[family-name:var(--font-hanken)] text-[13.2px] font-bold tracking-[0.2em] whitespace-nowrap text-cream uppercase ${shadow} transition-opacity duration-500 ${focus} ${
+      className={`absolute bottom-[clamp(24px,4.5vh,64px)] left-1/2 z-20 flex -translate-x-1/2 items-center px-[14px] py-[10px] font-[family-name:var(--font-hanken)] text-[13.2px] font-bold tracking-[0.2em] whitespace-nowrap text-cream uppercase ${shadow} transition-opacity duration-500 ${focus} ${
         visible ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >
-      Scroll
-      <span aria-hidden="true" className="inline-block text-[16.8px] tracking-normal motion-safe:animate-[bob_1.8s_ease-in-out_infinite]">
-        ↓
+      {/* The word and the arrow bob together (owner, 23 Dec 2026). The bob sits on this inner span: on the button it
+          would replace the transform that centres it. */}
+      <span className="flex items-center gap-[10px] motion-safe:animate-[bob_1.8s_ease-in-out_infinite]">
+        Scroll
+        <span aria-hidden="true" className="inline-block text-[16.8px] tracking-normal">
+          ↓
+        </span>
       </span>
     </button>
   )
