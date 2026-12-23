@@ -221,8 +221,8 @@ export function StreetMain({ vals, listRef, phone = false, savedCount = 0 }: { v
                 <a href="#the-idea" onClick={(e) => vals.openIdea(e)} aria-label="iknowaplace: the idea" className={hand} style={{ display: 'inline-block', fontSize: 34, lineHeight: 1, color: '#F3F1EC', textDecoration: 'none' }}>
                   iknowaplace
                 </a>
-                {vals.stepLabel && <p style={{ margin: '26px 0 0', fontSize: 11, fontWeight: 700, letterSpacing: '.2em', textTransform: 'uppercase', color: '#C9D3E3' }}>{vals.stepLabel}</p>}
-                <div style={{ height: vals.stepLabel ? 14 : 26 }} />
+                {/* No step label here: the title and the line under it already say the occasion and area. */}
+                <div style={{ height: 26 }} />
               </>
             )}
             <h1 style={{ margin: '0 0 6px', fontFamily: BODONI, fontWeight: 400, fontSize: 'clamp(36px,4vw,60px)', lineHeight: 1 }}>{vals.listTitle}</h1>
