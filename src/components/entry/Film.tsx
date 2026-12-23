@@ -35,10 +35,13 @@ export default function Film({
   animation,
   fit,
   onLeave,
+  hold = false,
 }: {
   animation: EntryAnimation
   fit: 'cover' | 'contain'
   onLeave: () => void
+  /** Wait on act 1's first frame (the phone note is open); the film starts when this turns false. */
+  hold?: boolean
 }) {
   const { acts } = animation
   const [width, height] = useWindowSize()
@@ -59,6 +62,7 @@ export default function Film({
     })
     const video = videos.current[actIndex]
     if (!video) return
+    if (hold) return
     if (playing) {
       video.currentTime = 0
       // If the browser refuses to play (e.g. a phone in Low Power Mode), treat the act as finished.
@@ -67,7 +71,7 @@ export default function Film({
       video.pause()
       video.currentTime = Math.max(0, video.duration - 0.05)
     }
-  }, [actIndex, playing])
+  }, [actIndex, playing, hold])
 
   // "Move on": the scroll wheel or trackpad, a swipe up, or the ↓ / Page Down / space keys.
   useEffect(() => {

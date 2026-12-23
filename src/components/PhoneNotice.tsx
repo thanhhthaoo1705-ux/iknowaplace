@@ -1,31 +1,38 @@
-import { useState } from 'react'
-import { isPhone } from '../journey/street/device'
+import { useEffect, useRef } from 'react'
 
-// A one-time note for phone visitors: the site is at its best on a laptop, where each area has a 3D
-// candlelit street to walk (phones get the List view only, see device.ts). It shows first thing on every
-// visit (owner, 23 Dec 2026), over whatever screen they land on, until closed; nothing is remembered.
-export default function PhoneNotice() {
-  const [open, setOpen] = useState(isPhone)
-  if (!open) return null
-
-  const close = () => setOpen(false)
+// "An insider's tip" for phone visitors: the site is at its best on a laptop, where each area has a 3D
+// candlelit street to walk (phones get the List view only, see device.ts). A circle in the middle of the
+// screen, first thing on every visit (owner, 23 Dec 2026); the entry film waits on its first frame until
+// "Lead the way" is tapped (JourneyStage holds it). Nothing is remembered between visits.
+export default function PhoneNotice({ onClose }: { onClose: () => void }) {
+  // Focus the button, so a screen reader lands on the note and Enter closes it.
+  const button = useRef<HTMLButtonElement>(null)
+  useEffect(() => button.current?.focus({ preventScroll: true }), [])
 
   return (
-    <aside
-      aria-label="An insider's tip"
-      className="fixed inset-x-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 animate-[fade-in_.4s_both] rounded-sm border border-cream/20 bg-navy/90 p-5 font-[family-name:var(--font-hanken)] text-cream shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-md"
-    >
-      <p className="text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase">An insider’s tip</p>
-      <p className="mt-2 text-[15px] leading-[1.5]">
-        Come back on a laptop and I’ll walk you down each neighbourhood’s candlelit street. For now, here’s the list: same places, same glow.
-      </p>
-      <button
-        type="button"
-        onClick={close}
-        className="mt-4 py-2 text-[11px] font-bold tracking-[0.18em] text-coral uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
+    <div className="fixed inset-0 z-50 grid animate-[fade-in_.4s_both] place-items-center bg-black/55 p-4 font-[family-name:var(--font-hanken)] text-cream">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="phone-notice-title"
+        aria-describedby="phone-notice-text"
+        className="grid aspect-square w-[min(90vw,360px)] place-content-center justify-items-center rounded-full border border-cream/25 bg-navy/90 px-[13%] text-center shadow-[0_0_60px_rgba(255,170,90,0.18),0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-md"
       >
-        Lead the way
-      </button>
-    </aside>
+        <p id="phone-notice-title" className="text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase">
+          An insider’s tip
+        </p>
+        <p id="phone-notice-text" className="mt-2 text-[clamp(14px,4vw,15px)] leading-[1.5]">
+          Come back on a laptop and I’ll walk you down each neighbourhood’s candlelit street. For now, here’s the list: same places, same glow.
+        </p>
+        <button
+          ref={button}
+          type="button"
+          onClick={onClose}
+          className="mt-3 px-3 py-2 text-[11px] font-bold tracking-[0.18em] text-coral uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
+        >
+          Lead the way
+        </button>
+      </div>
+    </div>
   )
 }

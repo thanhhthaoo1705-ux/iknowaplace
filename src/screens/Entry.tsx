@@ -8,11 +8,11 @@ import Film from '../components/entry/Film'
 import { animations, pickAnimation } from '../entry/animation'
 import { useEntryMode } from '../entry/useEntryMode'
 
-export default function Entry({ onLeave }: { onLeave: () => void }) {
+export default function Entry({ onLeave, hold = false }: { onLeave: () => void; hold?: boolean }) {
   const mode = useEntryMode()
   // One film per visit, picked at random (the list is in entry/animation.ts).
   const [animation] = useState(() => pickAnimation(animations, Math.random()))
 
   if (mode === 'still') return <EntryStill still={animation.still} description={animation.description} onLeave={onLeave} />
-  return <Film animation={animation} fit={mode === 'desktop' ? 'cover' : 'contain'} onLeave={onLeave} />
+  return <Film animation={animation} fit={mode === 'desktop' ? 'cover' : 'contain'} onLeave={onLeave} hold={hold} />
 }
