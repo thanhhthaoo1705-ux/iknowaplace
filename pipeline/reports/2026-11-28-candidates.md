@@ -33,12 +33,12 @@ For this first run nothing went on the site automatically: the answer-key test (
 
 | Decision | Places |
 |---|---|
-| Kept as the AI tagged them | 20 |
-| Kept after fixing tags | 3 |
-| Rejected | 50 |
+| Kept as the AI tagged them | 24 |
+| Kept after fixing tags | 4 |
+| Rejected | 45 |
 | Not decided yet | 0 |
 
-**Added to the site: 23 AI-recommended places.**
+**Added to the site: 28 AI-recommended places.**
 
 Spot checks: 5 of 5 decided. None of the places the AI left out were worth keeping.
 
