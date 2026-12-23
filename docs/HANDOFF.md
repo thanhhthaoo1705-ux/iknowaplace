@@ -14,7 +14,8 @@ Last updated: 23 Dec 2026
 - **Entry films on phones (owner):** both films stay, letterboxed; portrait versions tried (Reframe test, two 9:16 keyframes, 25.75 credits) and dropped as too much work (`docs/intro-2/PRODUCTION.md`).
 - **Phone List view header (owner): bottom pill** (option C of three, sketches in `prototypes/phone-header/`): the logo and step line scroll away at the top of the list; ← Map, Filter and ♡ Saved sit in a floating pill at the bottom (`PhonePill` in `StreetHud.tsx`, `phoneList` in `JourneyStage.tsx`). Laptops unchanged.
 - **Phone place panel (owner, 23 Dec):** bottom pill like the List view's: ← List · Book a table ↗ · ♡ heart icon (`StreetOverlays` in `StreetHud.tsx`, shared `PILL_NAV` / `PILL_ITEM`); the top back button and the Book / Save row are hidden on phones. Laptops unchanged.
-- **Still to decide, one at a time:** "Where to?" covering the map; the band behind "Step 1 of 2"; logo → "The idea" from Saved (didn't open in a scripted test).
+- **Kept as is (owner, 23 Dec):** the lighter strip at the top of "What's the occasion?" is the night painting's sky above the horizon, not a header bar; the owner is happy with it (smooth, and it sits at a different spot from "Where to?"). "Where to?" covering the map: settled by the matching 45% boxes.
+- **Still to check:** logo → "The idea" from Saved (didn't open in a scripted test; owner to tap it on the iPhone).
 
 ## 23 Dec 2026: Bistro Sablé added; 31 places dropped as too far from the vibe
 
