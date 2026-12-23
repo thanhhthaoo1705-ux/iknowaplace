@@ -29,6 +29,14 @@ Last updated: 23 Dec 2026
   - **Rule for future ports:** `engine.js` is generated (`node scripts/port-street.mjs`); step 6 of that script swaps the prototype's picture loader for the worker. If the prototype's preparation code changes (loader, `sideBand`, `windowLabels`, `fillHoles`), the port stops with a message: copy the change into `src/journey/street/frontsPrep.js`, check the street, then update `PREP_FINGERPRINT` in the script. `frontsPrep.js` may only use pixels and numbers (it runs in a worker: no page, no 3D scene).
 - **Laptop only, not in git:** `animation/phone tests/` (the Reframe test video).
 
+## 23 Dec 2026: round 6, 11 places added (248 places)
+
+**248 places (146 human picks + 102 AI-found), 89 with the Insider's pick tag.** Journey canvas `1798049609-eccd`. Method in PRODUCT.md (round 6: Claude screened the websites, the AI only checked 36). Round 6 rows are in the same sheet as round 5 (`pipeline/review-2026-12-23.xlsx`); keys in `pipeline/cache/round6-picks.json`, full shortlist in `pipeline/cache/candidates-6-full.json` (git-ignored).
+- **Kept (11):** Prix Fixe (Soho), Brawn (Columbia Road), Suzi Tros (Notting Hill), Osteria Otello (Barnes; OSM called it "Osteria"), The Sun Tavern (Bethnal Green), Akub (Notting Hill), Unwined Waterloo, Ekstedt at The Yard (Whitehall), The Royal Oak (Columbia Road, Bethnal Green; no booking link, it books through a Young's widget, so the button opens Google Maps), Pentolina (Brook Green), Delamina Townhouse (Covent Garden). Special occasion added for Prix Fixe (set menus) and Suzi Tros (white tablecloths).
+- **Left out after the owner kept it:** Augustus Harris: Google lists it as permanently closed (its website is still up, with no dates).
+- **Rejected (8):** Claude Bosi at Bibendum, St. John Bread and Wine, Bentley's, Pierino, Sudi, 10 Greek Street, Spurstowe Arms, Kitchen W8.
+- **Spam:** the websites of Frenchie Covent Garden and Enoteca Rosso have been taken over by casino spam (the AI failed them for it).
+
 ## 23 Dec 2026: round 5, 12 places added
 
 **237 places (146 human picks + 91 AI-found), 89 with the Insider's pick tag.** Journey canvas `1798042225-88b7`. Method in PRODUCT.md (Data pipeline, step 1, round 5): `--like-picks` shortlist of 300, AI check, then Claude chose 30 by hand against the tagged places; the owner judged them from Google searches. Sheet: `pipeline/review-2026-12-23.xlsx`; keys in `pipeline/cache/round5-picks.json` (git-ignored).
