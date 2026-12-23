@@ -1,6 +1,6 @@
 # iknowaplace — handoff
 
-Last updated: 22 Dec 2026
+Last updated: 23 Dec 2026
 
 **Words (owner, 22 Dec 2026):** a **human pick** is a place the owner chose (a row in `data/insider-picks.xlsx`, `source: "insider"`); **Insider's pick** means only the tag (`favourite: true`). A human pick may or may not have the tag, and an AI-found place can have it too.
 
@@ -15,6 +15,14 @@ Last updated: 22 Dec 2026
 - **Phone List view header (owner): bottom pill** (option C of three, sketches in `prototypes/phone-header/`): the logo and step line scroll away at the top of the list; ← Map, Filter and ♡ Saved sit in a floating pill at the bottom (`PhonePill` in `StreetHud.tsx`, `phoneList` in `JourneyStage.tsx`). Laptops unchanged.
 - **Phone place panel (owner, 23 Dec):** bottom pill like the List view's: ← List · Book a table ↗ · ♡ heart icon (`StreetOverlays` in `StreetHud.tsx`, shared `PILL_NAV` / `PILL_ITEM`); the top back button and the Book / Save row are hidden on phones. Laptops unchanged.
 - **Still to decide, one at a time:** "Where to?" covering the map; the band behind "Step 1 of 2"; logo → "The idea" from Saved (didn't open in a scripted test).
+
+## 23 Dec 2026: Bistro Sablé added; 31 places dropped as too far from the vibe
+
+**224 places now (145 human picks + 79 AI-found), 87 with the Insider's pick tag.** Sheet backups in `data/backups/*-2026-12-23-*.xlsx`; Journey canvas `1798025797-dffe`.
+- **Added:** Bistro Sablé (Canonbury, human pick with the tag; £££ from Google's £40–90; special occasion for its white tablecloths; family kept by the owner).
+- **Vibe check (owner, benchmark = the tagged places):** the AI's character scores didn't separate tagged places from the rest, so Claude flagged places by hand: not an evening place (café, shop), a party/dive/dancing bar, a chain or generic place, members only, or a bright room in its own photos. Casual alone is not a reason (the tagged list has Padella, Tom's Pasta, OKKO).
+  - **Dropped, first list (23):** AI-found (marked "reject" in their review sheets): Canada Water Cafe, Roxie, Everest Inn, Keystone Crescent (members only), Easy 8, Corrochio's Cantina, Duke of Wellington, Crudough Archway, Circle13, Silk Stockings, Brix, Little Fires, Amrutha Honor Oak, People's Wine Dalston, Baaria, Susana's by AppleYard, Augustine Kitchen ("plain, nothing special"). Human picks (marked "doesn't pass", so they stay in the answer key): Crudough Angel, Amrutha Earlsfield, Vivat Bacchus London Bridge, Chet's, Humble Grape Canary Wharf, Diogenes the Dog.
+  - **"Places like Augustine Kitchen", judged on Google searches by the owner:** a plain neighbourhood place is fine **if the room looks warm**; drop only when nothing shows an atmospheric room. Dropped (8): Il Porcino, Sushi Murasaki, Lusitania, Lucky & Joy, Jolene Hornsey Road (AI-found); My Neighbours the Dumplings Victoria Park, Ciro's, Little Cellars (human picks). Kept after the check: Bar Esteban, De Amicis, Aphrodite Taverna, Casa Felicia, Fleurie, Le Sacré Coeur, Deraliye, Kolamba East, Maremma, il trillo, Carousel, People's Wine Roman Road.
 
 ## 22 Dec 2026: six more Insider's picks
 
