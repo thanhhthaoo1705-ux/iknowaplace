@@ -28,7 +28,7 @@ export default function PhoneNotice({ onClose }: { onClose: () => void }) {
           ref={button}
           type="button"
           onClick={onClose}
-          className="mt-3 px-3 py-2 text-[11px] font-bold tracking-[0.18em] text-coral uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
+          className="mt-0 px-3 py-2 text-[11px] leading-[1.9] font-bold tracking-[0.18em] text-coral uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
         >
           Lead the way
         </button>
