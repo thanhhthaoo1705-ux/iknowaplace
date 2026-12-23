@@ -5,6 +5,9 @@
 //   npm run pipeline:discover -- --fresh (downloads everything again)
 //   npm run pipeline:discover -- --new-round --size 500
 //        (a new round: sets the last shortlist aside and picks 500 venues never shortlisted before)
+//   npm run pipeline:discover -- --like-picks --size 300
+//        (ranks by likeness to the places with the Insider's pick tag instead of the site's gaps:
+//        their neighbourhoods, zones and cuisines; used for round 5, 23 Dec 2026)
 //
 // Writes pipeline/cache/candidates.json for the next stage.
 
@@ -24,12 +27,13 @@ import {
 } from './config.ts'
 import { nearestNeighbourhood, toCandidate, type NamedPoint, type OsmElement } from './osm.ts'
 import { neighbourhoodsQuery, runOverpass, venuesQuery } from './overpass.ts'
-import { asKnown, countSite, removeDuplicates, removeKnown, shortlist, type Candidate, type KnownPlace } from './shortlist.ts'
+import { asKnown, countSite, likePicksScore, profilePicks, removeDuplicates, removeKnown, shortlist, type Candidate, type KnownPlace } from './shortlist.ts'
 import { BOROUGHS, knownZones, shortBoroughName, zoneFor } from './zones.ts'
 
 const args = process.argv.slice(2)
 const fresh = args.includes('--fresh')
 const newRound = args.includes('--new-round')
+const likePicks = args.includes('--like-picks')
 const sizeArg = args.indexOf('--size')
 const size = sizeArg >= 0 ? Number(args[sizeArg + 1]) : SHORTLIST_RULES.size
 if (!Number.isInteger(size) || size < 1) throw new Error('--size needs a whole number, e.g. --size 500')
@@ -104,7 +108,10 @@ async function main() {
 
   const unique = removeDuplicates(candidates)
   const notKnown = removeKnown(unique, [...places, ...answerKey, ...earlier.map(asKnown)])
-  const picked = shortlist(notKnown, countSite(places), { ...SHORTLIST_RULES, size })
+  const profile = profilePicks(places.filter((p) => p.favourite))
+  const picked = likePicks
+    ? shortlist(notKnown, countSite(places), { ...SHORTLIST_RULES, size }, (c) => likePicksScore(c, profile))
+    : shortlist(notKnown, countSite(places), { ...SHORTLIST_RULES, size })
 
   await writeFile(current, JSON.stringify(picked, null, 2) + '\n')
 

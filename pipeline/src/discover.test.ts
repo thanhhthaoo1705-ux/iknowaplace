@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { distanceKm, nearestNeighbourhood, normaliseWebsite, toCandidate, websiteKey, type OsmElement } from './osm.ts'
 import { venuesQuery } from './overpass.ts'
-import { asKnown, countSite, gapScore, removeDuplicates, removeKnown, shortlist, thinSpots, type Candidate } from './shortlist.ts'
+import { asKnown, candidateCuisineGroup, countSite, gapScore, likePicksScore, profilePicks, removeDuplicates, removeKnown, shortlist, thinSpots, type Candidate } from './shortlist.ts'
 import { knownZones, shortBoroughName, zoneFor } from './zones.ts'
 
 const HACKNEY = 'London Borough of Hackney'
@@ -214,5 +214,33 @@ describe('venuesQuery', () => {
     expect(q).toContain('restaurant|bar|pub')
     expect(q).toContain('[!"brand"]')
     expect(q).toContain('["contact:website"]')
+  })
+})
+
+describe('likePicksScore', () => {
+  const cand = (over: Partial<Candidate>): Candidate =>
+    ({ osmId: 'node/1', name: 'X', amenity: 'restaurant', neighbourhood: 'Soho', zone: 'Central', ...over }) as Candidate
+  const profile = profilePicks([
+    { neighbourhood: 'Soho', zone: 'Central', cuisineGroup: 'French' },
+    { neighbourhood: 'Soho', zone: 'Central', cuisineGroup: 'French' },
+    { neighbourhood: 'Hackney', zone: 'East', cuisineGroup: 'Bar' },
+  ])
+
+  it('scores highest where the picks cluster and for their main cuisine', () => {
+    expect(likePicksScore(cand({ osmCuisine: 'french' }), profile)).toBe(1)
+    expect(likePicksScore(cand({ osmCuisine: 'indian', neighbourhood: 'Peckham', zone: 'South' }), profile)).toBe(0)
+  })
+
+  it('counts an unknown cuisine a little, bars as "Bar" and pubs as British', () => {
+    expect(likePicksScore(cand({}), profile)).toBe(0.68) // 0.45 + 0.15 + 0.4 × 0.2
+    expect(candidateCuisineGroup({ amenity: 'bar' })).toBe('Bar')
+    expect(candidateCuisineGroup({ amenity: 'pub' })).toBe('British & Irish')
+    expect(candidateCuisineGroup({ amenity: 'restaurant', osmCuisine: 'regional;italian' })).toBe('Italian & pizza')
+  })
+
+  it('can replace the gap score in the shortlist', () => {
+    const list = [cand({ osmId: 'node/2', name: 'B', osmCuisine: 'indian', neighbourhood: 'Peckham', zone: 'South' }), cand({ osmId: 'node/3', name: 'A', osmCuisine: 'french' })]
+    const rules = { size: 1, typeShares: { restaurant: 1, bar: 0, pub: 0 }, maxZoneShare: 1, maxPerNeighbourhood: 5 }
+    expect(shortlist(list, countSite([]), rules, (c) => likePicksScore(c, profile)).map((c) => c.name)).toEqual(['A'])
   })
 })

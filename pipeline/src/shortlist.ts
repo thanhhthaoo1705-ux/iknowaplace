@@ -1,7 +1,7 @@
 // Choosing which candidates are worth reading: skip places we already have, then rank the
 // rest by how well they'd fill the site's gaps (see Question 4 in docs/PRODUCT.md).
 
-import { OCCASIONS, ZONES, type Occasion, type Zone } from '../../src/data/vocabulary.ts'
+import { OCCASIONS, ZONES, type CuisineGroup, type Occasion, type Zone } from '../../src/data/vocabulary.ts'
 import { THIN_SPOTS } from './config.ts'
 import { websiteKey, type OsmAmenity, type RawCandidate } from './osm.ts'
 
@@ -116,9 +116,14 @@ export type ShortlistRules = {
  * The best-scoring candidates, filling each type's share first, then any spare places,
  * without letting one zone or neighbourhood take over.
  */
-export function shortlist(candidates: Candidate[], counts: SiteCounts, rules: ShortlistRules): ScoredCandidate[] {
+export function shortlist(
+  candidates: Candidate[],
+  counts: SiteCounts,
+  rules: ShortlistRules,
+  score: (c: Candidate) => number = (c) => gapScore(c, counts),
+): ScoredCandidate[] {
   const scored = candidates
-    .map((c) => ({ ...c, gapScore: gapScore(c, counts) }))
+    .map((c) => ({ ...c, gapScore: score(c) }))
     .sort((a, b) => b.gapScore - a.gapScore || a.name.localeCompare(b.name, 'en-GB') || a.osmId.localeCompare(b.osmId))
 
   const maxPerZone = Math.max(1, Math.floor(rules.size * rules.maxZoneShare))
@@ -144,4 +149,56 @@ export function shortlist(candidates: Candidate[], counts: SiteCounts, rules: Sh
   for (const c of scored) tryPick(c, true) // each type's share first
   for (const c of scored) tryPick(c, false) // then fill any gaps
   return picked
+}
+
+// ---------- Round 5: like the Insider's picks (owner, 23 Dec 2026) ----------
+
+/** OpenStreetMap cuisine words → the site's cuisine groups (only the common ones; the rest count as unknown). */
+const OSM_CUISINE_GROUPS: Record<string, CuisineGroup> = {
+  british: 'British & Irish', irish: 'British & Irish', french: 'French', italian: 'Italian & pizza', pizza: 'Italian & pizza',
+  spanish: 'Spanish & Portuguese', portuguese: 'Spanish & Portuguese', tapas: 'Spanish & Portuguese',
+  greek: 'Greek & Middle Eastern', lebanese: 'Greek & Middle Eastern', turkish: 'Greek & Middle Eastern',
+  middle_eastern: 'Greek & Middle Eastern', persian: 'Greek & Middle Eastern', israeli: 'Greek & Middle Eastern',
+  indian: 'Indian & South Asian', nepalese: 'Indian & South Asian', sri_lankan: 'Indian & South Asian', pakistani: 'Indian & South Asian',
+  chinese: 'Chinese', japanese: 'Japanese', sushi: 'Japanese', ramen: 'Japanese', korean: 'Korean',
+  thai: 'Southeast Asian', vietnamese: 'Southeast Asian', asian: 'Southeast Asian', malaysian: 'Southeast Asian', filipino: 'Southeast Asian',
+  african: 'African & Caribbean', caribbean: 'African & Caribbean', ethiopian: 'African & Caribbean', nigerian: 'African & Caribbean',
+  mexican: 'Latin American', peruvian: 'Latin American', argentinian: 'Latin American', brazilian: 'Latin American', latin_american: 'Latin American',
+  american: 'American & burgers', burger: 'American & burgers', steak_house: 'American & burgers',
+  mediterranean: 'Modern & global', european: 'Modern & global', modern: 'Modern & global', tapas_bar: 'Small plates & snacks',
+}
+
+/** A candidate's likely cuisine group: from OSM's cuisine tag; bars count as "Bar", pubs as British. */
+export function candidateCuisineGroup(c: Pick<Candidate, 'amenity' | 'osmCuisine'>): CuisineGroup | undefined {
+  if (c.amenity === 'bar') return 'Bar'
+  for (const word of (c.osmCuisine ?? '').toLowerCase().split(/[;,]/).map((w) => w.trim())) {
+    if (OSM_CUISINE_GROUPS[word]) return OSM_CUISINE_GROUPS[word]
+  }
+  return c.amenity === 'pub' ? 'British & Irish' : undefined
+}
+
+export type PicksProfile = { neighbourhoods: Map<string, number>; zones: Map<string, number>; cuisines: Map<string, number> }
+
+/** Where the places with the Insider's pick tag are, and what they cook. */
+export function profilePicks(picks: { neighbourhood: string; zone: Zone; cuisineGroup?: string }[]): PicksProfile {
+  const add = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1)
+  const profile: PicksProfile = { neighbourhoods: new Map(), zones: new Map(), cuisines: new Map() }
+  for (const p of picks) {
+    add(profile.neighbourhoods, p.neighbourhood)
+    add(profile.zones, p.zone)
+    if (p.cuisineGroup) add(profile.cuisines, p.cuisineGroup)
+  }
+  return profile
+}
+
+/**
+ * How much a candidate looks like the places with the Insider's pick tag, from 0 to 1:
+ * its neighbourhood (45%), its zone (15%) and its cuisine (40%), each compared with the most
+ * common one among the picks. An unknown cuisine counts a little (0.2), as OSM often leaves it out.
+ */
+export function likePicksScore(c: Candidate, profile: PicksProfile): number {
+  const share = (m: Map<string, number>, k: string | undefined) => (k ? (m.get(k) ?? 0) / Math.max(1, ...m.values()) : 0)
+  const group = candidateCuisineGroup(c)
+  const cuisine = group ? share(profile.cuisines, group) : 0.2
+  return Math.round((0.45 * share(profile.neighbourhoods, c.neighbourhood) + 0.15 * share(profile.zones, c.zone) + 0.4 * cuisine) * 100) / 100
 }

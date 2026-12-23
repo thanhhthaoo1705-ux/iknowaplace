@@ -23,7 +23,9 @@ export const OVERPASS_PAUSE_MS = 3_000
 export const SHORTLIST_RULES = {
   size: 300,
   // Pubs cut to 10% (12 Dec 2026): the owner kept 2 of 26 pubs in round 2.
-  typeShares: { restaurant: 0.55, bar: 0.35, pub: 0.1 },
+  // Round 5 (23 Dec 2026): the mix of the places with the Insider's pick tag (77% restaurants,
+  // 15% bars, 8% pubs), as the owner asked for a round based only on those places. Was 55/35/10.
+  typeShares: { restaurant: 0.77, bar: 0.15, pub: 0.08 },
   maxZoneShare: 0.35,
   maxPerNeighbourhood: 8,
 }
