@@ -7,7 +7,7 @@ export default function PhotoNotice({ onClose }: { onClose: () => void }) {
   return (
     <CircleNote
       title="A small confession"
-      text="The photos come from Google, and each one costs me a little, so everyone gets a daily share. You’ve seen yours. They’ll light up again after midnight; the places stay put."
+      text={"The photos come from Google, and each one costs me a little, so everyone gets a daily share.\nYou’ve seen yours. They’ll light up again after midnight, the places stay put."}
       button="Carry on"
       onClose={onClose}
     />
