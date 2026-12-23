@@ -21,7 +21,7 @@ Last updated: 23 Dec 2026
 - **Watch out: the HUD button reset.** `.street-hud button { font: inherit; color: inherit }` in `index.css` beats a plain class on a button. It made Save 16px and turned "Find a place" on The idea cream on cream (fixed with `.street-hud .i-find`). Style street buttons inline, or with `.street-hud .class`.
 - **Kept as is (owner, 23 Dec):** the lighter strip at the top of "What's the occasion?" is the night painting's sky above the horizon (`MAP.horizon`), not a header bar. Checked by the owner: the logo on Saved opens The idea.
 - **Passed on (owner, 23 Dec):** The idea's "Find a place →" (14px, medium, normal case, arrow) doesn't match the film's "FIND A PLACE" (14px bold capitals, no arrow). Left as is.
-- **"An insider's tip" note on phones (owner, 23 Dec):** first visit only, a card at the bottom with "Lead the way" (`PhoneNotice.tsx`, key `iknowaplace:phone-notice`). To see it again on a phone, clear the site's data or use a private tab.
+- **"An insider's tip" note on phones (owner, 23 Dec):** shows first thing on every visit (each time the site is opened or reloaded), a card at the bottom; "Lead the way" closes it for that visit (`PhoneNotice.tsx`, nothing stored).
 - **Laptop only, not in git:** `animation/phone tests/` (the Reframe test video).
 
 ## 23 Dec 2026: Bistro Sablé added; 31 places dropped as too far from the vibe
