@@ -31,6 +31,7 @@
 - **The website is static, with no backend in v1.** Place data comes from `places.json`; user state is in localStorage.
 - Google photos are fetched live in the browser with a Google browser key restricted to the site's domain and the APIs used. Set a daily limit, and show a candle-glow fallback image when it's reached. Load one photo per card, lazily.
 - **The offline pipeline** is a separate script. It discovers places via OpenStreetMap, looks up Google Place IDs, reads venue websites politely (respecting robots.txt, rate-limited), uses AI to check the entry rule and tag places into the locked vocabulary with confidence scores and evidence, and writes `places.json` plus a run report to `pipeline/reports/`.
+- Street addresses (street number and name only) live in `src/data/addresses.json`, from OpenStreetMap or the venue's own site, never from Google.
 - Keep place data, listing logic, pipeline and UI components separate. Use explicit types.
 - On-site filtering and sorting are deterministic. AI use is disclosed on each AI-found place ("Suggested by AI" on its card and panel), with no footer line; the "Insider's pick" label marks only the owner's hand-chosen favourites.
 
@@ -45,6 +46,7 @@
 - Images: our own photos, free-licence images with credit, or live Google photos with attribution.
 - Never hardcode secrets or commit API keys. Pipeline keys live in a git-ignored `.env` (and GitHub secrets for scheduled runs).
 - Commit in small, meaningful steps; the history is part of the portfolio.
+- **The site is live** (https://iknowaplacelondon.com, Vercel). Once lint, build and tests pass, commit and push to `main`: that is the deploy. The Journey canvas is retired; don't update it (owner, 23 Dec 2026).
 - After each feature, run lint, build and tests; report what passed and what needs manual testing.
 - Update `docs/PRODUCT.md` when scope changes, and keep this file short and current.
 
