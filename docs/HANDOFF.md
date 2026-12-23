@@ -6,9 +6,22 @@ Last updated: 23 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
+## Start here (end of 23 Dec 2026)
+
+- **Live:** https://iknowaplacelondon.com (also https://iknowaplace-nine.vercel.app). Every push to `main` redeploys on Vercel within a minute or two. Google key, daily limits and the £70 budget with the £68 switch-off are set (details under "3. After that" below). **Due 23 Mar 2027:** budget back to £5.
+- **Places: 248** (146 human picks + 102 AI-found), **89 with the Insider's pick tag**, 88+ with special occasion. Rounds 5 and 6 ran on 23 Dec (method in PRODUCT.md, Data pipeline step 1; results in the two sections below). The owner wanted "close to 250": two more places, named by the owner, would make 250 (add them like Tatar Bunar: a row in `data/insider-picks.xlsx`, then `npm run convert-picks`, `npm run pipeline:place-ids`, sync the prototype and canvas).
+- **After any place change:** `python3 scripts/fix-dropdowns.py` (after scripted sheet edits) → `npm run convert-picks` / `npm run pipeline:merge` → `npm run pipeline:place-ids` → **check new Place IDs point at the right venue** (round 6: Augustus Harris first matched a drinking fountain, then turned out closed) → `python3 tools/sync_places.py` in `prototypes/central-street` → swap the `const PLACES=` line into the Journey canvas → `npm test` → commit and push.
+- **Journey canvas:** latest `1798049609-eccd`.
+- **Still open for v1 (30 Dec):**
+  - **Accuracy write-up:** `docs/accuracy-report.md` is from 28 Nov (89-place answer key); the answer key now has 168 rows. Rerun `npm run pipeline:accuracy` (needs Gemini, free tier 500 a day, resets 8am London) and refresh the numbers in the README.
+  - Link preview (Open Graph image and title), a Lighthouse check (accessibility and speed).
+  - The owner's final test on laptop and phone on the live site.
+  - README is being written in another session (screenshots, how Claude Code was used: done 23 Dec).
+
+
 ## 22–23 Dec 2026: phone version done
 
-**Next session:** the phone list is finished and tested by the owner on their iPhone (Chrome). Next on the plan: deploy (Vercel; `vercel.json` is ready), then the launch-day Google key steps.
+The phone list is finished and tested by the owner on their iPhone (Chrome). The site was then deployed the same day (see "Start here" above).
 
 - **Phones get no 3D street (owner):** List view only; the 3D street is never built on a phone (`device.ts`, `SiteStreet(listOnly)`; PRODUCT.md → List view). Cause: the street's pictures crashed Chrome on the owner's iPhone already on "What's the occasion?" (it loads in the background there).
 - **Night map on phones:** it no longer leans towards a finger (mouse only), and keeps its size when the address bar slides in and out (`steadyH` in `nightMap.ts`).
@@ -101,7 +114,7 @@ The owner asked to move everything from the journey prototype (the Journey canva
   - **Find a place pill (owner):** cream with navy capitals that turn coral on hover (owner, 23 Dec; was no orange from 19 Dec), in the films and on the not-found page. "Skip to places →" keeps its coral hover (owner).
   - **Dev server:** `localhost:5173` now runs `npx vite --port 5173 --strictPort` (the development server, which updates as code changes) instead of `vite preview`. The Google key only accepts port 5173.
 - **Laptop first (owner, 19 Dec):** finish and polish the laptop version first; phone layout comes later. Phone notes so far: the header (step label on a second row; Street | List switch and Filter on their own row under Saved) is a stand-in, not designed.
-- **Website:** not deployed yet (no host chosen). The owner wants it online: Vercel recommended (free; connects to the GitHub repo and redeploys on every push). Needs the owner's account; then the Google browser key gets restricted to the site's address.
+- **Website:** (18 Dec note, now done: deployed on Vercel 23 Dec, see "Start here") The owner wants it online: Vercel recommended (free; connects to the GitHub repo and redeploys on every push). Needs the owner's account; then the Google browser key gets restricted to the site's address.
 - **Test pages:** `prototypes/entry-transition/` (versions A/B) stays as the record of the test.
 
 ## 18 Dec 2026: List view, booking links, place panel and street polish, Google budget £70
