@@ -523,12 +523,12 @@ function Idea({ vals, ideaRef }: { vals: StreetVals; ideaRef: (el: HTMLElement |
           </p>
           <p className="i-p i-p2">the cosy neighbourhood restaurants, the little wine bars and the places you’ll want to linger a little longer</p>
           <p className="i-p i-p3">from tall, wax-dripping candles to tiny tealights barely bigger than a coin, no flame is too small</p>
-          <button type="button" className="i-sign" onClick={vals.ideaFind} aria-label="Whatever the occasion… iknowaplace. Find a place">
+          <button type="button" className="i-sign" onClick={vals.ideaFind} aria-label="Whatever the occasion… iknowaplace. Find a candlelit place">
             <span className="i-sign1">Whatever the occasion…</span>
             <span className="i-logo">iknowaplace</span>
           </button>
           <button type="button" className="i-find" onClick={vals.ideaFind}>
-            Find a place{' '}
+            Find a candlelit place{' '}
             <span aria-hidden="true" style={{ color: '#FF5A36' }}>
               →
             </span>
