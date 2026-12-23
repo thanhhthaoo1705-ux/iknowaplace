@@ -3098,5 +3098,28 @@
     "bookingUrl": "https://www.sevenrooms.com/explore/bistrosable/reservations/create/search/",
     "bookingLabel": "Book a table on their site",
     "favourite": true
+  },
+  {
+    "id": "tatar-bunar",
+    "name": "Tatar Bunar",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "cuisineLabel": "Ukrainian",
+    "zone": "East",
+    "neighbourhood": "Shoreditch",
+    "shortDescription": "A warm, rustic Ukrainian dining room on Curtain Road, all wood, sage curtains and hand-painted pottery, with an open kitchen and a candlelit terrace in the warmer months. Made for a long, generous dinner.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.tatarbunar.co.uk/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/tatarbunarlondon/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   }
 ]

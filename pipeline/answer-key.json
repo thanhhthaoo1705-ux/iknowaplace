@@ -2978,5 +2978,24 @@
     "priceBand": "£££",
     "websiteUrl": "https://bistrosable.co.uk/",
     "note": "A Parisian-style neighbourhood bistro tucked away in Canonbury, from the team behind the Pig & Butcher, with white tablecloths, art from Paris flea markets and an all-French wine list. Made for a long, unhurried dinner."
+  },
+  {
+    "id": "tatar-bunar",
+    "name": "Tatar Bunar",
+    "passesRule": true,
+    "neighbourhood": "Shoreditch",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.tatarbunar.co.uk/",
+    "note": "A warm, rustic Ukrainian dining room on Curtain Road, all wood, sage curtains and hand-painted pottery, with an open kitchen and a candlelit terrace in the warmer months. Made for a long, generous dinner."
   }
 ]
