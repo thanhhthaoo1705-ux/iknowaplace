@@ -92,16 +92,17 @@ describe('renderReport', () => {
     expect(report).toContain('gemini-test')
     expect(report).toContain('## Confidence cut-off')
     expect(report).toContain('| Date night |')
-    expect(report).not.toContain('Text only vs text + photos')
+    expect(report).not.toContain('## Then and now')
   })
 
-  it('adds the text-only vs photos comparison when both runs exist', () => {
+  it('adds the then-and-now comparison when earlier runs exist', () => {
     const a = measure([key('a')], new Map([['a', ai()]]))
     const report = renderReport(a, 'gemini-test', '2026-11-27', [
       { label: 'Text only', accuracy: a },
       { label: 'Text + photos', accuracy: a },
     ])
-    expect(report).toContain('## Text only vs text + photos')
+    expect(report).toContain('## Then and now')
     expect(report).toContain('| | Text only | Text + photos |')
+    expect(report).toContain('| Places tested | 1 | 1 |')
   })
 })
