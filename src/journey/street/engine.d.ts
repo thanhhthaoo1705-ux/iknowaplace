@@ -33,6 +33,8 @@ export interface StreetFilter {
   types: string[]
   cuisines: string[]
   done: string[]
+  /** The question answered last: its answers win when two answers no longer fit together. */
+  last?: string
 }
 
 export interface StreetState {

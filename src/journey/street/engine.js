@@ -415,43 +415,51 @@ const VIEWS = { occ: { z: 1.6, p: [0.5, 0.43], at: [0.5, 0.5], glide: [0.36, 0.6
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
 const NOF = { pick: false, nbs: [], prices: [], types: [], cuisines: [], done: [] };
-// The filter asks its questions in order (owner, 17 Dec 2026): neighbourhood → type → cuisine → price range.
+// The filter asks four questions, all open at once since 23 Dec 2026 (they were asked in order from 17 Dec 2026).
 // Neighbourhood, type, cuisine and price range each take any number of answers (neighbourhood since 17 Dec 2026).
 // Price range picks exact bands (££ shows only ££ places; was an "Up to" ceiling until 17 Dec 2026).
-// Each question offers only what the answers above it leave, so no combination can come up empty.
-// After an earlier answer changes, later answers that still fit are kept and the rest are dropped.
-// A question with one option or none is skipped. Returns the tidied answers and the questions to ask.
+// See cascade() for how the questions narrow each other. Returns the tidied answers and the questions to ask.
 // A neighbourhood name inside a sentence: "Wine bar in the City", though the label on its own is "The City" (owner, 17 Dec 2026).
 const inName = (nb) => nb.replace(/^The /, 'the ');
 const VIEW_KEY = 'iknowaplace.view';
 function cascade(pool, f) {
+  // Put here by scripts/port-street.mjs (owner, 23 Dec 2026): all questions open at once, in any order. Each one offers
+  // only the options that still leave places given the OTHER questions' answers, with how many each leaves, so no
+  // combination can come up empty. An answer that stops fitting (e.g. after unticking something elsewhere) is dropped.
+  // A question with one option or none is skipped, unless it holds an answer (so it can be cleared).
   const uniq = (a) => Array.from(new Set(a)).sort(), out = Object.assign({}, f), qs = [];
   // "Insider's picks only" (owner, 17 Dec 2026): a switch above the questions, offered when the street has picks and other places.
   const nPicks = pool.filter((p) => p.f).length, pickAll = pool.length, showPick = nPicks > 0 && nPicks < pool.length;
   out.pick = !!f.pick && nPicks > 0;
   if (out.pick) pool = pool.filter((p) => p.f);
-  const nbs = uniq(pool.map((p) => p.nb));
-  out.nbs = (f.nbs || []).filter((n) => nbs.includes(n));
+  const QS = [
+    { key: 'nbs', title: 'Neighbourhood', field: 'nb', order: uniq },
+    { key: 'types', title: 'Type', field: 't', order: (vs) => TYPES.filter((t) => vs.includes(t)) },
+    { key: 'cuisines', title: 'Cuisine', field: 'g', order: uniq },
+    { key: 'prices', title: 'Price range', field: 'p', order: (vs) => PRICES.filter((v) => vs.includes(v)) },
+  ];
+  const sel = {};
+  QS.forEach((q) => { sel[q.key] = (f[q.key] || []).slice(); });
+  // The places that fit every answer except those to question 'skip'.
+  const others = (skip) => pool.filter((p) => QS.every((q) => q.key === skip || !sel[q.key].length || sel[q.key].includes(p[q.field])));
+  // Drop answers that leave nothing with the others; repeat until nothing changes. The question answered last
+  // (f.last) keeps its answers, so unticking Chinatown drops "Chinese", not the neighbourhood just chosen.
+  for (let changed = true; changed; ) {
+    changed = false;
+    QS.forEach((q) => {
+      if (q.key === f.last) return;
+      const rest = others(q.key), keep = sel[q.key].filter((v) => rest.some((p) => p[q.field] === v));
+      if (keep.length !== sel[q.key].length) { sel[q.key] = keep; changed = true; }
+    });
+  }
   // Each option carries how many places it leaves (shown only in the filter, e.g. "Chinatown (1)"; owner, 17 Dec 2026).
   const tally = (list, key) => list.reduce((m, p) => ((m[p[key]] = (m[p[key]] || 0) + 1), m), {});
-  if (nbs.length > 1) qs.push({ key: 'nbs', title: 'Neighbourhood', vals: nbs, n: tally(pool, 'nb'), all: pool.length });
-  pool = pool.filter((p) => !out.nbs.length || out.nbs.includes(p.nb));
-  const ts = TYPES.filter((t) => pool.some((p) => p.t === t));
-  out.types = f.types.filter((t) => ts.includes(t));
-  if (ts.length > 1) qs.push({ key: 'types', title: 'Type', vals: ts, n: tally(pool, 't'), all: pool.length });
-  pool = pool.filter((p) => !out.types.length || out.types.includes(p.t));
-  const gs = uniq(pool.map((p) => p.g));
-  out.cuisines = f.cuisines.filter((g) => gs.includes(g));
-  if (gs.length > 1) qs.push({ key: 'cuisines', title: 'Cuisine', vals: gs, n: tally(pool, 'g'), all: pool.length });
-  pool = pool.filter((p) => !out.cuisines.length || out.cuisines.includes(p.g));
-  const ps = PRICES.filter((v) => pool.some((p) => p.p === v));
-  out.prices = (f.prices || []).filter((v) => ps.includes(v));
-  if (ps.length > 1) qs.push({ key: 'prices', title: 'Price range', vals: ps, n: tally(pool, 'p'), all: pool.length });
-  // A question is open once every question above it is answered ("Any" counts) or one below it already is.
-  const set = { nbs: out.nbs.length > 0, types: out.types.length > 0, cuisines: out.cuisines.length > 0, prices: out.prices.length > 0 };
-  const done = f.done || [];
-  let last = -1; qs.forEach((q, i) => { if (done.includes(q.key) || set[q.key]) last = i; });
-  return { f: out, qs, nOpen: last + 2, showPick, nPicks, pickAll };
+  QS.forEach((q) => {
+    out[q.key] = sel[q.key];
+    const rest = others(q.key), vals = q.order(rest.map((p) => p[q.field]));
+    if (vals.length > 1 || sel[q.key].length) qs.push({ key: q.key, title: q.title, vals, n: tally(rest, q.field), all: rest.length });
+  });
+  return { f: out, qs, nOpen: qs.length, showPick, nPicks, pickAll };
 }
 // Each visit to a street shuffles its places (owner, 15 Dec 2026), keeping the Insider's pick rhythm: two picks first, then two others and one pick.
 // The shuffle comes from a seed drawn on entering the street (dive), so filtering during that visit keeps the same order.
@@ -1907,19 +1915,18 @@ export class StreetEngine extends StreetBase {
     const chip = (on) => ({ pressed: on ? 'true' : 'false', bg: on ? '#F3F1EC' : 'transparent', fg: on ? '#0a0e19' : '#F3F1EC', border: on ? '#F3F1EC' : 'rgba(201,211,227,.4)' });
     const tog = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : arr.concat(v));
     const cas = cascade(zp, fd), cf = cas.f;
-    // Answering a question marks it done (so the next one opens); the answers are tidied so every option left still has places.
-    // The newly opened question is announced to screen readers; focus stays where it is.
+    // The answers are tidied so every option left still has places (all questions are open: see cascade).
     const setD = (key, patch) => {
       const done = (cf.done || []).includes(key) ? cf.done : (cf.done || []).concat(key);
-      const next = cascade(zp, Object.assign({}, cf, patch, { done })), nq = next.qs[next.nOpen - 1];
-      this.setState({ fd: next.f, fmsg: '', fsay: next.nOpen > cas.nOpen && nq ? 'Next: ' + nq.title : '' });
+      const next = cascade(zp, Object.assign({}, cf, patch, { done, last: key })), nq = next.qs[next.nOpen - 1];
+      this.setState({ fd: next.f, fmsg: '', fsay: '' });
     };
     const multi = { nbs: true, types: true, cuisines: true, prices: true };
     const isOn = (key, v) => (multi[key] ? cf[key].includes(v) : cf[key] === v);
     const isAny = (key) => (multi[key] ? !cf[key].length : !cf[key]);
     const pickV = (key, v) => setD(key, { [key]: multi[key] ? tog(cf[key], v) : cf[key] === v ? null : v });
     const filterGroups = cas.qs.map((q, i) => {
-      const open = i < cas.nOpen;
+      const open = true;
       const any = Object.assign({ label: 'Any (' + q.all + ')', pick: () => setD(q.key, { [q.key]: multi[q.key] ? [] : null }) }, chip(isAny(q.key)));
       const opts = q.vals.map((v) => Object.assign({ label: v + ' (' + q.n[v] + ')', pick: () => pickV(q.key, v) }, chip(isOn(q.key, v))));
       return { title: q.title, opts: open ? [any].concat(opts) : [], titleColor: open ? '#C9D3E3' : 'rgba(201,211,227,.4)' };
