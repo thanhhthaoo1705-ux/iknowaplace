@@ -115,6 +115,19 @@ export function filmStep(state: FilmState, event: FilmEvent, actCount: number): 
   return state.playing ? { ...state, playing: false } : state
 }
 
+/** The "Scroll ↓" hint appears this many seconds before an act ends (owner, 23 Dec 2026). */
+export const HINT_LEAD_S = 1
+
+/**
+ * Whether "Scroll ↓" shows (owner, 23 Dec 2026): from HINT_LEAD_S seconds before an act ends until the visitor
+ * scrolls on, and only when another act follows (the last act ends with Find a place instead). So a film of
+ * three acts asks twice, one of two acts once. `secondsLeft` is how much of the current act is still to play.
+ */
+export function hintVisible(state: FilmState, actCount: number, secondsLeft: number): boolean {
+  if (state.actIndex >= actCount - 1) return false
+  return !state.playing || secondsLeft <= HINT_LEAD_S
+}
+
 /** The film is over: the last act has finished (or been skipped to its end). */
 export function filmFinished(state: FilmState, actCount: number): boolean {
   return state.actIndex === actCount - 1 && !state.playing

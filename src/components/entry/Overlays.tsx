@@ -24,8 +24,9 @@ export function SkipLink({ onClick }: { onClick: () => void }) {
 }
 
 /**
- * "SCROLL ↓": on one line at the bottom centre, close to the edge, through every act (the last included),
- * gone when the film reaches its end (owner, 19 Dec 2026). Clicking it does the same as scrolling.
+ * "SCROLL ↓": on one line at the bottom centre, close to the edge. It shows from a second before an act ends
+ * until the visitor scrolls on, never on the last act (owner, 23 Dec 2026; see hintVisible), and is 20% larger
+ * than at first (owner, 23 Dec 2026: 13.2 px capitals, 16.8 px arrow). Clicking it does the same as scrolling.
  */
 export function ScrollHint({ visible, onClick }: { visible: boolean; onClick: () => void }) {
   return (
@@ -35,12 +36,12 @@ export function ScrollHint({ visible, onClick }: { visible: boolean; onClick: ()
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       aria-label="Scroll to play the next part"
-      className={`absolute bottom-[clamp(24px,4.5vh,64px)] left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 px-3 py-2 font-[family-name:var(--font-hanken)] text-[11px] font-bold tracking-[0.2em] whitespace-nowrap text-cream uppercase ${shadow} transition-opacity duration-500 ${focus} ${
+      className={`absolute bottom-[clamp(24px,4.5vh,64px)] left-1/2 z-20 flex -translate-x-1/2 items-center gap-[10px] px-[14px] py-[10px] font-[family-name:var(--font-hanken)] text-[13.2px] font-bold tracking-[0.2em] whitespace-nowrap text-cream uppercase ${shadow} transition-opacity duration-500 ${focus} ${
         visible ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >
       Scroll
-      <span aria-hidden="true" className="inline-block text-sm tracking-normal motion-safe:animate-[bob_1.8s_ease-in-out_infinite]">
+      <span aria-hidden="true" className="inline-block text-[16.8px] tracking-normal motion-safe:animate-[bob_1.8s_ease-in-out_infinite]">
         ↓
       </span>
     </button>
