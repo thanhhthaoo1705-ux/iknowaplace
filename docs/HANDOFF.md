@@ -6,16 +6,22 @@ Last updated: 23 Dec 2026
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## 22 Dec 2026: phone version started
+## 22–23 Dec 2026: phone version done
+
+**Next session:** the phone list is finished and tested by the owner on their iPhone (Chrome). Next on the plan: deploy (Vercel; `vercel.json` is ready), then the launch-day Google key steps.
 
 - **Phones get no 3D street (owner):** List view only; the 3D street is never built on a phone (`device.ts`, `SiteStreet(listOnly)`; PRODUCT.md → List view). Cause: the street's pictures crashed Chrome on the owner's iPhone already on "What's the occasion?" (it loads in the background there).
 - **Night map on phones:** it no longer leans towards a finger (mouse only), and keeps its size when the address bar slides in and out (`steadyH` in `nightMap.ts`).
-- **Testing on a real phone:** a second dev server with `--host --bypass-lock` on port 5174 (http://<laptop's Wi-Fi address>:5174). Google photos don't load there (the key accepts only `localhost:5173`), so list cards show no photo.
+- **Testing on a real phone:** a second dev server, `npx vite --port 5174 --strictPort --host --bypass-lock`, then http://192.168.1.252:5174 on the phone (same Wi-Fi). Google photos load there because the owner added `http://192.168.1.252:5174/*` to the browser key's website restrictions. **Remove that entry when phone testing is over** (Google Cloud → Credentials → `iknowaplace-browser`).
 - **Entry films on phones (owner):** both films stay, letterboxed; portrait versions tried (Reframe test, two 9:16 keyframes, 25.75 credits) and dropped as too much work (`docs/intro-2/PRODUCTION.md`).
-- **Phone List view header (owner): bottom pill** (option C of three, sketches in `prototypes/phone-header/`): the logo and step line scroll away at the top of the list; ← Map, Filter and ♡ Saved sit in a floating pill at the bottom (`PhonePill` in `StreetHud.tsx`, `phoneList` in `JourneyStage.tsx`). Laptops unchanged.
-- **Phone place panel (owner, 23 Dec):** bottom pill like the List view's: ← List · Book a table ↗ · ♡ heart icon (`StreetOverlays` in `StreetHud.tsx`, shared `PILL_NAV` / `PILL_ITEM`); the top back button and the Book / Save row are hidden on phones. Laptops unchanged.
-- **Kept as is (owner, 23 Dec):** the lighter strip at the top of "What's the occasion?" is the night painting's sky above the horizon, not a header bar; the owner is happy with it (smooth, and it sits at a different spot from "Where to?"). "Where to?" covering the map: settled by the matching 45% boxes.
-- **Still to check:** logo → "The idea" from Saved (didn't open in a scripted test; owner to tap it on the iPhone).
+- **The two questions match, laptop and phone (owner, 23 Dec):** "What's the occasion?" sits in the same box as "Where to?" (top left, 380px, navy at 45%, thin border); same sizes (heading 46px / 35px on phones, options 30px / 23px); thin lines between options; the line under each option in small grey capitals; no 01–05 numbers (`Occasion.tsx`, `WhereTo.tsx`).
+- **Phone List view (owner):** the top (logo, area title, "Candles on · occasion") scrolls away; ← Map · Filter · ♡ count sit in a floating pill at the bottom (`PhonePill`, sketches in `prototypes/phone-header/`); no "occasion · area" label above the title (it repeated the title and line); a thin line under each card so cards without a photo stay apart (`.lgrid-lines` in `index.css`).
+- **Phone place panel (owner, 23 Dec):** the same bottom pill: ← List · Book a table ↗ · coral ♡ (outline until saved, then filled); the top back button and the Book / Save row are hidden on phones (`StreetOverlays`, shared `PILL_NAV` / `PILL_ITEM`).
+- **Laptop place panel:** Book a table, Save and Back are all 13px (Save had been 16px).
+- **Watch out: the HUD button reset.** `.street-hud button { font: inherit; color: inherit }` in `index.css` beats a plain class on a button. It made Save 16px and turned "Find a place" on The idea cream on cream (fixed with `.street-hud .i-find`). Style street buttons inline, or with `.street-hud .class`.
+- **Kept as is (owner, 23 Dec):** the lighter strip at the top of "What's the occasion?" is the night painting's sky above the horizon (`MAP.horizon`), not a header bar. Checked by the owner: the logo on Saved opens The idea.
+- **Passed on (owner, 23 Dec):** The idea's "Find a place →" (14px, medium, normal case, arrow) doesn't match the film's "FIND A PLACE" (14px bold capitals, no arrow). Left as is.
+- **Laptop only, not in git:** `animation/phone tests/` (the Reframe test video).
 
 ## 23 Dec 2026: Bistro Sablé added; 31 places dropped as too far from the vibe
 
