@@ -13,7 +13,7 @@ Last updated: 23 Dec 2026
 - **After any place change:** `python3 scripts/fix-dropdowns.py` (after scripted sheet edits) → `npm run convert-picks` / `npm run pipeline:merge` → `npm run pipeline:place-ids` → **check new Place IDs point at the right venue** (round 6: Augustus Harris first matched a drinking fountain, then turned out closed) → `python3 tools/sync_places.py` in `prototypes/central-street` → swap the `const PLACES=` line into the Journey canvas → `npm test` → commit and push.
 - **Journey canvas:** latest `1798053342-f5bf`.
 - **Still open for v1 (30 Dec):**
-  - **Accuracy write-up:** `docs/accuracy-report.md` is from 28 Nov (89-place answer key); the answer key now has 168 rows. Rerun `npm run pipeline:accuracy` (needs Gemini, free tier 500 a day, resets 8am London) and refresh the numbers in the README.
+  - **Accuracy write-up, half done (23 Dec):** `docs/accuracy-report.md` is still the 28 Nov version. The rerun on the full answer key (170 rows) with today's instructions stopped at the free daily Gemini limit: 83 answered, 15 have no readable website, **72 left**. The 28 Nov text + photos run was moved to `pipeline/cache/assessments/key-photos-nov`; the new run is `key-photos`. **After 8am London:** `npm run pipeline:qualify -- --answer-key --run key-photos` (skips the 83 already done), then `npm run pipeline:accuracy` (writes the report with the new "Then and now" table), check it, and refresh the accuracy figures in the README.
   - Link preview (Open Graph image and title), a Lighthouse check (accessibility and speed).
   - The owner's final test on laptop and phone on the live site.
   - README is being written in another session (screenshots, how Claude Code was used: done 23 Dec).
