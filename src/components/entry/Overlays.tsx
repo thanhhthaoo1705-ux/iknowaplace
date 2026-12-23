@@ -49,7 +49,7 @@ export function ScrollHint({ visible, onClick }: { visible: boolean; onClick: ()
 
 /**
  * The Find a place button, in the journey's look (owner, 18 Dec 2026): cream with navy capitals, like the
- * Street view / List view switch. It stays cream and navy on hover (owner, 19 Dec 2026: no orange).
+ * Street view / List view switch. On hover the capitals turn coral (owner, 23 Dec 2026; was navy on hover from 19 Dec).
  */
 function FindPlaceButton({ onClick, hidden = false }: { onClick: () => void; hidden?: boolean }) {
   return (
@@ -58,7 +58,7 @@ function FindPlaceButton({ onClick, hidden = false }: { onClick: () => void; hid
       onClick={onClick}
       tabIndex={hidden ? -1 : 0}
       style={{ minHeight: BUTTON_HEIGHT }}
-      className={`inline-flex items-center rounded-full bg-cream px-10 font-[family-name:var(--font-hanken)] text-sm font-bold tracking-[0.14em] whitespace-nowrap text-navy uppercase shadow-[0_10px_28px_rgba(10,14,25,0.45)] ${focus}`}
+      className={`inline-flex items-center rounded-full bg-cream px-10 font-[family-name:var(--font-hanken)] text-sm font-bold tracking-[0.14em] whitespace-nowrap text-navy uppercase transition-colors duration-200 hover:text-coral shadow-[0_10px_28px_rgba(10,14,25,0.45)] ${focus}`}
     >
       Find a place
     </button>
