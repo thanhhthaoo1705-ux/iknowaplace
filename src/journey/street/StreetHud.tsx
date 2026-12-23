@@ -56,7 +56,7 @@ function ListCard({ card: c, google, saved }: { card: StreetVals['listItems'][nu
         aria-pressed={sv}
         aria-label={(sv ? 'Remove ' : 'Save ') + c.n + (sv ? ' from saved' : '')}
         className="lheart"
-        style={{ position: 'absolute', right: 10, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: '1px solid rgba(201,211,227,.4)', background: 'rgba(10,14,25,.6)' }}
+        style={{ position: 'absolute', width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, border: '1px solid rgba(201,211,227,.4)', background: 'rgba(10,14,25,.6)' }}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill={sv ? '#FF5A36' : 'none'} stroke="#F3F1EC" strokeWidth="1.5" aria-hidden="true">
           <path d={HEART} />
