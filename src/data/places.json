@@ -3121,5 +3121,26 @@
     "bookingUrl": "https://www.sevenrooms.com/explore/tatarbunarlondon/reservations/create/search/",
     "bookingLabel": "Book a table on their site",
     "favourite": true
+  },
+  {
+    "id": "crispin-at-studio-voltaire",
+    "name": "Crispin at Studio Voltaire",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "cuisineLabel": "Seasonal British & European",
+    "zone": "South",
+    "neighbourhood": "Clapham",
+    "shortDescription": "Crispin's dining room inside the Studio Voltaire gallery, tucked off Clapham Common, with muted tones, vintage furniture and custom lighting. Seasonal plates and low-intervention wines for an unhurried dinner.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.crispinlondon.com/studio-voltaire",
+    "bookingUrl": "https://www.sevenrooms.com/reservations/studiovoltaire",
+    "bookingLabel": "Book a table on their site"
   }
 ]

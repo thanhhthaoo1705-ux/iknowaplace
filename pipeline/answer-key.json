@@ -2997,5 +2997,23 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.tatarbunar.co.uk/",
     "note": "A warm, rustic Ukrainian dining room on Curtain Road, all wood, sage curtains and hand-painted pottery, with an open kitchen and a candlelit terrace in the warmer months. Made for a long, generous dinner."
+  },
+  {
+    "id": "crispin-at-studio-voltaire",
+    "name": "Crispin at Studio Voltaire",
+    "passesRule": true,
+    "neighbourhood": "Clapham",
+    "zone": "South",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.crispinlondon.com/studio-voltaire",
+    "note": "Crispin's dining room inside the Studio Voltaire gallery, tucked off Clapham Common, with muted tones, vintage furniture and custom lighting. Seasonal plates and low-intervention wines for an unhurried dinner."
   }
 ]
