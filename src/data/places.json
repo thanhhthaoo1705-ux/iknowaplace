@@ -3256,5 +3256,28 @@
     "bookingUrl": "https://www.sevenrooms.com/explore/moirestaurant/reservations/create/search/",
     "bookingLabel": "Book a table on their site",
     "favourite": true
+  },
+  {
+    "id": "bistro-sable",
+    "name": "Bistro Sablé",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "French",
+    "cuisineLabel": "French bistro",
+    "zone": "North",
+    "neighbourhood": "Canonbury",
+    "shortDescription": "A Parisian-style neighbourhood bistro tucked away in Canonbury, from the team behind the Pig & Butcher, with white tablecloths, art from Paris flea markets and an all-French wine list. Made for a long, unhurried dinner.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://bistrosable.co.uk/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/bistrosable/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   }
 ]

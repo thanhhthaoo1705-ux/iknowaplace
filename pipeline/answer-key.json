@@ -2959,5 +2959,24 @@
     "priceBand": "£££",
     "websiteUrl": "https://moirestaurant.com/",
     "note": "A Japanese-inspired grill and sushi counter on Wardour Street, with ROOM86, a dark listening bar, tucked away below. Moody, buzzy and great for a night out."
+  },
+  {
+    "id": "bistro-sable",
+    "name": "Bistro Sablé",
+    "passesRule": true,
+    "neighbourhood": "Canonbury",
+    "zone": "North",
+    "placeType": "restaurant",
+    "cuisineGroup": "French",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://bistrosable.co.uk/",
+    "note": "A Parisian-style neighbourhood bistro tucked away in Canonbury, from the team behind the Pig & Butcher, with white tablecloths, art from Paris flea markets and an all-French wine list. Made for a long, unhurried dinner."
   }
 ]
