@@ -157,6 +157,7 @@ British & Irish · French · Italian & pizza · Spanish & Portuguese · Greek & 
 Seafood is not a group; seafood places go under their cuisine.
 
 ## Place data
+- **Removing a place** (closed, or no longer fits): AI-found → set "Your decision" to "reject" in its review sheet and run `npm run pipeline:merge`; human pick → "Passes the rule?" = "no" in `data/insider-picks.xlsx` (it stays in the answer key) and run `npm run convert-picks`. Then `npm run pipeline:place-ids` and `npm run pipeline:addresses` drop its ID and address. Never delete rows from `places.json` or `ai-places.json` by hand: the next run would bring them back. First example: Siorai Bar (Archway), closed, removed 23 Dec 2026.
 - **Real London places**, from two sources:
   - **Insider picks:** about 20, hand-chosen and hand-tagged by the owner. These are also the answer key for testing the AI.
   - **AI-recommended:** found, checked against the entry rule and tagged by the pipeline.
@@ -394,6 +395,8 @@ The 3D street's companion: the same places as a grid of cards, for visitors who 
 ## Plan
 
 ### v1: core (must-have)
+**Status (23 Dec 2026):** steps 1–7 done; the site is live at https://iknowaplacelondon.com (also https://iknowaplace-nine.vercel.app) with 256 places. Step 8: the README is being written; the accuracy report rerun is half done (see `docs/HANDOFF.md`). **After launch (owner, 23 Dec 2026):** every change goes straight to GitHub `main`, which redeploys the live site; the Journey canvas is retired.
+
 1. Set up git and a public GitHub repo, and the project skeleton.
 2. Hand-tag about 20 Insider picks (the answer key).
 3. Build the website journey using those places, with tests.
