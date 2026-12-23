@@ -402,7 +402,7 @@ export function StreetOverlays({
             {!phone && <button
               type="button"
               onClick={vals.close}
-              style={{ alignSelf: 'flex-end', minHeight: 44, padding: '0 14px', background: 'none', border: '1px solid rgba(201,211,227,.4)', borderRadius: 999, fontSize: 13 }}
+              style={{ alignSelf: 'flex-end', minHeight: 44, padding: '0 14px', background: 'none', border: '1px solid rgba(201,211,227,.4)', borderRadius: 999, fontSize: 13, fontWeight: 500 }}
             >
               {vals.backLabel} ×
             </button>}
@@ -438,7 +438,7 @@ export function StreetOverlays({
                 onClick={() => toggleSaved(sel.id)}
                 aria-pressed={isSaved}
                 className="pbtn"
-                style={{ border: '1px solid #C9D3E3', background: 'none', color: '#F3F1EC', fontWeight: 500 }}
+                style={{ border: '1px solid #C9D3E3', background: 'none', color: '#F3F1EC', fontSize: 13, fontWeight: 500 }}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill={isSaved ? '#FF5A36' : 'none'} stroke="#F3F1EC" strokeWidth="1.5" aria-hidden="true">
                   <path d={HEART} />
