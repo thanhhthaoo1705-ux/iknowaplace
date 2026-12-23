@@ -27,10 +27,12 @@ export default function PhoneNotice({ onClose }: { onClose: () => void }) {
         <p id="phone-notice-text" className="mt-2 text-[clamp(14px,4vw,15px)] leading-[1.5]">
           Come back on a laptop and I’ll walk you down each neighbourhood’s candlelit street. For now, here’s the list: same places, same glow.
         </p>
+        {/* A coral box; its top edge sits as far below the message as the heading sits above it (13px = the
+            heading's half line spacing, about 5px, plus its 8px margin). */}
         <button
           type="button"
           onClick={onClose}
-          className="mt-0 px-3 py-2 text-[11px] leading-[1.9] font-bold tracking-[0.18em] text-coral uppercase focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-coral"
+          className="mt-[13px] border-2 border-coral px-[18px] py-[11px] text-[11px] leading-[1.5] font-bold tracking-[0.18em] text-coral uppercase hover:bg-coral/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
         >
           Lead the way
         </button>
