@@ -98,3 +98,19 @@ export function paintFront(canvas, picture, w, h) {
     picture.close()
   } else ctx.putImageData(new ImageData(picture, w, h), 0, 0)
 }
+
+/**
+ * Runs `load(name)` for each area in turn, each in a moment when the browser is free between frames, so setting up
+ * the areas' canvases never freezes the map's glide in one go. (Opening an area sooner loads it at once.)
+ */
+export function loadInTurn(names, load) {
+  const idle = typeof requestIdleCallback === 'function' ? (f) => requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 50)
+  const next = (i) => {
+    if (i >= names.length) return
+    idle(() => {
+      load(names[i])
+      next(i + 1)
+    })
+  }
+  next(0)
+}
