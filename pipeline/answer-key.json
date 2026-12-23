@@ -310,16 +310,20 @@
   {
     "id": "brat",
     "name": "Brat",
-    "passesRule": false,
+    "passesRule": true,
     "neighbourhood": "Shoreditch",
     "zone": "East",
     "placeType": "restaurant",
     "cuisineGroup": "Spanish & Portuguese",
     "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
       "just-me"
     ],
+    "priceBand": "£££",
     "websiteUrl": "https://bratrestaurant.co.uk/",
-    "note": "Wood-fired cooking, generous sharing dishes and a room built around the open kitchen. More of a convivial dining experience than a candlelit romantic escape."
+    "note": "Up a flight of stairs on Redchurch Street, a wood-panelled first-floor dining room lit by the glow of an open fire grill. Basque-inspired cooking over flames, made for long, unhurried dinners."
   },
   {
     "id": "flat-iron-covent-garden",
@@ -3103,5 +3107,39 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.thebarbary.co.uk/neals-yard",
     "note": "A tiny horseshoe counter tucked into Neal's Yard, with chefs working the grill right in front of you. Small plates from the Barbary Coast, close-set stools and a warm, buzzing glow: made for sitting side by side."
+  },
+  {
+    "id": "lagana",
+    "name": "Lagana",
+    "passesRule": true,
+    "neighbourhood": "Shoreditch",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://lagana.london/",
+    "note": "A modern Greek dining room tucked onto Willow Street, with low, warm lighting and sharing plates made for two. The sort of place where one more glass is always a good idea."
+  },
+  {
+    "id": "the-clove-club",
+    "name": "The Clove Club",
+    "passesRule": true,
+    "neighbourhood": "Shoreditch",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "just-me"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://thecloveclub.com/",
+    "note": "Set inside Shoreditch's grand old Town Hall, a calm, softly lit dining room for a long tasting menu. The kind of place you save for an anniversary or a big question."
   }
 ]
