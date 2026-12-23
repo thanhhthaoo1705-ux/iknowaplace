@@ -27,6 +27,13 @@ Last updated: 23 Dec 2026
   - **Rule for future ports:** `engine.js` is generated (`node scripts/port-street.mjs`); step 6 of that script swaps the prototype's picture loader for the worker. If the prototype's preparation code changes (loader, `sideBand`, `windowLabels`, `fillHoles`), the port stops with a message: copy the change into `src/journey/street/frontsPrep.js`, check the street, then update `PREP_FINGERPRINT` in the script. `frontsPrep.js` may only use pixels and numbers (it runs in a worker: no page, no 3D scene).
 - **Laptop only, not in git:** `animation/phone tests/` (the Reframe test video).
 
+## 23 Dec 2026: round 5, 12 places added
+
+**237 places (146 human picks + 91 AI-found), 89 with the Insider's pick tag.** Journey canvas `1798042225-88b7`. Method in PRODUCT.md (Data pipeline, step 1, round 5): `--like-picks` shortlist of 300, AI check, then Claude chose 30 by hand against the tagged places; the owner judged them from Google searches. Sheet: `pipeline/review-2026-12-23.xlsx`; keys in `pipeline/cache/round5-picks.json` (git-ignored).
+- **Kept (12):** Salut! (Canonbury), Westerns Laundry (Highbury), Pique-Nique (Bermondsey), **Ornella** (Hackney, with the Insider's pick tag), Le Petit Citron (Brook Green), Trogolo (Notting Hill), Morchella, Le Garrick, L'Escargot (Soho), Quality Chop House, Brasserie Zédel (Soho), and **Prince Arthur at its Chelsea home** (96 Draycott Avenue, Basque grill; the AI had found a London Fields pub of the same name: owner chose Chelsea).
+- **Rejected (18):** Teal, Polentina, Terroirs, Nest & Vine, Clarette, Soutine, Daphne's, French House, The Barbary, Wild Notting Hill, Sarracino, The Hill, Tomo Pizzeria, La Fiamma, Essenza, Del Posto, Osteria Basilico, The French Table.
+- **Check on the site:** Salut!'s OpenTable link (`rid=121974`; OpenTable blocks automatic checks).
+
 ## 23 Dec 2026: Bistro Sablé added; 31 places dropped as too far from the vibe
 
 **224 places now (145 human picks + 79 AI-found), 87 with the Insider's pick tag.** Sheet backups in `data/backups/*-2026-12-23-*.xlsx`; Journey canvas `1798025797-dffe`.

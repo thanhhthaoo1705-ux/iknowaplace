@@ -1,6 +1,6 @@
 # Pipeline run: 2026-12-23
 
-*Model: `gemini-3.5-flash-lite` (Google Gemini API, free tier, so this run cost £0). About 1769k tokens.*
+*Model: `gemini-3.5-flash-lite` (Google Gemini API, free tier, so this run cost £0). About 1977k tokens.*
 
 ## 1. Found and read
 
@@ -19,27 +19,27 @@
 
 ## 2. What the AI decided
 
-The AI checked each of the 202 readable places against the entry rule (low, warm light **and** romantic or intimate) and tagged the ones that might pass.
+The AI checked each of the 224 readable places against the entry rule (low, warm light **and** romantic or intimate) and tagged the ones that might pass.
 
 | Verdict | Places | What happens |
 |---|---|---|
-| Pass | 20 | Owner reviews |
-| Unsure, confidence 0.6 or above | 49 | Owner reviews |
+| Pass | 24 | Owner reviews |
+| Unsure, confidence 0.6 or above | 56 | Owner reviews |
 | Unsure, below 0.6 | 21 | Left out (listed below) |
-| Fail | 112 | Left out (listed below) |
+| Fail | 123 | Left out (listed below) |
 
-For this first run nothing went on the site automatically: the answer-key test (`docs/accuracy-report.md`) showed place types weren't reliable enough yet. **22 places went to the review spreadsheet**, plus 0 random spot checks from the left-out places, to catch the AI being too strict.
+For this first run nothing went on the site automatically: the answer-key test (`docs/accuracy-report.md`) showed place types weren't reliable enough yet. **30 places went to the review spreadsheet**, plus 0 random spot checks from the left-out places, to catch the AI being too strict.
 
 ## 3. The owner's review
 
 | Decision | Places |
 |---|---|
-| Kept as the AI tagged them | 6 |
+| Kept as the AI tagged them | 12 |
 | Kept after fixing tags | 0 |
-| Rejected | 4 |
-| Not decided yet | 12 |
+| Rejected | 18 |
+| Not decided yet | 0 |
 
-**Added to the site: 6 AI-recommended places.**
+**Added to the site: 12 AI-recommended places.**
 
 Spot checks: 0 of 0 decided. None of the places the AI left out were worth keeping.
 
@@ -53,11 +53,14 @@ Spot checks: 0 of 0 decided. None of the places the AI left out were worth keepi
 | Al Santo | Walham Green | unsure | 0.50 | Not enough evidence either way. |
 | Arancina | Notting Hill | fail | 0.90 | A casual Roman pizzeria in Notting Hill serving rectangular wood-fired pizzas. |
 | Arlington | St. James's | unsure | 0.80 | Not enough evidence either way. |
+| Aroma | West Ealing | unsure | 0.60 | Not enough evidence either way. |
+| Arthur's Pizza | Strawberry Hill | fail | 0.95 | A bright neighbourhood pizzeria with a family-friendly vibe, unsuited to the guide's moody lighting. |
 | Ave Mario | Covent Garden | fail | 0.90 | A high-energy, boldly styled Italian trattoria that leans into loud theatricality rather than candlelit intimacy. |
 | Babbo | St. John's Wood | unsure | 0.80 | Not enough evidence either way. |
 | Balans Soho Society | Soho | fail | 0.90 | A lively, neon-lit Soho stalwart serving all-day plates and cocktails until the early hours. |
 | Balthazar London | Covent Garden | unsure | 0.80 | Not enough evidence either way. |
 | Bardo St James's | St. James's | unsure | 0.50 | Not enough evidence either way. |
+| Base Face Pizza | Hammersmith | fail | 0.95 | A bright and casual neighbourhood pizza spot, missing the intimate atmosphere required for the guide. |
 | Bellamy's | Mayfair | unsure | 0.50 | Not enough evidence either way. |
 | Bertie Blossoms | North Kensington | unsure | 0.50 | Not enough evidence either way. |
 | Bistro1 | Seven Dials | unsure | 0.70 | Not enough evidence either way. |
@@ -67,8 +70,11 @@ Spot checks: 0 of 0 decided. None of the places the AI left out were worth keepi
 | Boulestin | St. James's | fail | 1.00 | Does not fit the guide as the website content is unrelated property and interior design material. |
 | Brasserie Blanc | Hammersmith | fail | 1.00 | This location is permanently closed. |
 | Briciole | Paddington | unsure | 0.70 | Not enough evidence either way. |
+| Cacciari's | Brompton | unsure | 0.70 | Not enough evidence either way. |
+| Caffè Mamma | North Sheen | fail | 0.90 | Caffè Mamma does not feature low, warm evening lighting required for the guide. |
 | Carrafini | Chelsea | unsure | 0.50 | Not enough evidence either way. |
 | Cecconi's | St. James's | unsure | 0.60 | Not enough evidence either way. |
+| Ches's | St Margarets | fail | 0.90 | A casual family-run neighbourhood Italian serving traditional pasta and wood-fired pizza in a relaxed setting. |
 | Chez Antoinette | Covent Garden | unsure | 0.80 | Not enough evidence either way. |
 | Chez Lindsay | East Twickenham | unsure | 0.60 | Not enough evidence either way. |
 | Chez Maiss | Hammersmith | fail | 0.60 | Located in a modern shopping complex, Chez Maiss lacks the intimate, low-lit atmosphere required for the guide. |
@@ -77,15 +83,19 @@ Spot checks: 0 of 0 decided. None of the places the AI left out were worth keepi
 | Cinquecento | St Giles | unsure | 0.60 | Not enough evidence either way. |
 | Colosseo | Victoria | fail | 0.90 | Colosseo does not fit the guide due to its bright, everyday dining room. |
 | Comptons of Soho | Soho | fail | 0.90 | A lively, bustling Soho LGBTQ+ pub that is better suited for drinks with friends than a quiet, intimate date. |
+| Da Alfredo | Strawberry Hill | fail | 0.90 | A standard neighbourhood Italian restaurant that lacks the intimate atmosphere and distinct character required for the guide. |
 | Dajoo | Notting Hill | unsure | 0.50 | Not enough evidence either way. |
 | Demartino | Fitzrovia | unsure | 0.60 | Not enough evidence either way. |
 | Devonshire Arms | Marylebone | unsure | 0.80 | Not enough evidence either way. |
+| Dona Theresa | Hatch End | fail | 0.90 | Fails to meet the guide requirements as there is no evidence of low, warm lighting or distinctive character. |
 | Edera | Notting Hill | unsure | 0.60 | Not enough evidence either way. |
+| Farina & More | Brook Green | fail | 0.95 | A bright Italian café and deli serving pastries, sandwiches and daytime bites. |
 | Ferdi | Mayfair | unsure | 0.50 | Not enough evidence either way. |
 | Glasshouse Stores Pub | Soho | unsure | 0.60 | Not enough evidence either way. |
 | Great Beyond Brewery | Shoreditch | fail | 0.95 | A railway arch craft brewery taproom in Hoxton, better suited to casual weekend pints with friends than an intimate evening. |
 | Hereford Road Restaurant | Bayswater | fail | 1.00 | This venue is permanently closed and no longer operating. |
 | Hop, Burns and Black | East Dulwich | fail | 1.00 | A bottle shop focused on retail sales rather than a candlelit venue. |
+| Hot House Pizza | Northwood | fail | 0.90 | A casual pizza restaurant that does not fit the guide's criteria for low, warm lighting and intimate character. |
 | Icco | East Marylebone | fail | 1.00 | A casual, high-volume pizza spot focused on budget-friendly meals rather than evening romance. |
 | Ignition Brewery Taproom | Lower Sydenham | fail | 0.90 | A community-focused brewery taproom in Lower Sydenham. |
 | Il Cucciolo | Seven Dials | fail | 1.00 | The website is offline and no details are available. |
@@ -103,6 +113,7 @@ Spot checks: 0 of 0 decided. None of the places the AI left out were worth keepi
 | Krokodilos | Kensington | unsure | 0.50 | Not enough evidence either way. |
 | L'Aventure | St. John's Wood | fail | 1.00 | This venue is closed and the website is no longer active. |
 | La Delizia | Chelsea | fail | 0.90 | A straightforward Chelsea neighbourhood pizzeria that lacks the distinctive low lighting and moody atmosphere required for the guide. |
+| La Pappardella | Earl's Court | unsure | 0.60 | Not enough evidence either way. |
 | La Petite Bretagne | Hammersmith | fail | 0.95 | Too bright and casual for the guide. |
 | La Porchetta | Seven Dials | fail | 0.90 | A bustling Soho Italian pizzeria and pasta spot without the low light or intimate mood needed for the guide. |
 | Lasagneria | Bank | fail | 0.95 | A bright and casual spot specialising in a wide variety of baked lasagnes. |
@@ -142,7 +153,6 @@ Spot checks: 0 of 0 decided. None of the places the AI left out were worth keepi
 | Omeara Bar | Borough Market | fail | 0.90 | A lively music and events venue near London Bridge geared towards gigs and late-night shows. |
 | Onyx | Hornchurch | fail | 0.90 | A lively, modern Italian restaurant and bar featuring party nights and live music rather than quiet intimacy. |
 | Oslo Court | St. John's Wood | fail | 0.90 | Too brightly lit by day in its apartment-block corner to fit the guide's low-light mood. |
-| Osteria Basilico | Notting Hill | unsure | 0.70 | Not enough evidence either way. |
 | Osteria Napoletana | Notting Hill | unsure | 0.60 | Not enough evidence either way. |
 | Outpost | East Village | fail | 0.90 | Too bright and commercially oriented to offer the quiet, low-lit intimacy the guide looks for. |
 | Ozoku | Beckenham | fail | 0.90 | This venue does not fit the guide's criteria. |
@@ -168,11 +178,13 @@ Spot checks: 0 of 0 decided. None of the places the AI left out were worth keepi
 | Ristorante Franco | Friern Barnet | fail | 0.90 | A long-established Italian restaurant serving traditional dishes in North London. |
 | Roast Restaurant | Borough Market | fail | 0.90 | Roast does not fit the guide due to its bright, expansive market hall setting. |
 | Rotunda | Pentonville | fail | 0.90 | A modern, bright waterside restaurant in King's Cross serving farm-to-table British beef and lamb with views over Regent's Canal. |
+| Rox | South End | fail | 0.90 | A modern Turkish restaurant and lounge with a high street setup that doesn't quite fit the intimate mood of the guide. |
 | Rupert Street | Soho | fail | 1.00 | A bright, bustling Soho pub focused on live entertainment and weekend crowds rather than quiet drinks. |
 | Rye Lane Cornerhouse | Clifton Estate | fail | 0.90 | A multi-use food hall and workspace complex rather than an intimate spot for the evening. |
 | Sambrook's Brewery Taproom | Wandsworth | fail | 0.95 | A spacious brewery taproom in Wandsworth focused on craft beer, pizza and big-match screenings rather than romance. |
 | Sammy's | Surrey Quays | unsure | 0.80 | Not enough evidence either way. |
 | Santorè | Clerkenwell | fail | 0.90 | A straightforward Italian pizzeria on Exmouth Market lacking the low lighting and atmospheric warmth required for the guide. |
+| Sanzio | Mapesbury | unsure | 0.60 | Not enough evidence either way. |
 | Sartori | Seven Dials | fail | 0.90 | A straightforward West End Italian serving wood-fired pizza and pasta just steps from Leicester Square. |
 | Satyrio | Aldgate | unsure | 0.50 | Not enough evidence either way. |
 | Scarpetta | Canary Wharf | fail | 0.90 | This venue does not fit the guide as no evidence of a candlelit or intimate room was provided. |
@@ -190,6 +202,7 @@ Spot checks: 0 of 0 decided. None of the places the AI left out were worth keepi
 | Tasty Gyros | Grange Park | fail | 1.00 | Tasty Gyros does not fit the guide as a fast-food takeaway spot. |
 | Tempio Bar & Restaurant | Temple | fail | 0.90 | A straightforward basement Italian spot that lacks the distinctive atmosphere required for the guide. |
 | Terra Rossa | Blackfriars | unsure | 0.80 | Not enough evidence either way. |
+| That's Amore | Temple Fortune | fail | 0.90 | A standard neighbourhood Italian pizzeria that lacks the low lighting and intimate atmosphere required for the guide. |
 | The 1937 Lounge & Bar | Brook Green | fail | 1.00 | Too much of a hotel lobby to feel like a hidden neighbourhood escape. |
 | The Althorp | Balham | unsure | 0.80 | Not enough evidence either way. |
 | The Black Eel | Dalston | fail | 0.90 | A lively party pub focused on group games and karaoke rather than a quiet drink. |
@@ -200,13 +213,13 @@ Spot checks: 0 of 0 decided. None of the places the AI left out were worth keepi
 | The Faber Fox | Crystal Palace | fail | 0.90 | A lively local pub geared towards live sports, sharing plates, and weekend get-togethers rather than quiet romance. |
 | The Forge | Seven Dials | fail | 1.00 | This venue does not fit the guide as the provided text and details are for an online gambling site. |
 | The Fox | Shoreditch | fail | 0.95 | A lively Shoreditch corner pub featuring live sports, comfort food pop-ups, and private karaoke rooms. |
-| The French Table | Surbiton | unsure | 0.70 | Not enough evidence either way. |
 | The Frontline Club | Paddington | fail | 0.90 | A media club and gathering place for journalists that does not fit the guide's candlelit, intimate restaurant criteria. |
 | The Griffin | Shoreditch | fail | 0.90 | The Griffin does not meet the criteria for the guide, offering a bright, bustling pub setting rather than low-lit intimacy. |
 | The Horse & Groom | Shoreditch | fail | 0.95 | A lively Shoreditch pub that transforms into a busy dance venue by night, better suited for club nights than quiet drinks. |
 | The Ivy St. John's Wood | St. John's Wood | unsure | 0.80 | Not enough evidence either way. |
 | The Kernel Spa Road | Bermondsey Spa | fail | 0.90 | A brewery taproom focusing on fresh beers, lacking the low light and intimacy for our guide. |
 | The Little Square | Mayfair | unsure | 0.20 | Not enough evidence either way. |
+| The Med Kitchen | Sanderstead | unsure | 0.60 | Not enough evidence either way. |
 | The Monkey | Clapham Junction | fail | 0.60 | This venue does not fit the guide due to its lack of intimate atmosphere and character. |
 | The Ninth | East Marylebone | unsure | 0.50 | Not enough evidence either way. |
 | The Oak | Westbourne | pass | 0.95 | Not enough evidence either way. |
@@ -224,6 +237,7 @@ Spot checks: 0 of 0 decided. None of the places the AI left out were worth keepi
 | Whitcombs | St. James's | fail | 0.90 | Whitcombs is a large hotel restaurant in Leicester Square that lacks the low-lit intimacy of an independent neighbourhood spot. |
 | Wine & Mousaka | Brentham Garden Suburb | fail | 0.90 | Too brightly lit and formulaic to fit the guide's low-lit, characterful mood. |
 | Yamal AlSham | Sands End | fail | 0.90 | Yamal Alsham fails to make the list due to its commercial, brightly lit chain-like feel. |
+| Zaza | Enfield | fail | 0.95 | A bright and standard chain-style neighbourhood Italian restaurant lacking the low light and intimate atmosphere needed for the guide. |
 | Ziani | Chelsea | unsure | 0.60 | Not enough evidence either way. |
 | Zonzo | Paddington | fail | 0.60 | Zonzo is closed for a new chapter. |
 | Zzetta Pizza | Canning Town | fail | 0.95 | A bright and casual neighbourhood pizzeria in Canning Town serving stone-fired pies. |
