@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { photoUrl, readAllowance, readPlace } from './places'
+import { allowanceStep, photoUrl, readAllowance, readPlace } from './places'
 
 describe('photoUrl', () => {
   it("asks Google for the photo's reusable image address, at one shared width", () => {
@@ -44,5 +44,21 @@ describe('readPlace', () => {
   it('copes with an empty or odd answer', () => {
     expect(readPlace(null)).toEqual({ photos: [] })
     expect(readPlace('nonsense')).toEqual({ photos: [] })
+  })
+})
+
+describe('allowanceStep', () => {
+  const day = '2026-12-23'
+  it('grants and counts photos while some are left', () => {
+    expect(allowanceStep({ day, used: 3 }, 4)).toEqual({ granted: true, tell: false, next: { day, used: 4 } })
+  })
+  it('refuses once used up, and tells the visitor the first time only', () => {
+    const first = allowanceStep({ day, used: 4 }, 4)
+    expect(first).toEqual({ granted: false, tell: true, next: { day, used: 4, told: true } })
+    expect(allowanceStep(first.next, 4)).toEqual({ granted: false, tell: false, next: first.next })
+  })
+  it('remembers being told for the same day only', () => {
+    expect(readAllowance('{"day":"2026-12-23","used":4,"told":true}', day).told).toBe(true)
+    expect(readAllowance('{"day":"2026-12-22","used":4,"told":true}', day).told).toBeUndefined()
   })
 })
