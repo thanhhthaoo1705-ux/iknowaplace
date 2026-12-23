@@ -40,7 +40,7 @@ export default function Occasion() {
         ref={heading}
         tabIndex={-1}
         {...rise(0)}
-        className={`mb-[22px] font-[family-name:var(--font-bodoni)] text-[clamp(44px,5.4vw,84px)] leading-none font-normal tracking-[-0.01em] outline-none ${rise(0).className}`}
+        className={`mb-[22px] font-[family-name:var(--font-bodoni)] text-[clamp(44px,5.4vw,84px)] leading-none max-sm:text-[33px] font-normal tracking-[-0.01em] outline-none ${rise(0).className}`}
       >
         What's the <em>occasion?</em>
       </h1>
@@ -57,7 +57,7 @@ export default function Occasion() {
               >
                 <span className="w-[22px] text-[11px] font-bold tracking-[0.18em] text-coral">0{i + 1}</span>
                 <span
-                  className={`font-[family-name:var(--font-bodoni)] text-[clamp(32px,3.4vw,52px)] leading-[1.1] transition-colors group-hover:text-coral group-hover:italic group-focus-visible:text-coral group-focus-visible:italic ${
+                  className={`font-[family-name:var(--font-bodoni)] text-[clamp(32px,3.4vw,52px)] leading-[1.1] max-sm:text-[24px] transition-colors group-hover:text-coral group-hover:italic group-focus-visible:text-coral group-focus-visible:italic ${
                     selected ? 'text-coral italic' : ''
                   }`}
                 >

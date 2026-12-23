@@ -111,7 +111,7 @@ export default function WhereTo() {
         <h1
           ref={heading}
           tabIndex={-1}
-          className="m-0 font-[family-name:var(--font-bodoni)] text-[46px] leading-none font-normal outline-none"
+          className="m-0 font-[family-name:var(--font-bodoni)] text-[46px] leading-none max-sm:text-[35px] font-normal outline-none"
         >
           Where <em>to?</em>
         </h1>
@@ -128,7 +128,7 @@ export default function WhereTo() {
                 className="group flex w-full flex-col items-start gap-1 border-b border-mist/15 py-3 text-left focus-visible:outline-none"
               >
                 <span
-                  className={`font-[family-name:var(--font-bodoni)] text-[30px] leading-[1.05] transition-colors group-focus-visible:italic ${
+                  className={`font-[family-name:var(--font-bodoni)] text-[30px] leading-[1.05] max-sm:text-[23px] transition-colors group-focus-visible:italic ${
                     hover === c.key ? 'text-coral' : 'text-cream'
                   }`}
                 >
