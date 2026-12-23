@@ -3141,6 +3141,7 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.crispinlondon.com/studio-voltaire",
     "bookingUrl": "https://www.sevenrooms.com/reservations/studiovoltaire",
-    "bookingLabel": "Book a table on their site"
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   }
 ]
