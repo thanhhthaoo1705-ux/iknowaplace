@@ -4,7 +4,7 @@
 
 You pick the occasion and a part of London. Then you walk down a painted, candlelit street where every lit window is a place worth booking.
 
-> Live site: not deployed yet (planned on Vercel).
+> **Live site: [iknowaplacelondon.com](https://iknowaplacelondon.com)** (best on a laptop; phones get the List view).
 
 This is a portfolio project. It shows one person designing a product end to end and building it with AI and [Claude Code](https://claude.com/claude-code): the product decisions, the 3D site, the offline AI pipeline that finds and checks places, and the tests.
 
@@ -18,10 +18,10 @@ The entry rule is short: **low, warm light, and romantic or intimate.** Cafés, 
 2. **"What's the occasion?"** Date night, special occasion, friends' night out, family, or just me. It is asked over a night map of London.
 3. **"Where to?"** Choose Central, North, East, South or West London, or Anywhere. The map zooms into the area you pick.
 4. **The street.** The camera drops into a candlelit 3D street for that area. Every lit window is a place: point at it to see its name, or click it to open its panel. The panel shows why it's on the list, live photos from Google, and one "Book a table ↗" button. The button opens the place's own booking page, or Google Maps if it has none.
-5. **List view.** The same places as cards, for anyone who would rather scroll. Filter by neighbourhood, price, type and cuisine.
+5. **List view.** The same places as cards, for anyone who would rather scroll, and the whole experience on phones. Filter by neighbourhood, price, type and cuisine.
 6. **♡ Saved.** Your places stay on your device, with no account.
 
-It works with a keyboard, on phones, and with reduced motion (a still instead of the film, and the List view instead of the walk). On devices that can't show 3D, it falls back to the list.
+It works with a keyboard, on phones, and with reduced motion (a still instead of the film, and the List view instead of the walk). Phones skip the 3D street, whose pictures need more memory than a phone browser allows: a short note suggests a laptop for the walk, then the film plays and the questions lead to the List view. Other devices that can't show 3D fall back to the list too.
 
 ### Where the places come from
 
@@ -56,8 +56,8 @@ Vitest + oxlint                      tests and lint
   - `node scripts/port-street.mjs` regenerates `src/journey/street/engine.js` (generated, do not edit) and its list of pictures.
   - `node scripts/street-pictures.mjs` turns the prototype's building fronts, signs and paintings into WebP for the web (401 MB → 42 MB).
   - The engine loads only after the film, so the film never waits for three.js.
-- **Google content** is fetched live in the browser with a key restricted to the site's address. Only Place IDs are stored. Each card loads one photo, lazily. If Google is unavailable or over its daily limit, photos are simply left out.
-- **Costs have hard caps.** `infra/billing-cap/` is a small Cloud Run function that unlinks Google billing when the monthly budget is reached.
+- **Google content** is fetched live in the browser with a key restricted to the site's address. Only Place IDs are stored. Each card loads one photo, lazily. If Google is unavailable or over its daily limit, photos are simply left out. Each visitor has a daily share of photos; the first time it runs out, a short note says why, without the number.
+- **Costs have hard caps.** Daily limits on Google requests keep the worst month under the budget. As a last stop, `infra/billing-cap/` is a small Cloud Run function that unlinks Google billing just before the monthly budget is reached, a little early because Google reports costs a few hours late.
 
 ### The pipeline (`pipeline/`)
 
@@ -79,7 +79,7 @@ Only public venue-website text and photos are sent to Gemini. Gemini's free tier
 The site has no server, database or accounts, so there is little to attack. What there is:
 
 - **Security headers** (`vercel.json`). A Content-Security-Policy lets scripts, styles, fonts and videos come only from the site itself, and outside connections go only to the Google Places API and Google's photo server. An injected script or tracker would be refused by the browser. The site can't be framed by another site (clickjacking). The referrer policy still sends the site's own address, because the Google browser key checks it.
-- **The Google browser key is public by design.** It is restricted to the site's addresses and to the Places API only. Daily limits, a 40-photo allowance per visitor and the billing cap (above) bound the cost.
+- **The Google browser key is public by design.** It is restricted to the site's addresses and to the Places API only. Daily limits, a daily photo allowance per visitor and the billing cap (above) bound the cost.
 - **No secrets in the repo.** Keys live in a git-ignored `.env`; GitHub secret scanning and push protection are on.
 - **No personal data in spreadsheets.** A pre-commit hook (`.githooks/pre-commit`) strips the "last modified by" name Excel writes into `.xlsx` files.
 
