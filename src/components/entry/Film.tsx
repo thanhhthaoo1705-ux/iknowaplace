@@ -1,5 +1,5 @@
 // The entry film. Act 1 plays on arrival; each scroll, swipe up, ↓ key (or the "Scroll ↓"
-// hint) plays the next act at normal speed. The hint shows from a second before an act ends until the
+// hint) plays the next act at normal speed. The hint shows from 2 seconds before an act ends until the
 // visitor scrolls on, and not on the last act (owner, 23 Dec 2026).
 // On the last frame Find a place fades in; it (or Skip) calls onLeave, and the journey stage
 // dissolves the film into "What's the occasion?".
