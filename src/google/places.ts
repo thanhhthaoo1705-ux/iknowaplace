@@ -47,13 +47,16 @@ export function photoUrl(photo: Pick<GooglePhoto, 'name'>, maxWidthPx = PHOTO_WI
   return `${API}/${photo.name}/media?maxWidthPx=${maxWidthPx}&skipHttpRedirect=true&key=${key ?? ''}`
 }
 
-type Allowance = { day: string; used: number }
+/** This browser's photo count for the day, and whether it has been told the share is used up. */
+export type Allowance = { day: string; used: number; told?: boolean }
 
 /** Today's photo count for this browser, starting again each day. */
 export function readAllowance(raw: string | null, today: string): Allowance {
   try {
     const a = JSON.parse(raw ?? '') as Partial<Allowance>
-    if (a.day === today && typeof a.used === 'number' && a.used >= 0) return { day: today, used: a.used }
+    if (a.day === today && typeof a.used === 'number' && a.used >= 0) {
+      return a.told === true ? { day: today, used: a.used, told: true } : { day: today, used: a.used }
+    }
   } catch {
     // missing or unreadable: a fresh day
   }
@@ -107,13 +110,32 @@ async function getPlace(placeId: string, fields: string): Promise<PlaceDetails |
   }
 }
 
+/**
+ * One request for a photo against the day's allowance: granted (and counted) while there's some left;
+ * once it's used up, refused, and `tell` is true the first time only, so the visitor hears why once a day.
+ */
+export function allowanceStep(a: Allowance, limit = VISITOR_PHOTOS_PER_DAY): { granted: boolean; tell: boolean; next: Allowance } {
+  if (a.used < limit) return { granted: true, tell: false, next: { ...a, used: a.used + 1 } }
+  if (a.told) return { granted: false, tell: false, next: a }
+  return { granted: false, tell: true, next: { ...a, told: true } }
+}
+
+// Whoever wants to know when this visitor's photos for the day run out (the "A small confession" note).
+const usedUpListeners = new Set<() => void>()
+
+/** Calls `listener` the first time a photo is held back each day. Returns a function that stops it. */
+export function onPhotosUsedUp(listener: () => void): () => void {
+  usedUpListeners.add(listener)
+  return () => usedUpListeners.delete(listener)
+}
+
 /** True if this browser may use another photo today; counts it if so. */
 function takeFromAllowance(): boolean {
   const today = new Date().toISOString().slice(0, 10)
-  const allowance = readAllowance(readItem(KEYS.photoAllowance), today)
-  if (allowance.used >= VISITOR_PHOTOS_PER_DAY) return false
-  writeItem(KEYS.photoAllowance, JSON.stringify({ day: today, used: allowance.used + 1 }))
-  return true
+  const { granted, tell, next } = allowanceStep(readAllowance(readItem(KEYS.photoAllowance), today))
+  if (granted || tell) writeItem(KEYS.photoAllowance, JSON.stringify(next))
+  if (tell) usedUpListeners.forEach((listener) => listener())
+  return granted
 }
 
 async function fetchImageAddress(photo: GooglePhoto): Promise<string | undefined> {

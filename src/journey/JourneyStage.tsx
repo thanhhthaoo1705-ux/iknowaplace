@@ -12,6 +12,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { hand } from '../components/entry/Overlays'
 import PhoneNotice from '../components/PhoneNotice'
+import PhotoNotice from '../components/PhotoNotice'
+import { onPhotosUsedUp } from '../google/places'
 import { usePrefersReducedMotion } from '../entry/motion'
 import { useEntryMode } from '../entry/useEntryMode'
 import type { Area } from '../listing/listing'
@@ -56,6 +58,9 @@ export default function JourneyStage() {
   const [leaving, setLeaving] = useState(false)
   // Phones: "An insider's tip" opens first thing on every visit, and the film waits until it's closed.
   const [noticeOpen, setNoticeOpen] = useState(isPhone)
+  // Laptop and phone: "A small confession" opens the first time a photo is held back each day.
+  const [photoNoteOpen, setPhotoNoteOpen] = useState(false)
+  useEffect(() => onPhotosUsedUp(() => setPhotoNoteOpen(true)), [])
   const timers = useRef<number[]>([])
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), [])
 
@@ -286,6 +291,7 @@ export default function JourneyStage() {
         ))}
 
       {noticeOpen && <PhoneNotice onClose={() => setNoticeOpen(false)} />}
+      {photoNoteOpen && !noticeOpen && <PhotoNotice onClose={() => setPhotoNoteOpen(false)} />}
     </div>
   )
 }
