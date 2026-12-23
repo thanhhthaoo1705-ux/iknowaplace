@@ -13,7 +13,7 @@ Last updated: 22 Dec 2026
 - **Testing on a real phone:** a second dev server with `--host --bypass-lock` on port 5174 (http://<laptop's Wi-Fi address>:5174). Google photos don't load there (the key accepts only `localhost:5173`), so list cards show no photo.
 - **Entry films on phones (owner):** both films stay, letterboxed; portrait versions tried (Reframe test, two 9:16 keyframes, 25.75 credits) and dropped as too much work (`docs/intro-2/PRODUCTION.md`).
 - **Phone List view header (owner): bottom pill** (option C of three, sketches in `prototypes/phone-header/`): the logo and step line scroll away at the top of the list; ← Map, Filter and ♡ Saved sit in a floating pill at the bottom (`PhonePill` in `StreetHud.tsx`, `phoneList` in `JourneyStage.tsx`). Laptops unchanged.
-- **Phone place panel (owner, 23 Dec):** bottom pill like the List view's: ← List · Book a table ↗ · ♡ Save (`StreetOverlays` in `StreetHud.tsx`, shared `PILL_NAV` / `PILL_ITEM`); the top back button and the Book / Save row are hidden on phones. Laptops unchanged.
+- **Phone place panel (owner, 23 Dec):** bottom pill like the List view's: ← List · Book a table ↗ · ♡ heart icon (`StreetOverlays` in `StreetHud.tsx`, shared `PILL_NAV` / `PILL_ITEM`); the top back button and the Book / Save row are hidden on phones. Laptops unchanged.
 - **Still to decide, one at a time:** "Where to?" covering the map; the band behind "Step 1 of 2"; logo → "The idea" from Saved (didn't open in a scripted test).
 
 ## 22 Dec 2026: six more Insider's picks

@@ -463,11 +463,11 @@ export function StreetOverlays({
               <a href={vals.bookHref} target="_blank" rel="noopener" style={{ ...PILL_ITEM, color: '#FF5A36', borderLeft: PILL_SPLIT }}>
                 Book a table ↗
               </a>
-              <button type="button" onClick={() => toggleSaved(sel.id)} aria-pressed={isSaved} style={{ ...PILL_ITEM, borderLeft: PILL_SPLIT }}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill={isSaved ? '#FF5A36' : 'none'} stroke={isSaved ? '#FF5A36' : '#F3F1EC'} strokeWidth="2" aria-hidden="true">
+              {/* Just the heart, like the List view's pill: outlined until saved, then filled coral. */}
+              <button type="button" onClick={() => toggleSaved(sel.id)} aria-pressed={isSaved} aria-label={isSaved ? `Saved: ${sel.n}` : `Save ${sel.n}`} style={{ ...PILL_ITEM, borderLeft: PILL_SPLIT }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill={isSaved ? '#FF5A36' : 'none'} stroke={isSaved ? '#FF5A36' : '#F3F1EC'} strokeWidth="2" aria-hidden="true">
                   <path d={HEART} />
                 </svg>
-                {isSaved ? 'Saved' : 'Save'}
               </button>
             </nav>
           )}
