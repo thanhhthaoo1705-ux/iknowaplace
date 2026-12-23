@@ -30,7 +30,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 
 ## User journey
 1. **Entry:** one of two short films (see Entry animation below). A "Skip to places →" link is always visible, and a "Find a place" button appears on the final frame; both dissolve into step 2 (owner, 19 Dec 2026).
-2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me.
+2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me. Under the heading, one line says what the site is: "London's candlelit tables, for every kind of evening." (owner, 23 Dec 2026; chosen over a tagline under the logo).
 3. **Where?** Neighbourhoods grouped by zone, plus **Anywhere in London**. No place counts are shown (owner, 14 Dec 2026: never show our own data numbers in the UI; the filter is the one exception, 17 Dec 2026). Neighbourhoods with fewer than 3 places are hidden.
 4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type). In the 3D redesign this is the **List view**, one of two ways to browse an area alongside the candlelit street (see List view below).
 5. **Detail page:** more photos, why it's on the list, ♡ save and "Book a table ↗" (see Booking links).

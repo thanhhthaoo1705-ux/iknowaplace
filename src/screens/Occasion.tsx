@@ -48,6 +48,8 @@ export default function Occasion() {
         >
           What's the <em>occasion?</em>
         </h1>
+        {/* What the site is, for first-time visitors. */}
+        <p className="m-0 pt-1.5 pb-1 text-[15px] leading-[1.45] text-balance text-mist max-sm:text-[14px]">London’s candlelit tables, for every kind of evening.</p>
         <ul>
           {OCCASIONS.map((occasion, i) => {
             const r = rise(0.25 + i * 0.07)
