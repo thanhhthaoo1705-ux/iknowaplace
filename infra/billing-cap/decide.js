@@ -16,7 +16,7 @@ export function readNotification(base64Data) {
   }
 }
 
-/** Billing is switched off once the month's actual cost reaches the budget (the £5 cap). */
+/** Billing is switched off once the month's actual cost reaches the budget (whatever the budget is set to: £70 from launch, £5 later). */
 export function shouldStopBilling(notification) {
   return Boolean(notification) && notification.budgetAmount > 0 && notification.costAmount >= notification.budgetAmount
 }
