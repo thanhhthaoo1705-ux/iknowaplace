@@ -1,5 +1,5 @@
 // The entry: one of the owner's films, picked at random per visit (see "Entry animation" in docs/PRODUCT.md).
-// Each scroll plays the next act; reduced motion gets a still. "Skip to places" is visible throughout;
+// Each scroll plays the next act; reduced motion gets a still. "Skip to the candlelight" is visible throughout;
 // "Find a place" appears on the last frame. Both call onLeave: the journey stage then dissolves the film
 // into "What's the occasion?", whose night map is already on screen underneath.
 import { useState } from 'react'

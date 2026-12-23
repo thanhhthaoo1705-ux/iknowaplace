@@ -1,4 +1,4 @@
-// The words and buttons laid over the entry film: "Skip to places", the "Scroll ↓" hint and the ending
+// The words and buttons laid over the entry film: "Skip to the candlelight", the "Scroll ↓" hint and the ending
 // (the Find a place button). Shared by the film and the reduced-motion still. The logo is drawn by the
 // journey stage (src/journey/JourneyStage.tsx), so it stays put when the film dissolves into the question.
 import type { CSSProperties } from 'react'
@@ -10,7 +10,7 @@ export const hand = 'font-[family-name:var(--font-hand)]'
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral'
 const shadow = '[text-shadow:0_1px_10px_rgba(0,0,0,0.7)]'
 
-/** "Skip to places →", top right throughout the film. It starts the same dissolve as Find a place. */
+/** "Skip to the candlelight →" (wording: owner, 23 Dec 2026; was "Skip to places →"), top right throughout the film. It starts the same dissolve as Find a place. */
 export function SkipLink({ onClick }: { onClick: () => void }) {
   return (
     <button
@@ -18,7 +18,7 @@ export function SkipLink({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       className={`absolute top-[30px] right-[3.5vw] z-20 py-2 font-[family-name:var(--font-hanken)] text-sm font-semibold text-cream ${shadow} hover:text-coral ${focus}`}
     >
-      Skip to places →
+      Skip to the candlelight →
     </button>
   )
 }
