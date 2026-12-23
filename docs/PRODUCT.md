@@ -359,7 +359,7 @@ A short brand story for visitors (not a "How it works" page). Mockups: the desig
   - **A sign-off on each place page:** "Whatever the occasion," above the gold logo at the end of the place detail page, linking to "The idea". Kept small (owner, 18 Dec 2026: 30% smaller): 11px Bodoni Moda line, 28px logo.
 - **Ways out (owner, 17 Dec 2026):**
   - **The sign-off** on "The idea" page links to "What's the occasion?" (never to the page itself).
-  - **"Find a place →"** in small cream text with a coral arrow, right-aligned under the gold logo, also goes to "What's the occasion?".
+  - **"Find a candlelit place →"** (wording: owner, 23 Dec 2026; was "Find a place →") in small cream text with a coral arrow, right-aligned under the gold logo, also goes to "What's the occasion?".
   - **"← Back"** at the top, by the "The idea" label, returns to the previous screen (e.g. the place page); a visitor who arrived from outside the site goes to "What's the occasion?" instead.
 
 ### List view (locked 18 Dec 2026)
