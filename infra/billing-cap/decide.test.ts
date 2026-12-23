@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 // @ts-expect-error: plain JavaScript file (deployed to Google as-is), no type declarations
-import { readNotification, shouldStopBilling } from './decide.js'
+import { readNotification, shouldStopBilling, stopAt } from './decide.js'
 
 const encode = (data: unknown) => Buffer.from(JSON.stringify(data)).toString('base64')
 
@@ -16,9 +16,16 @@ describe('billing cap', () => {
     expect(readNotification(undefined)).toBeUndefined()
   })
 
-  it('switches billing off only once the cost reaches the budget', () => {
-    expect(shouldStopBilling({ costAmount: 4.99, budgetAmount: 5 })).toBe(false)
-    expect(shouldStopBilling({ costAmount: 5, budgetAmount: 5 })).toBe(true)
+  it('stops at £68 on the £70 budget, and at the same share of any other budget', () => {
+    expect(stopAt(70)).toBe(68)
+    expect(stopAt(5)).toBe(4.86)
+    expect(shouldStopBilling({ costAmount: 67.99, budgetAmount: 70 })).toBe(false)
+    expect(shouldStopBilling({ costAmount: 68, budgetAmount: 70 })).toBe(true)
+  })
+
+  it('switches billing off only once the cost reaches the stop point', () => {
+    expect(shouldStopBilling({ costAmount: 4.85, budgetAmount: 5 })).toBe(false)
+    expect(shouldStopBilling({ costAmount: 4.86, budgetAmount: 5 })).toBe(true)
     expect(shouldStopBilling({ costAmount: 12, budgetAmount: 5 })).toBe(true)
     expect(shouldStopBilling(undefined)).toBe(false)
     expect(shouldStopBilling({ costAmount: 0, budgetAmount: 0 })).toBe(false)

@@ -16,7 +16,17 @@ export function readNotification(base64Data) {
   }
 }
 
-/** Billing is switched off once the month's actual cost reaches the budget (whatever the budget is set to: £70 from launch, £5 later). */
+/**
+ * Billing is switched off a little before the budget, at 68/70 of it: £68 on the £70 launch
+ * budget (owner, 23 Dec 2026), about £4.86 on the later £5 one. Google reports costs a few hours
+ * late, so the gap leaves room for spend that is already on its way.
+ */
+export const STOP_SHARE = 68 / 70
+
+export function stopAt(budgetAmount) {
+  return Math.round(budgetAmount * STOP_SHARE * 100) / 100
+}
+
 export function shouldStopBilling(notification) {
-  return Boolean(notification) && notification.budgetAmount > 0 && notification.costAmount >= notification.budgetAmount
+  return Boolean(notification) && notification.budgetAmount > 0 && notification.costAmount >= stopAt(notification.budgetAmount)
 }
