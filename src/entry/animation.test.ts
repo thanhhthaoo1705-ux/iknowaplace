@@ -166,12 +166,12 @@ describe('endingPlacement: Find a place just below the napkin', () => {
 })
 
 
-describe('hintVisible: "Scroll ↓" from a second before an act ends until the visitor scrolls', () => {
+describe('hintVisible: "Scroll ↓" from 2 seconds before an act ends until the visitor scrolls', () => {
   const three = 3
   it('stays hidden for most of an act', () => {
     expect(hintVisible({ actIndex: 0, playing: true }, three, 4)).toBe(false)
   })
-  it('appears in the act’s last second and stays while it waits on its last frame', () => {
+  it('appears in the act’s last seconds and stays while it waits on its last frame', () => {
     expect(hintVisible({ actIndex: 0, playing: true }, three, HINT_LEAD_S)).toBe(true)
     expect(hintVisible({ actIndex: 0, playing: true }, three, 0.4)).toBe(true)
     expect(hintVisible({ actIndex: 1, playing: false }, three, 0)).toBe(true)

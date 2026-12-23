@@ -115,8 +115,8 @@ export function filmStep(state: FilmState, event: FilmEvent, actCount: number): 
   return state.playing ? { ...state, playing: false } : state
 }
 
-/** The "Scroll ↓" hint appears this many seconds before an act ends (owner, 23 Dec 2026). */
-export const HINT_LEAD_S = 1
+/** The "Scroll ↓" hint appears this many seconds before an act ends (owner, 23 Dec 2026: 2 s, first 1 s). */
+export const HINT_LEAD_S = 2
 
 /**
  * Whether "Scroll ↓" shows (owner, 23 Dec 2026): from HINT_LEAD_S seconds before an act ends until the visitor

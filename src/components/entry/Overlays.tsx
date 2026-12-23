@@ -24,7 +24,7 @@ export function SkipLink({ onClick }: { onClick: () => void }) {
 }
 
 /**
- * "SCROLL ↓": on one line at the bottom centre, close to the edge. It shows from a second before an act ends
+ * "SCROLL ↓": on one line at the bottom centre, close to the edge. It shows from 2 seconds before an act ends
  * until the visitor scrolls on, never on the last act (owner, 23 Dec 2026; see hintVisible), and is 20% larger
  * than at first (owner, 23 Dec 2026: 13.2 px capitals, 16.8 px arrow). Clicking it does the same as scrolling.
  */
