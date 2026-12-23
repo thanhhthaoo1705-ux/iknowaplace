@@ -100,7 +100,7 @@ export default function WhereTo() {
       >
       <div
         ref={panel}
-        className={`flex max-h-[calc(100dvh-170px)] w-full flex-col gap-1.5 overflow-auto border border-mist/15 bg-navy/80 px-[22px] pt-[18px] pb-[22px] backdrop-blur-[8px] ${rise}`}
+        className={`flex max-h-[calc(100dvh-170px)] w-full flex-col gap-1.5 overflow-auto border border-mist/15 bg-navy/60 px-[22px] pt-[18px] pb-[22px] backdrop-blur-[8px] ${rise}`}
       >
         <Link
           to="/occasion"

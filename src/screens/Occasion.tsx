@@ -34,43 +34,45 @@ export default function Occasion() {
     style: { animationDelay: `${reduce ? 0 : delay}s` },
   })
 
+  // Same box, sizes and option style as "Where to?", so only the words change between the two questions.
   return (
-    <section className="flex min-h-full flex-col justify-center bg-[linear-gradient(90deg,rgba(10,14,25,.82)_0%,rgba(10,14,25,.35)_48%,rgba(10,14,25,0)_70%)] px-[3.5vw] pt-6 pb-16">
-      <h1
-        ref={heading}
-        tabIndex={-1}
-        {...rise(0)}
-        className={`mb-[22px] font-[family-name:var(--font-bodoni)] text-[clamp(44px,5.4vw,84px)] leading-none max-sm:text-[33px] font-normal tracking-[-0.01em] outline-none ${rise(0).className}`}
+    <div className="flex h-full min-h-0 px-[3.5vw] pt-[18px]">
+      <div
+        className={`flex max-h-[calc(100dvh-170px)] w-[min(380px,100%)] flex-col gap-1.5 self-start overflow-auto border border-mist/15 bg-navy/60 px-[22px] pt-[18px] pb-[22px] backdrop-blur-[8px] ${rise(0).className}`}
+        style={rise(0).style}
       >
-        What's the <em>occasion?</em>
-      </h1>
-      <ul className="flex flex-col items-start">
-        {OCCASIONS.map((occasion, i) => {
-          const r = rise(0.25 + i * 0.07)
-          const selected = current.occasion === occasion
-          return (
-            <li key={occasion} className={r.className} style={r.style}>
-              <Link
-                to={target(occasion)}
-                aria-current={selected ? 'true' : undefined}
-                className="group flex items-baseline gap-[18px] py-1.5 text-left focus-visible:outline-none max-sm:flex-wrap max-sm:gap-x-3.5 max-sm:gap-y-1"
-              >
-                <span className="w-[22px] text-[11px] font-bold tracking-[0.18em] text-coral">0{i + 1}</span>
-                <span
-                  className={`font-[family-name:var(--font-bodoni)] text-[clamp(32px,3.4vw,52px)] leading-[1.1] max-sm:text-[24px] transition-colors group-hover:text-coral group-hover:italic group-focus-visible:text-coral group-focus-visible:italic ${
-                    selected ? 'text-coral italic' : ''
-                  }`}
+        <h1
+          ref={heading}
+          tabIndex={-1}
+          className="m-0 font-[family-name:var(--font-bodoni)] text-[46px] leading-none font-normal outline-none max-sm:text-[35px]"
+        >
+          What's the <em>occasion?</em>
+        </h1>
+        <ul>
+          {OCCASIONS.map((occasion, i) => {
+            const r = rise(0.25 + i * 0.07)
+            const selected = current.occasion === occasion
+            return (
+              <li key={occasion} className={r.className} style={r.style}>
+                <Link
+                  to={target(occasion)}
+                  aria-current={selected ? 'true' : undefined}
+                  className="group flex w-full flex-col items-start gap-1 border-b border-mist/15 py-3 text-left focus-visible:outline-none"
                 >
-                  {OCCASION_LABELS[occasion]}
-                </span>
-                <span className="text-[15px] text-mist max-sm:basis-full max-sm:pl-9 max-sm:text-[13px]">
-                  {HINTS[occasion]}
-                </span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-    </section>
+                  <span
+                    className={`font-[family-name:var(--font-bodoni)] text-[30px] leading-[1.05] transition-colors group-hover:text-coral group-focus-visible:text-coral group-focus-visible:italic max-sm:text-[23px] ${
+                      selected ? 'text-coral italic' : 'text-cream'
+                    }`}
+                  >
+                    {OCCASION_LABELS[occasion]}
+                  </span>
+                  <span className="text-[13px] text-mist">{HINTS[occasion]}</span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
   )
 }
