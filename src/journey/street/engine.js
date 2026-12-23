@@ -8,6 +8,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
+import { prepareStrip as prepareFronts, paintFront } from './frontsClient.js';
 const THREE = Object.assign({}, THREE_CORE, { EffectComposer, RenderPass, UnrealBloomPass, OutputPass, Reflector });
 
 // The places, in the prototype's short form (see toShortPlace in places.ts).
@@ -1415,38 +1416,13 @@ export class StreetEngine extends StreetBase {
     let first = 0;
     F.strips.forEach(([url, cuts], si) => {
       const start = first; first += cuts.length - 1;
-      const img = new Image(); img.onload = () => {
-        const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
-        const d = g.getImageData(0, 0, W, H), a = d.data, sr = a[(20 * W + 20) * 4], sg = a[(20 * W + 20) * 4 + 1], sb = a[(20 * W + 20) * 4 + 2];
-        // The sky fill may not run far below each column's roofline (nor below 60% of the height): on dark fronts close to the night sky
-        // it would otherwise slip down the picture's edge and sideways into shopfronts and brick, cutting holes in them.
-        const sky = (i) => Math.abs(a[i] - sr) + Math.abs(a[i + 1] - sg) + Math.abs(a[i + 2] - sb) <= 54, lim = new Int32Array(W);
-        for (let x = 0; x < W; x++) { let y = 0; while (y < H && sky((y * W + x) * 4)) y++; lim[x] = Math.min(y + Math.round(H * 0.08), Math.round(H * 0.6)); }
-        const seen = new Uint8Array(W * H), st = []; for (let x = 0; x < W; x++) st.push(x);
-        while (st.length) { const q = st.pop(); if (seen[q]) continue; seen[q] = 1; const i = q * 4; if (!sky(i) || ((q / W) | 0) >= lim[q % W]) continue; a[i + 3] = 0; const x = q % W, y = (q / W) | 0; if (x > 0) st.push(q - 1); if (x < W - 1) st.push(q + 1); if (y < H - 1) st.push(q + W); if (y > 0) st.push(q - W); }
-        g.putImageData(d, 0, 0);
-        cuts.slice(0, -1).forEach((x0, b) => {
-          const pair = set.fronts[start + b], cc = pair[0].image, cg = cc.getContext('2d', { willReadFrequently: true });
-          cg.drawImage(c, x0, 0, cuts[b + 1] - x0, H, 0, 0, BW, BH);
-          const src = cg.getImageData(0, 0, BW, BH), arW = (cuts[b + 1] - x0) / 1536, wins = (set.doors[start + b] || []).filter((o) => o[4] && (o[4].win || o[4].glow));
-          // Which windows can be switched off: the measured windows when the building has them (exactly the glass, arches following their curve);
-          // a glow entry marks a window's glass for this only, with no 3D opening (op.ah: height of a pointed top, in v). Otherwise the warm glows windowLabels finds. On pale yellow brick those glows spread over the wall, whose brick then went navy (owner, 14 Dec 2026).
-          const lab = wins.length ? { count: wins.length, mg: 0, box: [null, ...wins.map(([u0, u1, v0, v1]) => [Math.ceil(u0 * BW), Math.ceil(v0 * BH), Math.floor(u1 * BW), Math.floor(v1 * BH)])],
-            ground: [0, ...wins.map(([, , v0, v1]) => ((v0 + v1) / 2 > 0.68 ? 1 : 0))], arch: [null, ...wins.map(([u0, u1, v0, , op]) => (op.pointed ? (() => { const wu = u1 - u0, hu = wu * Math.max(0.5, op.pointed); return [(u0 + u1) / 2 * BW, wu / 2 * BW, (v0 + hu * arW) * BH, BW / (arW * BH), 0, (wu * wu / 4 + hu * hu) / wu * BW]; })() : op.corner ? [(u0 + u1) / 2 * BW, (u1 - u0) / 2 * BW, (v0 + (u1 - u0) * op.corner * arW) * BH, (u1 - u0) * op.corner * arW * BH, (u1 - u0) * op.corner * BW] : op.ah ? [(u0 + u1) / 2 * BW, (u1 - u0) / 2 * BW, (v0 + op.ah) * BH, op.ah * BH] : op.arch ? [(u0 + u1) / 2 * BW, (u1 - u0) / 2 * BW, (v0 + (u1 - u0) / 2 * arW) * BH, (u1 - u0) / 2 * arW * BH] : null))] }
-            : Object.assign(this.windowLabels(src.data, BW, BH), { mg: 3, arch: [] });
-          this.sideBand(src.data, BW, BH, set, start + b);
-          // Painted door lamps are painted out of both light patterns (filled in from the wall around them): relief3d builds them in 3D.
-          const lamps = (set.doors[start + b] || []).filter((o) => o[4] && (o[4].rel === 'lamp' || o[4].rel === 'bulb')).map(([u0, u1, v0, v1]) => [Math.floor(u0 * BW) - 2, Math.floor(v0 * BH) - 2, Math.ceil(u1 * BW) + 2, Math.ceil(v1 * BH) + 2]);
-          pair.forEach((t, v) => {
-            const out = new ImageData(new Uint8ClampedArray(src.data), BW, BH), o = out.data, r = rng((si * 16 + b) * 2 + v + 7), off = new Uint8Array(lab.count + 1);
-            const shut = false; for (let k = 1; k <= lab.count; k++) off[k] = lab.ground[k] ? shut : r() < 0.5;
-            for (let k = 1; k <= lab.count; k++) { if (!off[k]) continue; const [x0, y0, x1, y1] = lab.box[k], g = lab.mg, A = lab.arch[k]; for (let y = Math.max(0, y0 - g); y <= Math.min(BH - 1, y1 + g); y++) for (let x = Math.max(0, x0 - g); x <= Math.min(BW - 1, x1 + g); x++) { const i = (y * BW + x) * 4; if (!o[i + 3]) continue; if (A && y < A[2] && (A[5] ? (Math.abs(x - A[0]) - A[1] + A[5]) ** 2 + ((A[2] - y) * A[3]) ** 2 > A[5] ** 2 : (A[4] ? (Math.max(0, Math.abs(x - A[0]) - A[1] + A[4]) / A[4]) ** 2 : ((x - A[0]) / A[1]) ** 2) + ((y - A[2]) / A[3]) ** 2 > 1)) continue; const t = Math.max(0, Math.min(1, (o[i] - o[i + 2] - 48) / 40)) * Math.max(0, Math.min(1, (o[i] - 60) / 50)); if (t > 0) { const l = (o[i] + o[i + 1] + o[i + 2]) / 765; o[i] += (14 + l * 22 - o[i]) * t; o[i + 1] += (19 + l * 26 - o[i + 1]) * t; o[i + 2] += (34 + l * 34 - o[i + 2]) * t; } } }
-            lamps.forEach((rc) => this.fillHoles(o, BW, BH, ...rc));
-            t.image.getContext('2d').putImageData(out, 0, 0); t.needsUpdate = true;
-          });
-        });
-      };
-      img.src = url;
+      // Prepared in a background worker (frontsClient.js, frontsPrep.js) so the page never freezes: put here by scripts/port-street.mjs.
+      prepareFronts({ url, cuts, BW, BH, si, doors: cuts.slice(0, -1).map((_, b) => set.doors[start + b]) }, (b, r) => {
+        const k = start + b;
+        paintFront(set.side[k].image, r.band, 40, BH); set.side[k].needsUpdate = true;
+        set.top[k] = r.top; set.wait[k].forEach((f) => f()); set.wait[k] = [];
+        set.fronts[k].forEach((t, v) => { paintFront(t.image, r.patterns[v], BW, BH); t.needsUpdate = true; });
+      });
     });
     return set;
   }
