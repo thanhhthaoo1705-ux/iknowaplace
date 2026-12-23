@@ -230,7 +230,7 @@ export function StreetMain({ vals, listRef, phone = false, savedCount = 0 }: { v
             )}
             <h1 style={{ margin: '0 0 6px', fontFamily: BODONI, fontWeight: 400, fontSize: 'clamp(36px,4vw,60px)', lineHeight: 1 }}>{vals.listTitle}</h1>
             <p style={{ margin: '0 0 34px', fontSize: 15, color: '#C9D3E3' }}>{vals.listSub}</p>
-            <ul className="lgrid">
+            <ul className={phone ? 'lgrid lgrid-lines' : 'lgrid'}>
               {vals.listItems.map((c) => (
                 <ListCard key={c.n} card={c} google={vals.gOn && googleEnabled} saved={saved} />
               ))}
