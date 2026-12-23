@@ -110,6 +110,21 @@ The site has no server, database or accounts, so there is little to attack. What
 
 ---
 
+## How Claude Code was used
+
+The owner designed the product and made every decision. [Claude Code](https://claude.com/claude-code) wrote the code, ran the pipeline and did the checking: about four weeks and 400 commits, from 26 November 2026. How the work ran matters as much as the result.
+
+- **Rules first.** [`CLAUDE.md`](CLAUDE.md) holds the ground rules Claude Code reads at the start of every session: the scope, what is never allowed (accounts, scraping aggregators, unverified facts), the cost caps, and "explain the plan, then build one small feature at a time".
+- **One source of truth.** [`docs/PRODUCT.md`](docs/PRODUCT.md) records every product decision with its date and who made it. [`docs/HANDOFF.md`](docs/HANDOFF.md) carries the current state from one session to the next, so long work survives the end of a conversation.
+- **Decisions locked one at a time.** Copy, layout and behaviour were offered as a few options with a recommendation, shown as screenshots or mockups, and built only once the owner chose. Changes of mind are recorded too: the filter, for example, went from step-by-step questions to all open at once.
+- **Prototype, then port.** The 3D street was designed and tuned in a standalone prototype. Instead of a rewrite by hand, [`scripts/port-street.mjs`](scripts/port-street.mjs) copies its engine into the site with a few named substitutions, and stops if the prototype changes underneath them.
+- **AI that is measured, not trusted.** The pipeline's verdicts were tested against the owner's hand-made answer key before use ([`docs/accuracy-report.md`](docs/accuracy-report.md)), and every place it finds goes through the owner's review sheet. Of the places on the site, 146 are the owner's own picks and 102 came through the pipeline and were kept by the owner; those say "Suggested by AI".
+- **Checked, not assumed.** Every change ends with lint, a type check, a build and the tests (285 of them: listing and filter logic, the sheet converter, pipeline helpers, the cost cap). Visual changes were checked in headless Chrome at laptop and phone sizes, and speed fixes were measured: moving the street's picture preparation into a background worker cut the pixel work on the page from 4.5 s to 0.03 s.
+- **Costs and safety built in.** Paid services have hard caps, set up from the command line. Keys never enter the repo, and a pre-commit hook strips personal data from spreadsheets.
+- **Small commits.** One change per commit, with the reason in the message, so the history tells the story.
+
+---
+
 ## Run it locally
 
 You need Node 22.18 or later (the scripts run TypeScript directly).
