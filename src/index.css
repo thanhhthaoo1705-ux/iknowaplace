@@ -115,6 +115,11 @@ body {
 .lcard .lname { transition: color .2s; }
 .lcard:hover .lname, .lcard:focus-visible .lname { color: #FF5A36; }
 .lgrid li[data-photo="false"] .lcard { padding-right: 56px; }
+.lheart { top: 10px; }
+/* Laptop: a card without a photo gets a thin gold line on top, like a menu, so the options stay apart
+   (owner, 23 Dec 2026; nothing stands in for the photo itself). Phones keep their lines under every card. */
+.lgrid:not(.lgrid-lines) > li[data-photo="false"] { padding-top: 22px; border-top: 1px solid rgba(217, 182, 110, .4); }
+.lgrid:not(.lgrid-lines) > li[data-photo="false"] .lheart { top: 32px; }
 /* Phones: a thin line under each card, like the question lists, so cards without a photo stay apart (owner, 23 Dec 2026). */
 .lgrid-lines { row-gap: 28px; }
 .lgrid-lines > li { padding-bottom: 28px; border-bottom: 1px solid rgba(201, 211, 227, .15); }
