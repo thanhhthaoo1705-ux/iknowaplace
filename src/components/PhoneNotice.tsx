@@ -16,19 +16,19 @@ export default function PhoneNotice() {
 
   return (
     <aside
-      aria-label="Best on a laptop"
+      aria-label="An insider's tip"
       className="fixed inset-x-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 animate-[fade-in_.6s_.8s_both] rounded-sm border border-cream/20 bg-navy/90 p-5 font-[family-name:var(--font-hanken)] text-cream shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-md"
     >
-      <p className="text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase">Best on a laptop</p>
+      <p className="text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase">An insider’s tip</p>
       <p className="mt-2 text-[15px] leading-[1.5]">
-        On a laptop you can walk each neighbourhood’s candlelit street. On your phone, you get the list of places.
+        Come back on a laptop and I’ll walk you down each neighbourhood’s candlelit street. For now, here’s the list: same places, same glow.
       </p>
       <button
         type="button"
         onClick={close}
         className="mt-4 py-2 text-[11px] font-bold tracking-[0.18em] text-coral uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral"
       >
-        Got it
+        Lead the way
       </button>
     </aside>
   )
