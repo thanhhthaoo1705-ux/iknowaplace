@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys the the budget hard cap for the iknowaplace-places Google Cloud project.
+# Deploys the hard cap for the iknowaplace-places Google Cloud project (billing off just before the budget is reached).
 #
 #   bash infra/billing-cap/setup.sh
 #
