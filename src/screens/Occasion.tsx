@@ -38,7 +38,7 @@ export default function Occasion() {
   return (
     <div className="flex h-full min-h-0 px-[3.5vw] pt-[18px]">
       <div
-        className={`flex max-h-[calc(100dvh-170px)] w-[min(380px,100%)] flex-col gap-1.5 self-start overflow-auto border border-mist/15 bg-navy/60 px-[22px] pt-[18px] pb-[22px] backdrop-blur-[8px] ${rise(0).className}`}
+        className={`flex max-h-[calc(100dvh-170px)] w-[min(380px,100%)] flex-col gap-1.5 self-start overflow-auto border border-mist/15 bg-navy/45 px-[22px] pt-[18px] pb-[22px] backdrop-blur-[8px] ${rise(0).className}`}
         style={rise(0).style}
       >
         <h1
