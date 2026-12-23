@@ -11,6 +11,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { hand } from '../components/entry/Overlays'
+import PhoneNotice from '../components/PhoneNotice'
 import { usePrefersReducedMotion } from '../entry/motion'
 import { useEntryMode } from '../entry/useEntryMode'
 import type { Area } from '../listing/listing'
@@ -53,6 +54,8 @@ export default function JourneyStage() {
   const entryMode = useEntryMode()
   const savedCount = useSavedIds().length
   const [leaving, setLeaving] = useState(false)
+  // Phones: "An insider's tip" opens first thing on every visit, and the film waits until it's closed.
+  const [noticeOpen, setNoticeOpen] = useState(isPhone)
   const timers = useRef<number[]>([])
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), [])
 
@@ -261,11 +264,11 @@ export default function JourneyStage() {
 
       {filmShown && (
         <div
-          inert={leaving}
+          inert={leaving || noticeOpen}
           className="absolute inset-0 transition-opacity ease-[cubic-bezier(.4,0,.2,1)]"
           style={{ opacity: leaving ? 0 : 1, transitionDuration: `${dissolveMs}ms` }}
         >
-          <Entry onLeave={leaveFilm} />
+          <Entry onLeave={leaveFilm} hold={noticeOpen} />
         </div>
       )}
 
@@ -281,6 +284,8 @@ export default function JourneyStage() {
             iknowaplace
           </p>
         ))}
+
+      {noticeOpen && <PhoneNotice onClose={() => setNoticeOpen(false)} />}
     </div>
   )
 }
