@@ -33,7 +33,9 @@ export default function CircleNote({
           e.stopPropagation()
           if (e.key === 'Escape') onClose()
         }}
-        className="grid aspect-square w-[min(90vw,360px)] place-content-center justify-items-center rounded-full border border-cream/25 bg-navy/90 px-[13%] text-center shadow-[0_0_60px_rgba(255,170,90,0.18),0_12px_40px_rgba(0,0,0,0.6)] outline-none backdrop-blur-md"
+        // Side padding: 13% of the circle (47px at its full 360px). A plain 13% is taken from the screen's width, which
+        // squeezed the text into a narrow column inside a tall oval on laptops.
+        className="grid aspect-square w-[min(90vw,360px)] place-content-center justify-items-center rounded-full border border-cream/25 bg-navy/90 px-[min(calc((100vw-2rem)*0.13),47px)] text-center shadow-[0_0_60px_rgba(255,170,90,0.18),0_12px_40px_rgba(0,0,0,0.6)] outline-none backdrop-blur-md"
       >
         <p id={`${id}-title`} className="text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase">
           {title}
