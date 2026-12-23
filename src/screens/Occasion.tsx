@@ -66,7 +66,7 @@ export default function Occasion() {
                   >
                     {OCCASION_LABELS[occasion]}
                   </span>
-                  <span className="text-[13px] text-mist">{HINTS[occasion]}</span>
+                  <span className="text-[10px] font-bold tracking-[0.18em] text-[#8C96AB] uppercase">{HINTS[occasion]}</span>
                 </Link>
               </li>
             )
