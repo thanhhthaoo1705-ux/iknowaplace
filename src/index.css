@@ -115,11 +115,13 @@ body {
 .lcard .lname { transition: color .2s; }
 .lcard:hover .lname, .lcard:focus-visible .lname { color: #FF5A36; }
 .lgrid li[data-photo="false"] .lcard { padding-right: 56px; }
-.lheart { top: 10px; }
-/* Laptop: a card without a photo gets a thin gold line on top, like a menu, so the options stay apart
-   (owner, 23 Dec 2026; nothing stands in for the photo itself). Phones keep their lines under every card. */
-.lgrid:not(.lgrid-lines) > li[data-photo="false"] { padding-top: 22px; border-top: 1px solid rgba(217, 182, 110, .4); }
-.lgrid:not(.lgrid-lines) > li[data-photo="false"] .lheart { top: 32px; }
+.lheart { top: 10px; right: 10px; }
+/* Laptop: a card without a photo sits in its own frame (a slightly lighter navy, a thin edge, rounded corners,
+   the heart inside), so the options stay apart (owner, 23 Dec 2026; replaces a gold line on top the same day;
+   nothing stands in for the photo itself). Phones keep their lines under every card. */
+.lgrid:not(.lgrid-lines) > li[data-photo="false"] { padding: 22px 22px 24px; border: 1px solid rgba(201, 211, 227, .16); border-radius: 14px; background: #10162A; }
+.lgrid:not(.lgrid-lines) > li[data-photo="false"] .lheart { top: 16px; right: 16px; }
+.lgrid:not(.lgrid-lines) > li[data-photo="false"] .lcard { padding-right: 52px; }
 /* Phones: a thin line under each card, like the question lists, so cards without a photo stay apart (owner, 23 Dec 2026). */
 .lgrid-lines { row-gap: 28px; }
 .lgrid-lines > li { padding-bottom: 28px; border-bottom: 1px solid rgba(201, 211, 227, .15); }
