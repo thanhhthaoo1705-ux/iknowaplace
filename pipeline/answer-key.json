@@ -3141,5 +3141,75 @@
     "priceBand": "££££",
     "websiteUrl": "https://thecloveclub.com/",
     "note": "Set inside Shoreditch's grand old Town Hall, a calm, softly lit dining room for a long tasting menu. The kind of place you save for an anniversary or a big question."
+  },
+  {
+    "id": "elezar",
+    "name": "Elezar",
+    "passesRule": true,
+    "neighbourhood": "Mayfair",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://elezar.co.uk/",
+    "note": "A chophouse hidden in the crypt beneath St George's in Mayfair: vaulted ceilings, low light and a room that feels like a secret. Eastern European cooking and big cuts for sharing, with vodka on hand."
+  },
+  {
+    "id": "the-poet",
+    "name": "The Poet",
+    "passesRule": true,
+    "neighbourhood": "Smithfield",
+    "zone": "Central",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://thepoetsmithfield.com/",
+    "note": "A new pub in the old General Market by the London Museum, from the team behind Sune: a busy bar downstairs and, upstairs, a wood-panelled dining room of candlelit tables for British pub cooking done with care."
+  },
+  {
+    "id": "tiella",
+    "name": "Tiella",
+    "passesRule": true,
+    "neighbourhood": "Bethnal Green",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://tiella.co.uk/",
+    "note": "An old Victorian pub on Columbia Road turned into a warm, generous trattoria: dark wood, low lamps and Italian home cooking that makes you want to stay all evening."
+  },
+  {
+    "id": "b-penhale",
+    "name": "B. Penhale",
+    "passesRule": true,
+    "neighbourhood": "Smithfield",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://b-penhale.co.uk/",
+    "note": "Beside Smithfield Market, a handsome dining room with a sense of old-fashioned occasion, cooking its way through the food heritage of Britain and Ireland. Made for dressing up a little."
   }
 ]

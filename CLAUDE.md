@@ -17,7 +17,7 @@
   - entry scroll animation → occasion → neighbourhood → Airbnb-style results list with filters → place detail → outbound booking link
   - ♡ saved places in localStorage
   - live Google photos in our own design (no opening hours: owner, 19 Dec 2026)
-  - an offline AI pipeline that finds, qualifies and tags places to fill gaps (256 places on the site, 23 Dec 2026)
+  - an offline AI pipeline that finds, qualifies and tags places to fill gaps (260 places on the site, 23 Dec 2026)
   - tests, deployment and a README
 - **v1.1 (stretch):** monthly scheduled pipeline run (GitHub Actions) that opens a pull request for approval, "Welcome back" home and motion polish. Don't start these before v1 works.
 - **Not planned:** see Future ideas in `docs/PRODUCT.md`. Don't build them.
