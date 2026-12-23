@@ -3016,5 +3016,23 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.crispinlondon.com/studio-voltaire",
     "note": "Crispin's dining room inside the Studio Voltaire gallery, tucked off Clapham Common, with muted tones, vintage furniture and custom lighting. Seasonal plates and low-intervention wines for an unhurried dinner."
+  },
+  {
+    "id": "juls-london",
+    "name": "Jul's London",
+    "passesRule": true,
+    "neighbourhood": "St James's",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://julslondon.com/",
+    "note": "The London home of an Ibiza favourite, in a former bank on Waterloo Place, with a glass wall of wine running up the room and a cocktail bar downstairs. Made for long, generous dinners that turn into late evenings."
   }
 ]

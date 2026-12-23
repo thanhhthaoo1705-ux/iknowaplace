@@ -3144,5 +3144,26 @@
     "bookingUrl": "https://www.sevenrooms.com/reservations/studiovoltaire",
     "bookingLabel": "Book a table on their site",
     "favourite": true
+  },
+  {
+    "id": "juls-london",
+    "name": "Jul's London",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "cuisineLabel": "Mediterranean (Ibiza)",
+    "zone": "Central",
+    "neighbourhood": "St James's",
+    "shortDescription": "The London home of an Ibiza favourite, in a former bank on Waterloo Place, with a glass wall of wine running up the room and a cocktail bar downstairs. Made for long, generous dinners that turn into late evenings.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://julslondon.com/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/julslondon/reservations/create/search/",
+    "bookingLabel": "Book a table on their site"
   }
 ]
