@@ -3034,5 +3034,23 @@
     "priceBand": "££££",
     "websiteUrl": "https://julslondon.com/",
     "note": "The London home of an Ibiza favourite, in a former bank on Waterloo Place, with a glass wall of wine running up the room and a cocktail bar downstairs. Made for long, generous dinners that turn into late evenings."
+  },
+  {
+    "id": "nettle",
+    "name": "Nettle",
+    "passesRule": true,
+    "neighbourhood": "Covent Garden",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.nettle-restaurant.co.uk/",
+    "note": "Will Devlin's rooftop dining room on top of The Conduit, looking out over Covent Garden's rooftops. Fire-cooked, farm-led British food and natural wines for a dinner that feels well above the bustle below."
   }
 ]
