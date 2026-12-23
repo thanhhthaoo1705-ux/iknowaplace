@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  hintVisible,
+  HINT_LEAD_S,
   acceptsAdvance,
   ADVANCE_COOLDOWN_MS,
   animations,
@@ -163,3 +165,27 @@ describe('endingPlacement: Find a place just below the napkin', () => {
   })
 })
 
+
+describe('hintVisible: "Scroll ↓" from a second before an act ends until the visitor scrolls', () => {
+  const three = 3
+  it('stays hidden for most of an act', () => {
+    expect(hintVisible({ actIndex: 0, playing: true }, three, 4)).toBe(false)
+  })
+  it('appears in the act’s last second and stays while it waits on its last frame', () => {
+    expect(hintVisible({ actIndex: 0, playing: true }, three, HINT_LEAD_S)).toBe(true)
+    expect(hintVisible({ actIndex: 0, playing: true }, three, 0.4)).toBe(true)
+    expect(hintVisible({ actIndex: 1, playing: false }, three, 0)).toBe(true)
+  })
+  it('hides again once the next act starts', () => {
+    expect(hintVisible({ actIndex: 1, playing: true }, three, 5)).toBe(false)
+  })
+  it('never shows on the last act (Find a place ends the film)', () => {
+    expect(hintVisible({ actIndex: 2, playing: true }, three, 0.5)).toBe(false)
+    expect(hintVisible({ actIndex: 2, playing: false }, three, 0)).toBe(false)
+  })
+  it('asks twice in a film of three acts and once in a film of two', () => {
+    const asks = (n: number) => Array.from({ length: n }, (_, i) => hintVisible({ actIndex: i, playing: false }, n, 0)).filter(Boolean).length
+    expect(asks(3)).toBe(2)
+    expect(asks(2)).toBe(1)
+  })
+})

@@ -1,5 +1,6 @@
 // The entry film. Act 1 plays on arrival; each scroll, swipe up, ↓ key (or the "Scroll ↓"
-// hint) plays the next act at normal speed. The hint stays on screen through every act.
+// hint) plays the next act at normal speed. The hint shows from a second before an act ends until the
+// visitor scrolls on, and not on the last act (owner, 23 Dec 2026).
 // On the last frame Find a place fades in; it (or Skip) calls onLeave, and the journey stage
 // dissolves the film into "What's the occasion?".
 // Desktop fills the screen; phones show the whole (landscape) picture, letterboxed, until
@@ -11,6 +12,8 @@ import {
   filmFinished,
   filmStart,
   filmStep,
+  HINT_LEAD_S,
+  hintVisible,
   type EntryAnimation,
   type FilmEvent,
   type FilmState,
@@ -51,6 +54,25 @@ export default function Film({
   const [state, dispatch] = useReducer((s: FilmState, e: FilmEvent) => filmStep(s, e, acts.length), filmStart)
   const finished = filmFinished(state, acts.length)
   const { actIndex, playing } = state
+
+  // Whether the playing act is in its last HINT_LEAD_S seconds, when "Scroll ↓" appears. Checked every frame
+  // while it plays (the video's own time updates come only about four times a second); it remembers which act.
+  const [nearEndAct, setNearEndAct] = useState(-1)
+  useEffect(() => {
+    if (!playing || hold) return
+    let raf = 0
+    const check = () => {
+      const video = videos.current[actIndex]
+      if (video && Number.isFinite(video.duration) && video.duration - video.currentTime <= HINT_LEAD_S && video.currentTime > 0) {
+        setNearEndAct(actIndex)
+        return
+      }
+      raf = requestAnimationFrame(check)
+    }
+    raf = requestAnimationFrame(check)
+    return () => cancelAnimationFrame(raf)
+  }, [actIndex, playing, hold])
+  const showHint = hintVisible(state, acts.length, nearEndAct === actIndex ? 0 : Infinity)
 
   // When an act starts: play it from the beginning and pause any other.
   // When the film is skipped to its end: show the last act's final frame.
@@ -154,7 +176,7 @@ export default function Film({
 
       <FilmDescription text={animation.description} />
       <SkipLink onClick={onLeave} />
-      <ScrollHint visible={!finished} onClick={() => dispatch('advance')} />
+      <ScrollHint visible={showHint} onClick={() => dispatch('advance')} />
       <FilmEnding visible={finished} placement={placement} onClick={onLeave} />
     </section>
   )
