@@ -1572,29 +1572,6 @@
     "lastChecked": "2026-12-13"
   },
   {
-    "id": "siorai-bar",
-    "name": "Siorai Bar",
-    "source": "ai",
-    "placeType": "wine-bar",
-    "cuisineGroup": "Bar",
-    "cuisineLabel": "Wine bar",
-    "zone": "North",
-    "neighbourhood": "Archway",
-    "shortDescription": "A small Archway wine bar for an easygoing glass or two, the kind of local you wish was on your street.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://www.sioraibar.com/",
-    "bookingLabel": "Visit website",
-    "aiConfidence": 0.5,
-    "osmId": "way/71081306",
-    "addedOn": "2026-12-13",
-    "lastChecked": "2026-12-13"
-  },
-  {
     "id": "the-sea-the-sea",
     "name": "The Sea, The Sea",
     "source": "ai",
