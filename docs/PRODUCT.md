@@ -29,7 +29,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 **What counts as a place:** restaurants, wine bars, cocktail bars and pubs in London. Cafés, brunch spots, pop-ups and supper clubs (no fixed address or hours) are out of scope.
 
 ## User journey
-1. **Entry:** one of two short films (see Entry animation below). A "Skip to places →" link is always visible, and a "Find a place" button appears on the final frame; both dissolve into step 2 (owner, 19 Dec 2026).
+1. **Entry:** one of two short films (see Entry animation below). A "Skip to places →" link is always visible, and a "Find a candlelit place" button appears on the final frame (wording: owner, 23 Dec 2026; was "Find a place"); both dissolve into step 2 (owner, 19 Dec 2026).
 2. **What's the occasion?** One tap, five options: date night · special occasion · friends' night out · family · just me. Under the heading, one line says what the site is: "London's candlelit tables, for every kind of evening." (owner, 23 Dec 2026; chosen over a tagline under the logo).
 3. **Where?** Neighbourhoods grouped by zone, plus **Anywhere in London**. No place counts are shown (owner, 14 Dec 2026: never show our own data numbers in the UI; the filter is the one exception, 17 Dec 2026). Neighbourhoods with fewer than 3 places are hidden.
 4. **Results list** (Airbnb-style): every matching place as a card, with a filter bar above (price · cuisine · type). In the 3D redesign this is the **List view**, one of two ways to browse an area alongside the candlelit street (see List view below).
@@ -39,7 +39,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
 Occasion and area can be changed from the results page without starting again.
 
 ## Screens
-- **Entry:** one of two short films, picked at random per visit (the letter, three acts; the miniature, two acts); always-visible skip link; a "Find a place" button on the final frame; both dissolve into "What's the occasion?".
+- **Entry:** one of two short films, picked at random per visit (the letter, three acts; the miniature, two acts); always-visible skip link; a "Find a candlelit place" button on the final frame; both dissolve into "What's the occasion?".
 - **Occasion:** five large options; tapping one moves on.
 - **Where to?** (the 3D redesign; built into the site 19 Dec 2026): a panel over the night map lists Anywhere in London ("the whole city") and the zones with places for the occasion, each with its three neighbourhoods with the most places (no counts), plus "← <occasion>" to go back. The zones are also labelled on the map (see The zone map). Choosing one zooms into it and fades into its street; the neighbourhood is then picked with the street's filter. On a narrow screen, a map label that can't fit beside the panel is hidden (the panel lists every zone).
 - **The street** (`/street?occasion=…&zone=…`, no zone = Anywhere; built into the site 19 Dec 2026): the 3D candlelit street exactly as in the prototype (its engine is copied unchanged by `scripts/port-street.mjs`; pictures as WebP copies by `scripts/street-pictures.mjs`), with its Street | List switch, filter, place panel and "The idea". A link opens the street directly, dropping down into it as after the map's zoom.
