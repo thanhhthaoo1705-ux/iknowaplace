@@ -160,6 +160,9 @@ export function DiveTitle({ vals }: { vals: StreetVals }) {
   )
 }
 
+/** The floating pill at the bottom of a phone screen: the List view's controls and the place panel's. */
+const PILL_NAV: CSSProperties = { position: 'absolute', left: '50%', bottom: 'calc(16px + env(safe-area-inset-bottom))', transform: 'translateX(-50%)', display: 'flex', alignItems: 'stretch', background: 'rgba(18,23,38,.94)', border: '1px solid rgba(201,211,227,.22)', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.45)', fontSize: 11, fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase', pointerEvents: 'auto' }
+const PILL_SPLIT = '1px solid rgba(201,211,227,.18)'
 const PILL_ITEM: CSSProperties = { font: 'inherit', textTransform: 'inherit', letterSpacing: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 52, padding: '0 18px', whiteSpace: 'nowrap', color: '#F3F1EC', textDecoration: 'none' }
 
 /**
@@ -171,20 +174,20 @@ function PhonePill({ vals, savedCount }: { vals: StreetVals; savedCount: number 
   return (
     <nav
       aria-label="List controls"
-      style={{ position: 'absolute', left: '50%', bottom: 'calc(16px + env(safe-area-inset-bottom))', transform: 'translateX(-50%)', zIndex: 5, display: 'flex', alignItems: 'stretch', background: 'rgba(18,23,38,.94)', border: '1px solid rgba(201,211,227,.22)', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.45)', fontSize: 11, fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase', pointerEvents: 'auto' }}
+      style={{ ...PILL_NAV, zIndex: 5 }}
     >
       <button type="button" onClick={vals.backToMap} style={PILL_ITEM}>
         ← Map
       </button>
       {canFilter && (
-        <button type="button" onClick={vals.openFilter} aria-expanded={vals.filterOpen === 'true'} style={{ ...PILL_ITEM, color: '#FF5A36', borderLeft: '1px solid rgba(201,211,227,.18)' }}>
+        <button type="button" onClick={vals.openFilter} aria-expanded={vals.filterOpen === 'true'} style={{ ...PILL_ITEM, color: '#FF5A36', borderLeft: PILL_SPLIT }}>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M3 6h18M6 12h12M10 18h4" />
           </svg>
           {vals.filterLabel}
         </button>
       )}
-      <Link to="/saved" aria-label={`Saved (${savedCount})`} style={{ ...PILL_ITEM, borderLeft: '1px solid rgba(201,211,227,.18)' }}>
+      <Link to="/saved" aria-label={`Saved (${savedCount})`} style={{ ...PILL_ITEM, borderLeft: PILL_SPLIT }}>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="#FF5A36" aria-hidden="true">
           <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
         </svg>
@@ -275,7 +278,6 @@ export function StreetMain({ vals, listRef, phone = false, savedCount = 0 }: { v
   )
 }
 
-const PHONE_BOOK_BAR: CSSProperties = { position: 'sticky', bottom: -32, zIndex: 2, margin: '0 -34px', padding: '12px 34px calc(14px + env(safe-area-inset-bottom))', background: 'rgba(10,14,25,.97)', borderTop: '1px solid rgba(201,211,227,.14)' }
 
 /** Over everything: the filter, the place panel, "The idea", and the notice when a device can't show 3D. */
 export function StreetOverlays({
@@ -287,7 +289,7 @@ export function StreetOverlays({
   vals: StreetVals
   selRef: (el: HTMLElement | null) => void
   ideaRef: (el: HTMLElement | null) => void
-  /** Phones: the place panel's Book / Save row stays pinned at the bottom until it's scrolled to. */
+  /** Phones: the place panel's back, Book and Save sit in the bottom pill, like the List view's. */
   phone?: boolean
 }) {
   const saved = useSavedIds()
@@ -395,15 +397,15 @@ export function StreetOverlays({
             tabIndex={-1}
             className="slidein"
             aria-label={sel.n}
-            style={{ position: 'absolute', top: 0, right: 0, bottom: 0, zIndex: 35, width: 'min(460px,100%)', boxSizing: 'border-box', outline: 'none', background: 'rgba(10,14,25,.9)', backdropFilter: 'blur(10px)', borderLeft: '1px solid rgba(201,211,227,.2)', padding: '32px 34px', display: 'flex', flexDirection: 'column', gap: 22, overflow: 'auto' }}
+            style={{ position: 'absolute', top: 0, right: 0, bottom: 0, zIndex: 35, width: 'min(460px,100%)', boxSizing: 'border-box', outline: 'none', background: 'rgba(10,14,25,.9)', backdropFilter: 'blur(10px)', borderLeft: '1px solid rgba(201,211,227,.2)', padding: phone ? '32px 34px 120px' : '32px 34px', display: 'flex', flexDirection: 'column', gap: 22, overflow: 'auto' }}
           >
-            <button
+            {!phone && <button
               type="button"
               onClick={vals.close}
               style={{ alignSelf: 'flex-end', minHeight: 44, padding: '0 14px', background: 'none', border: '1px solid rgba(201,211,227,.4)', borderRadius: 999, fontSize: 13 }}
             >
               {vals.backLabel} ×
-            </button>
+            </button>}
             {vals.selPick && <Ribbon size="lg" />}
             <h2 style={{ margin: '-8px 0 0', fontFamily: BODONI, fontWeight: 400, fontSize: 52, lineHeight: 0.98, color: vals.selNameColor }}>{sel.n}</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 14, fontSize: 11, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', lineHeight: 1.7 }}>
@@ -426,9 +428,8 @@ export function StreetOverlays({
               <p style={{ margin: 0, fontFamily: HAND, fontSize: 20, lineHeight: 1.5 }}>{sel.d}</p>
             </div>
             {photoList && <PanelSquares key={`squares ${sel.n}`} photos={photos.slice(1, 3)} name={sel.n} />}
-            {/* On a phone the row is sticky: pinned at the bottom of the screen in a slim bar from the moment the
-                panel opens, settling into its own place once scrolled to (owner, 22 Dec 2026). */}
-            <div className="pacts" style={phone ? PHONE_BOOK_BAR : undefined}>
+            {/* On a phone these live in the bottom pill instead (owner, 23 Dec 2026). */}
+            {!phone && <div className="pacts">
               <a href={vals.bookHref} target="_blank" rel="noopener" className="pbtn" style={{ background: '#FF5A36', color: '#0a0e19', border: '1px solid #FF5A36' }}>
                 Book a table ↗
               </a>
@@ -444,7 +445,7 @@ export function StreetOverlays({
                 </svg>
                 {isSaved ? 'Saved' : 'Save'}
               </button>
-            </div>
+            </div>}
             {vals.selAI && <p style={{ margin: '4px 0 0', color: '#C9D3E3', fontStyle: 'italic' }}>This place was suggested by AI</p>}
             <button type="button" className="p-sign" onClick={(e) => vals.openIdea(e)} aria-label="Whatever the occasion, iknowaplace. Read the idea" style={{ marginTop: 'auto' }}>
               <span style={{ display: 'block', fontFamily: BODONI, fontSize: 11, lineHeight: 1.5 }}>Whatever the occasion,</span>
@@ -454,6 +455,22 @@ export function StreetOverlays({
             </button>
             <p style={{ margin: 0, fontSize: 11, color: '#8C96AB' }}>{panelCredit}</p>
           </aside>
+          {phone && (
+            <nav aria-label="Place controls" style={{ ...PILL_NAV, zIndex: 36 }}>
+              <button type="button" onClick={vals.close} aria-label={vals.backLabel} style={PILL_ITEM}>
+                ← List
+              </button>
+              <a href={vals.bookHref} target="_blank" rel="noopener" style={{ ...PILL_ITEM, color: '#FF5A36', borderLeft: PILL_SPLIT }}>
+                Book a table ↗
+              </a>
+              <button type="button" onClick={() => toggleSaved(sel.id)} aria-pressed={isSaved} style={{ ...PILL_ITEM, borderLeft: PILL_SPLIT }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill={isSaved ? '#FF5A36' : 'none'} stroke={isSaved ? '#FF5A36' : '#F3F1EC'} strokeWidth="2" aria-hidden="true">
+                  <path d={HEART} />
+                </svg>
+                {isSaved ? 'Saved' : 'Save'}
+              </button>
+            </nav>
+          )}
         </div>
       )}
 
