@@ -908,27 +908,6 @@
     "favourite": true
   },
   {
-    "id": "ciros",
-    "name": "Ciro's",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Italian & pizza",
-    "cuisineLabel": "Italian",
-    "zone": "North",
-    "neighbourhood": "Islington",
-    "shortDescription": "A neighbourhood Italian wine bar in Islington with a menu that changes with the seasons. Somewhere for a spontaneous evening of good food, wine and conversation.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "family",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://ciroslondon.co.uk/",
-    "bookingUrl": "https://www.opentable.co.uk/r/ciros-london-1",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
     "id": "french-society",
     "name": "French Society",
     "source": "insider",
@@ -1052,26 +1031,6 @@
     "priceBand": "££",
     "websiteUrl": "https://www.humblegrape.co.uk/",
     "bookingUrl": "https://www.sevenrooms.com/reservations/humblegrapestmarylebow",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
-    "id": "diogenes-the-dog",
-    "name": "Diogenes the Dog",
-    "source": "insider",
-    "placeType": "wine-bar",
-    "cuisineGroup": "Bar",
-    "cuisineLabel": "Bar",
-    "zone": "South",
-    "neighbourhood": "Walworth",
-    "shortDescription": "A cosy, plant-filled wine bar tucked away in Elephant and Castle. Let the staff introduce you to a bottle from somewhere you'd never thought to drink wine from before.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://www.diogenesthedog.co.uk/",
-    "bookingUrl": "https://bookings.designmynight.com/book?venue_id=5cab49a27864b545187baba3&source=partner",
     "bookingLabel": "Book a table on their site"
   },
   {
@@ -1627,26 +1586,6 @@
     "bookingLabel": "Book a table on their site"
   },
   {
-    "id": "little-cellars",
-    "name": "Little Cellars",
-    "source": "insider",
-    "placeType": "wine-bar",
-    "cuisineGroup": "Bar",
-    "cuisineLabel": "Bar",
-    "zone": "South",
-    "neighbourhood": "Camberwell",
-    "shortDescription": "A cosy Camberwell wine bar with Parisian-inspired small plates and plenty of interesting wines available by the glass. Ideal for a spontaneous midweek catch-up.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://www.littlecellars.co.uk/",
-    "bookingUrl": "https://booking.stampede.ai/v2/70dee79a-2f42-4c94-906c-55b6bc56a0a2/S3YVW6PLEAO3",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
     "id": "peckham-bazaar",
     "name": "Peckham Bazaar",
     "source": "insider",
@@ -1946,26 +1885,6 @@
     "priceBand": "££",
     "websiteUrl": "https://www.instagram.com/tillysw12/",
     "bookingUrl": "https://www.opentable.co.uk/r/tillys-london",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
-    "id": "chets",
-    "name": "Chet's",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Southeast Asian",
-    "cuisineLabel": "Thai-American",
-    "zone": "West",
-    "neighbourhood": "Shepherd's Bush",
-    "shortDescription": "Retro American diner interiors, leather booths and punchy Thai flavours. A playful alternative to the traditional dinner date, especially if you're both into bold, spicy food.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://thehoxton.com/london/shepherds-bush/chets-restaurant/",
-    "bookingUrl": "https://www.sevenrooms.com/explore/chets/reservations/create/search/",
     "bookingLabel": "Book a table on their site"
   },
   {
@@ -2375,26 +2294,6 @@
     "bookingLabel": "Book a table on their site"
   },
   {
-    "id": "humble-grape-canary-wharf",
-    "name": "Humble Grape Canary Wharf",
-    "source": "insider",
-    "placeType": "wine-bar",
-    "cuisineGroup": "Bar",
-    "cuisineLabel": "Bar",
-    "zone": "East",
-    "neighbourhood": "Canary Wharf",
-    "shortDescription": "Down by the water at Middle Dock, where the glass towers fade into the background. Lovely for a sunset date.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://www.humblegrape.co.uk/canary-wharf",
-    "bookingUrl": "https://www.sevenrooms.com/explore/humblegrapecanarywharf/reservations/create/search/",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
     "id": "humble-grape-smithfield",
     "name": "Humble Grape Smithfield",
     "source": "insider",
@@ -2540,26 +2439,6 @@
     "favourite": true
   },
   {
-    "id": "vivat-bacchus-london-bridge",
-    "name": "Vivat Bacchus London Bridge",
-    "source": "insider",
-    "placeType": "wine-bar",
-    "cuisineGroup": "Bar",
-    "cuisineLabel": "Bar",
-    "zone": "South",
-    "neighbourhood": "London Bridge",
-    "shortDescription": "Warm South African hospitality and a serious Cape wine list, a short walk from Borough Market.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://www.vivatbacchus.co.uk/london-bridge",
-    "bookingUrl": "https://www.sevenrooms.com/explore/vivatbacchuslondonbridge/reservations",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
     "id": "passione-vino-exmouth-market",
     "name": "Passione Vino Exmouth Market",
     "source": "insider",
@@ -2578,66 +2457,6 @@
     "websiteUrl": "https://www.passionevino.co.uk/",
     "bookingUrl": "https://www.opentable.co.uk/r/passione-vino-exmouth-market-london",
     "bookingLabel": "Book a table on their site"
-  },
-  {
-    "id": "my-neighbours-the-dumplings-victoria-park",
-    "name": "My Neighbours the Dumplings Victoria Park",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Chinese",
-    "cuisineLabel": "Dumplings",
-    "zone": "East",
-    "neighbourhood": "Victoria Park",
-    "shortDescription": "The Victoria Park sister of the Clapton dumpling favourite, for a relaxed, colourful evening over handmade dumplings.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "family",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://myneighboursthedumplings.com/",
-    "bookingUrl": "https://www.sevenrooms.com/explore/myneigboursthedumplingsvictoriapark/reservations/create/search/",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
-    "id": "crudough-angel",
-    "name": "Crudough Angel",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Italian & pizza",
-    "cuisineLabel": "Sourdough pizza",
-    "zone": "North",
-    "neighbourhood": "Islington",
-    "shortDescription": "Crudough's second home, near Angel: sourdough pizza and craft beer for an easygoing date.",
-    "occasions": [
-      "date-night",
-      "friends-night-out",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://crudough.com/angel/",
-    "bookingUrl": "https://www.opentable.co.uk/restref/client/?rid=454428",
-    "bookingLabel": "Book a table on their site"
-  },
-  {
-    "id": "amrutha-earlsfield",
-    "name": "Amrutha Earlsfield",
-    "source": "insider",
-    "placeType": "restaurant",
-    "cuisineGroup": "Modern & global",
-    "cuisineLabel": "Vegan",
-    "zone": "South",
-    "neighbourhood": "Earlsfield",
-    "shortDescription": "A heartfelt neighbourhood spot built for sharing, meant to feel like dinner at Mum's. Bring your own bottle.",
-    "occasions": [
-      "friends-night-out",
-      "family",
-      "just-me"
-    ],
-    "priceBand": "££",
-    "websiteUrl": "https://www.amrutha.co.uk/",
-    "bookingLabel": "Visit website"
   },
   {
     "id": "peoples-wine-roman-road",

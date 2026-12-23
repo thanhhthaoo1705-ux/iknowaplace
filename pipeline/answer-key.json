@@ -859,7 +859,7 @@
   {
     "id": "ciros",
     "name": "Ciro's",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Islington",
     "zone": "North",
     "placeType": "restaurant",
@@ -1004,7 +1004,7 @@
   {
     "id": "diogenes-the-dog",
     "name": "Diogenes the Dog",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Walworth",
     "zone": "South",
     "placeType": "wine-bar",
@@ -1526,7 +1526,7 @@
   {
     "id": "little-cellars",
     "name": "Little Cellars",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Camberwell",
     "zone": "South",
     "placeType": "wine-bar",
@@ -1856,7 +1856,7 @@
   {
     "id": "chets",
     "name": "Chet's",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Shepherd's Bush",
     "zone": "West",
     "placeType": "restaurant",
@@ -2231,7 +2231,7 @@
   {
     "id": "humble-grape-canary-wharf",
     "name": "Humble Grape Canary Wharf",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Canary Wharf",
     "zone": "East",
     "placeType": "wine-bar",
@@ -2371,7 +2371,7 @@
   {
     "id": "vivat-bacchus-london-bridge",
     "name": "Vivat Bacchus London Bridge",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "London Bridge",
     "zone": "South",
     "placeType": "wine-bar",
@@ -2405,7 +2405,7 @@
   {
     "id": "my-neighbours-the-dumplings-victoria-park",
     "name": "My Neighbours the Dumplings Victoria Park",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Victoria Park",
     "zone": "East",
     "placeType": "restaurant",
@@ -2423,7 +2423,7 @@
   {
     "id": "crudough-angel",
     "name": "Crudough Angel",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Islington",
     "zone": "North",
     "placeType": "restaurant",
@@ -2440,7 +2440,7 @@
   {
     "id": "amrutha-earlsfield",
     "name": "Amrutha Earlsfield",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Earlsfield",
     "zone": "South",
     "placeType": "restaurant",
