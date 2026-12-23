@@ -6,11 +6,32 @@ You pick the occasion and a part of London. Then you walk down a painted, candle
 
 > **Live site: [iknowaplacelondon.com](https://iknowaplacelondon.com)** (best on a laptop; phones get the List view).
 
+![A candlelit 3D street in Soho at night: lit windows, hanging signs for Tamila Soho and Andrew Edmunds, and the moon over the rooftops](docs/screenshots/3-street.jpg)
+
 This is a portfolio project. It shows one person designing a product end to end and building it with AI and [Claude Code](https://claude.com/claude-code): the product decisions, the 3D site, the offline AI pipeline that finds and checks places, and the tests.
 
 ---
 
 ## The product
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/1-film.jpg" alt="The opening film: a clay miniature of London at night beside a candle"></td>
+    <td width="50%"><img src="docs/screenshots/2-occasion.jpg" alt="The first question, What's the occasion?, over a night map of London"></td>
+  </tr>
+  <tr>
+    <td align="center">The opening film</td>
+    <td align="center">"What's the occasion?" over the night map</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/4-place-panel.jpg" alt="A place panel for Andrew Edmunds: Insider's pick ribbon, a live Google photo and the reason it's on the list"></td>
+    <td align="center"><img src="docs/screenshots/5-phone-list.jpg" alt="The List view on a phone: a place card with a photo, and Map, Filter and Saved at the bottom" width="55%"></td>
+  </tr>
+  <tr>
+    <td align="center">A place panel, with live Google photos</td>
+    <td align="center">The List view on a phone</td>
+  </tr>
+</table>
 
 The entry rule is short: **low, warm light, and romantic or intimate.** Cafés, brunch spots and activities are out of scope.
 
