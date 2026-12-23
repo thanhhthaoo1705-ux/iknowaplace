@@ -104,17 +104,9 @@ The site has no server, database or accounts, so there is little to attack. What
 - **No secrets in the repo.** Keys live in a git-ignored `.env`; GitHub secret scanning and push protection are on.
 - **No personal data in spreadsheets.** A pre-commit hook (`.githooks/pre-commit`) strips the "last modified by" name Excel writes into `.xlsx` files.
 
-### Key decisions
+### Product decisions
 
-- **A narrow entry rule.** Low, warm light *and* romantic or intimate. A guide that says no to most places is more useful than one that lists everything, so cafés, brunch spots and loud bars stay out.
-- **A static site, no backend.** The places are JSON files and saved places live on the visitor's device. There is no server to run or secure, no accounts, and hosting is free.
-- **Live Google photos, only Place IDs stored.** Google's terms don't allow keeping its content, so photos are fetched in the browser with a key locked to the site. Daily limits, a per-visitor allowance and an automatic billing switch-off keep the cost capped; when photos are unavailable, a candle-glow image stands in.
-- **The AI suggests, the owner decides.** Tested against the owner's answer key, the AI still let through places that don't belong, so nothing it finds goes live without the owner's review, and those places are labelled "Suggested by AI".
-- **Nothing the site can't verify.** No exact prices, menus, opening hours or ratings: they change, and the booking page has them. Each place has one outbound "Book a table ↗" button.
-- **Prototype, then port, not a rewrite.** The 3D street was tuned by eye in a prototype; a script copies it into the site, so what was signed off is exactly what ships.
-- **Phones get the List view.** The street's paintings need more memory than a phone browser allows (it crashed on an iPhone), so phones get the same places as a list, with a note inviting a laptop for the walk.
-
-[`docs/PRODUCT.md`](docs/PRODUCT.md) has every decision in full, dated: the journey, the fixed vocabulary, the data fields, the listing rules, the pipeline and the plan. [`docs/HANDOFF.md`](docs/HANDOFF.md) has the current state of the work.
+[`docs/PRODUCT.md`](docs/PRODUCT.md) is the source of truth: the journey, the fixed vocabulary, the data fields, the listing rules, the pipeline and the plan. Each decision is dated. [`docs/HANDOFF.md`](docs/HANDOFF.md) has the current state of the work.
 
 ---
 
