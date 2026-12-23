@@ -3208,5 +3208,47 @@
     "bookingUrl": "https://www.opentable.co.uk/r/erev-notting-hill-london",
     "bookingLabel": "Book a table on their site",
     "favourite": true
+  },
+  {
+    "id": "elliots",
+    "name": "Elliot's",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "cuisineLabel": "Wood-fired seasonal plates",
+    "zone": "South",
+    "neighbourhood": "Borough",
+    "shortDescription": "A Borough Market fixture on Stoney Street: a dining room and bar counter around a wood fire, cooking with whatever the market has that week, and a list of natural wines to linger over once the stalls have shut.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.elliots.london/",
+    "bookingUrl": "https://www.opentable.co.uk/restref/client/?rid=80620",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "the-barbary",
+    "name": "The Barbary",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "cuisineLabel": "North African & Mediterranean",
+    "zone": "Central",
+    "neighbourhood": "Covent Garden",
+    "shortDescription": "A tiny horseshoe counter tucked into Neal's Yard, with chefs working the grill right in front of you. Small plates from the Barbary Coast, close-set stools and a warm, buzzing glow: made for sitting side by side.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.thebarbary.co.uk/neals-yard",
+    "bookingUrl": "https://www.sevenrooms.com/explore/thebarbary/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   }
 ]

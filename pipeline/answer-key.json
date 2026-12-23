@@ -3069,5 +3069,39 @@
     "priceBand": "£££",
     "websiteUrl": "https://erevlondon.com/",
     "note": "A bold, modern take on Levantine and Eastern Mediterranean cooking on Elgin Crescent, just off Portobello. Plates made for sharing, good wine and cocktails, and a room that keeps the evening going."
+  },
+  {
+    "id": "elliots",
+    "name": "Elliot's",
+    "passesRule": true,
+    "neighbourhood": "Borough",
+    "zone": "South",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.elliots.london/",
+    "note": "A Borough Market fixture on Stoney Street: a dining room and bar counter around a wood fire, cooking with whatever the market has that week, and a list of natural wines to linger over once the stalls have shut."
+  },
+  {
+    "id": "the-barbary",
+    "name": "The Barbary",
+    "passesRule": true,
+    "neighbourhood": "Covent Garden",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.thebarbary.co.uk/neals-yard",
+    "note": "A tiny horseshoe counter tucked into Neal's Yard, with chefs working the grill right in front of you. Small plates from the Barbary Coast, close-set stools and a warm, buzzing glow: made for sitting side by side."
   }
 ]
