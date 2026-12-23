@@ -7,6 +7,8 @@ export interface ShortPlace {
   id: string
   n: string
   nb: string
+  /** Street address, e.g. "46 Lexington Street"; '' when unknown. Site only. */
+  a: string
   z: string
   z2: string
   t: string

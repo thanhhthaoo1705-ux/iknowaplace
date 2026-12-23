@@ -184,6 +184,7 @@ Fields:
 - placeType (restaurant / wine-bar / cocktail-bar / pub)
 - cuisineGroup (optional), cuisineLabel (optional)
 - zone, alsoInZone (optional; borderline places only), neighbourhood
+- address: street number and name only, e.g. "46 Lexington Street", shown under "Where" on the place panel (laptop and phone) above "Soho · Central". Kept in `src/data/addresses.json`, sourced from OpenStreetMap and venues' own sites, never from Google. `npm run pipeline:addresses` fills new AI places from their OSM id; human picks are added by hand (owner, 23 Dec 2026)
 - shortDescription ("why it's on the list")
 - occasions[]
 - priceBand (£ / ££ / £££ / ££££)

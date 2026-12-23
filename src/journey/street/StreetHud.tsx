@@ -411,6 +411,7 @@ export function StreetOverlays({
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 14, fontSize: 11, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', lineHeight: 1.7 }}>
               <div>
                 <div style={{ color: '#8C96AB' }}>Where</div>
+                {sel.a && <div>{sel.a}</div>}
                 {sel.nb} · {sel.z}
               </div>
               <div>

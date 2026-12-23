@@ -2010,7 +2010,7 @@ export class StreetEngine extends StreetBase {
       noGLList: () => this.setState({ noGL: false, glOff: true, stage: 'street', view: 'list', area: { kind: 'all', name: 'London' }, fa: NOF, fd: NOF, sel: null, lsel: null }),
       // Insider's picks carry the street sign's colours: an oxblood ribbon tag with gold lettering and a gold name. AI-found places say so in a quiet line under the buttons; other places have no label. Orange stays for actions only.
       // "Book a table": their booking page, or Google Maps for the place (its Place ID when we have one) when there's no booking link.
-      bookHref: sel.b || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sel.n + ', ' + sel.nb + ', London') + (sel.gid ? '&query_place_id=' + sel.gid : ''),
+      bookHref: sel.b || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sel.n + ', ' + (sel.a ? sel.a + ', ' : '') + sel.nb + ', London') + (sel.gid ? '&query_place_id=' + sel.gid : ''),
       selPick: !!sel.f, selAI: !sel.f && !!sel.ai, selNameColor: sel.f ? '#E9CF95' : '#F3F1EC',
       savedPressed: isSaved ? 'true' : 'false', heartFill: isSaved ? '#FF5A36' : 'none', saveLabel: isSaved ? 'Saved' : 'Save',
       toggleSave: () => this.setState({ saved: isSaved ? s.saved.filter((n) => n !== sel.n) : s.saved.concat(sel.n) }),
