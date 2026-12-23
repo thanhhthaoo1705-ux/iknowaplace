@@ -3314,5 +3314,91 @@
     "bookingUrl": "https://www.opentable.co.uk/r/the-clove-club",
     "bookingLabel": "Book a table on their site",
     "favourite": true
+  },
+  {
+    "id": "elezar",
+    "name": "Elezar",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "cuisineLabel": "Eastern European chophouse",
+    "zone": "Central",
+    "neighbourhood": "Mayfair",
+    "shortDescription": "A chophouse hidden in the crypt beneath St George's in Mayfair: vaulted ceilings, low light and a room that feels like a secret. Eastern European cooking and big cuts for sharing, with vodka on hand.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://elezar.co.uk/",
+    "bookingUrl": "https://www.sevenrooms.com/reservations/elezar",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "the-poet",
+    "name": "The Poet",
+    "source": "insider",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Modern British pub",
+    "zone": "Central",
+    "neighbourhood": "Smithfield",
+    "shortDescription": "A new pub in the old General Market by the London Museum, from the team behind Sune: a busy bar downstairs and, upstairs, a wood-panelled dining room of candlelit tables for British pub cooking done with care.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://thepoetsmithfield.com/",
+    "bookingUrl": "https://www.opentable.co.uk/r/the-poet-london",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "tiella",
+    "name": "Tiella",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "cuisineLabel": "Italian trattoria",
+    "zone": "East",
+    "neighbourhood": "Bethnal Green",
+    "shortDescription": "An old Victorian pub on Columbia Road turned into a warm, generous trattoria: dark wood, low lamps and Italian home cooking that makes you want to stay all evening.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://tiella.co.uk/",
+    "bookingUrl": "https://www.opentable.com/r/tiella-trattoria-and-bar-london",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "b-penhale",
+    "name": "B. Penhale",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "British & Irish",
+    "zone": "Central",
+    "neighbourhood": "Smithfield",
+    "shortDescription": "Beside Smithfield Market, a handsome dining room with a sense of old-fashioned occasion, cooking its way through the food heritage of Britain and Ireland. Made for dressing up a little.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://b-penhale.co.uk/",
+    "bookingUrl": "https://www.sevenrooms.com/reservations/bpenhale",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   }
 ]
