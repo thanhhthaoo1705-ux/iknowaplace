@@ -9,6 +9,7 @@ export default function CircleNote({
   onClose,
 }: {
   title: string
+  /** The message; a line break (\n) starts a new paragraph. */
   text: string
   button: string
   onClose: () => void
@@ -40,9 +41,15 @@ export default function CircleNote({
         <p id={`${id}-title`} className="text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase">
           {title}
         </p>
-        <p id={`${id}-text`} className="mt-2 text-[clamp(14px,4vw,15px)] leading-[1.5]">
-          {text}
-        </p>
+        {/* Each line of the message is its own paragraph; the gap between them (6px plus the half line
+            spacing either side, about 13px) matches the gaps above and below the message. */}
+        <div id={`${id}-text`} className="mt-2 text-[clamp(14px,4vw,15px)] leading-[1.5] text-balance">
+          {text.split('\n').map((line, i) => (
+            <p key={i} className={i > 0 ? 'mt-1.5' : undefined}>
+              {line}
+            </p>
+          ))}
+        </div>
         {/* A coral box; its top edge sits as far below the message as the heading sits above it (13px = the
             heading's half line spacing, about 5px, plus its 8px margin). */}
         <button
