@@ -2,6 +2,9 @@
 //
 //   npm run pipeline:review            (makes pipeline/review-<date>.xlsx and the run report)
 //   npm run pipeline:review -- --force (replaces today's sheet if it exists: its decisions are lost)
+//   npm run pipeline:review -- --only pipeline/cache/round5-picks.json
+//        (only the places listed, by pipeline key, in that order, and no spot checks: for a hand-
+//        picked sheet, e.g. round 5's 30 places closest to the Insider's pick places, 23 Dec 2026)
 //
 // Each pipeline round gets its own sheet, so earlier decisions are never overwritten.
 // Round 1 (28 Nov 2026) is pipeline/review.xlsx; later rounds are pipeline/review-<date>.xlsx.
@@ -166,6 +169,15 @@ export function selectForReview(items: Item[], spotChecks = REVIEW_RULES.spotChe
   return { review, spot, leftOut }
 }
 
+/** Keeps only the hand-picked places, in the order given; everything else is left out, with no spot checks. */
+export function selectOnly(items: Item[], keys: string[]) {
+  const byKey = new Map(items.map((i) => [i.key, i]))
+  const missing = keys.filter((k) => !byKey.has(k))
+  if (missing.length) throw new Error(`Not among the assessed places: ${missing.join(', ')}`)
+  const chosen = new Set(keys)
+  return { review: keys.map((k) => byKey.get(k)!), spot: [] as Item[], leftOut: items.filter((i) => !chosen.has(i.key)) }
+}
+
 /** One row of the review sheet, with the AI's suggestions filled in. */
 export function toReviewRow(item: Item, spotCheck = false, thin: ThinSpot[] = []): ReviewRow {
   const a = item.assessment
@@ -277,7 +289,11 @@ async function main() {
     ...(existsSync(AI_PLACES_FILE) ? JSON.parse(await readFile(AI_PLACES_FILE, 'utf8')) : []),
   ]
   const thin = thinSpots(countSite(sitePlaces))
-  const { review, spot, leftOut } = selectForReview(items, REVIEW_RULES.spotChecks, 'review', thin)
+  const onlyArg = process.argv.indexOf('--only')
+  const { review, spot, leftOut } =
+    onlyArg >= 0
+      ? selectOnly(items, JSON.parse(await readFile(resolve(ROOT, process.argv[onlyArg + 1]), 'utf8')))
+      : selectForReview(items, REVIEW_RULES.spotChecks, 'review', thin)
   const rows = [...review.map((i) => toReviewRow(i, false, thin)), ...spot.map((i) => toReviewRow(i, true, thin))]
   const lists = { Decision: DECISIONS, Zone: ZONES, PlaceType: PLACE_TYPES, CuisineGroup: CUISINE_GROUPS, Occasion: OCCASIONS, Price: PRICE_BANDS, YesNo: ['yes', 'no'], Score: [1, 2, 3, 4, 5] }
   await writeFile(REVIEW_ROWS_FILE, JSON.stringify({ columns: REVIEW_COLUMNS, lists, rows }, null, 2))

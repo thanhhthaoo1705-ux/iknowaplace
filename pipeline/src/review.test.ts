@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Assessment } from './assess.ts'
 import { mergeReview, mergeReviews } from './merge.ts'
-import { REVIEW_COLUMNS, RUN_STATS_FILE, groupProblems, runStatsFile, selectForReview, sortReviewSheets, statsFileFor, thinSpotsFilled, toReviewRow, type Item, type ReviewRow } from './review.ts'
+import { REVIEW_COLUMNS, RUN_STATS_FILE, groupProblems, runStatsFile, selectForReview, selectOnly, sortReviewSheets, statsFileFor, thinSpotsFilled, toReviewRow, type Item, type ReviewRow } from './review.ts'
 import { renderRunReport, type RunStats } from './run-report.ts'
 
 const assessment = (overrides: Partial<Assessment> = {}): Assessment => ({
@@ -251,5 +251,19 @@ describe('renderRunReport', () => {
     })
     expect(report).toContain('Added to the site: 3 AI-recommended places')
     expect(report).not.toContain('Waiting for the owner')
+  })
+})
+
+describe('selectOnly', () => {
+  it('keeps only the listed places, in the order given, with no spot checks', () => {
+    const items = [item('A'), item('B'), item('C')]
+    const { review, spot, leftOut } = selectOnly(items, [items[2].key, items[0].key])
+    expect(review.map((i) => i.candidate.name)).toEqual(['C', 'A'])
+    expect(spot).toEqual([])
+    expect(leftOut.map((i) => i.candidate.name)).toEqual(['B'])
+  })
+
+  it('refuses a key that was never assessed', () => {
+    expect(() => selectOnly([item('A')], ['node-999'])).toThrow(/node-999/)
   })
 })
