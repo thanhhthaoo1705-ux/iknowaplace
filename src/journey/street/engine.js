@@ -8,7 +8,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
-import { prepareStrip as prepareFronts, paintFront } from './frontsClient.js';
+import { prepareStrip as prepareFronts, paintFront, loadInTurn } from './frontsClient.js';
 const THREE = Object.assign({}, THREE_CORE, { EffectComposer, RenderPass, UnrealBloomPass, OutputPass, Reflector });
 
 // The places, in the prototype's short form (see toShortPlace in places.ts).
@@ -518,7 +518,7 @@ export class StreetEngine extends StreetBase {
     this.streetScene = new T.Scene(); this.streetScene.background = new T.Color(0x0a0e19); this.streetScene.fog = new T.FogExp2(0x0a0e19, 0.028);
     this.streetScene.add(this.hemi = new T.HemisphereLight(0x4a5c98, 0x0a0d16, 1.4));
     const moon = new T.DirectionalLight(0x8090c0, 0.9); moon.position.set(-5, 20, 10); this.streetScene.add(moon);
-    this.brick = this.tex(T, 'brick'); this.cobble = this.tex(T, 'cobble'); this.dot = this.dotTex(T); this.dot.userData.keep = true; this.signArt(); reuseArched(); addRelief(); fixWins(); ['London', ...Object.keys(FRONTS)].forEach((zn) => this.loadFronts(T, zn)); // London first, so its two paintings are asked for before the zone strips
+    this.brick = this.tex(T, 'brick'); this.cobble = this.tex(T, 'cobble'); this.dot = this.dotTex(T); this.dot.userData.keep = true; this.signArt(); reuseArched(); addRelief(); fixWins(); loadInTurn(['London', ...Object.keys(FRONTS)], (zn) => { if (this.renderer) this.loadFronts(T, zn); }); // London first, so its two paintings are asked for before the zone strips
     this.rp = new T.RenderPass(this.city, this.camera);
     this.composer = new T.EffectComposer(r); this.composer.addPass(this.rp);
     this.composer.addPass(new T.UnrealBloomPass(new T.Vector2(512, 512), 0.8, 0.6, BLOOM_T)); this.composer.addPass(this.paintPass = this.makePaintPass(T));

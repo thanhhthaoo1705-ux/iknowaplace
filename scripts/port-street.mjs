@@ -67,6 +67,9 @@ js = js.replace(/(['"])assets\/(fronts|paintings|signs|map|about)\/([A-Za-z0-9_.
 })
 if (/['"`]assets\//.test(js)) throw new Error('A picture path was not converted')
 
+// The areas are set up one at a time, in the browser's spare moments, instead of all at once when the engine starts.
+must("['London', ...Object.keys(FRONTS)].forEach((zn) => this.loadFronts(T, zn));", "loadInTurn(['London', ...Object.keys(FRONTS)], (zn) => { if (this.renderer) this.loadFronts(T, zn); });")
+
 // 6. The building paintings: prepared in a background worker. First make sure frontsPrep.js still matches the
 // prototype's preparation code (the strip loader in loadFronts, sideBand, windowLabels and fillHoles).
 const PREP_FINGERPRINT = 'b233c2249dda3ddd'
@@ -109,7 +112,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
-import { prepareStrip as prepareFronts, paintFront } from './frontsClient.js';
+import { prepareStrip as prepareFronts, paintFront, loadInTurn } from './frontsClient.js';
 const THREE = Object.assign({}, THREE_CORE, { EffectComposer, RenderPass, UnrealBloomPass, OutputPass, Reflector });
 
 // The places, in the prototype's short form (see toShortPlace in places.ts).

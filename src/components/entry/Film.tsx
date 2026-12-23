@@ -36,15 +36,12 @@ export default function Film({
   fit,
   onLeave,
   hold = false,
-  onReady,
 }: {
   animation: EntryAnimation
   fit: 'cover' | 'contain'
   onLeave: () => void
   /** Wait on act 1's first frame (the phone note is open); the film starts when this turns false. */
   hold?: boolean
-  /** Called once act 1 has loaded enough to play through, so other downloads no longer compete with it. */
-  onReady?: () => void
 }) {
   const { acts } = animation
   const [width, height] = useWindowSize()
@@ -147,8 +144,6 @@ export default function Film({
             preload={load ? 'auto' : 'none'}
             aria-hidden="true"
             onEnded={i === actIndex ? () => dispatch('ended') : undefined}
-            onCanPlayThrough={i === 0 ? onReady : undefined}
-            onError={i === 0 ? onReady : undefined}
             style={{ objectPosition: `50% ${tilt}%` }}
             className={`absolute inset-0 size-full transition-[opacity,object-position] [transition-duration:300ms,1000ms] ${
               fit === 'cover' ? 'object-cover' : 'object-contain'
