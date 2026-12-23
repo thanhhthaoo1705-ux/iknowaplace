@@ -22,6 +22,8 @@ export type Place = {
   /** Borderline neighbourhoods also appear under this zone (e.g. Clerkenwell: Central + North). */
   alsoInZone?: Zone
   neighbourhood: string
+  /** Street number and name, e.g. "46 Lexington Street", from OpenStreetMap (addresses.json). */
+  address?: string
   /** The "why it's on the list" line. */
   shortDescription?: string
   occasions: Occasion[]

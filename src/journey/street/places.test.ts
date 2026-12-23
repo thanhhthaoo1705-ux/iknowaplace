@@ -18,6 +18,7 @@ const base: Place = {
   priceBand: '£££',
   bookingUrl: 'https://example.com/book',
   googlePlaceId: 'ChIJ123',
+  address: '46 Lexington Street',
 }
 
 describe('toShortPlace', () => {
@@ -26,6 +27,7 @@ describe('toShortPlace', () => {
       id: 'andrew-edmunds',
       n: 'Andrew Edmunds',
       nb: 'Soho',
+      a: '46 Lexington Street',
       z: 'Central',
       z2: 'North',
       t: 'Wine bar',

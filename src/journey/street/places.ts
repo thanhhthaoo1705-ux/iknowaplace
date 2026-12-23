@@ -9,6 +9,7 @@ export function toShortPlace(p: Place): ShortPlace {
     id: p.id,
     n: p.name,
     nb: p.neighbourhood,
+    a: p.address ?? '',
     z: p.zone,
     z2: p.alsoInZone ?? '',
     t: PLACE_TYPE_LABELS[p.placeType],
