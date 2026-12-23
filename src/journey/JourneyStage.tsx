@@ -88,13 +88,18 @@ export default function JourneyStage() {
   const filmShown = onFilm || leaving
   const dissolveMs = reduce ? DISSOLVE_REDUCED_MS : DISSOLVE_MS
 
-  // The 3D street: loaded (with three.js) once the film has gone, so it never slows the film down. Phones get
-  // its List view only, with no 3D built (device.ts).
+  // The 3D street: it prepares every area's building paintings, which freezes the page in short bursts for
+  // several seconds, so it loads behind the film, where the map isn't seen (owner, 23 Dec 2026; it used to
+  // load on "What's the occasion?" and made the map's first glide choppy). It starts once the film's first
+  // part can play through, so its 39 MB of pictures never hold the film up; a visitor who skips sooner gets it
+  // on leaving. Phones get its List view only, with no 3D built (device.ts).
   const canvasEl = useRef<HTMLCanvasElement>(null)
   const fadeEl = useRef<HTMLDivElement>(null)
   const irisEl = useRef<HTMLDivElement>(null)
   const [street, setStreet] = useState<SiteStreet | null>(null)
-  const wantStreet = !onFilm
+  const [filmReady, setFilmReady] = useState(false)
+  const onFilmReady = useCallback(() => setFilmReady(true), [])
+  const wantStreet = !onFilm || filmReady
   useEffect(() => {
     if (!wantStreet) return
     let engine: SiteStreet | null = null
@@ -273,7 +278,7 @@ export default function JourneyStage() {
           className="absolute inset-0 transition-opacity ease-[cubic-bezier(.4,0,.2,1)]"
           style={{ opacity: leaving ? 0 : 1, transitionDuration: `${dissolveMs}ms` }}
         >
-          <Entry onLeave={leaveFilm} hold={noticeOpen} />
+          <Entry onLeave={leaveFilm} hold={noticeOpen} onReady={onFilmReady} />
         </div>
       )}
 
