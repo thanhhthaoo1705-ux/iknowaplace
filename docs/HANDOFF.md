@@ -32,7 +32,7 @@ Last updated: 23 Dec 2026
 **237 places (146 human picks + 91 AI-found), 89 with the Insider's pick tag.** Journey canvas `1798042225-88b7`. Method in PRODUCT.md (Data pipeline, step 1, round 5): `--like-picks` shortlist of 300, AI check, then Claude chose 30 by hand against the tagged places; the owner judged them from Google searches. Sheet: `pipeline/review-2026-12-23.xlsx`; keys in `pipeline/cache/round5-picks.json` (git-ignored).
 - **Kept (12):** Salut! (Canonbury), Westerns Laundry (Highbury), Pique-Nique (Bermondsey), **Ornella** (Hackney, with the Insider's pick tag), Le Petit Citron (Brook Green), Trogolo (Notting Hill), Morchella, Le Garrick, L'Escargot (Soho), Quality Chop House, Brasserie Zédel (Soho), and **Prince Arthur at its Chelsea home** (96 Draycott Avenue, Basque grill; the AI had found a London Fields pub of the same name: owner chose Chelsea).
 - **Rejected (18):** Teal, Polentina, Terroirs, Nest & Vine, Clarette, Soutine, Daphne's, French House, The Barbary, Wild Notting Hill, Sarracino, The Hill, Tomo Pizzeria, La Fiamma, Essenza, Del Posto, Osteria Basilico, The French Table.
-- **Check on the site:** Salut!'s OpenTable link (`rid=121974`; OpenTable blocks automatic checks).
+- **Salut!'s OpenTable link** (`rid=121974`) checked by the owner on the site: works.
 
 ## 23 Dec 2026: Bistro Sablé added; 31 places dropped as too far from the vibe
 
