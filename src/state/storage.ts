@@ -1,5 +1,6 @@
 // What the site remembers in the browser (localStorage): saved places, the last search,
-// the date of the last visit and today's Google photo count. Nothing leaves the device.
+// the date of the last visit and today's Google photo count
+// and whether a phone visitor has seen the "Best on a laptop" note. Nothing leaves the device.
 //
 // localStorage can be unavailable (private browsing, blocked storage), so every read and
 // write is wrapped: the site still works, it just won't remember.
@@ -10,6 +11,8 @@ export const KEYS = {
   lastVisit: 'iknowaplace:last-visit',
   /** How many Google photos this browser has used today (a count only, no Google content). */
   photoAllowance: 'iknowaplace:photo-allowance',
+  /** Set once a phone visitor has closed the "Best on a laptop" note. */
+  phoneNotice: 'iknowaplace:phone-notice',
 } as const
 
 function storage(): Storage | undefined {
