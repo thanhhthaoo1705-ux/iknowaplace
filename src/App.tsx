@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Route, Routes } from 'react-router'
+import PhoneNotice from './components/PhoneNotice'
 import ScrollToTop from './components/ScrollToTop'
 import JourneyStage from './journey/JourneyStage'
 import NotFound from './screens/NotFound'
@@ -31,6 +32,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <PhoneNotice />
     </>
   )
 }
