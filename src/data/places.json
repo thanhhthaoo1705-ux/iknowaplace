@@ -3420,5 +3420,25 @@
     "websiteUrl": "https://www.canteen310.com/london/",
     "bookingLabel": "Visit website",
     "favourite": true
+  },
+  {
+    "id": "nipotina",
+    "name": "Nipotina",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "cuisineLabel": "Italian",
+    "zone": "Central",
+    "neighbourhood": "Mayfair",
+    "shortDescription": "A neighbourhood Italian tucked into South Audley Street in Mayfair, named for a granddaughter and cooking from recipes passed down through the family. An intimate room for long, unhurried dinners.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://nipotinaristorante.com/",
+    "bookingUrl": "https://www.opentable.co.uk/restref/client/?rid=370923",
+    "bookingLabel": "Book a table on their site"
   }
 ]
