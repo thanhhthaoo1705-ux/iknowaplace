@@ -3441,5 +3441,26 @@
     "websiteUrl": "https://nipotinaristorante.com/",
     "bookingUrl": "https://www.opentable.co.uk/restref/client/?rid=370923",
     "bookingLabel": "Book a table on their site"
+  },
+  {
+    "id": "the-marksman",
+    "name": "The Marksman",
+    "source": "insider",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "Modern British pub",
+    "zone": "East",
+    "neighbourhood": "Hackney",
+    "shortDescription": "An East End public house on Hackney Road with its own dining rooms, cooking from the British seasons. Local ales at the bar, a proper dinner at the table, and a Sunday roast worth crossing town for.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.marksmanpublichouse.com/",
+    "bookingUrl": "https://www.opentable.co.uk/r/the-marksman-hackney-reservations-london",
+    "bookingLabel": "Book a table on their site"
   }
 ]
