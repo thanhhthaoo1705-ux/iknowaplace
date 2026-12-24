@@ -85,6 +85,7 @@ Occasion and area can be changed from the results page without starting again.
 ## Booking links
 - Outbound links only, to the place's own site or the booking platform it uses. No booking or availability inside the app.
 - **One button, "Book a table ↗" (owner, 18 Dec 2026; replaces "Book a table on their site ↗" / "Visit website ↗"):** it opens the place's booking page (their own site or a booking platform such as OpenTable or SevenRooms). A place with no booking link opens the place on **Google Maps** instead (a plain Maps link with its Place ID: free, no key, nothing copied) (no note under the button; owner, 18 Dec 2026). Every place gets the button.
+- **"Website ↗" (owner, 24 Dec 2026):** between "Book a table ↗" and Save in the place panel (on phones, in the bottom pill), it opens the venue's own website (`websiteUrl`, which every place has) in a new tab. Outlined like Save, so booking stays the main button.
 - Only state "Walk-ins only" if it has been verified.
 - Never use wording that implies availability (e.g. "Book now", "Available tonight").
 

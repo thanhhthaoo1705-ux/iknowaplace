@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { cascade, mix, NOF, VIEW_KEY, type ShortPlace } from './engine.js'
 
 const place = (n: string, over: Partial<ShortPlace> = {}): ShortPlace => ({
-  id: n, n, nb: 'Soho', a: '', z: 'Central', z2: '', t: 'Restaurant', g: 'French', c: 'French', p: '££', o: ['date-night'], d: '', f: false, ai: false, b: '', gid: '',
+  id: n, n, nb: 'Soho', a: '', z: 'Central', z2: '', t: 'Restaurant', g: 'French', c: 'French', p: '££', o: ['date-night'], d: '', f: false, ai: false, b: '', w: '', gid: '',
   ...over,
 })
 

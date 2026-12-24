@@ -20,6 +20,8 @@ export interface ShortPlace {
   f: boolean
   ai: boolean
   b: string
+  /** The venue's own website; '' when unknown. Site only: the place panel's "Website ↗". */
+  w: string
   gid: string
 }
 

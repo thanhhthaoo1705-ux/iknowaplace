@@ -21,6 +21,7 @@ export function toShortPlace(p: Place): ShortPlace {
     f: !!p.favourite,
     ai: p.source === 'ai',
     b: p.bookingUrl ?? '',
+    w: p.websiteUrl ?? '',
     gid: p.googlePlaceId ?? '',
   }
 }
