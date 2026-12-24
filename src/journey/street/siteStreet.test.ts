@@ -39,6 +39,24 @@ describe('Saved list', () => {
   })
 })
 
+describe('Choosing an area', () => {
+  const central = { kind: 'zone', name: 'Central' } as const
+
+  it('always opens the street, even when List was the last view used', () => {
+    const s = new SiteStreet()
+    s.setState({ view: 'list', glOff: false })
+    s.startDive(central, 'date-night')
+    expect(s.state).toMatchObject({ stage: 'dive', view: 'street' })
+  })
+
+  it('stays on the list on a device that can’t show the street', () => {
+    const s = new SiteStreet()
+    s.setState({ view: 'list', glOff: true })
+    s.startDive(central, 'date-night')
+    expect(s.state.view).toBe('list')
+  })
+})
+
 describe('List view only (phones)', () => {
   const central = { kind: 'zone', name: 'Central' } as const
 
