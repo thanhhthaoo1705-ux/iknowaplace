@@ -42,7 +42,7 @@
 - Prioritise mobile usability, accessible controls, keyboard navigation and clear feedback.
 - Write automated tests for listing logic (filters and sorting), the Insider picks sheet converter and pipeline helpers.
 - Never show unverified facts: no exact prices, menus, dishes, dietary claims or availability. No opening hours or ratings: the booking link has them.
-- Booking links are outbound only: one "Book a table ↗" button opens the booking page, or the place on Google Maps when there's no booking link. Never use "Book now".
+- Booking links are outbound only: one "Book a table ↗" button opens the booking page, or the place on Google Maps when there's no booking link. A "Website ↗" button beside it opens the venue's own site. Never use "Book now".
 - Images: our own photos, free-licence images with credit, or live Google photos with attribution.
 - Never hardcode secrets or commit API keys. Pipeline keys live in a git-ignored `.env` (and GitHub secrets for scheduled runs).
 - Commit in small, meaningful steps; the history is part of the portfolio.

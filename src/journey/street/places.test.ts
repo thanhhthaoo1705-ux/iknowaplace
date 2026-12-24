@@ -17,6 +17,7 @@ const base: Place = {
   occasions: ['date-night'],
   priceBand: '£££',
   bookingUrl: 'https://example.com/book',
+  websiteUrl: 'https://example.com',
   googlePlaceId: 'ChIJ123',
   address: '46 Lexington Street',
 }
@@ -39,12 +40,13 @@ describe('toShortPlace', () => {
       f: true,
       ai: false,
       b: 'https://example.com/book',
+      w: 'https://example.com',
       gid: 'ChIJ123',
     })
   })
 
   it('leaves missing values empty and marks AI-found places', () => {
-    const p = toShortPlace({ ...base, source: 'ai', favourite: undefined, alsoInZone: undefined, bookingUrl: undefined, googlePlaceId: undefined })
-    expect(p).toMatchObject({ z2: '', f: false, ai: true, b: '', gid: '' })
+    const p = toShortPlace({ ...base, source: 'ai', favourite: undefined, alsoInZone: undefined, bookingUrl: undefined, websiteUrl: undefined, googlePlaceId: undefined })
+    expect(p).toMatchObject({ z2: '', f: false, ai: true, b: '', w: '', gid: '' })
   })
 })

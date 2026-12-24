@@ -165,6 +165,8 @@ export function DiveTitle({ vals }: { vals: StreetVals }) {
 const PILL_NAV: CSSProperties = { position: 'absolute', left: '50%', bottom: 'calc(16px + env(safe-area-inset-bottom))', transform: 'translateX(-50%)', display: 'flex', alignItems: 'stretch', background: 'rgba(18,23,38,.94)', border: '1px solid rgba(201,211,227,.22)', borderRadius: 999, boxShadow: '0 10px 30px rgba(0,0,0,.45)', fontSize: 11, fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase', pointerEvents: 'auto' }
 const PILL_SPLIT = '1px solid rgba(201,211,227,.18)'
 const PILL_ITEM: CSSProperties = { font: 'inherit', textTransform: 'inherit', letterSpacing: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 52, padding: '0 18px', whiteSpace: 'nowrap', color: '#F3F1EC', textDecoration: 'none' }
+/** The place panel's pill holds four controls (← List, Book a table, Website, ♡), so it sits tighter to fit a phone. */
+const PLACE_PILL_ITEM: CSSProperties = { ...PILL_ITEM, padding: '0 12px', letterSpacing: '.1em' }
 
 /**
  * Phones: ← Map, Filter and ♡ Saved in a pill at the bottom, in thumb reach (owner, 22 Dec 2026; sketch C in
@@ -435,6 +437,12 @@ export function StreetOverlays({
               <a href={vals.bookHref} target="_blank" rel="noopener" className="pbtn" style={{ background: '#FF5A36', color: '#0a0e19', border: '1px solid #FF5A36' }}>
                 Book a table ↗
               </a>
+              {/* The venue's own website, between booking and saving (owner, 24 Dec 2026). */}
+              {sel.w && (
+                <a href={sel.w} target="_blank" rel="noopener" className="pbtn" style={{ border: '1px solid #C9D3E3', color: '#F3F1EC', fontSize: 13, fontWeight: 500 }}>
+                  Website ↗
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => toggleSaved(sel.id)}
@@ -459,15 +467,19 @@ export function StreetOverlays({
           </aside>
           {phone && (
             <nav aria-label="Place controls" style={{ ...PILL_NAV, zIndex: 36 }}>
-              <button type="button" onClick={vals.close} aria-label={vals.backLabel} style={PILL_ITEM}>
+              <button type="button" onClick={vals.close} aria-label={vals.backLabel} style={PLACE_PILL_ITEM}>
                 ← List
               </button>
-              <a href={vals.bookHref} target="_blank" rel="noopener" style={{ ...PILL_ITEM, color: '#FF5A36', borderLeft: PILL_SPLIT }}>
+              <a href={vals.bookHref} target="_blank" rel="noopener" style={{ ...PLACE_PILL_ITEM, color: '#FF5A36', borderLeft: PILL_SPLIT }}>
                 Book a table ↗
               </a>
-              {/* Just the heart, coral like the List view's pill (same size and cell width): outlined until
-                  saved, then filled. */}
-              <button type="button" onClick={() => toggleSaved(sel.id)} aria-pressed={isSaved} aria-label={isSaved ? `Saved: ${sel.n}` : `Save ${sel.n}`} style={{ ...PILL_ITEM, justifyContent: 'center', minWidth: 66, borderLeft: PILL_SPLIT }}>
+              {sel.w && (
+                <a href={sel.w} target="_blank" rel="noopener" style={{ ...PLACE_PILL_ITEM, borderLeft: PILL_SPLIT }}>
+                  Website ↗
+                </a>
+              )}
+              {/* Just the heart, coral like the List view's pill: outlined until saved, then filled. */}
+              <button type="button" onClick={() => toggleSaved(sel.id)} aria-pressed={isSaved} aria-label={isSaved ? `Saved: ${sel.n}` : `Save ${sel.n}`} style={{ ...PLACE_PILL_ITEM, justifyContent: 'center', minWidth: 46, borderLeft: PILL_SPLIT }}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill={isSaved ? '#FF5A36' : 'none'} stroke="#FF5A36" strokeWidth="2.4" aria-hidden="true">
                   <path d={HEART} />
                 </svg>
