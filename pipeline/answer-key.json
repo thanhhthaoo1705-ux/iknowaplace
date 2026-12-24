@@ -3211,5 +3211,22 @@
     "priceBand": "£££",
     "websiteUrl": "https://b-penhale.co.uk/",
     "note": "Beside Smithfield Market, a handsome dining room with a sense of old-fashioned occasion, cooking its way through the food heritage of Britain and Ireland. Made for dressing up a little."
+  },
+  {
+    "id": "canteen",
+    "name": "Canteen",
+    "passesRule": true,
+    "neighbourhood": "Notting Hill",
+    "zone": "West",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.canteen310.com/london/",
+    "note": "An Italian neighbourhood restaurant at the top of Portobello Road, away from the market crowds, made for unhurried dinners and a bottle to share."
   }
 ]
