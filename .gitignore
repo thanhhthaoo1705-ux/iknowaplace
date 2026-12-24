@@ -51,3 +51,6 @@ data/backups/
 
 # Moodboard: style references saved from the web; not ours to publish (repo is public)
 docs/moodboard/
+
+# Local animation test renders (kept out of the repo)
+animation/phone tests/
