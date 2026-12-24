@@ -96,7 +96,11 @@ export class SiteStreet extends StreetEngine {
   /** The prototype's dive, first half: a new street order, the area's name on screen (stage 'dive'). */
   startDive(area: StreetArea, occ: string) {
     this.shuf = Math.floor(Math.random() * 4294967296)
-    this.setState({ stage: 'dive', occ, area, sel: null, lsel: null, active: -1, hover: null, filter: false, fa: NOF, fd: NOF, fmsg: '' })
+    // Choosing an area always opens its street (owner, 24 Dec 2026), even when List was the last view used;
+    // List view is one tap away. Devices without the 3D street stay on the list.
+    const glOff = this.beforeSaved?.glOff ?? this.state.glOff
+    const view = this.listOnly || glOff ? this.state.view : 'street'
+    this.setState({ stage: 'dive', occ, area, view, sel: null, lsel: null, active: -1, hover: null, filter: false, fa: NOF, fd: NOF, fmsg: '' })
   }
 
   /** While the night map zooms in: the screen darkens over the last part. */
@@ -130,16 +134,6 @@ export class SiteStreet extends StreetEngine {
     const a1 = new Vector3(0, 1.65, ZS)
     const b0 = new Vector3(0, 0, ZS - 26)
     const b1 = new Vector3(0, 1.75, ZS - 10)
-    if (this.state.view === 'list') {
-      // The visitor's remembered view is List: open it at once, with no drop into a street that the list
-      // would then cover (it looked like a glitch). The street waits underneath, at its start, for "Street view".
-      cam.position.copy(a1)
-      e.look.copy(b1)
-      e.lightUp = 1
-      this.setFade(0)
-      this.setState({ stage: 'street' })
-      return
-    }
     e.anim = {
       t: 0,
       dur: this.reduce ? 0.01 : 2.6,
