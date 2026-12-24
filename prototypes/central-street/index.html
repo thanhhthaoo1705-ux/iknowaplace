@@ -1639,6 +1639,7 @@ class Component extends DCLogic {
       this.chalkBoard(T, g, 0, ZS + 4, Math.PI, chalk.start);
       const pave = this.paveTex(T).clone(); pave.needsUpdate = true; pave.repeat.set(1, len / 2.8);
       const flag = new T.MeshStandardMaterial({ map: pave, color: 0xd8d0c6, emissive: 0x15120f, roughness: 0.55 }), kerb = new T.MeshStandardMaterial({ color: 0x8e8a86, emissive: 0x15120f, roughness: 0.6 });
+      this.flagMat = flag;
       [-1, 1].forEach((s) => {
         const pv = new T.Mesh(new T.BoxGeometry(1.5, 0.16, len), flag); pv.position.set(s * 3.27, 0.08, zMid); g.add(pv);
         const kb = new T.Mesh(new T.BoxGeometry(0.16, 0.18, len), kerb); kb.position.set(s * 2.52, 0.09, zMid); g.add(kb);
@@ -1741,6 +1742,10 @@ class Component extends DCLogic {
           // A set-back house with a portico (RELIEF): its columns stand on stone paving laid level with the pavement from the pavement line to the
           // wall; without it they stood over the open gap in front of the house and looked as if they were flying (owner, 14 Dec 2026).
           if (o > 0 && PF.doors[k] && PF.doors[k].some((d) => d[4] && d[4].rel === 'col')) { const ls = new T.Mesh(new T.BoxGeometry(o + 0.02, 0.84, w), stoneMat); ls.position.set(s * (4.02 + o / 2), 0.16 - 0.42, z); g.add(ls); }
+          // A set-back house with a walk-through passage: the pavement's own flagstones carry on across the gap to the arch. Without them the plain
+          // filler under the passage's floor showed as a brown bar across the foot of the arch (owner, 24 Dec 2026).
+          else if (o > 0 && PF.doors[k] && PF.doors[k].some((d) => d[4] && d[4].passage)) { const pg = new T.PlaneGeometry(o + 0.02, w), pu = pg.attributes.uv; for (let i = 0; i < pu.count; i++) pu.setXY(i, pu.getX(i) * (o + 0.02) / 1.5, (zNear - z - w / 2 + pu.getY(i) * w) / len);
+            const pv = new T.Mesh(pg, this.flagMat); pv.rotation.x = -Math.PI / 2; pv.position.set(s * (4.02 + (o + 0.02) / 2), 0.16, z); g.add(pv); }
           if (PF.doors[k]) PF.doors[k].forEach(([u0, u1, , , op]) => { if (op && op.rel === 'col') { u0 = op.pl[0]; u1 = op.pl[1]; } /* a portico's columns keep lamps away, as a bay does */ if (!op || !(op.bay || op.bow || op.box || op.rel === 'col')) return; const zu = (u) => (s < 0 ? z + w / 2 - u * w : z - w / 2 + u * w); if (op.box) { u0 = 0; u1 = 1; } /* a garden wall keeps lamps off the whole front, gateways included */ bays.push([s, Math.min(zu(u0), zu(u1)), Math.max(zu(u0), zu(u1)), op.box ? 0 : 4.02 + o - (op.depth || op.P || (op.bow ? 0.45 : 0.55))]); /* a garden wall drops every lamp in front of the house, set back or not */ });
           if (PF.rails[k]) PF.rails[k].forEach(([u0, u1, kind]) => { if (isShop && kind !== 'area') return; /* 'area': a basement lightwell (basement windows at the foot), railed even when the building hosts a place */ const zz = (u) => (s < 0 ? z + w / 2 - u * w : z - w / 2 + u * w); this.railing(rk, s, 4.02 + o, zz(u0), zz(u1)); });
           // Side walls, front to back, on both sides of the house: they show above a lower neighbour and where houses stand at different depths,
