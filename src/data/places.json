@@ -3400,5 +3400,25 @@
     "bookingUrl": "https://www.sevenrooms.com/reservations/bpenhale",
     "bookingLabel": "Book a table on their site",
     "favourite": true
+  },
+  {
+    "id": "canteen",
+    "name": "Canteen",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "cuisineLabel": "Italian",
+    "zone": "West",
+    "neighbourhood": "Notting Hill",
+    "shortDescription": "An Italian neighbourhood restaurant at the top of Portobello Road, away from the market crowds, made for unhurried dinners and a bottle to share.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.canteen310.com/london/",
+    "bookingLabel": "Visit website",
+    "favourite": true
   }
 ]
