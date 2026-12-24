@@ -18,7 +18,8 @@ Last updated: 23 Dec 2026
 - **Journey canvas: retired (owner, 23 Dec night).** The site is live, so changes go straight to GitHub `main` and the live site; the canvas is no longer updated or published (last publish `1798063154-3e73`, before Brat, Lagana, The Clove Club and the Siorai Bar removal).
 - **Still open for v1 (30 Dec):**
   - **Accuracy write-up: done (24 Dec).** Rerun on the full answer key (181 rows, 163 tested; 18 have no readable website). Of the owner's 145 passing places the AI passed 48%, left 46% unsure (sent to review) and failed 6%; 2 of 18 "doesn't pass" places wrongly passed; place type 91%, all occasions exactly right 44% (13% on 28 Nov); cut-off 0.95. `docs/accuracy-report.md` and the README's accuracy line are updated (`8609ccb`). Answers in `pipeline/cache/assessments/key-photos`; the 28 Nov runs stay in `key-text` and `key-photos-nov`. To rerun after new human picks: `npm run pipeline:gather -- --answer-key`, then `npm run pipeline:qualify -- --answer-key --run key-photos` (only new rows are asked), then `npm run pipeline:accuracy`.
-  - Link preview (Open Graph image and title), a Lighthouse check (accessibility and speed).
+  - **Link preview: done (24 Dec, `9b3aefd`)**: Open Graph + Twitter card tags in `index.html`, `public/og-image.jpg` (1200×630 crop of the miniature still).
+  - A Lighthouse check (accessibility and speed).
   - The owner's final test on laptop and phone on the live site.
   - README is being written in another session (screenshots, how Claude Code was used: done 23 Dec).
 
