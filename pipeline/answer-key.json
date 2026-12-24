@@ -3246,5 +3246,23 @@
     "priceBand": "£££",
     "websiteUrl": "https://nipotinaristorante.com/",
     "note": "A neighbourhood Italian tucked into South Audley Street in Mayfair, named for a granddaughter and cooking from recipes passed down through the family. An intimate room for long, unhurried dinners."
+  },
+  {
+    "id": "the-marksman",
+    "name": "The Marksman",
+    "passesRule": true,
+    "neighbourhood": "Hackney",
+    "zone": "East",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.marksmanpublichouse.com/",
+    "note": "An East End public house on Hackney Road with its own dining rooms, cooking from the British seasons. Local ales at the bar, a proper dinner at the table, and a Sunday roast worth crossing town for."
   }
 ]
