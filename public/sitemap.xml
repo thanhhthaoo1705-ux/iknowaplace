@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://iknowaplacelondon.com/</loc></url>
+  <url><loc>https://iknowaplacelondon.com/occasion</loc></url>
+  <url><loc>https://iknowaplacelondon.com/where?occasion=date-night</loc></url>
+  <url><loc>https://iknowaplacelondon.com/where?occasion=special-occasion</loc></url>
+  <url><loc>https://iknowaplacelondon.com/where?occasion=friends-night-out</loc></url>
+  <url><loc>https://iknowaplacelondon.com/where?occasion=family</loc></url>
+  <url><loc>https://iknowaplacelondon.com/where?occasion=just-me</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=date-night&amp;zone=central</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=date-night&amp;zone=north</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=date-night&amp;zone=east</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=date-night&amp;zone=south</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=date-night&amp;zone=west</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=special-occasion&amp;zone=central</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=special-occasion&amp;zone=north</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=special-occasion&amp;zone=east</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=special-occasion&amp;zone=south</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=special-occasion&amp;zone=west</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=friends-night-out&amp;zone=central</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=friends-night-out&amp;zone=north</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=friends-night-out&amp;zone=east</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=friends-night-out&amp;zone=south</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=friends-night-out&amp;zone=west</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=family&amp;zone=central</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=family&amp;zone=north</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=family&amp;zone=east</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=family&amp;zone=south</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=family&amp;zone=west</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=just-me&amp;zone=central</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=just-me&amp;zone=north</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=just-me&amp;zone=east</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=just-me&amp;zone=south</loc></url>
+  <url><loc>https://iknowaplacelondon.com/street?occasion=just-me&amp;zone=west</loc></url>
+</urlset>
