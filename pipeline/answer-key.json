@@ -3228,5 +3228,22 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.canteen310.com/london/",
     "note": "An Italian neighbourhood restaurant at the top of Portobello Road, away from the market crowds, made for unhurried dinners and a bottle to share."
+  },
+  {
+    "id": "nipotina",
+    "name": "Nipotina",
+    "passesRule": true,
+    "neighbourhood": "Mayfair",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://nipotinaristorante.com/",
+    "note": "A neighbourhood Italian tucked into South Audley Street in Mayfair, named for a granddaughter and cooking from recipes passed down through the family. An intimate room for long, unhurried dinners."
   }
 ]
