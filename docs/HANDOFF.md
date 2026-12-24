@@ -19,7 +19,7 @@ Last updated: 23 Dec 2026
 - **Still open for v1 (30 Dec):**
   - **Accuracy write-up: done (24 Dec).** Rerun on the full answer key (181 rows, 163 tested; 18 have no readable website). Of the owner's 145 passing places the AI passed 48%, left 46% unsure (sent to review) and failed 6%; 2 of 18 "doesn't pass" places wrongly passed; place type 91%, all occasions exactly right 44% (13% on 28 Nov); cut-off 0.95. `docs/accuracy-report.md` and the README's accuracy line are updated (`8609ccb`). Answers in `pipeline/cache/assessments/key-photos`; the 28 Nov runs stay in `key-text` and `key-photos-nov`. To rerun after new human picks: `npm run pipeline:gather -- --answer-key`, then `npm run pipeline:qualify -- --answer-key --run key-photos` (only new rows are asked), then `npm run pipeline:accuracy`.
   - **Link preview: done (24 Dec, `9b3aefd`)**: Open Graph + Twitter card tags in `index.html`, `public/og-image.jpg` (1200×630 headless capture of the live Central street with every label and pill hidden, only the 3D street and the wordmark; owner, 24 Dec).
-  - A Lighthouse check (accessibility and speed).
+  - **Lighthouse: done (24 Dec, `f34c707`).** Accessibility, best practices and SEO 100 on home and street. Performance: home 100 desktop, 74 phone (film first frames are big JPEGs; 5.6 s on slow 4G); street 55 desktop (41 MB of paintings, heavy main thread: the cost of the 3D street; phones get the List view). Left as is unless the owner wants the film frames converted to WebP.
   - The owner's final test on laptop and phone on the live site.
   - README is being written in another session (screenshots, how Claude Code was used: done 23 Dec).
 
