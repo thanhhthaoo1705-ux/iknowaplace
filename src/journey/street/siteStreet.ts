@@ -130,6 +130,16 @@ export class SiteStreet extends StreetEngine {
     const a1 = new Vector3(0, 1.65, ZS)
     const b0 = new Vector3(0, 0, ZS - 26)
     const b1 = new Vector3(0, 1.75, ZS - 10)
+    if (this.state.view === 'list') {
+      // The visitor's remembered view is List: open it at once, with no drop into a street that the list
+      // would then cover (it looked like a glitch). The street waits underneath, at its start, for "Street view".
+      cam.position.copy(a1)
+      e.look.copy(b1)
+      e.lightUp = 1
+      this.setFade(0)
+      this.setState({ stage: 'street' })
+      return
+    }
     e.anim = {
       t: 0,
       dur: this.reduce ? 0.01 : 2.6,
