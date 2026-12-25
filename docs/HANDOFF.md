@@ -1,12 +1,12 @@
 # iknowaplace — handoff
 
-Last updated: 24 Dec 2026
+Last updated: 25 Dec 2026
 
 **Words (owner, 22 Dec 2026):** a **human pick** is a place the owner chose (a row in `data/insider-picks.xlsx`, `source: "insider"`); **Insider's pick** means only the tag (`favourite: true`). A human pick may or may not have the tag, and an AI-found place can have it too.
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Start here (24 Dec 2026)
+## Start here (25 Dec 2026)
 
 - **How to work now (owner, 23 Dec night):** the site is live, so every change goes straight to GitHub `main` after lint, build and tests pass (that push is the deploy); no canvas step. Rules recorded in `CLAUDE.md` (Working rules) and PRODUCT.md (Plan → Status). To remove a closed place, see PRODUCT.md → Place data → "Removing a place".
 
@@ -21,6 +21,12 @@ Last updated: 24 Dec 2026
 - **Phone screenshots of the live site:** headless Chrome with touch emulation works for the List view and place panel (not the 3D street). A throwaway `puppeteer-core` script driving the installed Chrome (`isMobile`, `hasTouch`, iPhone user agent, 390×844) — keep it in the scratchpad, not the project. Dismiss the first-visit "Lead the way" tip before clicking a card.
 - **After any place change:** `python3 scripts/fix-dropdowns.py` (after scripted sheet edits) → `npm run convert-picks` / `npm run pipeline:merge` → `npm run pipeline:place-ids` → **check new Place IDs point at the right venue** → **street address**: `npm run pipeline:addresses` fills AI places from their OSM id; add human picks by hand to `src/data/addresses.json` (OpenStreetMap or the venue's own site, never Google) (round 6: Augustus Harris first matched a drinking fountain, then turned out closed) → `python3 tools/sync_places.py` in `prototypes/central-street` (keeps the prototype file in step; optional) → `npm test`, lint, build → commit and push (no canvas step any more).
 - **Journey canvas: retired (owner, 23 Dec night).** The site is live, so changes go straight to GitHub `main` and the live site; the canvas is no longer updated or published (last publish `1798063154-3e73`, before Brat, Lagana, The Clove Club and the Siorai Bar removal).
+- **Repo tidied (25 Dec, owner, `ee4dcd2` + `db63503`):**
+  - All review sheets now live in `pipeline/reviews/` (`review.xlsx` is round 1, then `review-<date>.xlsx`); the pipeline reads and writes them there.
+  - Animation sources are `animation/v1/` (the letter) and `animation/v2-upscaled/` (the miniature), with `act-1/act-1-01.mp4` style names. The converter script follows the new names; it passes a type check but hasn't been run since. `v1` can't be re-converted as it stands: its act 1 and 2 clips were removed on 24 Dec (`4b8b724`, still in git history).
+  - 122 unused draft pictures removed (about 95 MB; 554 MB of tracked files left). The built site was identical before and after. Kept: everything the site, prototype or scripts use, the prompts and notes, and four `central-*-silhouettes.jpg` fronts (unclear whether they are originals of live ones).
+  - The GitHub page links to iknowaplacelondon.com and has topic tags.
+  - **Don't rewrite the git history (owner, 25 Dec):** old pictures stay in it. For a light download use `git clone --depth 1`.
 - **Still open for v1 (30 Dec):**
   - **Accuracy write-up: done (24 Dec).** Rerun on the full answer key (181 rows, 163 tested; 18 have no readable website). Of the owner's 145 passing places the AI passed 48%, left 46% unsure (sent to review) and failed 6%; 2 of 18 "doesn't pass" places wrongly passed; place type 91%, all occasions exactly right 44% (13% on 28 Nov); cut-off 0.95. `docs/accuracy-report.md` and the README's accuracy line are updated (`8609ccb`). Answers in `pipeline/cache/assessments/key-photos`; the 28 Nov runs stay in `key-text` and `key-photos-nov`. To rerun after new human picks: `npm run pipeline:gather -- --answer-key`, then `npm run pipeline:qualify -- --answer-key --run key-photos` (only new rows are asked), then `npm run pipeline:accuracy`.
   - **Link preview: done (24 Dec, `9b3aefd`)**: Open Graph + Twitter card tags in `index.html`, `public/og-image.jpg` (1200×630 headless capture of the live Central street with every label and pill hidden, only the 3D street and the wordmark; owner, 24 Dec).
