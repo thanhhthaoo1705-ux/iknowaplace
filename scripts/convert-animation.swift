@@ -1,12 +1,12 @@
 // Converts the owner's Higgsfield clips into web-ready entry videos.
 //
 // Run: npm run convert-animation              (converts every film in the list below)
-//      npm run convert-animation -- "ver 02 upscaled"  (converts just that one)
+//      npm run convert-animation -- "v2-upscaled"  (converts just that one)
 // macOS only: uses the built-in AVFoundation, so nothing extra needs installing.
 //
 // Each film is a version folder in animation/ with one folder per act:
-//   animation/<version>/act 1/*, act 2/*, ...   (any number of acts; clips play in order of the
-//   number after the act number, e.g. "act 2 - 01", "act 2 - 02")
+//   animation/<version>/act-1/*, act-2/*, ...   (any number of acts; clips play in order of the
+//   number after the act number, e.g. "act-2-01", "act-2-02")
 // Output, in the film's folder under public/animation/:
 //   act1.mp4, act2.mp4, ...
 //   act{N}-first.jpg (shown while a video loads)
@@ -44,12 +44,12 @@ struct Film {
 
 let films = [
   Film(
-    source: "ver 01", output: "desktop", still: "reduced-motion-shopfront.jpg",
+    source: "v1", output: "desktop", still: "reduced-motion-shopfront.jpg",
     width: 1280, height: 720, bitsPerSecond: 2_500_000),  // the letter
-  // The owner's ver 02 edit upscaled to 1080p (Bytedance Video Upscale; see docs/intro-2/PRODUCTION.md).
+  // The owner's v2 edit upscaled to 1080p (Bytedance Video Upscale; see docs/intro-2/PRODUCTION.md).
   // Fine miniature detail (windows, leaves) needs more data than the drawn film to stay sharp.
   Film(
-    source: "ver 02 upscaled", output: "miniature", still: "reduced-motion-miniature.jpg",
+    source: "v2-upscaled", output: "miniature", still: "reduced-motion-miniature.jpg",
     width: 1920, height: 1080, bitsPerSecond: 10_000_000),  // stop-motion miniature London
 ]
 
@@ -64,20 +64,20 @@ func fail(_ message: String) -> Never {
   exit(1)
 }
 
-/// The film's act numbers, from its "act N" folders (1, 2, ...).
+/// The film's act numbers, from its "act-N" folders (1, 2, ...).
 func actNumbers() -> [Int] {
   let names = (try? FileManager.default.contentsOfDirectory(atPath: inputDir.path)) ?? []
   let numbers = names.compactMap { name -> Int? in
-    guard name.hasPrefix("act ") else { return nil }
+    guard name.hasPrefix("act-") else { return nil }
     return Int(name.dropFirst(4).trimmingCharacters(in: .whitespaces))
   }.sorted()
-  if numbers.isEmpty { fail("No \"act N\" folders found in \(inputDir.path)") }
-  if numbers != Array(1...numbers.count) { fail("Act folders in \(inputDir.path) should be act 1, act 2, ... with no gaps") }
+  if numbers.isEmpty { fail("No \"act-N\" folders found in \(inputDir.path)") }
+  if numbers != Array(1...numbers.count) { fail("Act folders in \(inputDir.path) should be act-1, act-2, ... with no gaps") }
   return numbers
 }
 
-/// The clip's number: the second number in its name ("act 2 - 03 - lit up" → 3), so spacing
-/// differences like "act 2-01" and "act 2 - 02" still sort correctly.
+/// The clip's number: the second number in its name ("act-2-03-lit-up" → 3), so spacing
+/// differences like "act 2-01" and "act-2-02" still sort correctly.
 func clipNumber(_ url: URL) -> Int {
   let name = url.deletingPathExtension().lastPathComponent
   let numbers = name.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
@@ -85,7 +85,7 @@ func clipNumber(_ url: URL) -> Int {
 }
 
 func clips(forAct n: Int) -> [URL] {
-  let dir = inputDir.appendingPathComponent("act \(n)")
+  let dir = inputDir.appendingPathComponent("act-\(n)")
   let files = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []
   let videos = files
     .filter { ["mov", "mp4", "m4v"].contains($0.pathExtension.lowercased()) }

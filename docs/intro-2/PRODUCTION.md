@@ -81,7 +81,7 @@ On 3 Dec 2026 the owner restarted intro 2: they didn't like where it was going. 
 - [x] **Act 2 transition (owner, 3 Dec 2026):** from the lit city on the map the camera glides smoothly down and forward towards the north bank and ends at street level; leaves blow past the camera, one leaf covers the lens entirely (dark); as it blows away it reveals we are in front of the restaurant. The leaf wipe hides the cut, so the restaurant does not have to match a building on the map.
 - [x] Act 2 restaurant look locked (3 Dec 2026): `frames/act2-restaurant-v6.png` (job f5a017fe; from owner edit v5b of v5, upstairs lights off). End frame of the leaf transition. Owner: the couple outside at the pavement table stays.
 - Act 2 leaf (owner, 3 Dec 2026): a real dried London plane-tree leaf covers the lens and the picture goes fully black (owner changed from "thin glow"). The shared frame is a plain black image made locally (`frames/act2-black.png`, 0 credits); `prompts/attempt2/act2-leaf-v1.txt` not used. Clip A: start `frames/act1-last-frame-v2.png` → end `frames/act2-black.png`. Clip B: start `frames/act2-black.png` → end `frames/act2-restaurant-v6.png`.
-- **Intro 2 finished by the owner: ver 02 (4 Dec 2026)** in `animation/ver 02/` (owner's own edit, 1280×714 H.264). Act 1 = `act 1 - 01.mov` (map falls, 1.1 s) + `act 1 - 02.MOV` (city rises and lights up, 3.0 s). Act 2 = `act 2-01.mov` (curved glide, leaf gust, leaf covers the lens, 3.5 s) + `act 2 - 02.mov` (leaf blows away, restaurant, push in through the door to empty laid tables, 4.6 s). Total about 12.1 s (under the 15 s cap). No separate Act 3: the interior ending is folded into Act 2. The intro 1 clips moved to `animation/ver 01/`.
+- **Intro 2 finished by the owner: ver 02 (4 Dec 2026)** in `animation/ver 02/` (owner's own edit, 1280×714 H.264). Act 1 = `act 1 - 01.mov` (map falls, 1.1 s) + `act 1 - 02.MOV` (city rises and lights up, 3.0 s). Act 2 = `act 2-01.mov` (curved glide, leaf gust, leaf covers the lens, 3.5 s) + `act 2 - 02.mov` (leaf blows away, restaurant, push in through the door to empty laid tables, 4.6 s). Total about 12.1 s (under the 15 s cap). No separate Act 3: the interior ending is folded into Act 2. The intro 1 clips moved to `animation/v1/`.
 - Candle rule update (owner, 3 Dec 2026): the desk candle is not visible from Act 2 onwards. In Act 2 and 3 the only flames are the restaurant's table candles (no lamps on tables).
 
 **Attempt 2 log** (running total continues from attempt 1's 123 credits)
@@ -160,7 +160,7 @@ On 3 Dec 2026 the owner restarted intro 2: they didn't like where it was going. 
 ## Upscale (4 Dec 2026)
 - Owner approved **Bytedance Video Upscale** for intro 2 (outside the original model list), 1080p, preset `aigc`, 30 fps, 1 credit per clip.
 - Jobs: b9576fe8 (act 1 - 01), 54ce5b39 (act 1 - 02), 40feacf2 (act 2 - 01), d35cc5d2 (act 2 - 02). Total 4 credits.
-- Output in `animation/ver 02 upscaled/` (1938×1080, same lengths and timing as the originals). Noticeably sharper: clock faces, windows, diners' faces.
+- Output in `animation/v2-upscaled/` (1938×1080, same lengths and timing as the originals). Noticeably sharper: clock faces, windows, diners' faces.
 
 ## Portrait phone version, test (22 Dec 2026)
 - Owner wants the entry films to fit an iPhone (9:16) instead of letterboxed 16:9. Owner approved **Higgsfield Reframe** (outside the original model list) for **one test run** first: miniature act 1 (the site's joined act 1, `public/animation/miniature/act1.mp4`, 4.07 s), 9:16, 720p, **21.75 credits**.

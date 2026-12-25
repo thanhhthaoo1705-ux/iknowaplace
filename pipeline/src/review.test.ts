@@ -131,8 +131,8 @@ describe('review sheets per round', () => {
   })
 
   it('finds the run stats that belong to each sheet', () => {
-    expect(statsFileFor('/x/pipeline/review.xlsx')).toBe(RUN_STATS_FILE)
-    expect(statsFileFor('/x/pipeline/review-2026-12-03.xlsx')).toBe(runStatsFile('2026-12-03'))
+    expect(statsFileFor('/x/pipeline/reviews/review.xlsx')).toBe(RUN_STATS_FILE)
+    expect(statsFileFor('/x/pipeline/reviews/review-2026-12-03.xlsx')).toBe(runStatsFile('2026-12-03'))
   })
 })
 
