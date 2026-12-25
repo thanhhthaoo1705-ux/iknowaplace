@@ -11,6 +11,8 @@ Visuals for the 3D city and zone streets of the redesign, made with Higgsfield t
 
 **Spent so far:** 368 credits.
 
+**Tidied (25 Dec 2026):** draft pictures the site doesn't use (early `starts/`, `ends/`, `zones/`, `mockups/`, `signs/`, map and close-up rounds, replaced fronts) were removed to keep the repo lighter. The notes below still name them; find them in git history before the commit "Clean-up: remove unused design drafts".
+
 ## Direction (10 Dec 2026)
 - **Style:** must suit both entry films (the letter's hand-drawn pop-up paper street and intro 2's stop-motion miniature) without copying the miniature look.
 - **Zone streets:** each zone gets its own street, built from the architecture of its neighbourhoods:
