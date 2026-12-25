@@ -1,5 +1,5 @@
 // Stage 5b — Merge: turn the owner's decisions in every round's review sheet
-// (pipeline/review.xlsx, then pipeline/review-<date>.xlsx) into the site's AI-recommended
+// (pipeline/reviews/review.xlsx, then pipeline/reviews/review-<date>.xlsx) into the site's AI-recommended
 // places (src/data/ai-places.json), and finish each round's run report.
 //
 //   npm run pipeline:merge

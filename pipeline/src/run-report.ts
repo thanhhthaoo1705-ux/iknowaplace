@@ -55,7 +55,7 @@ Spot checks: ${o.spotChecksDecided} of ${s.spotChecks} decided. ${
             ? 'None kept so far.'
             : 'None of the places the AI left out were worth keeping.'
       }`
-    : '*Waiting for the owner to review `pipeline/review.xlsx` and run `npm run pipeline:merge`.*'
+    : '*Waiting for the owner to review `pipeline/reviews/review.xlsx` and run `npm run pipeline:merge`.*'
 
   return `# Pipeline run: ${s.date}
 

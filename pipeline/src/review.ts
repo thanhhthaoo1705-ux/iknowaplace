@@ -1,13 +1,13 @@
 // Stage 5a — Review: choose which AI answers the owner reviews, and make the review sheet.
 //
-//   npm run pipeline:review            (makes pipeline/review-<date>.xlsx and the run report)
+//   npm run pipeline:review            (makes pipeline/reviews/review-<date>.xlsx and the run report)
 //   npm run pipeline:review -- --force (replaces today's sheet if it exists: its decisions are lost)
 //   npm run pipeline:review -- --only pipeline/cache/round5-picks.json
 //        (only the places listed, by pipeline key, in that order, and no spot checks: for a hand-
 //        picked sheet, e.g. round 5's 30 places closest to the Insider's pick places, 23 Dec 2026)
 //
 // Each pipeline round gets its own sheet, so earlier decisions are never overwritten.
-// Round 1 (28 Nov 2026) is pipeline/review.xlsx; later rounds are pipeline/review-<date>.xlsx.
+// Round 1 (28 Nov 2026) is pipeline/reviews/review.xlsx; later rounds are pipeline/reviews/review-<date>.xlsx.
 // pipeline:merge reads every sheet.
 //
 // Sends every AI "pass" and every "unsure" at REVIEW_RULES.unsureCutOff or above (with
@@ -29,14 +29,14 @@ import { assessmentFile, type SavedAssessment } from './assessments.ts'
 import { renderRunReport, type LeftOut, type RunStats } from './run-report.ts'
 
 export const REVIEW_RULES = { unsureCutOff: 0.6, spotChecks: 5 }
-const PIPELINE_DIR = resolve(ROOT, 'pipeline')
+const REVIEWS_DIR = resolve(ROOT, 'pipeline/reviews')
 /** Round 1's review sheet (28 Nov 2026). Later rounds use reviewFile(date). */
-export const REVIEW_FILE = resolve(PIPELINE_DIR, 'review.xlsx')
+export const REVIEW_FILE = resolve(REVIEWS_DIR, 'review.xlsx')
 export const REVIEW_ROWS_FILE = resolve(CACHE_DIR, 'review-rows.json')
 /** Round 1's run stats. Later rounds use runStatsFile(date). */
 export const RUN_STATS_FILE = resolve(CACHE_DIR, 'run-stats.json')
 
-export const reviewFile = (date: string) => resolve(PIPELINE_DIR, `review-${date}.xlsx`)
+export const reviewFile = (date: string) => resolve(REVIEWS_DIR, `review-${date}.xlsx`)
 export const runStatsFile = (date: string) => resolve(CACHE_DIR, `run-stats-${date}.json`)
 
 /** The review sheet names of every round, oldest first: review.xlsx, then review-<date>.xlsx. */
@@ -46,7 +46,7 @@ export function sortReviewSheets(names: string[]): string[] {
 }
 
 /** Every round's review sheet, oldest first. */
-export const reviewFiles = () => sortReviewSheets(readdirSync(PIPELINE_DIR)).map((n) => resolve(PIPELINE_DIR, n))
+export const reviewFiles = () => sortReviewSheets(readdirSync(REVIEWS_DIR)).map((n) => resolve(REVIEWS_DIR, n))
 
 /** The run stats that belong to a review sheet. */
 export function statsFileFor(sheet: string): string {
@@ -254,7 +254,7 @@ async function main() {
   const date = new Date().toISOString().slice(0, 10)
   const sheet = reviewFile(date)
   if (existsSync(sheet) && !process.argv.includes('--force')) {
-    throw new Error(`pipeline/review-${date}.xlsx already exists and may hold your decisions. Use --force to replace it.`)
+    throw new Error(`pipeline/reviews/review-${date}.xlsx already exists and may hold your decisions. Use --force to replace it.`)
   }
   const candidates: Candidate[] = JSON.parse(await readFile(resolve(CACHE_DIR, 'candidates.json'), 'utf8'))
   const items: Item[] = []
@@ -327,7 +327,7 @@ async function main() {
   await mkdir(REPORTS_DIR, { recursive: true })
   await writeFile(reportFile(stats.date), renderRunReport(stats))
 
-  console.log(`✓ ${review.length} places to review + ${spot.length} spot checks → pipeline/review-${date}.xlsx`)
+  console.log(`✓ ${review.length} places to review + ${spot.length} spot checks → pipeline/reviews/review-${date}.xlsx`)
   console.log(`✓ Run report → pipeline/reports/${stats.date}-candidates.md`)
 }
 

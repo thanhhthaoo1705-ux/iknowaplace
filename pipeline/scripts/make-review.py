@@ -1,4 +1,4 @@
-"""Draws the review spreadsheet (pipeline/review.xlsx) from rows prepared by review.ts.
+"""Draws the review spreadsheet (pipeline/reviews/review.xlsx) from rows prepared by review.ts.
 
 Usage (run for you by `npm run pipeline:review`):
     python3 make-review.py <review-rows.json> <review.xlsx>
