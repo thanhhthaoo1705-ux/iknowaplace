@@ -81,7 +81,7 @@ How the code turns a painting into a street, and what that asks of the painting:
 - **Windows and doors in 3D.** Each opening is hand-marked as a box, then snapped to its painted frame and sill (`*_wins.py`) and rebuilt set back. Sashes go back 0.20 m, shop windows and doors 0.32 m, arches and loading bays 0.34 m. The reveals copy the wall about 25 cm outside the opening. What works best is **flat rectangular or arched openings with a clear frame and plain wall around them**. Bay and bow windows, balconies and dormers stay flat paint.
 - **Doors** less than 0.3 m above the pavement are taken down to it and given a floor copied from the painting. Painted steps, railings and basement wells needed post-repair (`clean_strips.py`, `unwell.py`, `clean_east.py`). Prompts now rule them out, and 3D railings are added in code where a home needs them.
 - **Diners** only as soft, featureless shadow shapes (asked for in the prompt, so no fix-up pass). No lettering anywhere (a stray word gets inpainted).
-- **Ends.** `end` is the zone's locked painting (`docs/site-visuals/zones/<zone>.webp`). `start` is the zone's start-of-street painting, which shares nothing with the end.
+- **Ends.** `end` is the zone's locked painting (in `assets/paintings/`). `start` is the zone's start-of-street painting, which shares nothing with the end.
 
 ## Files
 
