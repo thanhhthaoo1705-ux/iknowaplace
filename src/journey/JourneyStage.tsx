@@ -234,16 +234,15 @@ export default function JourneyStage() {
             <span />
             {/* The middle column stays (empty on Saved), so the controls keep to the right. */}
             {!step && <span />}
-            {/* On narrower laptops a long label takes two lines, so it never crowds the logo or the controls. */}
             {step && (
               <p
                 key={step}
-                className={`pt-2 text-center text-balance max-[1350px]:max-w-[370px] text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase max-sm:col-span-2 max-sm:row-start-2 max-sm:pt-[18px] max-sm:text-left ${rise}`}
+                className={`pt-2 text-center text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase max-sm:col-span-2 max-sm:row-start-2 max-sm:pt-[18px] max-sm:text-left ${rise}`}
               >
-                {/* Each part stays whole, so a line can only break after a dot. */}
+                {/* On the street the occasion and the area always take a line each (owner, 29 Dec 2026). */}
                 {step.split(' · ').map((part, i, parts) => (
                   <Fragment key={part}>
-                    <span className="whitespace-nowrap">{i < parts.length - 1 ? `${part} ·` : part}</span>{' '}
+                    <span className={inStreet ? 'block whitespace-nowrap' : undefined}>{i < parts.length - 1 ? `${part} ·` : part}</span>{' '}
                   </Fragment>
                 ))}
               </p>
