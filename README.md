@@ -17,11 +17,11 @@ This is a portfolio project. It shows one person designing a product end to end 
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/1-film.jpg" alt="The opening film: a clay miniature of London at night beside a candle"></td>
-    <td width="50%"><img src="docs/screenshots/2-occasion.jpg" alt="The first question, What's the occasion?, over a night map of London"></td>
+    <td width="50%"><img src="docs/screenshots/2-occasion.jpg" alt="The first question, A candlelit table for…, over a night map of London"></td>
   </tr>
   <tr>
     <td align="center">The opening film</td>
-    <td align="center">"What's the occasion?" over the night map</td>
+    <td align="center">"A candlelit table for…" over the night map</td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/4-place-panel.jpg" alt="A place panel for Andrew Edmunds: Insider's pick ribbon, a live Google photo and the reason it's on the list"></td>
@@ -36,7 +36,7 @@ This is a portfolio project. It shows one person designing a product end to end 
 The entry rule is short: **low, warm light, and romantic or intimate.** Cafés, brunch spots and activities are out of scope.
 
 1. **A short film** opens the site. One of two AI-made films plays at random: a letter by the fire, or a stop-motion London in miniature. Scroll moves it on, and "Find a place" dissolves it into the first question.
-2. **"What's the occasion?"** Date night, special occasion, friends' night out, family, or just me. It is asked over a night map of London.
+2. **"A candlelit table for…"** Date night, special occasion, friends' night out, family, or just me. It is asked over a night map of London.
 3. **"Where to?"** Choose Central, North, East, South or West London, or Anywhere. The map zooms into the area you pick.
 4. **The street.** The camera drops into a candlelit 3D street for that area. Every lit window is a place: point at it to see its name, or click it to open its panel. The panel shows why it's on the list, live photos from Google, and one "Book a table ↗" button. The button opens the place's own booking page, or Google Maps if it has none.
 5. **List view.** The same places as cards, for anyone who would rather scroll, and the whole experience on phones. Filter by neighbourhood, price, type and cuisine.

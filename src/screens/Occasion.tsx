@@ -1,5 +1,5 @@
-// "What's the occasion?": the journey's first question, over the night map (the map is drawn by the
-// journey stage). Five options; tapping one moves on. Look ported from the journey prototype.
+// "A candlelit table for…" (owner, 29 Dec 2026; was "What's the occasion?"): the journey's
+// first question, over the night map (the map is drawn by the journey stage). Five options; tapping one moves on. Look ported from the journey prototype.
 import { useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { usePrefersReducedMotion } from '../entry/motion'
@@ -44,9 +44,9 @@ export default function Occasion() {
         <h1
           ref={heading}
           tabIndex={-1}
-          className="m-0 font-[family-name:var(--font-bodoni)] text-[46px] leading-none font-normal outline-none max-sm:text-[35px]"
+          className="m-0 font-[family-name:var(--font-bodoni)] text-[46px] leading-none font-normal text-balance outline-none max-sm:text-[35px]"
         >
-          What's the <em>occasion?</em>
+          A <em>candlelit</em> table for…
         </h1>
         {/* What the site is, for first-time visitors. */}
         <p className="m-0 pt-1.5 pb-1 text-[15px] leading-[1.45] text-pretty text-mist max-sm:text-[14px]">London’s candlelit tables, for every kind of evening.</p>

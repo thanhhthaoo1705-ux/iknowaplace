@@ -8,6 +8,8 @@ Last updated: 29 Dec 2026
 
 ## Start here (29 Dec 2026)
 
+- **First question's heading (29 Dec, owner):** now **"A candlelit table for…"** (was "What's the occasion?"), because a visitor hadn't realised every place is candlelit. The line underneath is unchanged. `src/screens/Occasion.tsx`; README picture and wording updated. Older notes below use the old name.
+- **Every place is real flame (29 Dec, owner):** the owner checked every place on the list: all have candles or glass oil candles, none only electric lamps. The entry rule (PRODUCT.md) and the pipeline's check still say "candles or lamps": tightening them was offered, not decided yet.
 - **How to work now (owner, 23 Dec night):** the site is live, so every change goes straight to GitHub `main` after lint, build and tests pass (that push is the deploy); no canvas step. Rules recorded in `CLAUDE.md` (Working rules) and PRODUCT.md (Plan → Status). To remove a closed place, see PRODUCT.md → Place data → "Removing a place".
 
 - **Live:** https://iknowaplacelondon.com (also https://iknowaplace-nine.vercel.app). Every push to `main` redeploys on Vercel within a minute or two. Google key, daily limits and the (amount) budget with the (amount) switch-off are set (details under "3. After that" below). **Due 23 Mar 2027:** budget back to (amount).
