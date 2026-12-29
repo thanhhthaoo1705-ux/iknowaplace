@@ -8,7 +8,7 @@
 // - "Where to?" ("/where") is on the same stage: the map glides closer and labels the zones.
 // - The 3D street ("/street") lies under the map. Choosing an area zooms the map in, then drops down into
 //   that area's street (the engine is ported from the prototype: see street/siteStreet.ts).
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { hand } from '../components/entry/Overlays'
 import PhoneNotice from '../components/PhoneNotice'
@@ -239,12 +239,14 @@ export default function JourneyStage() {
                 key={step}
                 className={`pt-2 text-center text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase max-sm:col-span-2 max-sm:row-start-2 max-sm:pt-[18px] max-sm:text-left ${rise}`}
               >
-                {/* On the street the occasion and the area always take a line each (owner, 29 Dec 2026). */}
-                {step.split(' · ').map((part, i, parts) => (
-                  <Fragment key={part}>
-                    <span className={inStreet ? 'block whitespace-nowrap' : undefined}>{i < parts.length - 1 ? `${part} ·` : part}</span>{' '}
-                  </Fragment>
-                ))}
+                {/* On the street the occasion and the area take a line each, with no dot between (owner, 29 Dec 2026). */}
+                {inStreet
+                  ? step.split(' · ').map((part) => (
+                      <span key={part} className="block whitespace-nowrap">
+                        {part}
+                      </span>
+                    ))
+                  : step}
               </p>
             )}
             <div className="flex flex-wrap items-center justify-end gap-3 justify-self-end max-sm:col-start-2 max-sm:row-start-1">
