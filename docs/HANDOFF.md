@@ -33,6 +33,7 @@ Last updated: 29 Dec 2026
   - **Lighthouse: done (24 Dec, `f34c707`).** Accessibility, best practices and SEO 100 on home and street. Performance: home 100 desktop, 74 phone (film first frames are big JPEGs; 5.6 s on slow 4G); street 55 desktop (41 MB of paintings, heavy main thread: the cost of the 3D street; phones get the List view). Left as is unless the owner wants the film frames converted to WebP.
   - **Google Search Console (24 Dec):** `public/sitemap.xml` (32 pages; robots.txt points to it) and the verification file `public/google7b4af564306be6d0.html`: **never delete it**, Search Console re-checks it. The site was not in Google yet (`site:` search empty on 24 Dec).
   - The owner's final test on laptop and phone on the live site.
+  - **Owner to check (29 Dec):** Lupa's "Book a table" button opens its OpenTable page (OpenTable blocks automated checks), and Clara's in Shoreditch is the "Clara Bistro" they meant.
   - README is being written in another session (screenshots, how Claude Code was used: done 23 Dec).
 
 
