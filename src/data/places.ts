@@ -17,8 +17,16 @@ const ids: Record<string, string> = placeIds
 const addresses: Record<string, string> = addressesJson
 const menuLinks = menuLinksJson as Record<string, MenuLink | null>
 
+/**
+ * Websites we don't link to for now; the place stays on the list, without its "Website ↗" button.
+ * Passione Vino's site showed online-casino spam on 29 Dec 2026, so it may be hacked (owner). Once it's
+ * clean, take these out.
+ */
+const HIDDEN_WEBSITES = ['passione-vino-shoreditch', 'passione-vino-exmouth-market']
+
 export const places: Place[] = ([...placesJson, ...aiPlacesJson] as Place[]).map((place) => ({
   ...place,
+  ...(HIDDEN_WEBSITES.includes(place.id) && { websiteUrl: undefined }),
   ...(ids[place.id] && { googlePlaceId: ids[place.id] }),
   ...(addresses[place.id] && { address: addresses[place.id] }),
   ...(menuLinks[place.id] && { menu: menuLinks[place.id]! }),
