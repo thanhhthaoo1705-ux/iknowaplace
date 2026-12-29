@@ -92,3 +92,13 @@ describe('List view only (phones)', () => {
     expect(s.state).toMatchObject({ view: 'list', glOff: true })
   })
 })
+
+describe('Street view label', () => {
+  it('names the occasion by candlelight, then the area', () => {
+    const s = new SiteStreet()
+    s.setState({ stage: 'street', occ: 'date-night', area: { kind: 'all', name: 'London' } })
+    expect(s.renderVals().stepLabel).toBe('Date night by candlelight · Anywhere in London')
+    s.setState({ occ: 'just-me', area: { kind: 'zone', name: 'North' } })
+    expect(s.renderVals().stepLabel).toBe('Just me, by candlelight · North London')
+  })
+})

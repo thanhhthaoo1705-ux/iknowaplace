@@ -412,6 +412,8 @@ const MAP = { src: '/journey/london-night.webp', w: 2752, h: 1536, horizon: 0.17
 // "Where to?" puts the city in the right two-thirds, clear of the question panel on the left.
 // "What's the occasion?" flies slowly over the city from left to right (owner, 14 Dec 2026): glide = picture x from and to (kept short of the picture's edges), seconds each way; it flies back and forth.
 const VIEWS = { occ: { z: 1.6, p: [0.5, 0.43], at: [0.5, 0.5], glide: [0.36, 0.64], secs: 27 }, area: { z: 1.45, p: [0.494, 0.578], at: [0.68, 0.55] } };
+// The Street view label: "Date night by candlelight"; "Just me" takes a comma (owner, 29 Dec 2026).
+const byCandlelight = ([id, name]) => name + (id === 'just-me' ? ',' : '') + ' by candlelight';
 const ZTITLE = { Central: 'Central London', North: 'North London', East: 'East London', South: 'South London', West: 'West London' };
 const PRICES = ['£', '££', '£££', '££££'], TYPES = ['Restaurant', 'Wine bar', 'Cocktail bar', 'Pub'];
 const NOF = { pick: false, nbs: [], prices: [], types: [], cuisines: [], done: [] };
@@ -1937,7 +1939,7 @@ export class StreetEngine extends StreetBase {
       return { title: q.title, opts: open ? [any].concat(opts) : [], titleColor: open ? '#C9D3E3' : 'rgba(201,211,227,.4)' };
     });
     const nActive = (s.fa.pick ? 1 : 0) + s.fa.nbs.length + s.fa.prices.length + s.fa.types.length + s.fa.cuisines.length;
-    const steps = { load: 'Candlelit · romantic · intimate', occ: 'Step 1 of 2 · the occasion', area: 'Step 2 of 2 · the area', dive: occ[1], street: occ[1] + ' · ' + this.areaTitle(s.area) };
+    const steps = { load: 'Candlelit · romantic · intimate', occ: 'Step 1 of 2 · the occasion', area: 'Step 2 of 2 · the area', dive: occ[1], street: byCandlelight(occ) + ' · ' + this.areaTitle(s.area) };
     const point = (e) => { const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; if (this.ndc) this.ndc.set(x * 2 - 1, -(y * 2 - 1)); this.mx = x - 0.5; this.my = 0.5 - y; };
     const open = (i) => { if (i != null && i >= 0) this.setState({ sel: i }); };
     return {

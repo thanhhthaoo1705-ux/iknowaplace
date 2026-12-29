@@ -8,7 +8,7 @@
 // - "Where to?" ("/where") is on the same stage: the map glides closer and labels the zones.
 // - The 3D street ("/street") lies under the map. Choosing an area zooms the map in, then drops down into
 //   that area's street (the engine is ported from the prototype: see street/siteStreet.ts).
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { hand } from '../components/entry/Overlays'
 import PhoneNotice from '../components/PhoneNotice'
@@ -234,12 +234,18 @@ export default function JourneyStage() {
             <span />
             {/* The middle column stays (empty on Saved), so the controls keep to the right. */}
             {!step && <span />}
+            {/* On narrower laptops a long label takes two lines, so it never crowds the logo or the controls. */}
             {step && (
               <p
                 key={step}
-                className={`pt-2 text-center text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase max-sm:col-span-2 max-sm:row-start-2 max-sm:pt-[18px] max-sm:text-left ${rise}`}
+                className={`pt-2 text-center text-balance max-[1350px]:max-w-[370px] text-[11px] leading-[1.9] font-bold tracking-[0.2em] text-mist uppercase max-sm:col-span-2 max-sm:row-start-2 max-sm:pt-[18px] max-sm:text-left ${rise}`}
               >
-                {step}
+                {/* Each part stays whole, so a line can only break after a dot. */}
+                {step.split(' · ').map((part, i, parts) => (
+                  <Fragment key={part}>
+                    <span className="whitespace-nowrap">{i < parts.length - 1 ? `${part} ·` : part}</span>{' '}
+                  </Fragment>
+                ))}
               </p>
             )}
             <div className="flex flex-wrap items-center justify-end gap-3 justify-self-end max-sm:col-start-2 max-sm:row-start-1">
