@@ -4,7 +4,7 @@
 - **Portfolio project.** The goal is a polished, fully working website that shows the owner can design a product and build and automate it with AI and Claude Code. Polish and complete features matter more than user numbers.
 - **The website is a standalone consumer product.** Do not add "How it works" pages, pipeline stats or AI internals to the site. The build story lives in the repo (README, docs, pipeline reports) and on the owner's portfolio site.
 - The owner is a beginner using Claude Code. Explain the reasoning behind recommendations and keep code understandable.
-- Keep costs minimal. Every paid service needs a hard cap. Exception agreed by the owner: Google photos may cost up to (amount)/month for 3 months after launch, then (amount)/month (see `docs/PRODUCT.md`).
+- Keep costs minimal. Every paid service needs a hard cap. Budget figures stay out of this public repo, including commit messages (owner, 29 Dec 2026).
 
 ## Product
 - Name: iknowaplace (lowercase styling).

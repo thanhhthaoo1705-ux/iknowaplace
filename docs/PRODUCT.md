@@ -12,7 +12,7 @@ iknowaplace is a **portfolio project**. It demonstrates the ability to design a 
   - the pipeline run reports
   - the answer-key accuracy write-up
   - the commit history
-- **Budget:** keep costs minimal ((amount) for the whole project). Every paid service must have a hard cap.
+- **Budget:** keep costs minimal. Every paid service must have a hard cap.
 
 ## Product vision
 "I know a place." A London guide to **candlelit, romantic and intimate** restaurants and bars.
@@ -60,11 +60,11 @@ Occasion and area can be changed from the results page without starting again.
 - **Decided (29 Nov 2026): cost cap.** Google has no per-day limit for Places API (New), only per-minute limits, and budget alerts don't stop spending. So:
   - Two keys. A **browser key** for the site, restricted to the site's addresses (localhost for now, the live domain at deploy) and to the Places API. A **pipeline key** for Place ID lookups, kept in `.env` and restricted to the Places API.
   - Low per-minute limits on each Places request type.
-  - Budget email alerts at 20%, 60% and 100% of the budget ((amount) and (amount) on the (amount) budget; they scale automatically when the budget changes).
-  - A **hard cap at (amount)**: a budget notification triggers a small Cloud Run function that switches billing off for the project (Google's documented "cap costs by disabling billing" pattern). Every Google request then fails, and the site falls back to the candle-glow image.
-  - **Daily limits (decided 29 Nov 2026):** Google does offer per-day limits for each Places request type (found in the project's quota settings, though the docs only mention per-minute ones). Until the site is finished and deployed: a set number of photos and 200 place requests a day (since 19 Dec 2026 the site's place requests are only free photo lists; hours are no longer looked up) (300 searches for the pipeline). After deploy: lower, about a set number of photos a day; the exact number is decided at deploy with the cost shown. Places features we don't use (autocomplete, nearby search, reviews, media) are set to 0 a day.
+  - Budget email alerts at set shares of the budget, so they scale automatically when it changes.
+  - A **hard cap**: a budget notification triggers a small Cloud Run function that switches billing off for the project (Google's documented "cap costs by disabling billing" pattern). Every Google request then fails, and the site falls back to the candle-glow image.
+  - **Daily limits (decided 29 Nov 2026):** Google does offer per-day limits for each Places request type (found in the project's quota settings, though the docs only mention per-minute ones). They are set so that the worst month stays under the budget. The site's place requests are only free photo lists (since 19 Dec 2026; hours are no longer looked up). Places features we don't use (autocomplete, nearby search, reviews, media) are set to 0 a day.
   - **Photos per place (decided 29 Nov 2026; layout updated 18 Dec 2026):** **1 photo per card** on the results list (loaded when the card nears the screen) and **3 photos per place in total**: on the detail page, one large main photo (the card's photo reused) sits above "Why it's on the list", and 2 smaller photos below it load when scrolled to. Photos are cropped to fit their frame (`object-fit: cover`), never stretched. Each detail page also has **1 quote card**, the "why it's on the list" line designed like a "blind date with a book" parcel (brown paper, string, a tag), which replaces the plain paragraph and sits **between the main photo and the 2 smaller photos**; the booking links follow the photos. A card or detail page with no photo shows a "book cover" (the name on the same paper). Each photo is paid for once per visit: Google returns a reusable image address (`skipHttpRedirect`), kept in memory for the visit only, never stored. Choosing an occasion, area or filters never calls Google.
-  - **Budget after launch (owner; (amount) decided 29 Nov 2026, raised to (amount) on 18 Dec 2026):** **(amount) a month for the first 3 months after launch**, then **(amount) a month**. At launch: budget cap and switch-off raised to (amount) (alerts at 20/60/100%), daily limits a set number of photos** (owner, 23 Dec 2026: worst case worst case under the budget) and **500 Place Details** (only the free photo-list calls since hours were dropped; kept above the photo limit so it never blocks a photo first). Set on launch day, 23 Dec 2026 (budget raised to (amount) the same day); live at https://iknowaplacelondon.com (also https://iknowaplace-nine.vercel.app). **Drop back to (amount) on 23 Mar 2027.** **The switch-off fires at (amount) not (amount) (owner, 23 Dec 2026):** the function stops billing at just under the budget (`infra/billing-cap/decide.js`; (amount) on the later (amount) budget), because Google reports costs a few hours late; an email alert goes out at the same point (alerts at 20%, 60%, 97% and 100%). Three months after launch: back to (amount) and about a set number of photos a day. These are caps, not expected spend.
+  - **Budget after launch (owner):** set on launch day, 23 Dec 2026, with a planned drop on 23 Mar 2027; the figures are kept out of the repo. The Place Details limit is above the photo limit, so it never blocks a photo first. The switch-off fires a little before the budget is reached (`infra/billing-cap/decide.js`), because Google reports costs a few hours late, and an email alert goes out at the same point. Live at https://iknowaplacelondon.com (also https://iknowaplace-nine.vercel.app).
   - **Per-visitor allowance:** 40 Google photos per browser per day (a count in localStorage, no Google content), so one very keen browser can't use up the day for everyone. After that, that visitor sees the candle-glow fallback. **The first time a photo is held back each day, a note explains why (owner, 23 Dec 2026)**, on laptop and phone, in the same circle as the phone tip, without the number: "A small confession. The photos come from Google, and each one costs me a little, so everyone gets a daily share. / You've seen yours. They'll light up again after midnight, the places stay put." (two paragraphs with a gap between, balanced lines so no line holds one word) Button: "Carry on". Once a day (a "told" mark next to the count), `src/components/PhotoNotice.tsx`.
   - Free monthly allowances (checked 29 Nov 2026 on Google's pricing page): Place ID lookups (Text Search, IDs only) and photo lists (Place Details, IDs only) are unlimited. Photos are 1,000 a month, then $7 per 1,000. Hours and rating (Place Details Enterprise) are 1,000 a month, then $20 per 1,000. Business status (Place Details Pro) is 5,000 a month.
 - **Cost control:**
@@ -374,7 +374,7 @@ The 3D street's companion: the same places as a grid of cards, for visitors who 
 - **Opening a place:** a card opens the same place panel as the street. Switching view keeps an open place open when the other view has it (the street may not have uncovered it yet in Anywhere).
 - **Keyboard:** Tab reaches the switch, every card and every ♡; Enter opens a card and moves focus into the panel; Esc or the panel's "Back to the list ×" button (it reads "Back to the street ×" when opened from the street) closes it and returns focus to the same card, at the same scroll position. The walking keys do nothing while the list is showing.
 - **Performance:** the 3D street stops drawing while the list covers it.
-- **Cost:** one Google photo per card, loaded only as the card scrolls into view ((amount) per typical list visitor; see Budget after launch).
+- **Cost:** one Google photo per card, loaded only as the card scrolls into view.
 
 ## Success criteria
 - Live on a public URL; the full journey works on mobile and desktop, with keyboard and screen readers.
@@ -423,11 +423,10 @@ The 3D street's companion: the same places as a grid of cards, for visitors who 
 | GitHub repo and Actions | £0 | Free for public repos |
 | OpenStreetMap data | £0 | Credit required |
 | Google Place ID lookups | £0 | ID-only search is free with no cap |
-| Google photos and hours | Capped: (amount)/month for 3 months after launch, then (amount)/month (owner's decision; (amount) on 29 Nov 2026, raised to (amount) on 18 Dec 2026). Likely much less in practice | About 1,000 free photo requests a month, then about $7 per 1,000. One lazy photo per card, a hard daily limit and a fallback image. A card must be on file. |
-| AI for pipeline runs | (amount) per run | Gemini API free tier (£0) if it passes the answer-key test; otherwise Claude Haiku 5.5 (about 50p–(amount) per run of ~500 places, half with batch mode). Claude credits are prepaid, so a small top-up caps spend. |
-| Custom domain (optional) | (amount)/year | |
+| Google photos | Capped (see Budget after launch) | One lazy photo per card, a hard daily limit and a fallback image. |
+| AI for pipeline runs | £0 | Gemini API free tier; Claude Haiku is the backup if that changes. |
+| Custom domain | Small yearly fee | |
 
-**Realistic total: (amount) for the whole project.**
 
 **Safeguards:**
 - a hard cap or limit on every paid service
