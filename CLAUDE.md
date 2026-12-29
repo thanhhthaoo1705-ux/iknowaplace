@@ -8,7 +8,7 @@
 
 ## Product
 - Name: iknowaplace (lowercase styling).
-- A London guide to **candlelit, romantic and intimate** restaurants, wine bars, cocktail bars and pubs. Entry rule: low, warm light **and** romantic or intimate. Cafés, brunch spots and non-dining activities are out of scope.
+- A London guide to **candlelit, romantic and intimate** restaurants, wine bars, cocktail bars and pubs. Entry rule: low, warm light from a real flame (candles or oil candles, not only electric lamps) **and** romantic or intimate. Cafés, brunch spots and non-dining activities are out of scope.
 - Voice: a thoughtful, friendly London insider; conversational, not corporate.
 - Read `docs/PRODUCT.md` before designing or implementing anything. It is the source of truth for the journey, the locked vocabulary (occasions, types, price bands, areas, cuisines), data fields, listing rules, the pipeline and the plan.
 
