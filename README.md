@@ -33,7 +33,7 @@ This is a portfolio project. It shows one person designing a product end to end 
   </tr>
 </table>
 
-The entry rule is short: **low, warm light, and romantic or intimate.** Cafés, brunch spots and activities are out of scope.
+The entry rule is short: **lit by real candles or oil candles, and romantic or intimate.** Cafés, brunch spots and activities are out of scope.
 
 1. **A short film** opens the site. One of two AI-made films plays at random: a letter by the fire, or a stop-motion London in miniature. Scroll moves it on, and "Find a place" dissolves it into the first question.
 2. **"A candlelit table for…"** Date night, special occasion, friends' night out, family, or just me. It is asked over a night map of London.
@@ -106,7 +106,7 @@ The site has no server, database or accounts, so there is little to attack. What
 
 ### Key decisions
 
-- **A narrow entry rule.** Low, warm light *and* romantic or intimate. A guide that says no to most places is more useful than one that lists everything, so cafés, brunch spots and loud bars stay out.
+- **A narrow entry rule.** Real candles or oil candles *and* romantic or intimate. A guide that says no to most places is more useful than one that lists everything, so cafés, brunch spots and loud bars stay out.
 - **A static site, no backend.** The places are JSON files and saved places live on the visitor's device. There is no server to run or secure, no accounts, and hosting is free.
 - **Live Google photos, only Place IDs stored.** Google's terms don't allow keeping its content, so photos are fetched in the browser with a key locked to the site. Daily limits, a per-visitor allowance and an automatic billing switch-off keep the cost capped; when photos are unavailable, a candle-glow image stands in.
 - **The AI suggests, the owner decides.** Tested against the owner's answer key, the AI still let through places that don't belong, so nothing it finds goes live without the owner's review, and those places are labelled "Suggested by AI".
