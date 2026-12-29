@@ -3462,5 +3462,47 @@
     "websiteUrl": "https://www.marksmanpublichouse.com/",
     "bookingUrl": "https://www.opentable.co.uk/r/the-marksman-hackney-reservations-london",
     "bookingLabel": "Book a table on their site"
+  },
+  {
+    "id": "lupa",
+    "name": "Lupa",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "cuisineLabel": "Roman trattoria",
+    "zone": "North",
+    "neighbourhood": "Highbury",
+    "shortDescription": "A tiny Roman-style trattoria on Highbury Park, with low light, close-set tables and proper comfort cooking. The kind of small, cosy room that makes a date feel easy.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.lupa.restaurant/",
+    "bookingUrl": "https://www.opentable.co.uk/restref/client/?rid=417312",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "claras",
+    "name": "Clara's",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "cuisineLabel": "Mediterranean bistro",
+    "zone": "East",
+    "neighbourhood": "Shoreditch",
+    "shortDescription": "A wine shop and bistro at the Shoreditch end of Bethnal Green Road. Come after dark, ask for a table towards the back and let a bottle set the pace.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.claraslondon.com/",
+    "bookingUrl": "https://www.opentable.co.uk/r/claras-deli-wine-and-bistro-reservations-london",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   }
 ]

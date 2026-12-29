@@ -3264,5 +3264,39 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.marksmanpublichouse.com/",
     "note": "An East End public house on Hackney Road with its own dining rooms, cooking from the British seasons. Local ales at the bar, a proper dinner at the table, and a Sunday roast worth crossing town for."
+  },
+  {
+    "id": "lupa",
+    "name": "Lupa",
+    "passesRule": true,
+    "neighbourhood": "Highbury",
+    "zone": "North",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.lupa.restaurant/",
+    "note": "A tiny Roman-style trattoria on Highbury Park, with low light, close-set tables and proper comfort cooking. The kind of small, cosy room that makes a date feel easy."
+  },
+  {
+    "id": "claras",
+    "name": "Clara's",
+    "passesRule": true,
+    "neighbourhood": "Shoreditch",
+    "zone": "East",
+    "placeType": "restaurant",
+    "cuisineGroup": "Modern & global",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.claraslondon.com/",
+    "note": "A wine shop and bistro at the Shoreditch end of Bethnal Green Road. Come after dark, ask for a table towards the back and let a bottle set the pace."
   }
 ]

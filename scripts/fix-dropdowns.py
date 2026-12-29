@@ -2,7 +2,7 @@
 #
 #   python3 scripts/fix-dropdowns.py              (every sheet, all review rounds included)
 #   python3 scripts/fix-dropdowns.py data/insider-picks.xlsx
-#   python3 scripts/fix-dropdowns.py pipeline/review-2026-12-03.xlsx
+#   python3 scripts/fix-dropdowns.py pipeline/reviews/review-2026-12-03.xlsx
 #
 # Why this exists: when Excel saves a sheet, it may store dropdowns in a newer format
 # that openpyxl (the Python library used to edit the sheets) can't read, so any openpyxl
@@ -40,7 +40,7 @@ SHEETS = {
         "Has Claude suggestions?": "YesNo",
         "Insider's pick?": "YesNo",
     }),
-    "pipeline/review.xlsx": ("Review", {
+    "pipeline/reviews/review.xlsx": ("Review", {
         "Your decision": "Decision",
         "Zone *": "Zone",
         "Zone 2": "Zone",
@@ -55,16 +55,16 @@ SHEETS = {
 
 
 def settings_for(relative_path):
-    """Later review rounds (pipeline/review-<date>.xlsx) share round 1's layout."""
+    """Later review rounds (pipeline/reviews/review-<date>.xlsx) share round 1's layout."""
     if relative_path in SHEETS:
         return SHEETS[relative_path]
     if os.path.basename(relative_path).startswith("review-"):
-        return SHEETS["pipeline/review.xlsx"]
+        return SHEETS["pipeline/reviews/review.xlsx"]
     sys.exit(f"Don't know the layout of {relative_path}.")
 
 
 def all_sheets():
-    rounds = sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, "pipeline/review-*.xlsx")))
+    rounds = sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, "pipeline/reviews/review-*.xlsx")))
     return list(SHEETS.keys()) + rounds
 
 
