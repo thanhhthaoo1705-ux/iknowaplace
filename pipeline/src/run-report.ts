@@ -74,7 +74,7 @@ ${notRead || '| — | 0 |'}
 
 ## 2. What the AI decided
 
-The AI checked each of the ${assessed} readable places against the entry rule (low, warm light **and** romantic or intimate) and tagged the ones that might pass.
+The AI checked each of the ${assessed} readable places against the entry rule (low, warm light from real candles or oil candles **and** romantic or intimate) and tagged the ones that might pass.
 
 | Verdict | Places | What happens |
 |---|---|---|

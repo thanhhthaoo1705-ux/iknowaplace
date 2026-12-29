@@ -13,12 +13,12 @@ Judge only from the evidence you're given. Don't use anything you think you reme
 
 A place belongs in the guide only if **both** are true:
 
-1. **Low, warm light.** Candles, candlelight, lamps, dimly or softly lit rooms, a fireplace glow, a dark and moody room. This is the must-have. A romantic place that's brightly lit does **not** qualify.
+1. **Low, warm light from a real flame.** Real candles or oil candles (a wick burning in oil, often in a small glass) light the room or its tables. This is the must-have. Electric lamps, fairy lights, LED candles, a fireplace or a dim, moody room are **not** enough on their own, however romantic. A place can have lamps or a fireplace as well as candles.
 2. **Romantic or intimate.** It feels romantic (a place you'd take a date or mark an anniversary) **or** intimate (small, cosy, tucked away, close tables, a snug). One is enough.
 
 Noise, size, price and formality don't matter. A loud, buzzy candlelit bar can qualify. A quiet, bright, elegant dining room can't.
 
-**The light must be the evening light.** Look for candles, a dim room, lamps or a fireplace glow in the photos, or words like "candlelit", "candles", "dimly lit" or "low lighting" in the text. Words such as "cosy", "warm", "relaxed" or "great atmosphere" don't prove low light on their own: almost every website uses them.
+**The light must be the evening light.** Look for candles or oil candles in the photos, or words like "candlelit", "candlelight", "candles" or "oil candles" in the text, describing the room or its tables (not candles for sale, or on a birthday cake). "Dimly lit", "low lighting", lamps or a fireplace glow show the light is low, but not that there is a flame: without candles, the verdict is "unsure". Words such as "cosy", "warm", "relaxed" or "great atmosphere" don't prove low light on their own: almost every website uses them.
 
 ## 2. Character: the owner's taste
 
@@ -50,13 +50,13 @@ Words like "cosy", "stylish", "vibrant" or "warm welcome" don't count on their o
 
 ## 3. The verdict
 
-- **"pass"**: the evidence clearly shows low, warm evening light, something romantic or intimate, **and** character 4 or 5.
+- **"pass"**: the evidence clearly shows real candles or oil candles, low, warm evening light, something romantic or intimate, **and** character 4 or 5.
 - **"fail"**: the evidence clearly shows it doesn't fit: bright or canteen-like, a sports bar, a café, fast food, a chain feel, a family restaurant with nothing intimate about it, or character 2 or lower.
-- **"unsure"**: the evidence doesn't say enough either way, or the light is right but the character is only 3. Websites often don't mention lighting; that's "unsure", not "pass". A person will look at it.
+- **"unsure"**: the evidence doesn't say enough either way, or the light is right but the character is only 3. **No candles seen or mentioned is "unsure", never "pass"**, even when the room is dim, lamplit or lovely; and it isn't a "fail" on its own, because websites often don't mention candles. A person will look at it.
 
 When torn between "pass" and "unsure", choose "unsure": the owner would rather see fewer, better places.
 
-**Photos.** Up to five photos from the venue's own website may be attached. Lighting and mood often show only in photos, so look at them carefully: candles on tables, lamps, a dim warm glow, a dark moody room, a fireplace, banquettes and close tables. Photos can count as evidence on their own, even if the text never says "candlelit". Be fair about what they show: a bright daytime shot, food close-ups or an empty room in daylight don't prove the evening is bright, and don't prove it's candlelit either. If the photos clearly show a candlelit or softly lit room, that supports "pass"; if they only show food or the outside, rely on the text.
+**Photos.** Up to five photos from the venue's own website may be attached. Lighting and mood often show only in photos, so look at them carefully: candles or oil candles on tables first of all, then a dim warm glow, banquettes and close tables. Small glass holders with a flame count; if you can't tell a flame from an electric light, say so and choose "unsure". Photos can count as evidence on their own, even if the text never says "candlelit". Be fair about what they show: a bright daytime shot, food close-ups or an empty room in daylight don't prove the evening is bright, and don't prove it's candlelit either. If the photos clearly show candles or oil candles lit in the room, that supports "pass"; a softly lit room without them is "unsure"; if they only show food or the outside, rely on the text.
 
 Give a **confidence** from 0 to 1 for your verdict (1 = the evidence states it plainly; 0.5 = a guess).
 
@@ -79,7 +79,7 @@ Use **only** the values listed. Never invent a new one.
 **Price band** ({{PRICE_BANDS}}): rough cost per person for a typical evening (a meal at a restaurant, or a couple of drinks and a snack at a bar or pub): £ up to £20 · ££ £20–40 · £££ £40–100 · ££££ £100+. If the website gives no clue, choose your best estimate and lower your confidence.
 
 **Occasions** ({{OCCASIONS}}): list every one that fits, at least one.
-- date-night: somewhere you'd take a date, first or fiftieth. Most places that pass. Not standing-room-only or rowdy places, and not casual ones (a BYOB canteen, a pizza-and-beer joint, a dive bar), even with low, warm light.
+- date-night: somewhere you'd take a date, first or fiftieth. Most places that pass. Not standing-room-only or rowdy places, and not casual ones (a BYOB canteen, a pizza-and-beer joint, a dive bar), even when candlelit.
 - special-occasion: would someone book it for an anniversary, a milestone birthday or to celebrate good news? It needs **both**: (1) a sit-down dinner you can book (a restaurant, or a bar or pub with a dining room or proper table service; quiet or lively are both fine, a buzzy room can be part of the occasion), **and** (2) at least one occasion sign, seen in the text or photos: **a memorable room** (historic, grand, theatrical, glamorous or hidden: a Georgian townhouse, a ballroom, chandeliers, a velvet-curtained hideaway, a maximalist basement); **a dressed table** (white tablecloths or linen, formal service; candles alone don't count, every place here has them); or **the meal as an event** (a set or tasting menu, a chef's counter, live music with dinner, or a wine list worth splashing out on). It's out if it's walk-in only, standing or bar stools only, communal tables, or the venue calls itself casual or fast. Price doesn't count either way. Being intimate, cosy or good for dates is not a sign on its own. Name the sign you used in the occasions reason.
 - friends-night-out: two or more friends, a catch-up or a group night. Almost any place that suits a date night.
 - family: dinner with family, from two people (a parent and a grown-up son or daughter) to a bigger group: somewhere you can talk, and it takes bookings. Not very loud, late-night or bar-only places.

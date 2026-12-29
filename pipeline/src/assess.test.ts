@@ -27,6 +27,11 @@ describe('buildInstructions', () => {
     expect(instructions).not.toContain('{{')
     expect(instructions).not.toContain('Edit freely')
   })
+
+  it('asks for a real flame, not just low light (owner, 29 Dec 2026)', () => {
+    expect(instructions).toContain('from a real flame')
+    expect(instructions).toContain('No candles seen or mentioned is "unsure", never "pass"')
+  })
 })
 
 describe('buildMessage', () => {
