@@ -389,7 +389,7 @@ The 3D street's companion: the same places as a grid of cards, for visitors who 
 ## Plan
 
 ### v1: core (must-have)
-**Status (23 Dec 2026):** steps 1–7 done; the site is live at https://iknowaplacelondon.com (also https://iknowaplace-nine.vercel.app) with 260 places. Step 8: the README is being written; the accuracy report rerun is half done (see `docs/HANDOFF.md`). **After launch (owner, 23 Dec 2026):** every change goes straight to GitHub `main`, which redeploys the live site; the Journey canvas is retired.
+**Status (23 Dec 2026):** steps 1–7 done; the site is live at https://iknowaplacelondon.com (also https://iknowaplace-nine.vercel.app) with 260 places. Step 8: the README and the accuracy report are done. **After launch (owner, 23 Dec 2026):** every change goes straight to GitHub `main`, which redeploys the live site; the Journey canvas is retired.
 
 1. Set up git and a public GitHub repo, and the project skeleton.
 2. Hand-tag about 20 Insider picks (the answer key).

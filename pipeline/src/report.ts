@@ -3,8 +3,8 @@
 //   npm run pipeline:accuracy
 //
 // Reads the answer-key runs made with `pipeline:qualify -- --answer-key --run <name>`: the latest
-// "key-photos" (text + photos), and for comparison the 28 Nov runs "key-text" (text only) and
-// "key-photos-nov" (text + photos; it was "key-photos" until the 23 Dec rerun).
+// "key-flame" (29 Dec: real flame only), and for comparison "key-photos" (24 Dec, when lamps and dim
+// rooms still counted) and the 28 Nov runs "key-text" (text only) and "key-photos-nov" (text + photos).
 
 import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -83,7 +83,7 @@ ${occRows.join('\n')}
 
 ${compare.length > 1 ? `## Then and now
 
-The same model, run on the answer key as it stood each time. On 28 Nov it ran twice on the first 98 places: once reading only the website text (first instructions), once also seeing up to five photos (instructions tightened after the first run). Since then the instructions gained the character score tuned on the owner's own scores (14 Dec), the new "special occasion" rule (22 Dec) and each place's booking link, and the answer key grew as the owner added human picks. The latest run is the one the rest of this report uses.
+The same model, run on the answer key as it stood each time. The entry rule changed on 29 Dec 2026: a place now passes only if real candles or oil candles are seen or mentioned, so a dim or lamplit room goes to review as "unsure". On 28 Nov it ran twice on the first 98 places: once reading only the website text (first instructions), once also seeing up to five photos (instructions tightened after the first run). By 24 Dec the instructions had gained the character score tuned on the owner's own scores (14 Dec), the new "special occasion" rule (22 Dec) and each place's booking link; the answer key kept growing as the owner added human picks. The latest run is the one the rest of this report uses.
 
 ${comparisonTable(compare)}
 
@@ -114,21 +114,23 @@ async function loadRun(key: KeyEntry[], run: string) {
 
 async function main() {
   const key: KeyEntry[] = JSON.parse(await readFile(ANSWER_KEY_FILE, 'utf8'))
+  const flame = await loadRun(key, 'key-flame')
   const photos = await loadRun(key, 'key-photos')
   const text = await loadRun(key, 'key-text')
   const november = await loadRun(key, 'key-photos-nov')
-  const main = photos.found ? photos : text
-  if (!main.found) throw new Error('No answer-key runs yet: run `npm run pipeline:qualify -- --answer-key --run key-photos` first.')
-  // Earlier runs, oldest first, then the latest: text only (28 Nov), text + photos (28 Nov), latest.
+  const main = [flame, photos, text].find((r) => r.found) ?? text
+  if (!main.found) throw new Error('No answer-key runs yet: run `npm run pipeline:qualify -- --answer-key --run key-flame` first.')
+  // Earlier runs, oldest first, then the latest: text only (28 Nov), text + photos (28 Nov), 24 Dec, latest.
   const compare: Comparison[] = [
     ...(text.found ? [{ label: 'Text only (28 Nov)', accuracy: text.accuracy }] : []),
     ...(november.found ? [{ label: 'Text + photos (28 Nov)', accuracy: november.accuracy }] : []),
-    ...(photos.found ? [{ label: 'Latest', accuracy: photos.accuracy }] : []),
+    ...(photos.found ? [{ label: 'Before real flame (24 Dec)', accuracy: photos.accuracy }] : []),
+    ...(flame.found ? [{ label: 'Latest: real flame only', accuracy: flame.accuracy }] : []),
   ]
 
   const out = resolve(ROOT, 'docs/accuracy-report.md')
   await writeFile(out, renderReport(main.accuracy, main.model, new Date().toISOString().slice(0, 10), compare))
-  for (const [label, r] of [['latest', photos], ['text + photos (28 Nov)', november], ['text only (28 Nov)', text]] as const) {
+  for (const [label, r] of [['latest: real flame', flame], ['24 Dec', photos], ['text + photos (28 Nov)', november], ['text only (28 Nov)', text]] as const) {
     if (!r.found) continue
     const v = r.accuracy.verdicts
     console.log(`${label}: tested ${r.accuracy.tested}`)
