@@ -21,6 +21,7 @@
     "pipeline:place-ids": "node pipeline/src/place-ids.ts",
     "pipeline:booking": "node pipeline/src/booking.ts",
     "pipeline:addresses": "node pipeline/src/addresses.ts",
+    "pipeline:menus": "node pipeline/src/menus.ts",
     "convert-animation": "swift scripts/convert-animation.swift"
   },
   "dependencies": {

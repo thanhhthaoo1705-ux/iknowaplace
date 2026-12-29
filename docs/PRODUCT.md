@@ -77,6 +77,7 @@ Occasion and area can be changed from the results page without starting again.
 - Outbound links only, to the place's own site or the booking platform it uses. No booking or availability inside the app.
 - **One button, "Book a table ↗" (owner, 18 Dec 2026; replaces "Book a table on their site ↗" / "Visit website ↗"):** it opens the place's booking page (their own site or a booking platform such as OpenTable or SevenRooms). A place with no booking link opens the place on **Google Maps** instead (a plain Maps link with its Place ID: free, no key, nothing copied) (no note under the button; owner, 18 Dec 2026). Every place gets the button.
 - **"Website ↗" (owner, 24 Dec 2026):** between "Book a table ↗" and Save in the place panel (on phones, in the bottom pill), it opens the venue's own website (`websiteUrl`, which every place has) in a new tab. Outlined like Save, so booking stays the main button.
+- **"See the menu ↗" (owner, 29 Dec 2026):** a small text link under "Menu" in the place panel's details, next to Price (laptop and phone), not another button. It opens the menu page on the venue's own site in a new tab; "See the drinks ↗" when a bar only publishes drinks. **No menu page: nothing is shown** (no "not available" note, no link to the homepage). Never a PDF or picture address, because those break when the menu changes, and nothing from the menu is stored or shown.
 - Only state "Walk-ins only" if it has been verified.
 - Never use wording that implies availability (e.g. "Book now", "Available tonight").
 
@@ -178,6 +179,7 @@ Fields:
 - cuisineGroup (optional), cuisineLabel (optional)
 - zone, alsoInZone (optional; borderline places only), neighbourhood
 - address: street number and name only, e.g. "46 Lexington Street", shown under "Where" on the place panel (laptop and phone) above "Soho · Central". Kept in `src/data/addresses.json`, sourced from OpenStreetMap and venues' own sites, never from Google. `npm run pipeline:addresses` fills new AI places from their OSM id; human picks are added by hand (owner, 23 Dec 2026)
+- menu link: kept in `src/data/menu-links.json`; `npm run pipeline:menus` finds it on the venue's own site for places that have none yet. `null` means checked by hand, no link. Look over new links: some turn out to be shops, events or another branch.
 - shortDescription ("why it's on the list")
 - occasions[]
 - priceBand (£ / ££ / £££ / ££££)

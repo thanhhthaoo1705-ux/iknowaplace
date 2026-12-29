@@ -1,0 +1,644 @@
+{
+  "andrew-edmunds": {
+    "url": "https://www.andrewedmunds.com/menu",
+    "kind": "food"
+  },
+  "gordons-wine-bar": {
+    "url": "https://www.gordonswinebar.com/wine-food/",
+    "kind": "food"
+  },
+  "clos-maggiore": {
+    "url": "https://www.closmaggiore.com/menus",
+    "kind": "food"
+  },
+  "la-poule-au-pot": {
+    "url": "https://pouleaupot.co.uk/menus.htm",
+    "kind": "food"
+  },
+  "sessions-arts-club": {
+    "url": "https://sessionsartsclub.com/Menu",
+    "kind": "food"
+  },
+  "sager-wilde": {
+    "url": "https://www.sagerandwilde.com/menu",
+    "kind": "food"
+  },
+  "nightjar": {
+    "url": "https://www.barnightjar.com/our-menus",
+    "kind": "food"
+  },
+  "experimental-cocktail-club": null,
+  "primeur": {
+    "url": "https://www.primeurn5.co.uk/menus",
+    "kind": "food"
+  },
+  "trullo": {
+    "url": "https://www.trullorestaurant.com/menu/",
+    "kind": "food"
+  },
+  "noble-rot-bloomsbury": null,
+  "sorella": {
+    "url": "https://www.sorellarestaurant.co.uk/menu",
+    "kind": "food"
+  },
+  "the-holly-bush": {
+    "url": "https://www.hollybushhampstead.co.uk/food/menus",
+    "kind": "food"
+  },
+  "bistro-freddie": {
+    "url": "https://www.bistrofreddie.com/#food",
+    "kind": "food"
+  },
+  "wc-clapham": {
+    "url": "https://www.wcbars.co.uk/menus",
+    "kind": "food"
+  },
+  "blanchette": {
+    "url": "https://blanchettesoho.co.uk/menus",
+    "kind": "food"
+  },
+  "le-beaujolais": {
+    "url": "https://www.lebeaujolais.london/wine-bar-menu",
+    "kind": "food"
+  },
+  "camille": {
+    "url": "https://www.camillerestaurant.co.uk/menu",
+    "kind": "food"
+  },
+  "soraya": {
+    "url": "https://www.soraya.london/about-1",
+    "kind": "food"
+  },
+  "farm-shop-mayfair": null,
+  "bar-levan": {
+    "url": "https://barlevan.co.uk/menus/",
+    "kind": "food"
+  },
+  "lulus": null,
+  "impala": {
+    "url": "https://impalasoho.com/#menus",
+    "kind": "food"
+  },
+  "hausu": {
+    "url": "https://www.hausulondon.co.uk/menu",
+    "kind": "food"
+  },
+  "la-palombe": {
+    "url": "https://www.lapalombe.co.uk/menu/",
+    "kind": "food"
+  },
+  "bottarga": {
+    "url": "https://bottarga.london/menu",
+    "kind": "food"
+  },
+  "the-port-house": {
+    "url": "https://www.theporthouse.co.uk/menus",
+    "kind": "food"
+  },
+  "nina": {
+    "url": "https://www.nina.london/menu",
+    "kind": "food"
+  },
+  "kitty-fishers": {
+    "url": "https://www.kittyfishers.com/menus/",
+    "kind": "food"
+  },
+  "little-duck-the-picklery": {
+    "url": "https://littleduckpicklery.com/menu-basil",
+    "kind": "food"
+  },
+  "the-mayflower": {
+    "url": "https://www.mayflowerpub.co.uk/food",
+    "kind": "food"
+  },
+  "humble-grape-bow-lane": {
+    "url": "https://www.humblegrape.co.uk/menus",
+    "kind": "food"
+  },
+  "the-winemakers-club": null,
+  "ducksoup": {
+    "url": "https://www.ducksoupsoho.co.uk/eat",
+    "kind": "food"
+  },
+  "passione-vino-shoreditch": null,
+  "the-dover": {
+    "url": "https://www.thedoverrestaurant.com/menus",
+    "kind": "food"
+  },
+  "sune": {
+    "url": "https://www.sune.restaurant/menus",
+    "kind": "food"
+  },
+  "belvedere": {
+    "url": "https://www.belvedererestaurant.co.uk/belvedere-restaurant",
+    "kind": "food"
+  },
+  "stem-and-stem": {
+    "url": "https://stemandstem.com/food-menu/",
+    "kind": "food"
+  },
+  "bantof": {
+    "url": "https://bantof.com/menu/",
+    "kind": "food"
+  },
+  "lita": {
+    "url": "https://litamarylebone.com/menu",
+    "kind": "food"
+  },
+  "vivat-bacchus-farringdon": {
+    "url": "https://www.vivatbacchus.co.uk/food",
+    "kind": "food"
+  },
+  "booking-office-1869": null,
+  "my-neighbours-the-dumplings-clapton": {
+    "url": "https://myneighboursthedumplings.com/pages/our-menu",
+    "kind": "food"
+  },
+  "rogues": {
+    "url": "https://rogueslondon.uk/ourmenus",
+    "kind": "food"
+  },
+  "naughty-piglets": null,
+  "peckham-bazaar": {
+    "url": "https://www.peckhambazaar.com/menu",
+    "kind": "food"
+  },
+  "levan": {
+    "url": "https://www.levanlondon.co.uk/menus/",
+    "kind": "food"
+  },
+  "arabica-borough-market": null,
+  "margaux": {
+    "url": "https://barmargaux.co.uk/menus/",
+    "kind": "food"
+  },
+  "the-abingdon": {
+    "url": "https://www.theabingdon.co.uk/#food",
+    "kind": "food"
+  },
+  "lush-and-hush": {
+    "url": "https://lushandhush.com/menu",
+    "kind": "food"
+  },
+  "no-fifty-cheyne": {
+    "url": "https://fiftycheyne.com/menu/",
+    "kind": "food"
+  },
+  "maggie-joness": {
+    "url": "https://maggie-jones.co.uk/menu.htm",
+    "kind": "food"
+  },
+  "annies": null,
+  "tower-house": {
+    "url": "https://thisistowerhouse.com/food-menu",
+    "kind": "food"
+  },
+  "evans-and-peel-detective-agency": {
+    "url": "https://www.evansandpeel.com/menu",
+    "kind": "food"
+  },
+  "the-thomas-cubitt": {
+    "url": "https://www.cubitthouse.co.uk/the-thomas-cubitt-belgravia/menus/",
+    "kind": "food"
+  },
+  "la-famiglia": {
+    "url": "https://lafamiglia.co.uk/menu/",
+    "kind": "food"
+  },
+  "zephyr": {
+    "url": "https://www.zephyr.london/menu",
+    "kind": "food"
+  },
+  "mazi": {
+    "url": "https://www.mazi.co.uk/a-la-carte-menu/",
+    "kind": "food"
+  },
+  "old-marys": null,
+  "so-bar": {
+    "url": "https://www.sobar-richmond.co.uk/menu",
+    "kind": "food"
+  },
+  "vesper": {
+    "url": "https://vesper.restaurant/menus/",
+    "kind": "food"
+  },
+  "kismet": null,
+  "rowleys": {
+    "url": "https://www.rowleys.co.uk/menu",
+    "kind": "food"
+  },
+  "noble-rot-soho": null,
+  "noble-rot-mayfair": null,
+  "humble-grape-fleet-street": {
+    "url": "https://www.humblegrape.co.uk/menus",
+    "kind": "food"
+  },
+  "humble-grape-liverpool-street": {
+    "url": "https://www.humblegrape.co.uk/menus",
+    "kind": "food"
+  },
+  "humble-grape-smithfield": {
+    "url": "https://www.humblegrape.co.uk/smithfield-food-menu",
+    "kind": "food"
+  },
+  "humble-grape-islington": {
+    "url": "https://www.humblegrape.co.uk/menus",
+    "kind": "food"
+  },
+  "humble-grape-battersea": {
+    "url": "https://www.humblegrape.co.uk/menus",
+    "kind": "food"
+  },
+  "bubala-spitalfields": {
+    "url": "https://bubala.co.uk/restaurant/spitalfields/#menus",
+    "kind": "food"
+  },
+  "bubala-soho": {
+    "url": "https://bubala.co.uk/restaurant/soho/#menus",
+    "kind": "food"
+  },
+  "bubala-covent-garden": {
+    "url": "https://bubala.co.uk/restaurant/covent-garden/#menus",
+    "kind": "food"
+  },
+  "wc-bloomsbury": {
+    "url": "https://www.wcbars.co.uk/menus",
+    "kind": "food"
+  },
+  "passione-vino-exmouth-market": null,
+  "peoples-wine-roman-road": null,
+  "mu": {
+    "url": "https://mu-ldn.com/menus",
+    "kind": "food"
+  },
+  "74-duke": {
+    "url": "https://www.74duke.com/menu",
+    "kind": "food"
+  },
+  "the-devonshire": {
+    "url": "https://www.devonshiresoho.co.uk/#menus",
+    "kind": "food"
+  },
+  "below-stone-nest": {
+    "url": "https://www.belowsoho.london/menu",
+    "kind": "food"
+  },
+  "kid": {
+    "url": "https://kid.london/menu",
+    "kind": "food"
+  },
+  "simpsons-in-the-strand": {
+    "url": "https://www.simpsonsinthestrand.co.uk/our-menus/",
+    "kind": "food"
+  },
+  "silva": {
+    "url": "https://silvarestaurant.co.uk/menu/",
+    "kind": "food"
+  },
+  "compton-arms": null,
+  "aces-foodcraft": {
+    "url": "https://acesfoodcraft.co.uk/menus",
+    "kind": "food"
+  },
+  "moi": {
+    "url": "https://moirestaurant.com/#food",
+    "kind": "food"
+  },
+  "bistro-sable": {
+    "url": "https://bistrosable.co.uk/menus/",
+    "kind": "food"
+  },
+  "tatar-bunar": {
+    "url": "https://www.tatarbunar.co.uk/menu",
+    "kind": "food"
+  },
+  "crispin-at-studio-voltaire": {
+    "url": "https://www.crispinlondon.com/studio-voltaire#food",
+    "kind": "food"
+  },
+  "juls-london": {
+    "url": "https://julslondon.com/menus/",
+    "kind": "food"
+  },
+  "nettle": {
+    "url": "https://nettle-restaurant.co.uk/our-food/",
+    "kind": "food"
+  },
+  "erev": {
+    "url": "https://erevlondon.com/#menu",
+    "kind": "food"
+  },
+  "elliots": {
+    "url": "https://www.elliots.london/menu-borough",
+    "kind": "food"
+  },
+  "the-barbary": {
+    "url": "https://www.thebarbary.co.uk/neals-yard#menus",
+    "kind": "food"
+  },
+  "lagana": {
+    "url": "https://www.lagana.london/menu",
+    "kind": "food"
+  },
+  "b-penhale": {
+    "url": "https://www.b-penhale.co.uk/menu",
+    "kind": "food"
+  },
+  "nipotina": {
+    "url": "https://nipotinaristorante.com/menus/",
+    "kind": "food"
+  },
+  "the-marksman": {
+    "url": "https://www.marksmanpublichouse.com/menus",
+    "kind": "food"
+  },
+  "bistro-aix": {
+    "url": "https://bistroaix.co.uk/our-menus/",
+    "kind": "food"
+  },
+  "callooh-callay": {
+    "url": "https://calloohcallaybar.com/food-drink/",
+    "kind": "food"
+  },
+  "equal-parts": {
+    "url": "https://www.equalpartslondon.com/menu",
+    "kind": "food"
+  },
+  "high-water": {
+    "url": "https://highwaterlondon.com/menu/",
+    "kind": "food"
+  },
+  "in-vino-veritas": {
+    "url": "https://www.invinoveritas-e9.co.uk/menus",
+    "kind": "food"
+  },
+  "map-maison": {
+    "url": "https://www.mapmaison.com/whisky-cocktails.html",
+    "kind": "drinks"
+  },
+  "28-church-row": {
+    "url": "https://28churchrow.com/#menu",
+    "kind": "food"
+  },
+  "3-gorges": {
+    "url": "https://3gorges.co.uk/#menu",
+    "kind": "food"
+  },
+  "bar-esteban": {
+    "url": "https://www.baresteban.com/menus",
+    "kind": "food"
+  },
+  "bar-rioja": {
+    "url": "https://barrioja.co.uk/menus/",
+    "kind": "food"
+  },
+  "bourne-and-hollingsworth-buildings": null,
+  "clarkes": {
+    "url": "https://www.sallyclarke.com/menu/dinner-august-2026/",
+    "kind": "food"
+  },
+  "de-amicis": {
+    "url": "https://www.deamicis.co.uk/test-2/",
+    "kind": "food"
+  },
+  "aphrodite-taverna": {
+    "url": "https://www.aphroditerestaurant.co.uk/menu",
+    "kind": "food"
+  },
+  "banh-banh": {
+    "url": "https://www.banhbanh.com/menus",
+    "kind": "food"
+  },
+  "belly": {
+    "url": "https://www.bellylondon.com/menu/",
+    "kind": "food"
+  },
+  "brilliant-corners": {
+    "url": "https://brilliantcornerslondon.co.uk/food/",
+    "kind": "food"
+  },
+  "cadet": null,
+  "bottle-rye": {
+    "url": "https://www.bottleandrye.com/menuss",
+    "kind": "food"
+  },
+  "akoko": {
+    "url": "https://akoko.co.uk/#our-menus",
+    "kind": "food"
+  },
+  "brouhaha": {
+    "url": "https://brouhahabar.com/food",
+    "kind": "food"
+  },
+  "black-radish": {
+    "url": "https://www.blackradishsw19.com/menus",
+    "kind": "food"
+  },
+  "le-sacre-coeur": {
+    "url": "https://lesacrecoeurbistro.co.uk/menus/",
+    "kind": "food"
+  },
+  "les-2-garcons": {
+    "url": "https://www.les2garconsbistro.com/menus",
+    "kind": "food"
+  },
+  "the-enterprise": {
+    "url": "https://www.theenterprise.co.uk/menus/",
+    "kind": "food"
+  },
+  "bala-baya": null,
+  "the-brook-and-badger": {
+    "url": "https://brookandbadger.com/the-menu/",
+    "kind": "food"
+  },
+  "bubala-kings-cross": {
+    "url": "https://bubala.co.uk/menus/",
+    "kind": "food"
+  },
+  "carousel": null,
+  "the-albion": {
+    "url": "https://www.the-albion.co.uk/menus/",
+    "kind": "food"
+  },
+  "the-last-tuesday-society": null,
+  "basement-sate": {
+    "url": "https://www.basementsate.com/menu/",
+    "kind": "food"
+  },
+  "chez-rapha": null,
+  "disrepute": null,
+  "seed-library": null,
+  "the-bloomsbury-club": {
+    "url": "https://thebloomsburyclub.com/en/menus/",
+    "kind": "food"
+  },
+  "colbert": {
+    "url": "https://colbertrestaurant.com/our-menus/",
+    "kind": "food"
+  },
+  "st-johns-tavern": {
+    "url": "https://www.urbanpubsandbars.com/venues/st-johns-tavern#menus",
+    "kind": "food"
+  },
+  "the-bar-with-no-name": {
+    "url": "http://www.69colebrookerow.com/menu",
+    "kind": "food"
+  },
+  "the-umbrella-workshop": null,
+  "elsa-bistro-and-wine-house": {
+    "url": "https://elsabistro.co.uk/menu",
+    "kind": "food"
+  },
+  "love-shack": {
+    "url": "https://www.loveshackldn.com/menu",
+    "kind": "food"
+  },
+  "cepage-s": {
+    "url": "https://cepages.co.uk/pages/menu",
+    "kind": "food"
+  },
+  "okko": {
+    "url": "https://www.okko-uk.com/broadwaymarket",
+    "kind": "food"
+  },
+  "holy-carrot-notting-hill": {
+    "url": "https://www.holycarrot.co.uk/menu",
+    "kind": "food"
+  },
+  "the-tamil-prince": {
+    "url": "https://www.thetamilprince.com/menus",
+    "kind": "food"
+  },
+  "fleurie": {
+    "url": "https://www.fleurie.co.uk/menu-s",
+    "kind": "food"
+  },
+  "albina": {
+    "url": "https://albinaltd.com/#menu",
+    "kind": "food"
+  },
+  "e3-vegan": {
+    "url": "https://www.e3vegan.com/menus",
+    "kind": "food"
+  },
+  "mauby": {
+    "url": "https://www.maubybrockley.com/menu",
+    "kind": "food"
+  },
+  "kolamba-east": {
+    "url": "https://www.kolamba.co.uk/kolamba-east#east-menu-section",
+    "kind": "food"
+  },
+  "calong": {
+    "url": "https://www.calonglondon.com/menus",
+    "kind": "food"
+  },
+  "escocesa": {
+    "url": "https://www.escocesa.co.uk/menus",
+    "kind": "food"
+  },
+  "kartuli": {
+    "url": "https://www.kartuli.co.uk/menu",
+    "kind": "food"
+  },
+  "the-black-lamb": {
+    "url": "https://www.theblacklamb-restaurant.com/#menus",
+    "kind": "food"
+  },
+  "lume-london": {
+    "url": "https://lume.london/menu/",
+    "kind": "food"
+  },
+  "sale-e-pepe": {
+    "url": "https://www.saleepepe.co.uk/menu",
+    "kind": "food"
+  },
+  "mangal-ii": {
+    "url": "https://www.mangal2.com/menu",
+    "kind": "food"
+  },
+  "maremma": {
+    "url": "https://www.maremmarestaurant.com/menu",
+    "kind": "food"
+  },
+  "le-garrick": {
+    "url": "https://www.legarrick.co.uk/menu/",
+    "kind": "food"
+  },
+  "salut": {
+    "url": "https://salut-london.co.uk/restaurant-menu",
+    "kind": "food"
+  },
+  "pique-nique": {
+    "url": "https://pique-nique.co.uk/menu/",
+    "kind": "food"
+  },
+  "trogolo": {
+    "url": "https://trogolo.uk/trogolo-menus-2/",
+    "kind": "food"
+  },
+  "westerns-laundry": {
+    "url": "https://www.westernslaundry.com/menu",
+    "kind": "food"
+  },
+  "quality-chop-house": {
+    "url": "https://thequalitychophouse.com/menus",
+    "kind": "food"
+  },
+  "lescargot": {
+    "url": "https://www.lescargot.co.uk/menus/",
+    "kind": "food"
+  },
+  "prince-arthur": {
+    "url": "https://princearthurchelsea.co.uk/menu/",
+    "kind": "food"
+  },
+  "brasserie-zedel": {
+    "url": "https://www.brasseriezedel.com/our-menus/",
+    "kind": "food"
+  },
+  "le-petit-citron": {
+    "url": "https://lepetitcitron.co.uk/menus/",
+    "kind": "food"
+  },
+  "prix-fixe": {
+    "url": "https://www.prixfixe.net/menus/",
+    "kind": "food"
+  },
+  "brawn": {
+    "url": "https://www.brawn.co/restaurant/menus/",
+    "kind": "food"
+  },
+  "suzi-tros": {
+    "url": "https://suzitros.com/a-la-carte-menu/",
+    "kind": "food"
+  },
+  "osteria-otello": {
+    "url": "https://osteriaotello.com/menu",
+    "kind": "food"
+  },
+  "the-sun-tavern": {
+    "url": "https://www.thesuntavern.co.uk/menu/",
+    "kind": "food"
+  },
+  "akub": {
+    "url": "https://www.akub-restaurant.com/menu",
+    "kind": "food"
+  },
+  "ekstedt-at-the-yard": {
+    "url": "https://ekstedtattheyard.com/menus",
+    "kind": "food"
+  },
+  "the-royal-oak": {
+    "url": "https://www.royaloakbethnalgreen.co.uk/food-drink",
+    "kind": "food"
+  },
+  "pentolina": {
+    "url": "https://pentolinarestaurant.co.uk/main-menus/",
+    "kind": "food"
+  },
+  "delamina-townhouse": {
+    "url": "https://www.delaminakitchen.co.uk/delamina-townhouse#menu",
+    "kind": "food"
+  }
+}

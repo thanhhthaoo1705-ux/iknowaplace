@@ -425,6 +425,15 @@ export function StreetOverlays({
                 <div style={{ color: '#8C96AB' }}>Price</div>
                 {sel.p}
               </div>
+              {/* Only when the venue has a menu page of its own; otherwise the space stays empty (owner, 29 Dec 2026). */}
+              {sel.m && (
+                <div>
+                  <div style={{ color: '#8C96AB' }}>Menu</div>
+                  <a href={sel.m} target="_blank" rel="noopener" className="pmenu">
+                    {sel.md ? 'See the drinks' : 'See the menu'} ↗
+                  </a>
+                </div>
+              )}
             </div>
             <PanelPhoto key={`main ${sel.n}`} photo={main} alt={`Photo of ${sel.n}`} style={{ aspectRatio: '4/3' }} onResult={onMain} />
             <div style={{ background: '#F3F1EC', color: '#141B2D', padding: '22px 22px 18px', transform: 'rotate(-1.5deg)', boxShadow: '0 20px 40px rgba(0,0,0,.5)' }}>

@@ -6,6 +6,9 @@ export type PlaceSource = 'insider' | 'ai'
 
 export type BookingLabel = 'Book a table on their site' | 'Visit website'
 
+/** A link to a venue's menu page. 'drinks' when a bar only publishes a drinks list. */
+export type MenuLink = { url: string; kind: 'food' | 'drinks' }
+
 export type Place = {
   /** Made from the name, e.g. "andrew-edmunds". Also the place's web address. */
   id: string
@@ -24,6 +27,8 @@ export type Place = {
   neighbourhood: string
   /** Street number and name, e.g. "46 Lexington Street", from OpenStreetMap (addresses.json). */
   address?: string
+  /** The menu page on the venue's own site (menu-links.json). Missing when it has none. */
+  menu?: MenuLink
   /** The "why it's on the list" line. */
   shortDescription?: string
   occasions: Occasion[]

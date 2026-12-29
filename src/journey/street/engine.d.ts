@@ -22,6 +22,10 @@ export interface ShortPlace {
   b: string
   /** The venue's own website; '' when unknown. Site only: the place panel's "Website ↗". */
   w: string
+  /** The menu page on the venue's own site; '' when it has none. Site only: the place panel's "See the menu ↗". */
+  m: string
+  /** True when that page is only a drinks list (bars): "See the drinks ↗". */
+  md: boolean
   gid: string
 }
 
