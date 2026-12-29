@@ -188,7 +188,8 @@ export default function JourneyStage() {
   // The still writes the logo on a sign in its picture, so the corner logo waits until it's gone.
   const showLogo = !(filmShown && entryMode === 'still')
   const inStreet = !!vals && (vals.isDive || vals.isStreet)
-  const step = inStreet ? vals.stepLabel : STEP_LABELS[pathname]
+  // No label in List view: the list's own title already says the area and occasion (owner, 29 Dec 2026).
+  const step = inStreet ? (vals.isList ? '' : vals.stepLabel) : STEP_LABELS[pathname]
   const rise = reduce ? 'animate-[fade-in_.6s_both]' : 'animate-[rise_.9s_cubic-bezier(.2,.8,.2,1)_both]'
   const streetShown = street?.scene === 'street'
   // Phones (List view only): the top scrolls away with the list and the controls sit in a pill at the bottom
