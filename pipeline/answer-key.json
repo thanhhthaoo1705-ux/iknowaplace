@@ -1240,7 +1240,7 @@
   {
     "id": "lita",
     "name": "Lita",
-    "passesRule": true,
+    "passesRule": false,
     "neighbourhood": "Marylebone",
     "zone": "Central",
     "placeType": "restaurant",
