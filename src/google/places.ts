@@ -18,7 +18,7 @@ const KEY: string | undefined = import.meta.env.VITE_GOOGLE_BROWSER_KEY
  * Each visitor's daily share of Google photos, so one very keen browser can't use up the
  * site's daily allowance for everyone else (docs/PRODUCT.md). Almost nobody reaches it.
  */
-export const VISITOR_PHOTOS_PER_DAY = 40
+export const VISITOR_PHOTOS_PER_DAY = 70
 
 /** One width for every photo, so a card's photo can be reused as the panel's big photo. */
 export const PHOTO_WIDTH = 1000
