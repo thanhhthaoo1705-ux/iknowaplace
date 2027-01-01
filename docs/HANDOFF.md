@@ -1,12 +1,19 @@
 # iknowaplace — handoff
 
-Last updated: 29 Dec 2026
+Last updated: 1 Jan 2027
 
 **Words (owner, 22 Dec 2026):** a **human pick** is a place the owner chose (a row in `data/insider-picks.xlsx`, `source: "insider"`); **Insider's pick** means only the tag (`favourite: true`). A human pick may or may not have the tag, and an AI-found place can have it too.
 
 **Deadline: v1 finished by Wednesday 30 December 2026** (moved from 13 December on 12 December 2026). Work in small steps; pick sensible defaults and say so; only stop for cost, look-and-feel or public-facing choices.
 
-## Start here (29 Dec 2026)
+## Start here (1 Jan 2027)
+
+- **Where things stand:** every item on the v1 list below is done and the site is live. No feature is half finished. v1.1 (PRODUCT.md → Plan) starts only when the owner asks.
+- **Coming up:**
+  - From 7 Jan 2027: look at Performance in Google Search Console, and search `site:iknowaplacelondon.com` to see whether Google lists the site.
+  - 23 Mar 2027: lower the Google budget and the daily photo limit (figures in project memory).
+  - One small follow-up with GitHub Support is waiting for a reply (details in project memory, `project-history-rewrite`).
+- **Public repo rules (owner, 29 Dec):** no budget figures in files or commit messages, and no venue named beside a reason for removing it. Keep commit messages short and neutral.
 
 - **Menu links (29 Dec, owner: part of v1):** "See the menu ↗" in the place panel's details, beside Price; 153 of 264 places have one, the rest show nothing. `npm run pipeline:menus` found 180; 26 were wrong (shops, one-off menus, other branches) and are `null` in `src/data/menu-links.json`. Links go stale: delete an entry and rerun to look it up again. Run it for new places too.
 - **Passione Vino (Shoreditch, Exmouth Market):** its website showed online-casino spam on 29 Dec, so it may have been hacked. No menu link, and "Website ↗" is hidden for both (owner, 29 Dec); booking goes through OpenTable as before. Once the site is clean, remove them from `HIDDEN_WEBSITES` in `src/data/places.ts`.
@@ -32,14 +39,14 @@ Last updated: 29 Dec 2026
   - 122 unused draft pictures removed (about 95 MB; 554 MB of tracked files left). The built site was identical before and after. Kept: everything the site, prototype or scripts use, the prompts and notes, and four `central-*-silhouettes.jpg` fronts (unclear whether they are originals of live ones).
   - The GitHub page links to iknowaplacelondon.com and has topic tags.
   - **Git history:** tidied once, on 29 Dec 2026 (owner), so commit ids from before then no longer match. Don't rewrite it again; old pictures stay in it. For a light download use `git clone --depth 1`.
-- **Still open for v1 (30 Dec):**
-  - **Accuracy write-up: done (24 Dec; newer figures from 29 Dec under "Every place is real flame").** Rerun on the full answer key (181 rows, 163 tested; 18 have no readable website). Of the owner's 145 passing places the AI passed 48%, left 46% unsure (sent to review) and failed 6%; 2 of 18 "doesn't pass" places wrongly passed; place type 91%, all occasions exactly right 44% (13% on 28 Nov); cut-off 0.95. `docs/accuracy-report.md` and the README's accuracy line are updated (`dda72c1`). Answers in `pipeline/cache/assessments/key-photos`; the 28 Nov runs stay in `key-text` and `key-photos-nov`. To rerun after new human picks: `npm run pipeline:gather -- --answer-key`, then `npm run pipeline:qualify -- --answer-key --run key-photos` (only new rows are asked), then `npm run pipeline:accuracy`.
+- **The v1 list (30 Dec): all done.**
+  - **Accuracy write-up: done (24 Dec; newer figures from 29 Dec under "Every place is real flame").** Rerun on the full answer key (181 rows, 163 tested; 18 have no readable website). Of the owner's 145 passing places the AI passed 48%, left 46% unsure (sent to review) and failed 6%; 2 of 18 "doesn't pass" places wrongly passed; place type 91%, all occasions exactly right 44% (13% on 28 Nov); cut-off 0.95. `docs/accuracy-report.md` and the README's accuracy line are updated (`dda72c1`). Answers in `pipeline/cache/assessments/key-photos`; the 28 Nov runs stay in `key-text` and `key-photos-nov`. To rerun after new human picks: `npm run pipeline:gather -- --answer-key`, then `npm run pipeline:qualify -- --answer-key --run key-flame` (only new rows are asked), then `npm run pipeline:accuracy`.
   - **Link preview: done (24 Dec, `612aef3`)**: Open Graph + Twitter card tags in `index.html`, `public/og-image.jpg` (1200×630 headless capture of the live Central street with every label and pill hidden, only the 3D street and the wordmark; owner, 24 Dec).
   - **Lighthouse: done (24 Dec, `4e52185`).** Accessibility, best practices and SEO 100 on home and street. Performance: home 100 desktop, 74 phone (film first frames are big JPEGs; 5.6 s on slow 4G); street 55 desktop (41 MB of paintings, heavy main thread: the cost of the 3D street; phones get the List view). Left as is unless the owner wants the film frames converted to WebP.
   - **Google Search Console (24 Dec):** `public/sitemap.xml` (32 pages; robots.txt points to it) and the verification file `public/google7b4af564306be6d0.html`: **never delete it**, Search Console re-checks it. The site was not in Google yet (`site:` search empty on 24 Dec).
   - **The owner's final test: done (29 Dec)**, everything works on the live site.
   - **Confirmed by the owner (29 Dec):** Lupa's "Book a table" button opens the right page, and Clara's in Shoreditch is the place they meant.
-  - README is being written in another session (screenshots, how Claude Code was used: done 23 Dec).
+  - **README: done** (accuracy figures and pick counts updated 29 Dec).
 
 
 ## 23 Dec 2026, night: street addresses on the place panel
