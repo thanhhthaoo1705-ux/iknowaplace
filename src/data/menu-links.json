@@ -636,5 +636,13 @@
   "delamina-townhouse": {
     "url": "https://www.delaminakitchen.co.uk/delamina-townhouse#menu",
     "kind": "food"
+  },
+  "the-prince-arthur": {
+    "url": "https://www.theprincearthure8.com/menu",
+    "kind": "food"
+  },
+  "melanzana": {
+    "url": "https://www.melanzana.co.uk/menu/",
+    "kind": "food"
   }
 }

@@ -2608,5 +2608,57 @@
     "osmId": "way/196657750",
     "addedOn": "2026-12-23",
     "lastChecked": "2026-12-23"
+  },
+  {
+    "id": "the-prince-arthur",
+    "name": "The Prince Arthur",
+    "source": "ai",
+    "placeType": "pub",
+    "cuisineGroup": "British & Irish",
+    "cuisineLabel": "British pub dining",
+    "zone": "East",
+    "neighbourhood": "Dalston",
+    "shortDescription": "A handsome Victorian corner pub near London Fields, all dark wood panelling and warm candlelight. Settle in with the family, or keep a corner table for two.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.theprincearthure8.com/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/theprincearthur/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "aiConfidence": 0.9,
+    "aiEvidence": "“Neighbourhood pub in London Fields serving food and cocktails.”\nphoto 3: dark wood-panelled walls, warm candlelight on wooden tables, and red curtain framing the intimate room\nphoto 1: grand historic exterior of the Victorian corner building",
+    "osmId": "way/956665216",
+    "addedOn": "2027-01-01",
+    "lastChecked": "2027-01-01"
+  },
+  {
+    "id": "melanzana",
+    "name": "Melanzana",
+    "source": "ai",
+    "placeType": "restaurant",
+    "cuisineGroup": "Italian & pizza",
+    "cuisineLabel": "Italian",
+    "zone": "South",
+    "neighbourhood": "Battersea",
+    "shortDescription": "An easygoing neighbourhood Italian in Battersea, with wooden tables, candlelight and soft music in the background. Good for a family dinner that doesn't need an occasion.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "££",
+    "websiteUrl": "https://www.melanzana.co.uk/",
+    "bookingUrl": "https://www.opentable.co.uk/restref/client/?rid=129366",
+    "bookingLabel": "Book a table on their site",
+    "aiConfidence": 0.7,
+    "aiEvidence": "“In a calm and cosy environment, with candle lights and soft music at the background, enjoy our range of delicious Italian seasonal dishes”\nphoto 2: wooden tables and chairs set up in a brightly lit dining room with purple menus standing on tables",
+    "osmId": "way/968232534",
+    "addedOn": "2027-01-01",
+    "lastChecked": "2027-01-01"
   }
 ]
