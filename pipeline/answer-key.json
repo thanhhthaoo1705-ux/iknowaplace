@@ -3299,5 +3299,58 @@
     "priceBand": "£££",
     "websiteUrl": "https://www.claraslondon.com/",
     "note": "A wine shop and bistro at the Shoreditch end of Bethnal Green Road. Come after dark, ask for a table towards the back and let a bottle set the pace."
+  },
+  {
+    "id": "mountain",
+    "name": "Mountain",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Spanish & Portuguese",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://www.mountainbeakstreet.com/",
+    "note": "A wood grill and wine bar on Beak Street, with open kitchens and a buzz that carries you along. Ask for a booth downstairs if you'd like the evening to feel more like your own."
+  },
+  {
+    "id": "marjories",
+    "name": "Marjorie's",
+    "passesRule": true,
+    "neighbourhood": "Soho",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "French",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.marjorieslondon.co.uk/",
+    "note": "A little slice of Paris just off Carnaby Street, with a wine bar upstairs and a snug dining room below. Sit at the counter by candlelight and let one glass become a bottle."
+  },
+  {
+    "id": "ergon",
+    "name": "Ergon",
+    "passesRule": true,
+    "neighbourhood": "Covent Garden",
+    "zone": "Central",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://houses.ergonfoods.com/ergon-restaurant-london",
+    "note": "A Greek dining room on King Street, all marble tables and chequered floors. Go after dark, when the tall candles are lit and there's no hurry to leave."
   }
 ]

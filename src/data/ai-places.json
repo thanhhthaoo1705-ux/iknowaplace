@@ -2181,6 +2181,7 @@
     "websiteUrl": "https://www.morchelladining.co.uk/",
     "bookingUrl": "https://www.sevenrooms.com/explore/morchella/reservations/create/search/",
     "bookingLabel": "Book a table on their site",
+    "favourite": true,
     "aiConfidence": 0.8,
     "aiEvidence": "“Located just off Exmouth Market in a former bank, Morchella is a restaurant and wine bar serving a modern interpretation of classical dishes from across the Mediterranean”\nphoto 4: tall arched windows, wood panelling, candles on tables, and parquet flooring in a bright, high-ceilinged room",
     "osmId": "node/452445966",

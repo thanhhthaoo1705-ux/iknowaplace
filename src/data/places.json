@@ -3483,5 +3483,70 @@
     "bookingUrl": "https://www.opentable.co.uk/r/claras-deli-wine-and-bistro-reservations-london",
     "bookingLabel": "Book a table on their site",
     "favourite": true
+  },
+  {
+    "id": "mountain",
+    "name": "Mountain",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Spanish & Portuguese",
+    "cuisineLabel": "Spanish-inspired wood grill",
+    "zone": "Central",
+    "neighbourhood": "Soho",
+    "shortDescription": "A wood grill and wine bar on Beak Street, with open kitchens and a buzz that carries you along. Ask for a booth downstairs if you'd like the evening to feel more like your own.",
+    "occasions": [
+      "date-night",
+      "special-occasion",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "££££",
+    "websiteUrl": "https://www.mountainbeakstreet.com/",
+    "bookingUrl": "https://www.sevenrooms.com/reservations/mountain",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "marjories",
+    "name": "Marjorie's",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "French",
+    "cuisineLabel": "French wine bar",
+    "zone": "Central",
+    "neighbourhood": "Soho",
+    "shortDescription": "A little slice of Paris just off Carnaby Street, with a wine bar upstairs and a snug dining room below. Sit at the counter by candlelight and let one glass become a bottle.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://www.marjorieslondon.co.uk/",
+    "bookingUrl": "https://www.sevenrooms.com/explore/marjories/reservations/create/search",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
+  },
+  {
+    "id": "ergon",
+    "name": "Ergon",
+    "source": "insider",
+    "placeType": "restaurant",
+    "cuisineGroup": "Greek & Middle Eastern",
+    "cuisineLabel": "Modern Greek",
+    "zone": "Central",
+    "neighbourhood": "Covent Garden",
+    "shortDescription": "A Greek dining room on King Street, all marble tables and chequered floors. Go after dark, when the tall candles are lit and there's no hurry to leave.",
+    "occasions": [
+      "date-night",
+      "friends-night-out",
+      "family",
+      "just-me"
+    ],
+    "priceBand": "£££",
+    "websiteUrl": "https://houses.ergonfoods.com/ergon-restaurant-london",
+    "bookingUrl": "https://www.sevenrooms.com/explore/ergonhouselondon/reservations/create/search/",
+    "bookingLabel": "Book a table on their site",
+    "favourite": true
   }
 ]
