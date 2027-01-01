@@ -13,6 +13,7 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "£££",
@@ -1454,6 +1455,7 @@
     "occasions": [
       "date-night",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "£££",
@@ -1609,6 +1611,7 @@
     "occasions": [
       "date-night",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "££",
@@ -1889,6 +1892,7 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "£££",
@@ -1991,6 +1995,7 @@
     "occasions": [
       "date-night",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "£££",
@@ -2202,6 +2207,7 @@
       "date-night",
       "special-occasion",
       "friends-night-out",
+      "family",
       "just-me"
     ],
     "priceBand": "£££",
